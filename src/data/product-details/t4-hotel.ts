@@ -15,6 +15,10 @@ const publicImage = (publicSrc: string, width: number, height: number): PublicPr
 export const T4_HOTEL_ROUTE = '/ads/hotel-resort-ai';
 
 const HOTEL_CLIENT_LOGOS: ClientLogo[] = [
+  { src: '/logos/clients/roojai.png', alt: 'Roojai' },
+  { src: '/logos/clients/cg-sci.png', alt: 'CG Scientific' },
+  { src: '/logos/clients/pettosan.png', alt: 'Pettosan' },
+  { src: '/logos/clients/green-deli-foods.png', alt: 'Green Deli Foods' },
   { src: '/logos/clients/scenery-farm.jpeg', alt: 'The Scenery สวนผึ้ง' },
   { src: '/logos/clients/farevefarm.jpg', alt: 'Farevefarm' },
   { src: '/logos/clients/farmsuk.jpg', alt: 'ฟาร์มสุข farmsuk' },

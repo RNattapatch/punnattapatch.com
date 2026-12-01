@@ -10,6 +10,10 @@ const publicImage = (publicSrc: string, width: number, height: number): PublicPr
 const T4_HERO_IMAGE = publicImage('/lp/inhouse/office-session.jpg', 1600, 1200);
 
 const T4_CLIENT_LOGOS: ClientLogo[] = [
+  { src: '/logos/clients/roojai.png', alt: 'Roojai' },
+  { src: '/logos/clients/cg-sci.png', alt: 'CG Scientific' },
+  { src: '/logos/clients/pettosan.png', alt: 'Pettosan' },
+  { src: '/logos/clients/green-deli-foods.png', alt: 'Green Deli Foods' },
   { src: '/logos/clients/nissan.png', alt: 'Nissan' },
   { src: '/logos/clients/futureskill.png', alt: 'FutureSkill' },
   { src: '/logos/clients/ramkhamhaeng.png', alt: 'มหาวิทยาลัยรามคำแหง' },

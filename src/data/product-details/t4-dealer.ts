@@ -15,6 +15,10 @@ const publicImage = (publicSrc: string, width: number, height: number): PublicPr
 export const T4_DEALER_ROUTE = '/ads/dealer-ai-sales';
 
 const DEALER_CLIENT_LOGOS: ClientLogo[] = [
+  { src: '/logos/clients/roojai.png', alt: 'Roojai' },
+  { src: '/logos/clients/cg-sci.png', alt: 'CG Scientific' },
+  { src: '/logos/clients/pettosan.png', alt: 'Pettosan' },
+  { src: '/logos/clients/green-deli-foods.png', alt: 'Green Deli Foods' },
   { src: '/logos/clients/nissan.png', alt: 'Nissan' },
   { src: '/logos/clients/royal-enfield.jpg', alt: 'Royal Enfield' },
   { src: '/logos/clients/gpx.jpg', alt: 'GPX' },

@@ -3,6 +3,10 @@ import type { ClientLogo, ProductInstructorProfile, ProductTestimonial } from '.
 export const publicImage = (publicSrc: string, width: number, height: number) => ({ publicSrc, width, height });
 
 export const JOURNEY_CLIENT_LOGOS: ClientLogo[] = [
+  { src: '/logos/clients/roojai.png', alt: 'Roojai' },
+  { src: '/logos/clients/cg-sci.png', alt: 'CG Scientific' },
+  { src: '/logos/clients/pettosan.png', alt: 'Pettosan' },
+  { src: '/logos/clients/green-deli-foods.png', alt: 'Green Deli Foods' },
   { src: '/logos/clients/nissan.png', alt: 'Nissan' },
   { src: '/logos/clients/futureskill.png', alt: 'FutureSkill' },
   { src: '/logos/clients/ramkhamhaeng.png', alt: 'มหาวิทยาลัยรามคำแหง' },

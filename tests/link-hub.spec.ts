@@ -37,6 +37,7 @@ const socialLinks = [
   ['Facebook', 'https://www.facebook.com/profile.php?id=61584893736763'],
 ] as const;
 const logoOrder = [
+  'Roojai', 'CG Scientific', 'Pettosan', 'Green Deli Foods',
   'FutureSkill', 'Nissan', 'มหาวิทยาลัยรามคำแหง', 'สถาบันเทคโนโลยีไทย-ญี่ปุ่น (TNI)', 'มหาวิทยาลัยกรุงเทพ', 'โรงเรียนอนุบาลเด่นหล้า เพชรเกษม', 'Ving', 'GPX', 'Zontes', 'Lambretta', 'Royal Enfield', 'Scenery Farm',
   'Home Plus', 'UD Clinic', 'Kanchanok Clinic', 'MEET MÉ', 'The Advisor Academy', 'NSS Scrap', 'Fareve Farm', 'FarmSuk', 'Business Boy', 'AES', 'HFC Healthfoods',
 ] as const;
@@ -149,7 +150,7 @@ test('content and destination contract exposes the four approved routes', async 
   await page.close();
 });
 
-test('Trust uses real loaded media and 23 unclipped full-color logos in the approved order', async ({ browser }) => {
+test('Trust uses real loaded media and 27 unclipped full-color logos in the approved order', async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 768, height: 1024 } });
   await preparePage(page);
   await expect(page.getByRole('heading', { name: 'เคยทำงานร่วมกับทีมเหล่านี้' })).toBeVisible();
@@ -161,9 +162,9 @@ test('Trust uses real loaded media and 23 unclipped full-color logos in the appr
   }
 
   const originalLogos = page.locator('.logo-run:not(.marquee-copy) .logo-tile img');
-  await expect(originalLogos).toHaveCount(23);
+  await expect(originalLogos).toHaveCount(27);
   assert.deepEqual(await originalLogos.evaluateAll((images) => images.map((image) => image.getAttribute('alt'))), [...logoOrder]);
-  for (let index = 0; index < 23; index += 1) {
+  for (let index = 0; index < 27; index += 1) {
     const logo = originalLogos.nth(index);
     const before = await logo.evaluate((image: HTMLImageElement) => ({
       loaded: image.complete && image.naturalWidth > 0,
@@ -349,7 +350,7 @@ test('logo walk advances exactly one complete card only while visible', async ({
 
   await page.locator('[data-logo-viewport]').scrollIntoViewIfNeeded();
   const firstTwo = await page.locator('.logo-run:not(.marquee-copy) .logo-tile').evaluateAll((tiles) => tiles.slice(0, 2).map((tile) => tile.querySelector('img')?.getAttribute('alt')));
-  assert.deepEqual(firstTwo, ['FutureSkill', 'Nissan']);
+  assert.deepEqual(firstTwo, ['Roojai', 'CG Scientific']);
   const card = await page.locator('.logo-run:not(.marquee-copy) .logo-tile').first().boundingBox();
   assert.ok(card);
   const before = await transformX(page);
@@ -401,7 +402,7 @@ test('logo walk advances exactly one complete card only while visible', async ({
 
   const tablet = await browser.newPage({ viewport: { width: 768, height: 1024 } });
   await preparePage(tablet);
-  assert.deepEqual(await tablet.locator('.logo-run:not(.marquee-copy) .logo-tile').evaluateAll((tiles) => tiles.slice(0, 3).map((tile) => tile.querySelector('img')?.getAttribute('alt'))), ['FutureSkill', 'Nissan', 'มหาวิทยาลัยรามคำแหง']);
+  assert.deepEqual(await tablet.locator('.logo-run:not(.marquee-copy) .logo-tile').evaluateAll((tiles) => tiles.slice(0, 3).map((tile) => tile.querySelector('img')?.getAttribute('alt'))), ['Roojai', 'CG Scientific', 'Pettosan']);
   await tablet.close();
 });
 

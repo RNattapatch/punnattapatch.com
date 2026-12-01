@@ -1,8 +1,13 @@
 // Logo ลูกค้า/องค์กรที่เคยร่วมงาน — ชุดเดียวใช้ทุกหน้า LP (คุณปันสั่ง 2026-09-02: โชว์ทั้งหมดใต้ Offer ทุกคลาส)
+// 2026-12-01 คุณปันสั่ง: ลูกค้าใหม่ 4 เจ้า (Roojai · CG Scientific · Pettosan · Green Deli Foods) ขึ้นหน้าสุด
 // เดิมอยู่เฉพาะ T2 (T2_CLIENT_LOGOS) · ลำดับ 7 ตัวแรกล็อกด้วย test: Nissan · FutureSkill · V!NG · GPX · Royal Enfield · Zontes · Lambretta
 import type { ClientLogo } from './types';
 
 export const CLIENT_LOGOS: ClientLogo[] = [
+  { src: '/logos/clients/roojai.png', alt: 'Roojai' },
+  { src: '/logos/clients/cg-sci.png', alt: 'CG Scientific' },
+  { src: '/logos/clients/pettosan.png', alt: 'Pettosan' },
+  { src: '/logos/clients/green-deli-foods.png', alt: 'Green Deli Foods' },
   { src: '/logos/clients/nissan.png', alt: 'Nissan' },
   { src: '/logos/clients/futureskill.png', alt: 'FutureSkill' },
   { src: '/logos/clients/ramkhamhaeng.png', alt: 'มหาวิทยาลัยรามคำแหง' },
