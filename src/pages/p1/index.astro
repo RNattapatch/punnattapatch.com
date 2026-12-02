@@ -1,0 +1,528 @@
+---
+import CTAButton from '../../components/CTAButton.astro';
+import { CATALOG, fmtPrice, TERMS } from '../../data/pricing.mjs';
+import '../../styles/global.css';
+
+const product = CATALOG['public-p1-bootcamp'];
+const priceLabel = fmtPrice('public-p1-bootcamp');
+const DATE = 'วันเสาร์ที่ 30 ถึงอาทิตย์ที่ 31 มกราคม 2027';
+const VENUE = 'กรุงเทพฯ โรงแรมติดรถไฟฟ้า ชื่อโรงแรมกำลังยืนยัน';
+const FIRST_COHORT_BONUS_VALUE = '';
+const DEMO_VIDEO_SRC = '';
+const aiAccountNote = TERMS.ai_account.value
+  .split(' ส่วนคลาสงานขาย')[0]
+  .replace('คลาสสาย AI', 'คลาสนี้');
+const linePrompt = `รุ่นแรก\nมากี่ท่าน\nธุรกิจชื่ออะไร ทำเกี่ยวกับด้านไหน`;
+const lineUrl = `https://line.me/R/oaMessage/@011xgvap/?${encodeURIComponent(linePrompt)}`;
+
+const modules = [
+  {
+    number: '01',
+    title: 'ทำแผนที่ data ฝ่ายขาย',
+    learn: 'รู้ว่า data อยู่ที่ไหน ใครถือ ข้อมูลใดใช้ได้ ข้อมูลใดต้องปิดชื่อ และข้อมูลใดห้ามส่งออก',
+    do: 'เปิดไฟล์ที่เตรียมมาให้ AI ช่วยหาช่องซ้ำ ช่องหาย และวาดแผนที่ data ของบริษัท',
+    why: 'ระบบใหม่จะเก็บเฉพาะข้อมูลที่หัวหน้าต้องใช้ และไม่สร้างที่เก็บเพิ่มโดยไม่มีเหตุผล',
+  },
+  {
+    number: '02',
+    title: 'หาจุดเจ็บจากงานจริง',
+    learn: 'แยกจุดเจ็บของเซลล์ หัวหน้า เจ้าของ และลูกค้า ก่อนกำหนดช่องในระบบ',
+    do: 'สัมภาษณ์คู่และแปลงจุดเจ็บเป็น data ที่ต้องเก็บ คนกรอก เวลา และสิ่งที่คนกรอกได้กลับ',
+    why: 'ทีมมีเหตุผลใช้ระบบ เพราะทุกช่องช่วยลดงานที่ติดอยู่จริง',
+  },
+  {
+    number: '03',
+    title: 'วาง workflow ให้ data ไหลทางเดียว',
+    learn: 'กำหนดขั้นดีล จุดอนุมัติ จุดที่ข้อมูลเกิด และทางที่ข้อมูลต้องเข้าระบบ',
+    do: 'วาด workflow หนึ่งหน้าและลองวางดีลจริง 10 รายการลงในขั้นเดียวกัน',
+    why: 'ทุกคนเรียกสถานะดีลเหมือนกัน และหัวหน้าเห็นว่าดีลใดกำลังหลุด',
+  },
+  {
+    number: '04',
+    title: 'กำหนด activity และ performance',
+    learn: 'แยกกิจกรรมที่เซลล์ทำออกจากผลลัพธ์ยอดขาย และเลือกตัวเลขนำที่ดูทุกวัน',
+    do: 'เลือกกิจกรรมที่ต้องบันทึกและกำหนดตัวเลข 3 ถึง 5 ตัวสำหรับรายงานหัวหน้า',
+    why: 'หัวหน้าติดตามและโค้ชทีมจากหลักฐาน โดยไม่ต้องไล่ถามทีละคน',
+  },
+  {
+    number: '05',
+    title: 'เล่า data ให้คนตัดสินใจ',
+    learn: 'ใช้หลักหนึ่งภาพ หนึ่งประเด็น หนึ่งการตัดสินใจ และตรวจกราฟที่ทำให้คนเข้าใจผิด',
+    do: 'เขียนแผนรายงานเช้าหนึ่งหน้าและซ้อมเล่าตัวเลขให้หัวหน้าหรือลูกค้าเห็นประเด็น',
+    why: 'รายงานช่วยตัดสินใจได้จริง และกลายเป็นใบสั่งงานที่ชัดสำหรับ AI ในวันที่สอง',
+  },
+  {
+    number: '06',
+    title: 'เขียนแฟ้มประจำตัว AI และใบสั่งงาน',
+    learn: 'กำหนดบริบท กฎข้อมูล PLAN และ SPEC ก่อนให้ AI แตะชุดระบบตั้งต้น',
+    do: 'ให้ AI สัมภาษณ์แล้วร่างแฟ้มประจำตัวฝ่ายขาย พร้อมใบสั่งงานจาก workflow ของบริษัท',
+    why: 'AI เข้าใจบริษัทตั้งแต่รอบแรกและปรับระบบตามแบบที่ตกลงไว้',
+  },
+  {
+    number: '07',
+    title: 'ปรับ CRM กลางและย้ายข้อมูล',
+    learn: 'ออกแบบขั้นดีล ช่องบังคับ สิทธิ์ผู้ใช้ และวิธีย้ายข้อมูลไม่ให้ซ้ำหรือหาย',
+    do: 'ปรับ CRM ตั้งต้น นำเข้าดีล และตรวจตัวเลขจากคำถามข้อมูลเทียบกับข้อมูลจริง',
+    why: 'ข้อมูลลูกค้าอยู่กับบริษัทและคนถัดไปรับช่วงดีลต่อได้',
+  },
+  {
+    number: '08',
+    title: 'เชื่อม LINE เพื่อบันทึกงานขาย',
+    learn: 'แยกข้อความที่เป็นข้อมูลออกจากคำสั่ง และออกแบบการบันทึกที่สั้นและคาดเดาได้',
+    do: 'พิมพ์ผลเยี่ยมจากมือถือ แล้วตรวจว่ารายการเดียวกันเข้า CRM พร้อมวันติดตาม',
+    why: 'เซลล์บันทึกผ่านแอปที่ใช้ทุกวัน และหัวหน้าได้ข้อมูลโดยไม่เพิ่มงานกรอกซ้ำ',
+  },
+  {
+    number: '09',
+    title: 'สร้างรายงานติดตามและสรุปเช้า',
+    learn: 'เลือกว่างานใดให้ AI วิเคราะห์ งานใดใช้กติกา และระบบต้องแจ้งอย่างไรเมื่อสรุปไม่ออก',
+    do: 'สร้างรายงานจากแผนวันที่หนึ่ง แล้วตั้งสรุปดีลที่ต้องตามและวาระประชุม 15 นาที',
+    why: 'หัวหน้าเริ่มวันจากงานที่ต้องจัดการและตัวเลขที่ตรวจที่มาได้',
+  },
+  {
+    number: '10',
+    title: 'ผ่านด่านก่อนเริ่มนำร่อง',
+    learn: 'เข้าใจสิทธิ์ กุญแจระบบ การแยกของทดลอง backup PDPA และนโยบายใช้ AI',
+    do: 'เปิดผู้ตรวจอิสระ ไล่ checklist ทำระบบให้พังแล้วซ่อม ตั้ง backup และระบุเจ้าของระบบ',
+    why: 'ทีมรู้ว่าต้องทำอะไรให้ครบก่อนเริ่มใช้กับลูกค้าจริงระหว่างแผนนำร่อง 30 วัน',
+  },
+];
+
+const outcomes = [
+  ['แผนที่ data และ workflow', 'เห็นว่าข้อมูลขายอยู่ที่ไหน ต้องไหลผ่านใคร และจุดใดต้องมีคนอนุมัติ'],
+  ['CRM กลางที่ปรับแล้ว', 'มีดีลจริงหรือข้อมูลสมมติอย่างน้อย 10 รายการ พร้อมขั้นดีลและวันติดตาม'],
+  ['LINE บันทึกงานขาย', 'เซลล์ส่งผลนัดหรือผลเยี่ยมหนึ่งรายการ แล้วข้อมูลเข้า CRM ได้ในห้อง'],
+  ['รายงานเช้าสำหรับหัวหน้า', 'เห็นดีลเลยกำหนด งานที่ต้องตาม และที่มาของตัวเลขจากข้อมูลชุดเดียวกัน'],
+  ['แผนนำร่อง 30 วัน', 'รู้ว่าจะเริ่มกับใคร ตรวจอะไร ปรับอะไร และใครเป็นเจ้าของระบบในบริษัท'],
+];
+
+const logos = [
+  ['/logos/clients/nissan.png', 'Nissan'],
+  ['/logos/clients/futureskill.png', 'FutureSkill'],
+  ['/logos/clients/tni.png', 'สถาบันเทคโนโลยีไทย ญี่ปุ่น'],
+  ['/logos/clients/ramkhamhaeng.png', 'มหาวิทยาลัยรามคำแหง'],
+  ['/logos/clients/hfc-healthfoods.png', 'HFC'],
+  ['/logos/clients/gpx.jpg', 'GPX'],
+  ['/logos/clients/home-plus.png', 'Home Plus'],
+  ['/logos/clients/royal-enfield.jpg', 'Royal Enfield'],
+];
+
+const faqs = [
+  {
+    q: 'คลาสนี้เหมาะกับใคร',
+    a: 'คนเรียนหลักคือเจ้าของหรือหัวหน้าฝ่ายขายที่มีทีมอยู่แล้ว แต่ยังต้องถามทีละคนว่าดีลไหนต้องตาม รองลงมาคือทายาทธุรกิจ HR และ Senior Sales ที่ได้รับมอบหมายให้วางระบบ',
+  },
+  {
+    q: 'บริษัทมี CRM อยู่แล้ว ยังเรียนได้ไหม',
+    a: 'เรียนได้ วันที่หนึ่งเป็นงานออกแบบ data จุดเจ็บ workflow ตัวเลข และรายงาน จึงใช้ต่อกับระบบเดิมได้ วันที่สองใช้ชุดตั้งต้นของคลาสและย้ายข้อมูลด้วยไฟล์ CSV ช่วงต่อระบบจะสอนแนวคิด MCP API และ worker เพื่อให้เลือกแนวทางได้ แต่ไม่ได้พาเชื่อม API กับ CRM เดิมในห้อง',
+  },
+  {
+    q: 'เขียนโค้ดไม่เป็นจะทำตามได้ไหม',
+    a: 'ทำตามได้ เพราะผู้เรียนเริ่มจากชุดระบบตั้งต้นและใช้ AI ช่วยปรับตามแบบของบริษัท ไม่ได้เริ่มสร้างทุกอย่างจากหน้าว่าง ผู้เรียนต้องใช้คอมพิวเตอร์และทำตามเช็กลิสต์เตรียมเครื่องก่อนวันเรียน',
+  },
+  {
+    q: 'ถ้าเอาข้อมูลบริษัทออกมาไม่ได้ต้องทำอย่างไร',
+    a: 'คลาสมีชุดข้อมูลบริษัทวัตถุดิบอาหารสมมติให้ทำครบทุกขั้น แล้วผู้เรียนกลับไปย้ายข้อมูลจริงตามแผนนำร่องภายหลังได้ ห้ามนำข้อมูลที่ยังไม่ได้รับอนุญาตหรือมีข้อมูลส่วนบุคคลเข้าห้อง',
+  },
+  {
+    q: 'ระบบจะพร้อมใช้กับลูกค้าจริงทันทีหรือไม่',
+    a: 'ยังไม่ใช่ระบบที่เปิดใช้ทั้งบริษัททันที สิ่งที่ทำในห้องคือระบบพื้นฐานที่ทดลองกับข้อมูลแล้ว ผู้เรียนต้องผ่าน checklist ความปลอดภัย ย้ายข้อมูลที่เหลือ และนำร่องกับทีมขนาดเล็กตามแผน 30 วันก่อน',
+  },
+  {
+    q: 'มีค่าใช้จ่ายต่อเนื่องอะไรบ้าง',
+    a: 'มีบัญชี AI, โควตาข้อความ LINE OA, ฐานข้อมูล และที่วางระบบตามการใช้งานจริง ทีมงานจะส่งตารางค่าใช้จ่ายที่ตรวจราคาและโควตาล่าสุดให้ดูก่อนวันเรียน จึงไม่ใช้คำว่าระบบนี้ฟรีตลอดไป',
+  },
+  {
+    q: 'หลังเรียนมีอะไรช่วยให้ทำต่อ',
+    a: 'ผู้เรียนรุ่นแรกได้วิดีโอแยกตามโมดูลดู 1 ปีในกลุ่ม Facebook ปิดและหน้าเว็บ กลุ่ม LINE สำหรับถามเรื่องการนำไปใช้ ลิงก์ส่งการบ้านแบบไม่บังคับ และใบประกาศสำหรับผู้เข้าเรียน',
+  },
+  {
+    q: 'ชำระเงินและใช้เอกสารบริษัทได้ไหม',
+    a: 'ชำระผ่านบัตรเครดิตหรือโอนเข้าบัญชีได้ บริษัทออกใบเสร็จสำหรับใช้เบิกค่าอบรมกับองค์กรได้',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: product.name,
+  startDate: '2027-01-30',
+  endDate: '2027-01-31',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: VENUE },
+  offers: {
+    '@type': 'Offer',
+    price: product.amount,
+    priceCurrency: 'THB',
+    availability: 'https://schema.org/InStock',
+    url: 'https://punnattapatch.com/p1',
+  },
+};
+---
+
+<!doctype html>
+<html lang="th" data-theme="punpaper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="คลาสสดสองวันสำหรับเจ้าของและหัวหน้าฝ่ายขาย ออกแบบ data และ workflow ก่อนใช้ AI ปรับระบบบริหารฝ่ายขาย" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Trirong:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{product.name}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="min-h-screen overflow-x-hidden bg-ivory pb-24 text-warm-ink md:pb-0">
+    <div class="bg-navy px-4 py-2.5 text-center text-sm font-medium text-white">
+      ชำระผ่านบัตรเครดิตได้ หรือโอนเข้าบัญชี บริษัทออกใบเสร็จให้
+    </div>
+
+    <header class="border-b border-[#c9c2b2] bg-surface">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-margin-page py-4">
+        <a href="#top" class="font-serif text-lg font-semibold text-navy">PUN NATTAPATCH</a>
+        <nav class="hidden items-center gap-7 text-sm font-medium text-navy md:flex" aria-label="เมนูในหน้า">
+          <a href="#outcomes" class="hover:text-coral">สิ่งที่ได้</a>
+          <a href="#modules" class="hover:text-coral">เนื้อหา 2 วัน</a>
+          <a href="#faq" class="hover:text-coral">คำถาม</a>
+        </nav>
+        <span data-p1-booking>
+          <CTAButton href={lineUrl} label="ถามทาง LINE" size="md" external />
+        </span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="relative overflow-hidden border-b border-[#c9c2b2]">
+        <div class="absolute inset-y-0 right-0 hidden w-[42%] bg-sand lg:block" aria-hidden="true"></div>
+        <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-margin-page py-14 md:py-20 lg:grid-cols-[1.08fr_0.92fr] lg:py-24">
+          <div>
+            <p class="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-coral">คลาส Public รุ่นแรก สำหรับเจ้าของและหัวหน้าฝ่ายขาย</p>
+            <h1 class="font-serif text-4xl font-semibold leading-[1.18] text-navy md:text-5xl lg:text-[3.5rem]">
+              ปั้นทีมขาย × AI : สร้างระบบบริหารฝ่ายขายที่ทีมใช้จริง
+            </h1>
+            <p class="mt-7 max-w-2xl text-lg leading-8 text-warm-ink/80 md:text-xl">
+              เริ่มจาก data และ workflow ของบริษัทคุณ แล้วใช้ AI ปรับ CRM กลาง การบันทึกงานผ่าน LINE และรายงานเช้าที่หัวหน้าใช้ติดตามทีม
+            </p>
+
+            <div class="mt-8 grid gap-3 text-sm font-medium text-navy sm:grid-cols-2">
+              <div class="rounded-xl border border-[#c9c2b2] bg-surface px-4 py-3">{DATE}</div>
+              <div class="rounded-xl border border-[#c9c2b2] bg-surface px-4 py-3">{VENUE}</div>
+              <div class="rounded-xl border border-[#c9c2b2] bg-surface px-4 py-3">เวลา 09:00 ถึง 17:00 ทั้งสองวัน</div>
+              <div class="rounded-xl border border-[#c9c2b2] bg-surface px-4 py-3">รับ 25 ถึง 35 ท่าน</div>
+            </div>
+
+            <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <span data-p1-booking>
+                <CTAButton href={lineUrl} label="ทัก LINE เพื่อจองรุ่นแรก" size="lg" external />
+              </span>
+              <p class="text-sm leading-6 text-muted">ทีมงานจะถามจำนวนผู้เรียนและประเภทธุรกิจก่อนยืนยันที่นั่ง</p>
+            </div>
+          </div>
+
+          <figure class="relative mx-auto w-full max-w-lg">
+            <div class="tape" aria-hidden="true"></div>
+            <img
+              src="/lp/inhouse/pun-ceo-profile.jpg"
+              alt="คุณปัน ณัฐพัชร์ ผู้สอนคลาสปั้นทีมขายและ AI"
+              class="aspect-[4/5] w-full rounded-2xl border border-[#1e1b16] object-cover object-top paper-shadow"
+              width="800"
+              height="1000"
+            />
+            <figcaption class="mt-4 text-sm leading-6 text-muted">สอนจากระบบที่ใช้กับงานขายและการวางระบบให้ทีมจริง</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="bg-sand py-14 md:py-20">
+        <div class="mx-auto max-w-6xl px-margin-page">
+          <div class="mx-auto max-w-3xl text-center">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">ปัญหาไม่ได้เริ่มที่เครื่องมือ</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl">สองทีมขายที่ยอดเท่ากัน อาจเห็นงานคนละภาพ</h2>
+            <p class="mt-5 leading-7 text-warm-ink/75">ภาพนี้สรุปจากปัญหาที่พบซ้ำในหลายบริษัท ไม่ได้อ้างถึงบริษัทใดบริษัทหนึ่ง</p>
+          </div>
+
+          <div class="mt-10 grid gap-6 lg:grid-cols-2">
+            <article class="rounded-2xl border border-[#c9c2b2] bg-surface p-7">
+              <p class="text-sm font-semibold text-coral">ทีมที่เริ่มจากซื้อเครื่องมือ</p>
+              <h3 class="mt-2 font-serif text-2xl font-semibold text-navy">ข้อมูลอยู่หลายที่ แต่ไม่มีที่ไหนตรงกัน</h3>
+              <div class="mt-6 space-y-5 leading-7 text-warm-ink/75">
+                <p>เซลล์จดดีลใน LINE และมือถือ ขณะที่หัวหน้ารอ Excel และระบบบัญชีมีข้อมูลอีกชุด</p>
+                <p>ทีมได้ CRM ใหม่ แต่ช่องและขั้นดีลไม่ตรงกับงานจริง คนจึงกลับไปใช้วิธีเดิม</p>
+                <p>เมื่อให้ AI ช่วย มันไม่มีข้อมูลชุดเดียวให้ใช้ จึงทำได้เพียงงานแยกชิ้นและตรวจต่อยาก</p>
+              </div>
+            </article>
+            <article class="relative rounded-2xl border-2 border-navy bg-surface p-7 paper-shadow">
+              <p class="text-sm font-semibold text-coral">ทีมที่เริ่มจาก data และ workflow</p>
+              <h3 class="mt-2 font-serif text-2xl font-semibold text-navy">ทุกคนเห็นดีลเดียวกันและรู้ว่าต้องทำอะไรต่อ</h3>
+              <div class="mt-6 space-y-5 leading-7 text-warm-ink/75">
+                <p>หัวหน้าเลือกข้อมูลที่ต้องใช้ก่อน แล้วทีมกำหนดขั้นดีลและเจ้าของงานให้ตรงกัน</p>
+                <p>เซลล์บันทึกผลเยี่ยมผ่าน LINE ข้อมูลรายการเดียวกันเข้า CRM พร้อมวันที่ต้องตาม</p>
+                <p>รายงานเช้าใช้ข้อมูลชุดนั้นบอกงานค้างและดีลเสี่ยง AI ช่วยสรุป แต่กติกาของทีมเป็นตัวตัดสิน</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-[#c9c2b2] bg-surface py-14 md:py-20">
+        <div class="mx-auto max-w-5xl px-margin-page">
+          <div class="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">หนึ่งรอบงานที่ต้องเห็นตรงกัน</p>
+              <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl">จากผลเยี่ยมลูกค้า ไปถึงงานที่หัวหน้าต้องตาม</h2>
+              <p class="mt-5 leading-7 text-warm-ink/75">คลาสใช้บริษัทวัตถุดิบอาหารสมมติเป็นชุดฝึก คนที่ใช้ข้อมูลบริษัทไม่ได้จึงทำครบทุกขั้นได้เหมือนกัน</p>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
+              <div class="rounded-2xl border border-[#c9c2b2] bg-ivory p-5 text-center">
+                <p class="text-xs font-semibold text-coral">LINE</p>
+                <p class="mt-2 font-semibold text-navy">เซลล์บันทึกผลเยี่ยม</p>
+                <p class="mt-2 text-sm text-muted">ใช้เวลาประมาณ 10 วินาที</p>
+              </div>
+              <span class="hidden text-2xl text-coral sm:block" aria-hidden="true">→</span>
+              <div class="rounded-2xl border border-[#c9c2b2] bg-ivory p-5 text-center">
+                <p class="text-xs font-semibold text-coral">CRM</p>
+                <p class="mt-2 font-semibold text-navy">ข้อมูลเข้าเป็นรายการเดียว</p>
+                <p class="mt-2 text-sm text-muted">มีขั้นดีลและวันติดตาม</p>
+              </div>
+              <span class="hidden text-2xl text-coral sm:block" aria-hidden="true">→</span>
+              <div class="rounded-2xl border border-[#c9c2b2] bg-ivory p-5 text-center">
+                <p class="text-xs font-semibold text-coral">รายงานเช้า</p>
+                <p class="mt-2 font-semibold text-navy">หัวหน้าเห็นงานค้าง</p>
+                <p class="mt-2 text-sm text-muted">เริ่มประชุมจากข้อมูลจริง</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {DEMO_VIDEO_SRC && (
+        <section aria-label="วิดีโอสาธิตระบบ">
+          <video src={DEMO_VIDEO_SRC} controls></video>
+        </section>
+      )}
+
+      <section id="outcomes" class="py-14 md:py-20">
+        <div class="mx-auto max-w-6xl px-margin-page">
+          <div class="max-w-3xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">สิ่งที่ทำเสร็จในห้อง</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl">ของที่จับต้องได้ก่อนกลับไปเริ่มกับทีม</h2>
+            <p class="mt-5 text-lg leading-8 text-warm-ink/75">ระบบพื้นฐานที่ปรับกับข้อมูลของบริษัทและทดลองในห้องแล้ว พร้อมแผนนำร่องกับทีม 30 วัน</p>
+          </div>
+
+          <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {outcomes.map(([title, detail], index) => (
+              <article class:list={['rounded-2xl border bg-surface p-6', index === 4 ? 'border-2 border-coral paper-shadow' : 'border-[#c9c2b2]']}>
+                <span class="font-serif text-3xl font-semibold text-coral">{String(index + 1).padStart(2, '0')}</span>
+                <h3 class="mt-4 font-serif text-xl font-semibold text-navy">{title}</h3>
+                <p class="mt-3 leading-7 text-warm-ink/70">{detail}</p>
+              </article>
+            ))}
+          </div>
+
+          <div class="mt-8 rounded-2xl border border-[#c9c2b2] bg-sand p-6 text-sm leading-7 text-warm-ink/75">
+            หลังคลาส ผู้เรียนยังต้องย้ายดีลที่เหลือ ทดลองกับเซลล์ 2 ถึง 3 คน ปรับรายงานให้ตรงกับหัวหน้า ผ่าน checklist ความปลอดภัย และตั้งเจ้าของระบบก่อนขยายการใช้
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-[#c9c2b2] bg-navy py-14 text-white md:py-20">
+        <div class="mx-auto grid max-w-6xl items-center gap-10 px-margin-page lg:grid-cols-[0.92fr_1.08fr]">
+          <div class="grid grid-cols-2 gap-3">
+            <img src="/lp/inhouse/hands-on.jpg" alt="บรรยากาศลงมือทำในห้องเรียนจริง" class="aspect-[4/5] w-full rounded-2xl border border-white/30 object-cover" width="700" height="875" />
+            <img src="/lp/inhouse/class-full.jpg" alt="บรรยากาศผู้เรียนในคลาสจริง" class="mt-8 aspect-[4/5] w-full rounded-2xl border border-white/30 object-cover" width="700" height="875" />
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral-soft">ผู้สอน</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight md:text-4xl">ปัน ณัฐพัชร์</h2>
+            <p class="mt-5 text-lg leading-8 text-white/80">ผมทำงานด้านปั้นทีมขาย B2B และสร้างระบบด้วย AI ให้ธุรกิจ โดยนำบทเรียนจากทั้งคน งานขาย และระบบมาอยู่ในห้องเดียวกัน</p>
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl border border-white/25 p-5">
+                <p class="font-serif text-2xl font-semibold text-white">100 ล้านบาท</p>
+                <p class="mt-2 text-sm leading-6 text-white/70">เคยปั้นทีมขายจากยอดติดลบจนทำยอด 100 ล้านบาทภายใน 1 ปี</p>
+              </div>
+              <div class="rounded-2xl border border-white/25 p-5">
+                <p class="font-serif text-2xl font-semibold text-white">มากกว่า 1,000 คน</p>
+                <p class="mt-2 text-sm leading-6 text-white/70">ประสบการณ์สัมภาษณ์ผู้สมัคร ช่วยให้เห็นว่าระบบแบบไหนทีมจะยอมใช้</p>
+              </div>
+              <div class="rounded-2xl border border-white/25 p-5">
+                <p class="font-serif text-2xl font-semibold text-white">Instructor 2026</p>
+                <p class="mt-2 text-sm leading-6 text-white/70">FutureSkill Instructor 2026 และผู้สอนให้สถาบันกับองค์กร</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-surface py-12">
+        <div class="mx-auto max-w-6xl px-margin-page">
+          <p class="text-center text-sm font-medium text-muted">ส่วนหนึ่งขององค์กรและสถาบันที่เคยสอนหรือร่วมงาน</p>
+          <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+            {logos.map(([src, name]) => (
+              <div class="logo-box flex min-h-20 items-center justify-center rounded-xl border border-[#c9c2b2] bg-white p-3">
+                <img src={src} alt={name} class="max-h-12 max-w-full object-contain grayscale" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="modules" class="border-y border-[#c9c2b2] bg-sand py-14 md:py-20">
+        <div class="mx-auto max-w-6xl px-margin-page">
+          <div class="max-w-3xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">2 วัน 10 โมดูล</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl">วันแรกออกแบบระบบ วันที่สองให้ AI ปรับระบบตามแบบ</h2>
+            <p class="mt-5 leading-7 text-warm-ink/75">ทุกโมดูลตอบสามเรื่องให้ชัด ได้แก่ เรียนอะไร ลงมือทำอะไร และทำไปเพื่ออะไร</p>
+          </div>
+
+          <div class="mt-10 overflow-x-auto rounded-2xl border border-[#c9c2b2] bg-surface paper-shadow">
+            <table class="min-w-[900px] w-full border-collapse text-left">
+              <thead class="bg-navy text-white">
+                <tr>
+                  <th class="w-16 px-5 py-4 text-sm font-semibold">ลำดับ</th>
+                  <th class="w-52 px-5 py-4 text-sm font-semibold">หัวข้อ</th>
+                  <th class="px-5 py-4 text-sm font-semibold">เรียนอะไร</th>
+                  <th class="px-5 py-4 text-sm font-semibold">ลงมือทำ</th>
+                  <th class="px-5 py-4 text-sm font-semibold">ทำไปเพื่ออะไร</th>
+                </tr>
+              </thead>
+              <tbody>
+                {modules.map((item, index) => (
+                  <tr class:list={['align-top', index < modules.length - 1 && 'border-b border-[#c9c2b2]', index === 5 && 'border-t-4 border-t-coral']}>
+                    <td class="px-5 py-5 font-serif text-xl font-semibold text-coral">{item.number}</td>
+                    <td class="px-5 py-5 font-semibold leading-6 text-navy">{item.title}</td>
+                    <td class="px-5 py-5 text-sm leading-6 text-warm-ink/75">{item.learn}</td>
+                    <td class="px-5 py-5 text-sm leading-6 text-warm-ink/75">{item.do}</td>
+                    <td class="px-5 py-5 text-sm leading-6 text-warm-ink/75">{item.why}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-sm leading-6 text-muted">โมดูล 1 ถึง 5 อยู่วันที่หนึ่ง โมดูล 6 ถึง 10 อยู่วันที่สอง ตารางเลื่อนไปด้านข้างได้บนมือถือ</p>
+        </div>
+      </section>
+
+      <section class="py-14 md:py-20">
+        <div class="mx-auto max-w-6xl px-margin-page">
+          <div class="grid gap-6 lg:grid-cols-2">
+            <article class="rounded-2xl border-2 border-navy bg-surface p-7 paper-shadow">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">คลาสนี้ตรงกับคุณ ถ้า</p>
+              <h2 class="mt-3 font-serif text-2xl font-semibold text-navy">คุณมีทีมขายและมีสิทธิ์ช่วยให้ทีมเปลี่ยนวิธีทำงาน</h2>
+              <div class="mt-6 space-y-4 leading-7 text-warm-ink/75">
+                <p>คุณเป็นเจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR หรือ Senior Sales ที่รับผิดชอบเรื่องระบบ</p>
+                <p>ทีมมีข้อมูลขายอยู่แล้ว แต่กระจายใน LINE Excel CRM หรือโปรแกรมบัญชี</p>
+                <p>คุณพร้อมนำ workflow ของบริษัทมาคิด และเริ่มนำร่องกับคนกลุ่มเล็กหลังเรียน</p>
+              </div>
+            </article>
+            <article class="rounded-2xl border border-[#c9c2b2] bg-sand p-7">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">คลาสนี้ยังไม่ตรง ถ้า</p>
+              <h2 class="mt-3 font-serif text-2xl font-semibold text-navy">คุณกำลังหาเครื่องมือที่เปิดแล้วใช้แทนทั้งทีมทันที</h2>
+              <div class="mt-6 space-y-4 leading-7 text-warm-ink/75">
+                <p>คุณทำงานคนเดียวและยังไม่มีทีมขายที่จะนำระบบไปทดลอง</p>
+                <p>คุณต้องการเรียนเขียนโปรแกรมเป็นอาชีพ หรืออยากให้พาเชื่อม API ของระบบเดิมในห้อง</p>
+                <p>คุณยังไม่พร้อมกำหนดเจ้าของระบบ ตรวจข้อมูล และดูแลการนำร่องต่อหลังคลาส</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-[#c9c2b2] bg-surface py-14 md:py-20">
+        <div class="mx-auto max-w-6xl px-margin-page">
+          <div class="grid gap-10 lg:grid-cols-[0.78fr_1.22fr]">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">สิทธิ์สำหรับรุ่นแรก</p>
+              <h2 class="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">มีของให้กลับไปทบทวนและทำต่อ</h2>
+              {FIRST_COHORT_BONUS_VALUE && <p class="mt-4 font-serif text-2xl font-semibold text-coral">รวมมูลค่า {FIRST_COHORT_BONUS_VALUE}</p>}
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3">
+              <article class="rounded-2xl border border-[#c9c2b2] bg-ivory p-6">
+                <p class="font-serif text-xl font-semibold text-navy">วิดีโอ 1 ปี</p>
+                <p class="mt-3 text-sm leading-6 text-warm-ink/70">แยกตามโมดูลในกลุ่ม Facebook ปิดและหน้าเว็บ เพื่อกลับมาดูเฉพาะจุดที่ติด</p>
+              </article>
+              <article class="rounded-2xl border border-[#c9c2b2] bg-ivory p-6">
+                <p class="font-serif text-xl font-semibold text-navy">กลุ่ม LINE</p>
+                <p class="mt-3 text-sm leading-6 text-warm-ink/70">ใช้ถามเรื่องการนำสิ่งที่เรียนไปปรับกับทีม พร้อมลิงก์ส่งการบ้านแบบไม่บังคับ</p>
+              </article>
+              <article class="rounded-2xl border border-[#c9c2b2] bg-ivory p-6">
+                <p class="font-serif text-xl font-semibold text-navy">ใบประกาศ</p>
+                <p class="mt-3 text-sm leading-6 text-warm-ink/70">ผู้เข้าเรียนได้รับใบประกาศหลังจบกิจกรรมและสาธิตระบบในวันที่สอง</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-navy py-14 text-white md:py-20">
+        <div class="mx-auto grid max-w-6xl gap-10 px-margin-page lg:grid-cols-[1fr_0.9fr] lg:items-center">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral-soft">ค่าเรียนรุ่นแรก</p>
+            <p class="mt-4 font-serif text-5xl font-semibold md:text-6xl">{priceLabel}</p>
+            <p class="mt-3 text-lg text-white/75">ต่อท่าน ราคาเดียว</p>
+            <div class="mt-7 grid gap-3 text-sm leading-6 text-white/75 sm:grid-cols-2">
+              <p>ชำระผ่านบัตรเครดิตหรือโอนเข้าบัญชี</p>
+              <p>บริษัทออกใบเสร็จสำหรับองค์กร</p>
+              <p>{DATE}</p>
+              <p>{VENUE}</p>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/25 bg-white/5 p-7">
+            <h2 class="font-serif text-2xl font-semibold">สิ่งที่ต้องเตรียม</h2>
+            <p class="mt-4 leading-7 text-white/75">{aiAccountNote}</p>
+            <p class="mt-4 leading-7 text-white/75">ผู้เรียนต้องมีโน้ตบุ๊กของตัวเอง ทำตามคลิปตั้งค่า และสร้าง LINE OA สำหรับใช้เรียนก่อนวันจริง</p>
+            <div class="mt-7">
+              <span data-p1-booking>
+                <CTAButton href={lineUrl} label="เช็กที่นั่งกับทีมงาน" size="lg" external />
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="py-14 md:py-20">
+        <div class="mx-auto max-w-4xl px-margin-page">
+          <div class="text-center">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">คำถามก่อนตัดสินใจ</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">อ่านขอบเขตให้ตรงกับงานของบริษัท</h2>
+          </div>
+          <div class="mt-10 space-y-3">
+            {faqs.map((item, index) => (
+              <details class="group rounded-2xl border border-[#c9c2b2] bg-surface p-5" open={index === 0}>
+                <summary class="cursor-pointer list-none pr-8 font-semibold text-navy marker:content-none">{item.q}</summary>
+                <p class="mt-4 border-t border-[#c9c2b2] pt-4 leading-7 text-warm-ink/75">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-[#c9c2b2] bg-sand py-14 md:py-20">
+        <div class="mx-auto max-w-4xl px-margin-page text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">เริ่มจากโจทย์ของทีมคุณ</p>
+          <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight text-navy md:text-5xl">ทักคำว่า รุ่นแรก แล้วบอกทีมงานสองเรื่อง</h2>
+          <div class="mx-auto mt-7 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
+            <p class="rounded-xl border border-[#c9c2b2] bg-surface p-4 font-medium text-navy">มากี่ท่าน</p>
+            <p class="rounded-xl border border-[#c9c2b2] bg-surface p-4 font-medium text-navy">ธุรกิจชื่ออะไร ทำเกี่ยวกับด้านไหน</p>
+          </div>
+          <div class="mt-8">
+            <span data-p1-booking>
+              <CTAButton href={lineUrl} label="ทัก LINE เพื่อคุยกับทีมงาน" size="lg" external />
+            </span>
+          </div>
+          <p class="mt-5 text-sm leading-6 text-muted">ทีมงานจะเช็กความเหมาะสม จำนวนที่นั่ง และส่งขั้นตอนชำระให้ในแชท</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="fixed inset-x-0 bottom-0 z-50 border-t border-[#c9c2b2] bg-surface p-3 md:hidden">
+      <span data-p1-booking class="block [&>a]:w-full">
+        <CTAButton href={lineUrl} label="จองรุ่นแรกทาง LINE" size="lg" external />
+      </span>
+    </div>
+  </body>
+</html>

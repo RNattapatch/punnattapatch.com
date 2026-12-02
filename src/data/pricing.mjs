@@ -102,39 +102,31 @@ export const CATALOG = {
     note: 'T4 · Workflow Pilot Day 1 บริษัท 1 วัน — เอางานซ้ำ 1 เรื่องมาแยกหน้าที่คน/AI แล้วสร้าง Safe Sandbox ให้ทีมลองรันเอง · Artifact 4 ชิ้น: Workflow Map + Safe Sandbox + Human–AI Responsibility Brief + Stop/Revise/Install Decision Memo · Sandbox ไม่ใช่ production (งาน build จริง = daruma-starter/custom) · SSOT: wiki strategy-t1-t4-5a-offer-bonus-system · เปิดขายแบบ Warm/Organic Harvest Test ก่อน Cold · สลับ status เป็น live เมื่อ LP ขึ้นจริง',
   },
   'public-p1-bootcamp': {
-    // 2026-09-03: Public P1 ปันเคาะ — ตั๋วรายคน Founding ฿19,900 (ขึ้น 1 step จาก 16,900 · ปันสั่ง 16:50) · Standard ฿24,900 หลังขายครบ 10 ที่นั่งราคา Blind Ticket — เปลี่ยน amount ตอนนั้น
-    // 2026-09-11: รื้อเนื้อคลาสใหม่ทั้งตัวตาม OUTLINE-DRAFT-v2 (AI Sale Loop System) แล้วเปิดขายอีกครั้ง → live
-    // ปันสั่ง 2026-09-11: รุ่นที่ 1 รับ 20 ท่าน · เรียนเสาร์ 17 – อาทิตย์ 18 ต.ค. 2026 (เลิกใช้กติกา Blind Ticket เพราะประกาศวันแล้ว)
-    // Early Bird = 10 ที่นั่งแรกของห้อง 20 ที่นั่ง · ราคาไม่ขยับจาก SSOT
-    // ปันสั่ง 2026-09-15: botQuote false → true — ของเดิมขัดกันเอง ชุด copy B1 ที่บอทส่งตรงใส่ราคาไว้แล้ว
-    // บอทจึงบอกราคาอยู่ทุกเคสทั้งที่ flag ห้าม · ราคานี้อยู่บนหน้า LP สาธารณะและในแอดแล้ว ปิดไว้ไม่ได้อะไรคืน
-    amount: 19900,
-    url: '/services/ai-sales-agent-bootcamp',
-    name: 'คลาสสดสร้างวงจรงานขายด้วย AI Agent 2026',
-    nameEn: 'AI Sale Loop System',
+    // 2026-12-02: รุ่นแรกของ "ปั้นทีมขาย × AI" ใช้ราคาเดียวต่อคนตาม OUTLINE-DRAFT-v9
+    amount: 28470,
+    url: '/p1',
+    name: 'ปั้นทีมขาย × AI : สร้างระบบบริหารฝ่ายขายที่ทีมใช้จริง',
+    nameEn: 'Sales Team × AI: Sales Management System',
     kind: 'public',
-    duration: 'เรียนสด 2 วัน กรุงเทพฯ (เลื่อนจาก 17–18 ต.ค. 2026 เหตุน้ำท่วม · ประกาศวันใหม่เร็วๆ นี้) + Day 0 ตรวจเครื่อง + Follow-up Clinic Call 1 ครั้ง',
-    headline: 'สร้างวงจรงานขายที่ AI Agent รันให้ ใน 2 วัน — ขาหลังบ้านทำเอกสารและตามดีล ขาหน้าบ้านรับแชทบน LINE OA',
-    audience: 'เจ้าของกิจการ · หัวหน้าฝ่ายขาย · หัวหน้า Sale Admin · เจ้าของที่ยังขายเอง — คนที่กำหนดได้ว่าฝ่ายขายทำงานยังไง · บริษัทส่ง ≥3 ท่านให้เทียบ in-house ก่อน',
+    duration: 'คลาสสด 2 วัน วันเสาร์ที่ 30 ถึงอาทิตย์ที่ 31 มกราคม 2027 กรุงเทพฯ โรงแรมติดรถไฟฟ้า ชื่อโรงแรมกำลังยืนยัน',
+    headline: 'ออกแบบ data และ workflow ของทีมขายก่อน แล้วให้ AI ปรับ CRM กลาง บอท LINE บันทึกงานขาย และรายงานเช้าให้ตรงกับบริษัท',
+    audience: 'เจ้าของธุรกิจ ทายาท ผู้จัดการฝ่ายขาย HR และ Senior Sales ที่มีทีมขายอยู่แล้วและต้องการวางระบบบริหารฝ่ายขาย',
     image: '/services/thumbs/p1-ai-sales-agent-bootcamp.jpg',
     status: 'live',
     botQuote: true,
-    // 2026-09-23 ปันสั่งเอาขึ้น: Class Outline P1 (source: claude-code-pun-nattapatch/output/docs/course-outline-public-p1/outline.config.js)
-    outlineUrl: 'https://punnattapatch.com/services/outlines/p1-ai-sale-loop-system.pdf',
-    note: 'Public P1 รุ่นที่ 1 · เลื่อนจาก 17–18 ต.ค. 2026 (ปันสั่ง 2026-09-30 · น้ำท่วม venue เสียหาย · ยังไม่รับชำระจนประกาศวันใหม่) · กรุงเทพฯ · รับ 20 ท่าน เปิดเมื่อครบ 6 · Early Bird 10 ที่นั่งแรก ฿19,900 ครบแล้วเป็นราคาปกติที่ key public-p1-bootcamp-standard · Core: วงจรงานขาย 1 วง + ฐานข้อมูลดีล + คลังบริบท 5 ไฟล์ + AI Agent หลังบ้าน (เอกสาร 3 ชนิด/ตามดีล) + AI Agent หน้าบ้านบน LINE OA (Hermes + OpenRouter) + Test log + แผนย้ายขึ้นเครื่องจริง + ใบรับรอง · ผู้เรียนออกค่าบัญชี AI 1 ตัว + เครดิต OpenRouter เอง · Founding perk: เครดิต 50% ของค่าตั๋ว 1 ใบ/บริษัท เข้า T/C1 ภายใน 90 วัน · Refund เฉพาะรอบไม่ถึง 6 ท่าน · SSOT เนื้อหา: output/docs/course-outline-public-p1/OUTLINE-DRAFT-v2.md'
+    note: 'Public P1 รุ่นแรก ปั้นทีมขาย × AI · ฿28,470 ต่อคน ราคาเดียว · รับ 25 ถึง 35 ท่าน · วันที่ 1 ออกแบบ data จุดเจ็บ workflow activity และ KPI · วันที่ 2 ใช้ AI ปรับชุดระบบตั้งต้น ได้แก่ CRM กลาง บอท LINE บันทึกงานขาย รายงานติดตามเซลล์ สรุปเช้า และ checklist ความปลอดภัยกับ backup · ผลลัพธ์คือระบบพื้นฐานที่ทดลองในห้องพร้อมแผนนำร่องกับทีม 30 วัน ไม่ใช่ระบบที่เปิดใช้กับลูกค้าจริงได้ทันที · ผู้เรียนต้องมีบัญชี AI แบบเสียเงินตาม TERMS.ai_account · หลังคลาสมีวิดีโอย้อนหลัง 1 ปี กลุ่ม LINE ลิงก์ส่งการบ้านแบบไม่บังคับ และใบประกาศ · SSOT เนื้อหา: output/docs/course-outline-public-p1/OUTLINE-DRAFT-v9-funnel-lab-fixes.md',
   },
   'public-p1-bootcamp-standard': {
-    // 2026-09-03: ราคาปกติของ Public P1 หลังขายครบ 10 ที่นั่ง Blind Ticket · ปันเคาะ
-    // หน้า LP ดึงตัวเลขนี้ไปแสดงว่า "ครบ 10 แล้วเป็นราคาปกติเท่าไหร่" — ยังไม่ใช่ราคาที่เปิดขายตอนนี้
+    // ราคา legacy ของ P1 รุ่นเดิม เก็บ key ไว้กัน consumer เก่าพัง
     amount: 24900,
-    url: '/services/ai-sales-agent-bootcamp',
-    name: 'คลาสสดสร้างวงจรงานขายด้วย AI Agent 2026 (ราคาปกติ)',
-    nameEn: 'AI Sale Loop System — Standard',
+    url: '/p1',
+    name: 'คลาสสดสร้างวงจรงานขายด้วย AI Agent 2026 รุ่นเดิม',
+    nameEn: 'AI Sale Loop System Standard retired',
     kind: 'public',
-    duration: 'เรียนสด 2 วัน กรุงเทพฯ (เลื่อนจาก 17–18 ต.ค. 2026 เหตุน้ำท่วม · ประกาศวันใหม่เร็วๆ นี้) + Day 0 ตรวจเครื่อง + Follow-up Clinic Call 1 ครั้ง',
-    status: 'internal',
+    duration: 'เรียนสด 2 วัน กรุงเทพฯ รุ่นเดิมที่ปลดแล้ว',
+    status: 'sunset',
     botQuote: false,
-    note: 'ราคาปกติหลังขายครบ 10 ที่นั่ง Early Bird · ห้องรับ 20 ท่าน · ปันเคาะ 2026-09-03 · ปรับชื่อ/วัน 2026-09-11',
+    note: 'ปลดวันที่ 25 พฤศจิกายน 2026 · P1 ใหม่ใช้ราคาเดียวที่ key public-p1-bootcamp',
   },
 
   // ── บริการวางระบบฝ่ายขาย (Services grid) ─────────────────────────────────
