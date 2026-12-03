@@ -32,38 +32,18 @@
     channel: 180
   };
 
-  var examples = {
-    denla: {
-      name: "พ่อแม่ที่ห่วงว่าลูกยังเล็ก",
-      business: "โรงเรียนอนุบาลเด่นหล้า",
-      quote: "น้องยังติดแม่มาก รอปีหน้าดีกว่าไหมคะ",
-      context: "พ่อแม่ทำงานทั้งคู่ คุณยายช่วยเลี้ยง น้องอายุขวบกว่า",
-      decision: "คุณแม่เป็นคนเลือก แต่คุณยายต้องเห็นด้วย",
-      outcome: "น้องกล้าเล่นกับเพื่อน กินและนอนได้เอง",
-      trigger: "คุณยายเริ่มเลี้ยงไม่ไหว อยากให้เริ่มก่อนเปิดเทอมหน้า",
-      concern: "น้องร้องไห้หนักตอนฝากเนอสเซอรี่ครั้งก่อน",
-      criteria: "ครูต่อเด็ก ห้องนอน และเห็นช่วงปรับตัวของน้องคนอื่นจริง",
-      budget: "อยู่ในงบถ้าไม่ต้องจ่ายค่ารถเพิ่ม ต้องรับน้องก่อน 5 โมงเย็น",
-      channel: "ทักไลน์ตอนกลางคืน ชอบดูรูปมากกว่าอ่านข้อความยาว"
-    },
-    general: {
-      name: "เจ้าของโรงงานที่ขอใบเสนอราคาหลายเจ้า",
-      business: "โรงงานผลิตชิ้นส่วนอุตสาหกรรม",
-      quote: "ขอราคาไปเทียบอีกสองเจ้าก่อนนะครับ",
-      context: "เจ้าของโรงงานรับงานผลิตตามแบบ และกำลังเพิ่มผู้ขายสำรองสำหรับชิ้นส่วนที่สั่งทุกเดือน",
-      decision: "เจ้าของอนุมัติงบ ผู้จัดการฝ่ายผลิตเช็กสเปก และฝ่ายจัดซื้อรวบรวมราคา",
-      outcome: "โรงงานส่งงานให้ลูกค้าได้ตรงเวลา โดยของเสียและงานแก้ไม่เพิ่ม",
-      trigger: "ผู้ขายเดิมส่งช้าสองรอบ และลูกค้ารายใหญ่ต้องการล็อตทดลองภายในเดือนนี้",
-      concern: "เขาเคยเลือกเจ้าที่ราคาต่ำ แต่ชิ้นงานไม่ตรงแบบและต้องเสียเวลาคัดของใหม่",
-      criteria: "ตัวอย่างชิ้นงาน รายงานตรวจคุณภาพ ระยะเวลาส่ง และรายชื่อลูกค้าอุตสาหกรรมเดียวกัน",
-      budget: "ราคาต่อชิ้นต้องอยู่ในต้นทุนของงานนี้ และผู้ขายต้องรับคำสั่งขั้นต่ำตามยอดจริง",
-      channel: "ส่งสเปกและใบเสนอราคาทางอีเมล แล้วสรุปประเด็นตัดสินใจในไลน์ช่วงบ่าย"
-    }
-  };
+  var exampleGroups = { general: [], denla: [] };
+  var selectedExample = null;
 
   var dom = {
     form: document.getElementById("persona-form"),
     list: document.getElementById("persona-list"),
+    exampleList: document.getElementById("example-list"),
+    exampleDialog: document.getElementById("example-dialog"),
+    exampleDialogName: document.getElementById("example-dialog-name"),
+    exampleDialogBusiness: document.getElementById("example-dialog-business"),
+    exampleDialogQuote: document.getElementById("example-dialog-quote"),
+    exampleDialogFields: document.getElementById("example-dialog-fields"),
     pageTitle: document.getElementById("page-title"),
     contextLabel: document.getElementById("context-label"),
     exampleLabel: document.getElementById("example-label"),
@@ -195,6 +175,84 @@
     return persona.name.trim() || "Persona " + (index + 1);
   }
 
+  function availableExamples() {
+    return className === "denla" ? exampleGroups.denla.concat(exampleGroups.general) : exampleGroups.general;
+  }
+
+  function openExample(example) {
+    selectedExample = example;
+    dom.exampleDialogName.textContent = example.name;
+    dom.exampleDialogBusiness.textContent = example.business;
+    dom.exampleDialogQuote.textContent = "“" + example.quote + "”";
+    dom.exampleDialogFields.textContent = "";
+    fields.forEach(function (field, index) {
+      var section = document.createElement("section");
+      section.className = "example-preview-field";
+      section.dataset.exampleField = field.key;
+      var title = document.createElement("h3");
+      title.className = "m-0 font-display text-base font-semibold text-brand-navy";
+      title.textContent = (index + 1) + "  " + field.label;
+      var text = document.createElement("p");
+      text.className = "mb-0 mt-2 text-base text-brand-ink";
+      text.textContent = example[field.key];
+      section.append(title, text);
+      dom.exampleDialogFields.append(section);
+    });
+    dom.exampleDialog.showModal();
+  }
+
+  function renderExamples() {
+    var examples = availableExamples();
+    dom.exampleList.textContent = "";
+    examples.forEach(function (example) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "example-card";
+      button.dataset.exampleCard = example.id;
+      button.setAttribute("aria-label", "ดูตัวอย่าง " + example.name);
+
+      var label = document.createElement("span");
+      label.className = "example-badge";
+      label.textContent = example.label;
+      var name = document.createElement("span");
+      name.className = "mt-3 block font-display text-lg font-semibold text-brand-navy";
+      name.dataset.exampleName = "";
+      name.textContent = example.name;
+      var business = document.createElement("span");
+      business.className = "example-business mt-1 text-sm text-brand-muted";
+      business.dataset.exampleBusiness = "";
+      business.textContent = example.business;
+      button.append(label, name, business);
+      button.addEventListener("click", function () { openExample(example); });
+      dom.exampleList.append(button);
+    });
+  }
+
+  function validExample(example) {
+    return example && typeof example === "object" && ["id", "label"].concat(PERSONA_TEXT_KEYS).every(function (key) {
+      return typeof example[key] === "string" && example[key].trim();
+    });
+  }
+
+  async function loadExamples() {
+    try {
+      var response = await fetch("/tools/persona/examples.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("Example data returned " + response.status);
+      var data = await response.json();
+      if (!data || !Array.isArray(data.general) || !Array.isArray(data.denla)) throw new Error("Example data has an invalid shape");
+      if (!data.general.every(validExample) || !data.denla.every(validExample)) throw new Error("Example data contains an incomplete record");
+      exampleGroups = { general: data.general, denla: data.denla };
+      renderExamples();
+    } catch (error) {
+      dom.exampleList.textContent = "";
+      var message = document.createElement("p");
+      message.className = "m-0 text-base font-semibold text-[#A3122A]";
+      message.textContent = "ระบบโหลดตัวอย่างไม่สำเร็จ กรุณาลองเปิดหน้าใหม่อีกครั้ง";
+      dom.exampleList.append(message);
+      console.error(error);
+    }
+  }
+
   function renderList() {
     dom.list.textContent = "";
     state.personas.forEach(function (persona, index) {
@@ -292,23 +350,17 @@
     document.getElementById("persona-name").focus();
   }
 
-  function hasPersonaContent(persona) {
-    return PERSONA_TEXT_KEYS.some(function (key) {
-      return typeof persona[key] === "string" && persona[key].trim();
-    });
-  }
-
-  function fillExample() {
-    var persona = activePersona();
-    var keptExisting = hasPersonaContent(persona) && !persona.isExample;
-    if (keptExisting) {
-      persona = emptyPersona();
-      state.personas.push(persona);
-      state.activeId = persona.id;
-    }
-    Object.assign(persona, examples[className], { isExample: true, updatedAt: Date.now() });
-    persist(keptExisting ? "เก็บ Persona เดิมไว้ แล้วเพิ่มตัวอย่างเป็น Persona ใหม่" : "เติมตัวอย่างสมมติแล้ว คุณแก้ทุกช่องต่อได้เลย");
-    dom.actionStatus.textContent = keptExisting ? "ระบบเก็บคำตอบเดิมไว้ แล้วเปิดตัวอย่างใน Persona ใหม่" : "ระบบเติมตัวอย่างสมมติให้ Persona นี้แล้ว";
+  function useSelectedExample() {
+    if (!selectedExample) return;
+    var persona = emptyPersona();
+    PERSONA_TEXT_KEYS.forEach(function (key) { persona[key] = selectedExample[key]; });
+    persona.isExample = true;
+    persona.updatedAt = Date.now();
+    state.personas.push(persona);
+    state.activeId = persona.id;
+    persist("เก็บ Persona เดิมไว้ แล้วเพิ่มตัวอย่างเป็น Persona ใหม่");
+    dom.actionStatus.textContent = "ระบบคัดลอกตัวอย่างเป็น Persona ใหม่แล้ว คุณแก้ทุกช่องต่อได้เลย";
+    dom.exampleDialog.close();
     render();
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     dom.form.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -534,7 +586,9 @@
   dom.form.addEventListener("submit", function (event) { event.preventDefault(); });
 
   document.getElementById("add-persona").addEventListener("click", addPersona);
-  document.getElementById("fill-example").addEventListener("click", fillExample);
+  document.getElementById("use-example").addEventListener("click", useSelectedExample);
+  document.getElementById("close-example").addEventListener("click", function () { dom.exampleDialog.close(); });
+  document.getElementById("cancel-example").addEventListener("click", function () { dom.exampleDialog.close(); });
   document.getElementById("copy-text").addEventListener("click", copyText);
   document.getElementById("save-image").addEventListener("click", saveImage);
   document.getElementById("save-pdf").addEventListener("click", savePdf);
@@ -549,6 +603,7 @@
   }
 
   render();
+  loadExamples();
   if (loadResult.writeOnStartup) persist(loadResult.message);
   else dom.saveState.textContent = loadResult.message;
 })();

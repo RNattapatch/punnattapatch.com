@@ -122,6 +122,21 @@
 
       .persona-tab:active { scale: .98; }
 
+      .example-card {
+        @apply min-w-[250px] max-w-[290px] flex-1 rounded-2xl border-2 border-brand-line bg-white p-4 text-left text-brand-ink shadow-[0_8px_24px_rgba(7,43,78,0.06)];
+        touch-action: manipulation;
+        transition-property: border-color, background-color, scale;
+        transition-duration: 120ms;
+      }
+
+      .example-card:hover { @apply border-brand-navy bg-[#F8FBFD]; }
+      .example-card:active { scale: .98; }
+      .example-business { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+      .example-preview-field {
+        @apply rounded-xl border border-brand-line bg-brand-paper p-4;
+      }
+
       .number-mark {
         @apply flex h-9 w-9 flex-none items-center justify-center rounded-full bg-brand-navy font-display text-base font-semibold text-white;
       }
@@ -346,6 +361,16 @@
       </aside>
     </section>
 
+    <section id="examples-section" class="mt-8" aria-labelledby="examples-title">
+      <div class="mb-3">
+        <h2 id="examples-title" class="m-0 font-display text-2xl font-semibold text-brand-navy">ดูตัวอย่าง</h2>
+        <p class="mb-0 mt-1 text-base text-brand-muted">คุณเลือกอ่านตัวอย่างสมมติได้ก่อน แล้วค่อยคัดลอกแบบที่ใกล้เคียงไปแก้เป็น Persona ของคุณ</p>
+      </div>
+      <div id="example-list" class="flex gap-3 overflow-x-auto pb-3" aria-label="ตัวอย่าง Persona" aria-live="polite">
+        <p class="m-0 text-base text-brand-muted">ระบบกำลังโหลดตัวอย่าง</p>
+      </div>
+    </section>
+
     <section class="mt-8" aria-labelledby="persona-list-title">
       <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -427,7 +452,6 @@
             <h2 id="actions-title" class="m-0 font-display text-2xl font-semibold text-brand-navy">เก็บ Persona นี้ไว้ใช้กับทีม</h2>
             <p class="mb-0 mt-1 text-base text-brand-muted">รูปจะได้ขนาด 1080 × 1350 ส่วน PDF จะจัดเป็น A4 หน้าเดียว ถ้าข้อความยาวเกินพื้นที่ ระบบจะบอกให้ย่อโดยไม่ลบคำตอบเดิม</p>
           </div>
-          <button type="button" id="fill-example" class="action-btn border-brand-coral bg-white text-brand-coral-text hover:bg-[#FDF3F5]">ดูตัวอย่าง</button>
         </div>
         <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <button type="button" id="save-image" class="action-btn border-brand-navy bg-brand-navy text-white hover:bg-[#0B3A67]">เซฟเป็นรูป</button>
@@ -472,6 +496,27 @@
       </div>
     </div>
     <form method="dialog" class="modal-backdrop"><button aria-label="ปิดหน้าต่างยืนยัน">ปิด</button></form>
+  </dialog>
+
+  <dialog id="example-dialog" class="modal" aria-labelledby="example-dialog-title">
+    <div class="modal-box max-h-[90vh] max-w-4xl overflow-y-auto rounded-2xl bg-white p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="example-dialog-label" class="example-badge">ตัวอย่างสมมติ</span>
+          <h2 id="example-dialog-title" class="mb-0 mt-3 font-display text-lg font-semibold text-brand-muted">ดูตัวอย่าง Persona</h2>
+          <h3 id="example-dialog-name" class="mb-0 mt-2 font-display text-2xl font-semibold text-brand-navy"></h3>
+          <p id="example-dialog-business" class="mb-0 mt-1 text-base text-brand-muted"></p>
+        </div>
+        <button type="button" id="close-example" class="action-btn min-h-11 border-brand-line bg-white px-3 text-brand-navy" aria-label="ปิดตัวอย่าง">ปิด</button>
+      </div>
+      <p id="example-dialog-quote" class="mt-5 rounded-xl border-l-4 border-brand-coral bg-brand-paper px-4 py-3 font-semibold text-brand-ink"></p>
+      <div id="example-dialog-fields" class="mt-5 grid gap-3 md:grid-cols-2" aria-label="ข้อมูลตัวอย่าง 8 ช่อง"></div>
+      <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <button type="button" id="cancel-example" class="action-btn border-brand-line bg-white text-brand-navy">กลับไปดูแบบอื่น</button>
+        <button type="button" id="use-example" class="action-btn border-brand-navy bg-brand-navy text-white">ใช้ตัวอย่างนี้เป็นจุดเริ่ม</button>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button aria-label="ปิดตัวอย่าง Persona">ปิด</button></form>
   </dialog>
 
   <div class="export-stage" aria-hidden="true">

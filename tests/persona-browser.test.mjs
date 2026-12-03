@@ -82,7 +82,8 @@ for (const project of projects) {
       await assert.doesNotReject(() => page.locator('#context-label').waitFor());
       assert.equal(await page.locator('#context-label').textContent(), 'บริบทของครอบครัว');
 
-      await page.getByRole('button', { name: 'ดูตัวอย่าง' }).click();
+      await page.locator('[data-example-card]').first().click();
+      await page.getByRole('button', { name: 'ใช้ตัวอย่างนี้เป็นจุดเริ่ม' }).click();
       await page.locator('#persona-name').fill(uniqueName);
       await page.locator('#business').fill('โรงเรียนอนุบาลเด่นหล้า');
       await page.reload({ waitUntil: 'networkidle' });
@@ -120,7 +121,7 @@ for (const project of projects) {
 
       await page.getByRole('button', { name: 'เพิ่ม Persona' }).click();
       await page.locator('#persona-name').fill(`แบบที่สอง ${project.name}`);
-      assert.equal(await page.locator('[data-persona-item]').count(), 2);
+      assert.equal(await page.locator('[data-persona-item]').count(), 3);
 
       await page.screenshot({
         path: resolve(shotRoot, `${project.name}-${viewport.name}-persona.png`),
@@ -128,13 +129,14 @@ for (const project of projects) {
       });
 
       await page.reload({ waitUntil: 'networkidle' });
-      assert.equal(await page.locator('[data-persona-item]').count(), 2);
-      await page.locator('[data-persona-item]').first().click();
-      assert.equal(await page.locator('#persona-name').inputValue(), uniqueName);
+      assert.equal(await page.locator('[data-persona-item]').count(), 3);
       await page.locator('[data-persona-item]').nth(1).click();
+      assert.equal(await page.locator('#persona-name').inputValue(), uniqueName);
+      await page.locator('[data-persona-item]').nth(2).click();
       await page.getByRole('button', { name: 'ลบ Persona นี้' }).click();
       await page.getByRole('button', { name: 'ลบ Persona', exact: true }).click();
-      assert.equal(await page.locator('[data-persona-item]').count(), 1);
+      assert.equal(await page.locator('[data-persona-item]').count(), 2);
+      await page.locator('[data-persona-item]').nth(1).click();
       assert.equal(await page.locator('#persona-name').inputValue(), uniqueName);
 
       await page.goto(`${baseUrl}/class/denla/`, { waitUntil: 'networkidle' });
@@ -152,7 +154,7 @@ for (const project of projects) {
   }
 }
 
-test('default mode uses customer wording and fills a B2B example', { timeout: 60_000 }, async () => {
+test('default mode lists ten examples and copies the selected example into a new Persona', { timeout: 60_000 }, async () => {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: baseUrl });
@@ -161,6 +163,7 @@ test('default mode uses customer wording and fills a B2B example', { timeout: 60
   assert.notEqual(await page.locator('#page-title').textContent(), 'คลาส ทีม Admission อนุบาลเด่นหล้า');
   await assert.doesNotReject(() => page.locator('#context-label').waitFor());
   assert.equal(await page.locator('#context-label').textContent(), 'บริบทของลูกค้า');
+  const exampleBusinessWhiteSpace = await page.locator('[data-example-card]').first().locator('span').nth(2).evaluate((element) => getComputedStyle(element).whiteSpace);
   const fieldAccessibility = await page.locator('[data-key]').evaluateAll((fields) => fields.map((field) => ({
     name: field.getAttribute('name'),
     describedBy: field.getAttribute('aria-describedby'),
@@ -170,14 +173,21 @@ test('default mode uses customer wording and fills a B2B example', { timeout: 60
   assert.ok(fieldAccessibility.every((field) => field.name), 'every Persona field must have a form name');
   assert.ok(fieldAccessibility.every((field) => field.describedBy && field.hasDescription), 'every Persona field must point to its hint');
   assert.ok(fieldAccessibility.every((field) => field.autocomplete !== null), 'textareas must declare autocomplete behavior');
-  await page.getByRole('button', { name: 'ดูตัวอย่าง' }).click();
-  assert.equal(await page.locator('#persona-name').inputValue(), 'เจ้าของโรงงานที่ขอใบเสนอราคาหลายเจ้า');
+  assert.equal(await page.locator('[data-example-card]').count(), 10);
+  await page.locator('[data-example-card]').first().click();
+  await page.getByRole('dialog', { name: 'ดูตัวอย่าง Persona' }).waitFor();
+  assert.equal(await page.getByRole('dialog').getByText('ตัวอย่างสมมติ', { exact: true }).count(), 1);
+  assert.equal(await page.getByRole('dialog').locator('[data-example-field]').count(), 8);
+  await page.getByRole('button', { name: 'ใช้ตัวอย่างนี้เป็นจุดเริ่ม' }).click();
+  assert.equal(await page.locator('#persona-name').inputValue(), 'เจ้าของตัวแทนจำหน่ายเครื่องจักร');
+  assert.equal(await page.locator('[data-persona-item]').count(), 2);
   await page.getByRole('button', { name: 'คัดลอกข้อความ' }).click();
   const copiedText = await page.evaluate(() => navigator.clipboard.readText());
-  assert.match(copiedText, /เจ้าของโรงงานที่ขอใบเสนอราคาหลายเจ้า/);
+  assert.match(copiedText, /เจ้าของตัวแทนจำหน่ายเครื่องจักร/);
   assert.match(copiedText, /8\. ช่องทางและวิธีคุยที่เขาชอบ/);
   await context.close();
   await browser.close();
+  assert.equal(exampleBusinessWhiteSpace, 'nowrap', 'example business must stay on one line in the card strip');
 });
 
 test('opening an example preserves a Persona that already has answers', { timeout: 60_000 }, async () => {
@@ -188,7 +198,19 @@ test('opening an example preserves a Persona that already has answers', { timeou
   await page.locator('#persona-name').fill('ครอบครัวที่ต้องเก็บไว้');
   await page.locator('#context').fill('คำตอบเดิมที่ห้ามหาย');
 
-  await page.getByRole('button', { name: 'ดูตัวอย่าง' }).click();
+  assert.equal(await page.locator('[data-example-card]').count(), 16);
+  const firstSixNames = await page.locator('[data-example-card] [data-example-name]').evaluateAll((nodes) => nodes.slice(0, 6).map((node) => node.textContent));
+  assert.deepEqual(firstSixNames, [
+    'แม่นักเทียบ',
+    'บ้านที่มีประถมในใจแล้ว',
+    'พ่อแม่ที่ห่วงว่าลูกยังเล็ก',
+    'บ้านที่ต้องถามที่บ้านก่อน',
+    'นักเลือกที่เดินดูหลายรอบ',
+    'บ้านสายพัฒนาการรอบด้าน',
+  ]);
+  await page.locator('[data-example-card]').nth(2).click();
+  assert.equal(await page.locator('[data-persona-item]').count(), 1, 'read-only preview must not create a Persona');
+  await page.getByRole('button', { name: 'ใช้ตัวอย่างนี้เป็นจุดเริ่ม' }).click();
   assert.equal(await page.locator('[data-persona-item]').count(), 2);
   assert.equal(await page.locator('#persona-name').inputValue(), 'พ่อแม่ที่ห่วงว่าลูกยังเล็ก');
   await page.locator('[data-persona-item]').first().click();
@@ -204,7 +226,8 @@ test('editing a sample removes the sample label', { timeout: 60_000 }, async () 
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto(`${baseUrl}/tools/persona/`, { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'ดูตัวอย่าง' }).click();
+  await page.locator('[data-example-card]').first().click();
+  await page.getByRole('button', { name: 'ใช้ตัวอย่างนี้เป็นจุดเริ่ม' }).click();
   await page.locator('#example-label').waitFor({ state: 'visible' });
   await page.locator('#persona-name').fill('Persona ที่แก้เองแล้ว');
   await page.locator('#example-label').waitFor({ state: 'hidden' });
@@ -325,7 +348,8 @@ test('LINE in-app browser opens an image page with the long-press instruction', 
   });
   const page = await context.newPage();
   await page.goto(`${baseUrl}/tools/persona/?class=denla`, { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'ดูตัวอย่าง' }).click();
+  await page.locator('[data-example-card]').first().click();
+  await page.getByRole('button', { name: 'ใช้ตัวอย่างนี้เป็นจุดเริ่ม' }).click();
   await page.getByRole('button', { name: 'เซฟเป็น PDF' }).click();
   await page.getByText('เบราว์เซอร์ในแอปนี้บันทึก PDF ไม่ได้', { exact: false }).waitFor();
   const popupPromise = page.waitForEvent('popup');

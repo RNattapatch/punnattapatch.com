@@ -6,12 +6,14 @@ import test from 'node:test';
 const root = resolve(import.meta.dirname, '..');
 const personaHtmlPath = resolve(root, 'public/tools/persona/index.html');
 const personaScriptPath = resolve(root, 'public/tools/persona/persona.js');
+const personaExamplesPath = resolve(root, 'public/tools/persona/examples.json');
 const denlaHtmlPath = resolve(root, 'public/class/denla/index.html');
 const outlinePath = resolve(root, 'public/class/denla/outline.pdf');
 
 test('persona tool ships as an indexable static page with the required stack and metadata', () => {
   assert.equal(existsSync(personaHtmlPath), true, 'persona index must exist');
   assert.equal(existsSync(personaScriptPath), true, 'persona script must exist');
+  assert.equal(existsSync(personaExamplesPath), true, 'persona examples must exist as standalone data');
 
   const html = readFileSync(personaHtmlPath, 'utf8');
   const daisyPosition = html.indexOf('daisyui@5');
@@ -30,6 +32,50 @@ test('persona tool ships as an indexable static page with the required stack and
   assert.doesNotMatch(html, /name="robots"[^>]*noindex/i);
 });
 
+test('persona examples contain ten general and six Denla records with every field complete', () => {
+  const examples = JSON.parse(readFileSync(personaExamplesPath, 'utf8'));
+  const requiredKeys = ['name', 'business', 'quote', 'context', 'decision', 'outcome', 'trigger', 'concern', 'criteria', 'budget', 'channel'];
+  const generalIds = [
+    'buy-b2b-distributor-founder',
+    'buy-manufacturer-agent-network',
+    'buy-online-brand-founder',
+    'buy-retail-shop-owner',
+    'buy-clinic-content-owner',
+    'buy-small-dealer-owner',
+    'near-owner-top-seller',
+    'near-factory-exec-quotes',
+    'near-education-owner',
+    'warm-sme-sales-team-owner',
+  ];
+  const denlaNames = [
+    'แม่นักเทียบ',
+    'บ้านที่มีประถมในใจแล้ว',
+    'พ่อแม่ที่ห่วงว่าลูกยังเล็ก',
+    'บ้านที่ต้องถามที่บ้านก่อน',
+    'นักเลือกที่เดินดูหลายรอบ',
+    'บ้านสายพัฒนาการรอบด้าน',
+  ];
+
+  assert.deepEqual(examples.general.map((example) => example.id), generalIds);
+  assert.deepEqual(examples.denla.map((example) => example.name), denlaNames);
+  assert.equal(examples.general.length, 10);
+  assert.equal(examples.denla.length, 6);
+
+  for (const example of [...examples.general, ...examples.denla]) {
+    assert.equal(example.label, 'ตัวอย่างสมมติ', `${example.id} must show the privacy label`);
+    for (const key of requiredKeys) {
+      assert.equal(typeof example[key], 'string', `${example.id}.${key} must be text`);
+      assert.ok(example[key].trim(), `${example.id}.${key} must not be blank`);
+      assert.doesNotMatch(example[key], /[·•—–]/u, `${example.id}.${key} must not contain banned marks`);
+      assert.doesNotMatch(example[key], /(^|\s)[*-]\s/u, `${example.id}.${key} must not contain bullets`);
+    }
+    const visibleText = requiredKeys.map((key) => example[key]).join(' ');
+    assert.doesNotMatch(visibleText, /\bSME\b/i, `${example.id} must use เจ้าของกิจการ instead of SME`);
+    assert.doesNotMatch(visibleText, /\bลีด\b/i, `${example.id} must use ลูกค้า instead of ลีด`);
+    assert.doesNotMatch(visibleText, /คอร์ส/u, `${example.id} must use คลาส instead of คอร์ส`);
+  }
+});
+
 test('persona tool contains every brief field and all save actions', () => {
   const html = readFileSync(personaHtmlPath, 'utf8');
   const visibleRequirements = [
@@ -44,6 +90,7 @@ test('persona tool contains every brief field and all save actions', () => {
     'งบและข้อจำกัด',
     'ช่องทางและวิธีคุยที่เขาชอบ',
     'ดูตัวอย่าง',
+    'ใช้ตัวอย่างนี้เป็นจุดเริ่ม',
     'เซฟเป็นรูป',
     'เซฟเป็น PDF',
     'คัดลอกข้อความ',
