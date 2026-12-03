@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="th" data-theme="persona">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>สร้าง Persona ลูกค้า | ปัน ณัฐพัชร์</title>
+  <meta name="description" content="เครื่องมือสร้าง Persona ลูกค้า 8 ช่อง เซฟข้อมูลในเครื่องและบันทึกเป็นรูปหรือ PDF ได้ทันที" />
+  <meta name="theme-color" content="#072B4E" />
+  <link rel="canonical" href="https://punnattapatch.com/tools/persona/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="th_TH" />
+  <meta property="og:site_name" content="Pun Nattapatch" />
+  <meta property="og:title" content="สร้าง Persona ลูกค้า | ปัน ณัฐพัชร์" />
+  <meta property="og:description" content="กรอก Persona ลูกค้า 8 ช่อง แล้วเซฟเก็บเป็นรูปหรือ PDF ได้ทันที" />
+  <meta property="og:url" content="https://punnattapatch.com/tools/persona/" />
+  <meta property="og:image" content="https://punnattapatch.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="สร้าง Persona ลูกค้า | ปัน ณัฐพัชร์" />
+  <meta name="twitter:description" content="กรอก Persona ลูกค้า 8 ช่อง แล้วเซฟเก็บเป็นรูปหรือ PDF ได้ทันที" />
+  <meta name="twitter:image" content="https://punnattapatch.com/og-image.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js" defer></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-display: "Prompt", sans-serif;
+      --font-body: "Sarabun", sans-serif;
+      --color-brand-navy: #072B4E;
+      --color-brand-coral: #DD4155;
+      --color-brand-coral-text: #C43245;
+      --color-brand-paper: #F7F5F0;
+      --color-brand-ink: #192532;
+      --color-brand-muted: #5B6573;
+      --color-brand-line: #D9D4C8;
+    }
+
+    @layer base {
+      :root {
+        color-scheme: light;
+        --color-base-100: #FFFFFF;
+        --color-base-200: #F7F5F0;
+        --color-base-300: #E9E5DC;
+        --color-base-content: #192532;
+        --color-primary: #072B4E;
+        --color-primary-content: #FFFFFF;
+        --color-secondary: #DD4155;
+        --color-secondary-content: #FFFFFF;
+        --radius-box: 1rem;
+        --radius-field: .75rem;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #F7F5F0;
+        color: #192532;
+        font-family: "Sarabun", sans-serif;
+        font-size: 18px;
+        line-height: 1.55;
+      }
+
+      h1, h2, h3, .font-display {
+        font-family: "Prompt", sans-serif;
+        letter-spacing: 0;
+      }
+
+      h1 { line-height: 1.2; }
+      h2, h3 { line-height: 1.3; }
+      button, input, textarea { font: inherit; }
+      textarea { resize: vertical; }
+      :focus-visible { outline: 3px solid #DD4155; outline-offset: 3px; }
+    }
+
+    @layer components {
+      .action-btn {
+        @apply inline-flex min-h-12 items-center justify-center rounded-xl border-2 px-4 text-center font-display text-base font-semibold no-underline shadow-none;
+        touch-action: manipulation;
+        transition-property: color, background-color, border-color, opacity, scale;
+        transition-duration: 120ms;
+        cursor: pointer;
+      }
+
+      .action-btn:active:not(:disabled) { scale: .97; }
+
+      .field-control {
+        @apply h-auto min-h-13 w-full rounded-xl border border-[#B9C2CC] bg-white px-4 py-3 text-[17px] leading-relaxed text-brand-ink shadow-none;
+      }
+
+      textarea.field-control { @apply min-h-32; }
+
+      .field-control:focus {
+        border-color: #072B4E;
+        outline: 3px solid #B7CEE4;
+        outline-offset: 1px;
+      }
+
+      .persona-card {
+        @apply rounded-2xl border border-brand-line bg-white p-5 shadow-[0_8px_24px_rgba(7,43,78,0.06)];
+      }
+
+      .persona-tab {
+        @apply flex min-w-[210px] flex-1 items-center gap-3 rounded-xl border-2 border-brand-line bg-white p-3 text-left text-brand-navy;
+        touch-action: manipulation;
+        transition-property: border-color, background-color, scale;
+        transition-duration: 120ms;
+      }
+
+      .persona-tab[aria-current="true"] {
+        @apply border-brand-navy bg-[#EDF3F8];
+      }
+
+      .persona-tab:active { scale: .98; }
+
+      .number-mark {
+        @apply flex h-9 w-9 flex-none items-center justify-center rounded-full bg-brand-navy font-display text-base font-semibold text-white;
+      }
+    }
+
+    .export-stage {
+      position: fixed;
+      left: -12000px;
+      top: 0;
+      width: 1080px;
+      pointer-events: none;
+    }
+
+    .export-card {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #F7F5F0;
+      color: #192532;
+      font-family: "Sarabun", sans-serif;
+      padding: 58px 62px 48px;
+      display: grid;
+      grid-template-rows: 178px 112px minmax(0, 1fr) 48px;
+      gap: 16px;
+    }
+
+    .export-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 32px;
+      height: 178px;
+      overflow: hidden;
+      border-bottom: 5px solid #072B4E;
+      padding-bottom: 24px;
+    }
+
+    .export-eyebrow {
+      margin: 0 0 8px;
+      color: #C43245;
+      font-family: "Prompt", sans-serif;
+      font-size: 25px;
+      font-weight: 600;
+    }
+
+    .export-title {
+      margin: 0;
+      color: #072B4E;
+      font-family: "Prompt", sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.22;
+      overflow-wrap: anywhere;
+    }
+
+    .export-business {
+      margin: 8px 0 0;
+      color: #5B6573;
+      font-size: 23px;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .export-card.dense-header .export-head { padding-bottom: 18px; }
+    .export-card.dense-header .export-eyebrow { margin-bottom: 5px; font-size: 22px; }
+    .export-card.dense-header .export-title { font-size: 32px; line-height: 1.15; }
+    .export-card.dense-header .export-business { margin-top: 4px; font-size: 19px; line-height: 1.2; }
+
+    .export-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 0 0 2px #072B4E;
+    }
+
+    .export-quote {
+      margin: 0;
+      border-left: 9px solid #DD4155;
+      border-radius: 0 14px 14px 0;
+      background: #FFFFFF;
+      padding: 17px 24px;
+      color: #263646;
+      font-size: 25px;
+      font-weight: 500;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 13px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .export-field {
+      min-height: 0;
+      overflow: hidden;
+      border: 2px solid #D9D4C8;
+      border-radius: 15px;
+      background: #FFFFFF;
+      padding: 14px 17px;
+    }
+
+    .export-field h3 {
+      margin: 0 0 6px;
+      color: #072B4E;
+      font-family: "Prompt", sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .export-field p {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .export-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 4px;
+      color: #5B6573;
+      font-size: 21px;
+    }
+
+    .export-brand { color: #072B4E; font-weight: 600; }
+
+    .example-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      border-radius: 999px;
+      background: #F6E4E7;
+      color: #9D2537;
+      padding: 4px 14px;
+      font-family: "Prompt", sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .print-sheet { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .action-btn, .persona-tab, .field-control { transition-duration: 100ms !important; }
+      .action-btn:active:not(:disabled) { scale: .97; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      html, body { background: #FFFFFF !important; }
+      body > * { display: none !important; }
+      .print-sheet {
+        display: flex !important;
+        width: 194mm;
+        height: 281mm;
+        overflow: hidden;
+        flex-direction: column;
+        padding: 8mm;
+        color: #192532;
+        font-family: "Sarabun", sans-serif;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .print-sheet .print-head { border-bottom: 1.5mm solid #072B4E; padding-bottom: 4mm; }
+      .print-sheet h1 { margin: 0; color: #072B4E; font: 700 20pt/1.25 "Prompt", sans-serif; }
+      .print-sheet .print-meta { margin: 2mm 0 0; color: #5B6573; font-size: 11pt; }
+      .print-sheet .print-quote { margin: 4mm 0; border-left: 2mm solid #DD4155; background: #F7F5F0; padding: 3mm 4mm; font-size: 12pt; }
+      .print-sheet .print-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); flex: 1; gap: 3mm; min-height: 0; }
+      .print-sheet .print-field { overflow: hidden; border: .4mm solid #D9D4C8; border-radius: 3mm; padding: 3mm; }
+      .print-sheet .print-field h2 { margin: 0 0 1mm; color: #072B4E; font: 600 10pt/1.3 "Prompt", sans-serif; }
+      .print-sheet .print-field p { margin: 0; font-size: 10.5pt; line-height: 1.4; white-space: pre-wrap; }
+      .print-sheet .print-foot { display: flex; justify-content: space-between; padding-top: 4mm; color: #5B6573; font-size: 9pt; }
+      .print-sheet.dense-header h1 { font-size: 17pt; }
+      .print-sheet.dense-header .print-meta { font-size: 9.5pt; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#persona-form" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">ข้ามไปกรอกข้อมูล</a>
+
+  <header class="bg-brand-navy text-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+      <a href="/" class="font-display text-base font-semibold text-white no-underline">Pun Nattapatch</a>
+      <div class="flex items-center gap-3 text-right">
+        <div>
+          <p class="m-0 text-sm font-semibold">@pun_nattapatch</p>
+          <p class="m-0 text-xs text-[#D7E4F0]">ปั้นทีมขาย × AI</p>
+        </div>
+        <img src="/pun-avatar.jpg" alt="ปัน ณัฐพัชร์" class="h-12 w-12 rounded-full border-2 border-white object-cover" width="48" height="48" />
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
+    <section class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12" aria-labelledby="page-title">
+      <div>
+        <p class="mb-2 font-display text-base font-semibold text-brand-coral-text">เครื่องมือฟรี ข้อมูลอยู่ในเครื่องนี้</p>
+        <h1 id="page-title" class="m-0 max-w-3xl font-display text-3xl font-semibold text-brand-navy sm:text-5xl">สร้าง Persona ลูกค้าให้ทีมคุยเรื่องเดียวกัน</h1>
+        <p class="mb-0 mt-4 max-w-3xl text-lg text-brand-muted sm:text-xl">คุณกรอกลูกค้าทีละแบบได้เลย ระบบจะเซฟทุกครั้งที่พิมพ์ แล้วคุณบันทึกการ์ดเก็บไว้เป็นรูปหรือ PDF ได้ทันที</p>
+      </div>
+      <aside class="rounded-2xl border border-brand-line bg-white p-5" aria-label="วิธีใช้">
+        <h2 class="m-0 font-display text-xl font-semibold text-brand-navy">เริ่มจาก 1 คนที่คุณนึกหน้าออก</h2>
+        <p class="mb-0 mt-2 text-base text-brand-muted">คุณไม่ต้องตอบให้สวย แต่ควรเขียนให้ทีมอ่านแล้วรู้ว่าจะถามอะไรและส่งหลักฐานแบบไหนต่อ</p>
+      </aside>
+    </section>
+
+    <section class="mt-8" aria-labelledby="persona-list-title">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="persona-list-title" class="m-0 font-display text-xl font-semibold text-brand-navy">Persona ของคุณ</h2>
+          <p id="save-state" class="m-0 mt-1 text-sm text-brand-muted" role="status" aria-live="polite">ระบบกำลังเตรียมพื้นที่เซฟในเครื่องนี้</p>
+        </div>
+        <button type="button" id="add-persona" class="action-btn border-brand-navy bg-brand-navy text-white hover:bg-[#0B3A67]">เพิ่ม Persona</button>
+      </div>
+      <div id="persona-list" class="flex gap-3 overflow-x-auto pb-2" aria-label="รายการ Persona"></div>
+    </section>
+
+    <form id="persona-form" class="mt-6" novalidate>
+      <section class="persona-card" aria-labelledby="identity-title">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 id="identity-title" class="m-0 font-display text-2xl font-semibold text-brand-navy">ชื่อและประโยคที่ทำให้นึกถึงคนนี้</h2>
+            <p class="mb-0 mt-1 text-base text-brand-muted">ชื่อเรียกที่ดีควรทำให้ทีมเห็นคนกลุ่มเดียวกัน ไม่ใช่ชื่อประชากรกว้างๆ</p>
+          </div>
+          <span id="example-label" class="badge hidden border-0 bg-[#F6E4E7] px-4 py-4 font-display text-sm font-semibold text-[#9D2537]">ตัวอย่างสมมติ</span>
+        </div>
+
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <div>
+            <label for="persona-name" class="mb-2 block font-display text-base font-semibold text-brand-navy">ชื่อเรียก Persona</label>
+            <input id="persona-name" name="persona-name" data-key="name" class="field-control" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-describedby="persona-name-hint" placeholder="เช่น พ่อแม่ที่ห่วงว่าลูกยังเล็ก" />
+            <p id="persona-name-hint" class="mb-0 mt-2 text-sm text-brand-muted">ใช้คำที่ทีมพูดแล้วนึกถึงลูกค้าแบบนี้ได้ทันที</p>
+          </div>
+          <div>
+            <label for="business" class="mb-2 block font-display text-base font-semibold text-brand-navy">ธุรกิจของคุณ</label>
+            <input id="business" name="business" data-key="business" class="field-control" autocomplete="organization" autocapitalize="sentences" enterkeyhint="next" aria-describedby="business-hint" placeholder="เช่น โรงเรียนอนุบาล" />
+            <p id="business-hint" class="mb-0 mt-2 text-sm text-brand-muted">ระบุสินค้าหรือบริการที่ Persona คนนี้กำลังเลือก</p>
+          </div>
+          <div class="md:col-span-2">
+            <label for="quote" class="mb-2 block font-display text-base font-semibold text-brand-navy">คำพูดที่ลูกค้าแบบนี้พูดบ่อย 1 ประโยค</label>
+            <input id="quote" name="quote" data-key="quote" class="field-control" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-describedby="quote-hint" placeholder="เขียนประโยคที่ลูกค้าพูดจริงหรือใกล้เคียงที่สุด" />
+            <p id="quote-hint" class="mb-0 mt-2 text-sm text-brand-muted">ประโยคเดียวช่วยให้ทีมเข้าใจความคิดก่อนตัดสินใจของเขา</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-5 grid gap-4 md:grid-cols-2" aria-label="ข้อมูล Persona 8 ช่อง">
+        <article class="persona-card">
+          <div class="flex items-start gap-3"><span class="number-mark" aria-hidden="true">1</span><div><label id="context-label" for="context" class="block font-display text-lg font-semibold text-brand-navy">บริบทของลูกค้า</label><p id="context-hint" class="mb-0 mt-1 text-sm text-brand-muted">เขาอยู่ในสถานการณ์แบบไหน และใครได้รับผลจากการตัดสินใจนี้</p></div></div>
+          <textarea id="context" name="context" data-key="context" class="field-control mt-4" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-describedby="context-hint" placeholder="เล่าฉากที่ทำให้เราเห็นชีวิตจริงของเขา"></textarea>
+        </article>
+        <article class="persona-card">
+          <div class="flex items-start gap-3"><span class="number-mark" aria-hidden="true">2</span><div><label for="decision" class="block font-display text-lg font-semibold text-brand-navy">คนที่มีส่วนตัดสินใจ</label><p id="decision-hint" class="mb-0 mt-1 text-sm text-brand-muted">ใครเป็นคนเลือก ใครจ่าย และใครต้องเห็นด้วย</p></div></div>
+          <textarea id="decision" name="decision" data-key="decision" class="field-control mt-4" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-describedby="decision-hint" placeholder="ระบุบทบาทของแต่ละคน"></textarea>
+        </article>
+        <article class="persona-card">
+          <div class="flex items-start gap-3"><span class="number-mark" aria-hidden="true">3</span><div><label for="outcome" class="block font-display text-lg font-semibold text-brand-navy">ผลที่อยากเห็น</label><p id="outcome-hint" class="mb-0 mt-1 text-sm text-brand-muted">เขาอยากให้ชีวิตหรืองานดีขึ้นแบบไหนหลังเลือกเรา</p></div></div>
+          <textarea id="outcome" name="outcome" data-key="outcome" class="field-control mt-4" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-describedby="outcome-hint" placeholder="เขียนผลที่มองเห็นหรือสังเกตได้"></textarea>
+        </article>
+        <article class="persona-card">
+          <div class="flex items-start gap-3"><span class="number-mark" aria-hidden="true">4</span><div><label for="trigger" class="block font-display text-lg font-semibold text-brand-navy">เหตุที่เริ่มหาและกำหนดเวลา</label><p id="trigger-hint" class="mb-0 mt-1 text-sm text-brand-muted">เหตุการณ์อะไรทำให้เขาเริ่มหา และเขาต้องตัดสินใจเมื่อไร</p></div></div>
+          <textarea id="trigger" name="trigger" data-key="trigger" class="field-control mt-4" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-describedby="trigger-hint" placeholder="เล่าเหตุที่ทำให้ต้องขยับตอนนี้"></textarea>
+        </article>
+        <article class="persona-card">
+          <div class="flex items-start gap-3"><span class="number-mark" aria-hidden="true">5</span><div><label for="concern" class="block font-display text-lg font-semibold text-brand-navy">สิ่งที่กังวลและประสบการณ์เดิม</label><p id="concern-hint" class="mb-0 mt-1 text-sm text-brand-muted">เขากลัวอะไร และเคยเจออะไรที่ทำให้ยังไม่มั่นใจ</p></div></div>
+          <textarea id="concern" name="concern" data-key="concern" class="field-control mt-4" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-describedby="concern-hint" placeholder="เขียนความกังวลพร้อมเหตุที่อยู่ข้างหลัง"></textarea>
+        </article>
+        <article class="persona-card">
+          <div class="flex items-start gap-3"><span class="number-mark" aria-hidden="true">6</span><div><label for="criteria" class="block font-display text-lg font-semibold text-brand-navy">เกณฑ์เลือกและหลักฐานที่ต้องเห็น</label><p id="criteria-hint" class="mb-0 mt-1 text-sm text-brand-muted">เขาเทียบอะไร และต้องเห็นของจริงแบบไหนถึงจะเชื่อ</p></div></div>
+          <textarea id="criteria" name="criteria" data-key="criteria" class="field-control mt-4" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-describedby="criteria-hint" placeholder="ระบุเกณฑ์พร้อมหลักฐานที่ช่วยตัดสินใจ"></textarea>
+        </article>
+        <article class="persona-card">
+          <div class="flex items-start gap-3"><span class="number-mark" aria-hidden="true">7</span><div><label for="budget" class="block font-display text-lg font-semibold text-brand-navy">งบและข้อจำกัด</label><p id="budget-hint" class="mb-0 mt-1 text-sm text-brand-muted">งบ เวลา สถานที่ หรือเงื่อนไขอะไรที่เขาขยับไม่ได้</p></div></div>
+          <textarea id="budget" name="budget" data-key="budget" class="field-control mt-4" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-describedby="budget-hint" placeholder="เขียนกรอบที่มีผลต่อคำตอบสุดท้าย"></textarea>
+        </article>
+        <article class="persona-card">
+          <div class="flex items-start gap-3"><span class="number-mark" aria-hidden="true">8</span><div><label for="channel" class="block font-display text-lg font-semibold text-brand-navy">ช่องทางและวิธีคุยที่เขาชอบ</label><p id="channel-hint" class="mb-0 mt-1 text-sm text-brand-muted">เขาตอบช่องทางไหน เวลาใด และชอบดูข้อมูลแบบไหน</p></div></div>
+          <textarea id="channel" name="channel" data-key="channel" class="field-control mt-4" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-describedby="channel-hint" placeholder="ระบุช่องทาง เวลา และรูปแบบข้อมูล"></textarea>
+        </article>
+      </section>
+
+      <section class="mt-6 rounded-2xl border-2 border-brand-navy bg-white p-5" aria-labelledby="actions-title">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 id="actions-title" class="m-0 font-display text-2xl font-semibold text-brand-navy">เก็บ Persona นี้ไว้ใช้กับทีม</h2>
+            <p class="mb-0 mt-1 text-base text-brand-muted">รูปจะได้ขนาด 1080 × 1350 ส่วน PDF จะจัดเป็น A4 หน้าเดียว ถ้าข้อความยาวเกินพื้นที่ ระบบจะบอกให้ย่อโดยไม่ลบคำตอบเดิม</p>
+          </div>
+          <button type="button" id="fill-example" class="action-btn border-brand-coral bg-white text-brand-coral-text hover:bg-[#FDF3F5]">ดูตัวอย่าง</button>
+        </div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <button type="button" id="save-image" class="action-btn border-brand-navy bg-brand-navy text-white hover:bg-[#0B3A67]">เซฟเป็นรูป</button>
+          <button type="button" id="save-pdf" class="action-btn border-brand-navy bg-white text-brand-navy hover:bg-[#EDF3F8]">เซฟเป็น PDF</button>
+          <button type="button" id="copy-text" class="action-btn border-brand-navy bg-white text-brand-navy hover:bg-[#EDF3F8]">คัดลอกข้อความ</button>
+          <button type="button" id="delete-persona" class="action-btn border-[#B8BFC7] bg-white text-[#A3122A] hover:bg-[#FCE8EB]">ลบ Persona นี้</button>
+        </div>
+        <p id="action-status" class="mb-0 mt-4 min-h-7 font-semibold text-brand-navy" role="status" aria-live="polite"></p>
+        <div id="image-fallback" class="mt-4 hidden rounded-xl border border-brand-line bg-brand-paper p-4">
+          <p class="m-0 font-semibold text-brand-navy">กดค้างที่รูปเพื่อบันทึก</p>
+          <img id="image-fallback-preview" alt="ภาพ Persona ที่พร้อมบันทึก" class="mt-3 h-auto w-full rounded-xl border border-brand-line" />
+        </div>
+      </section>
+    </form>
+
+    <section class="mt-8 rounded-2xl bg-brand-navy p-6 text-white sm:flex sm:items-center sm:justify-between sm:gap-6">
+      <div>
+        <h2 class="m-0 font-display text-xl font-semibold text-white">อยากให้ช่วยดู Persona ทักมาเล่าโจทย์ได้เลยครับ</h2>
+        <p class="mb-0 mt-2 text-base text-[#D7E4F0]">คุณส่งรูปที่เซฟไว้มาให้ผมดูได้ทาง LINE OA</p>
+      </div>
+      <a href="https://lin.ee/ioSnSUG" class="action-btn mt-4 border-white bg-white text-brand-navy no-underline hover:bg-[#EDF3F8] sm:mt-0" target="_blank" rel="noopener">ทัก LINE OA</a>
+    </section>
+  </main>
+
+  <footer class="border-t border-brand-line bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 sm:px-6">
+      <div>
+        <p class="m-0 font-display text-base font-semibold text-brand-navy">@pun_nattapatch</p>
+        <p class="m-0 mt-1 text-sm text-brand-muted">ปั้นทีมขาย × AI</p>
+      </div>
+      <img src="/pun-avatar.jpg" alt="" class="h-14 w-14 rounded-full border-2 border-brand-navy object-cover" width="56" height="56" />
+    </div>
+  </footer>
+
+  <dialog id="delete-dialog" class="modal" aria-labelledby="delete-dialog-title">
+    <div class="modal-box max-w-md rounded-2xl bg-white">
+      <h2 id="delete-dialog-title" class="m-0 font-display text-2xl font-semibold text-brand-navy">ลบ Persona นี้หรือไม่</h2>
+      <p class="mt-3 text-base text-brand-muted">ข้อมูลของ Persona นี้จะถูกลบจากเครื่องและเรียกคืนไม่ได้</p>
+      <div class="modal-action">
+        <button type="button" id="cancel-delete" class="action-btn border-brand-navy bg-white text-brand-navy">เก็บไว้ก่อน</button>
+        <button type="button" id="confirm-delete" class="action-btn border-[#A3122A] bg-[#A3122A] text-white">ลบ Persona</button>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button aria-label="ปิดหน้าต่างยืนยัน">ปิด</button></form>
+  </dialog>
+
+  <div class="export-stage" aria-hidden="true">
+    <article id="export-card" class="export-card">
+      <header class="export-head">
+        <div>
+          <p class="export-eyebrow" data-output="mode">Persona ลูกค้า</p>
+          <h2 class="export-title" data-output="name">Persona ของฉัน</h2>
+          <p class="export-business" data-output="business">ธุรกิจของคุณ</p>
+        </div>
+        <img src="/pun-avatar.jpg" alt="" class="export-avatar" width="92" height="92" />
+      </header>
+      <p class="export-quote" data-output="quote">คำพูดของลูกค้าจะอยู่ตรงนี้</p>
+      <div class="export-grid" data-output-grid="export"></div>
+      <footer class="export-foot"><span class="export-brand">@pun_nattapatch  ปั้นทีมขาย × AI</span><span data-output="example"></span></footer>
+    </article>
+  </div>
+
+  <article id="print-sheet" class="print-sheet" aria-hidden="true">
+    <header class="print-head"><h1 data-print="name">Persona ของฉัน</h1><p class="print-meta" data-print="business">ธุรกิจของคุณ</p></header>
+    <p class="print-quote" data-print="quote">คำพูดของลูกค้าจะอยู่ตรงนี้</p>
+    <div class="print-grid" data-output-grid="print"></div>
+    <footer class="print-foot"><span>@pun_nattapatch  ปั้นทีมขาย × AI</span><span data-print="example"></span></footer>
+  </article>
+
+  <script src="/tools/persona/persona.js" defer></script>
+</body>
+</html>
