@@ -83,6 +83,7 @@ test('P1 follows the approved round-two section order and workflow signature', (
     'hero',
     'two-teams',
     'one-work-cycle',
+    'testimonials',
     'crm-ready',
     'winning-zone',
     'outcomes',
@@ -159,4 +160,31 @@ test('P1 states the bounded outcome and paid-AI requirement', () => {
   assert.match(text, /ค่าใช้จ่ายต่อเนื่อง/);
   assert.match(text, /คุณกลับไปพร้อมชิ้นงาน 5 ชิ้นที่ทดลองในห้องแล้ว/);
   assert.match(text, /เล่าโจทย์ทีมขายของคุณมาใน LINE ได้เลยครับ/);
+});
+
+test('P1 shows real corporate testimonials with the approved learner and organization counts', () => {
+  const html = pageHtml();
+  const text = visibleText(html);
+
+  assert.match(text, /ผู้เรียน 1,000\+ คน/);
+  assert.match(text, /30\+ องค์กร/);
+  // The learner count must stay separate from the 1,000 interviewed applicants claim.
+  assert.doesNotMatch(text, /ผู้เรียน 1,000\+ คน[^.]{0,40}สัมภาษณ์/);
+
+  const figures = [...html.matchAll(/<figure\b[^>]*data-testimonial[^>]*>[\s\S]*?<\/figure>/gi)].map((match) => match[0]);
+  assert.ok(figures.length >= 3, 'P1 needs at least three real testimonials');
+  for (const figure of figures) {
+    const src = figure.match(/src="([^"]+)"/)?.[1] ?? '';
+    assert.ok(existsSync(resolve(root, 'public', src.replace(/^\//, ''))), `testimonial image missing: ${src}`);
+    assert.match(figure, /alt="[^"]{10,}"/);
+    assert.match(figure, /<figcaption\b/);
+  }
+  assert.doesNotMatch(html, /class-selfie\.jpg|review-01\.jpg|Singha/i);
+  assert.ok([...html.matchAll(/data-organization-case/g)].length >= 3);
+});
+
+test('mobile sticky booking stays hidden until the hero button has scrolled above the screen', () => {
+  const html = pageHtml();
+  assert.match(html, /getBoundingClientRect\(\)\.bottom < 0/);
+  assert.match(html, /addEventListener\('scroll'/);
 });
