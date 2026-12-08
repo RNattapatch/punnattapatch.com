@@ -42,13 +42,15 @@ test('P1 publishes the round-two hero, approved identity, date, price and noinde
   const html = pageHtml();
   const text = visibleText(html);
 
+  // Poster-style hero (Pun 2026-12-08): the class name is the H1, the pain hook moves to the intro H2.
+  assert.match(html, /<h1\b[^>]*>[\s\S]*Sales System[\s\S]*Design with[\s\S]*AI Agents[\s\S]*<\/h1>/);
+  assert.match(text, /Sales System Design with AI Agents/);
+  assert.match(html, /<\/h1>[\s\S]{0,600}สอนออกแบบและสร้างระบบ<\/span>\s*<span[^>]*>บริหารฝ่ายขายด้วย AI Agent/);
+  assert.match(html, /data-section="hero"[\s\S]*src="\/p1\/hero\/pun-cutout\.webp"[\s\S]*data-section="intro"/);
   assert.match(
     html,
-    /<h1\b[^>]*>[\s\S]*บริษัทซื้อ CRM มาแล้ว[\s\S]*แต่หัวหน้ายังต้องไล่ถาม[\s\S]*เซลล์ทีละคนว่าดีลไหนต้องตาม[\s\S]*<\/h1>/,
+    /data-section="intro"[\s\S]*<h2\b[^>]*>[\s\S]*บริษัทซื้อ CRM มาแล้ว[\s\S]*แต่หัวหน้ายังต้องไล่ถาม[\s\S]*เซลล์ทีละคนว่าดีลไหนต้องตาม[\s\S]*<\/h2>/,
   );
-  assert.match(html, /<\/h1>[\s\S]{0,1200}Sales System Design<\/span> <span[^>]*>with AI Agents/);
-  assert.match(text, /Sales System Design with AI Agents/);
-  assert.match(html, /<\/h1>[\s\S]{0,1500}สอนออกแบบและสร้างระบบบริหารฝ่ายขายด้วย AI Agent/);
   assert.match(text, /Public รุ่นแรก/);
   assert.match(text, /เสาร์ 30 ถึง อาทิตย์ 31 ม\.ค\. 2570/);
   assert.match(text, /คลาสสด 2 วัน เวลา 09:00 ถึง 17:00/);
@@ -85,6 +87,7 @@ test('P1 follows the approved round-two section order and workflow signature', (
   const html = pageHtml();
   const sections = [
     'hero',
+    'intro',
     'outcomes',
     'two-teams',
     'one-work-cycle',
