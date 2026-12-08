@@ -6,8 +6,50 @@ import '../../styles/global.css';
 
 const product = CATALOG['public-p1-bootcamp'];
 const priceLabel = fmtPrice('public-p1-bootcamp');
-const DATE = '30 ถึง 31 มกราคม 2027 เวลา 09:00 ถึง 17:00';
-const VENUE = 'กรุงเทพฯ โรงแรมติดรถไฟฟ้า';
+// Poster copy locked 2026-12-08 (knowledge repo output/images/ads/p1-sales-system-design-2027-01/copy-artwork-mobile.md).
+const CLASS_NAME_EN = 'Sales System Design with AI Agents';
+const CLASS_NAME_TH = 'สอนออกแบบและสร้างระบบบริหารฝ่ายขายด้วย AI Agent';
+const DATE = 'เสาร์ 30 ถึง อาทิตย์ 31 ม.ค. 2570';
+const TIME = 'คลาสสด 2 วัน เวลา 09:00 ถึง 17:00';
+const VENUE = 'โรงแรมแกรนด์ เซ็นเตอร์ พอยต์ เทอร์มินอล 21';
+const VENUE_EN = 'Grande Centre Point Hotel Terminal 21';
+const VENUE_TRANSIT = 'ย่านอโศก เดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท';
+const SEATS = 'รับ 25 ถึง 35 ท่าน';
+
+// Cost example from the poster (sources in the poster folder's QC.md): admin salary 20,000 + employer social security 875 a month, AI account 20 USD rounded to 700 baht a month.
+const ADMIN_YEAR = (20000 + 875) * 12;
+const AI_YEAR = 700 * 12;
+const COST_GAP = ADMIN_YEAR - AI_YEAR;
+const COST_RATIO = Math.round(ADMIN_YEAR / AI_YEAR);
+if (ADMIN_YEAR !== 250500 || AI_YEAR !== 8400 || COST_GAP !== 242100 || COST_RATIO !== 30) {
+  throw new Error('P1 cost example no longer matches the locked poster numbers');
+}
+const AI_BAR_PERCENT = ((AI_YEAR / ADMIN_YEAR) * 100).toFixed(2);
+const baht = (value) => value.toLocaleString('en-US');
+
+const takeaways = [
+  {
+    icon: 'blueprint',
+    title: 'หลักคิด System Design',
+    line: 'สำหรับออกแบบระบบงานในฝ่ายขาย',
+    detail: 'วันแรกคุณไล่จากปัญหาของทีม ไปถึงขั้นตอนขาย ตัวเลข และข้อมูลที่ต้องเก็บ พอเช้าวันที่สองคุณก็เปลี่ยนแบบงานขายเป็นแผนผังระบบที่ผ่านด่านตรวจก่อนสั่ง AI สร้าง',
+    modules: 'โมดูล 1 ถึง 5 และ 7',
+  },
+  {
+    icon: 'office',
+    title: 'AI Agent Office',
+    line: 'ผู้ช่วย AI ที่คุณสั่งงานผ่าน Telegram',
+    detail: 'ท้ายวันแรกคุณตั้งผู้ช่วย AI ประจำตัวที่สั่งจากมือถือได้ เช่นสั่งร่างใบเสนอราคาแล้วได้เอกสารกลับมาในแชท โดยราคาอ่านจากไฟล์ราคาของบริษัท และต้องมีคนอนุมัติก่อนส่งลูกค้าครับ',
+    modules: 'โมดูล 6',
+  },
+  {
+    icon: 'system',
+    title: 'ระบบ AI ฝ่ายขายที่ใช้งานได้จริง',
+    line: 'CRM บอท LINE และระบบเอกสาร',
+    detail: 'บ่ายวันที่สองคุณให้ AI สร้าง CRM ที่เก็บลูกค้าไว้ที่เดียว บอท LINE ให้เซลล์บันทึกงาน และรายงานเช้าให้หัวหน้า แล้วทดลองกับข้อมูลในห้องก่อนกลับไปนำร่องกับทีม 30 วัน',
+    modules: 'โมดูล 8 ถึง 12',
+  },
+];
 const FIRST_COHORT_BONUS_VALUE = '';
 const DEMO_VIDEO_SRC = '';
 // Real customer words only: chat crops hide names, avatars and handles (sources in input-to-agent/testimonial/).
@@ -58,85 +100,98 @@ const aiAccountNote = TERMS.ai_account.value
 const linePrompt = `รุ่นแรก\nมากี่ท่าน\nธุรกิจชื่ออะไร ทำเกี่ยวกับด้านไหน`;
 const lineUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeURIComponent(linePrompt)}`;
 
+// Module names and day split follow class outline v10 (knowledge repo output/docs/course-outline-public-p1/OUTLINE-DRAFT-v10-beginner-rename.md §2.3 §2.4).
+const DAY_ONE = 'วันที่ 1 ปูพื้นฐานฝ่ายขาย และออกแบบงานขายจากปัญหาของทีม';
+const DAY_TWO = 'วันที่ 2 ออกแบบระบบก่อน แล้วค่อยให้ AI ลงมือสร้าง';
 const modules = [
   {
     number: '01',
-    title: 'ทำแผนที่ข้อมูลฝ่ายขาย',
-    learn: 'ผู้เรียนรู้ว่า data อยู่ที่ไหน ใครถือ ข้อมูลใดใช้ได้ ข้อมูลใดต้องปิดชื่อ และข้อมูลใดห้ามส่งออก',
-    do: 'ผู้เรียนเปิดไฟล์ที่เตรียมมาให้ AI ช่วยหาช่องซ้ำ ช่องหาย และวาดแผนที่ข้อมูลของบริษัท',
-    why: 'ระบบใหม่เก็บเฉพาะข้อมูลที่หัวหน้าต้องใช้ และทีมไม่สร้างที่เก็บเพิ่มโดยไม่มีเหตุผล',
-  },
-  {
-    number: '02',
-    title: 'หาจุดเจ็บจากงานจริง',
+    title: 'การหาจุดติดขัดของเซลล์ หัวหน้า และเจ้าของ',
     learn: 'ผู้เรียนแยกจุดเจ็บของเซลล์ หัวหน้า เจ้าของ และลูกค้า ก่อนกำหนดช่องในระบบ',
     do: 'ผู้เรียนสัมภาษณ์คู่และแปลงจุดเจ็บเป็นข้อมูลที่ต้องเก็บ คนกรอก เวลา และสิ่งที่คนกรอกได้กลับ',
     why: 'ทีมมีเหตุผลใช้ระบบ เพราะทุกช่องช่วยลดงานที่ติดอยู่จริง',
   },
   {
-    number: '03',
-    title: 'วาง workflow ให้ข้อมูลไหลทางเดียว',
+    number: '02',
+    title: 'การวางขั้นตอนขายที่ทั้งทีมนับเหมือนกัน',
     learn: 'ผู้เรียนกำหนดขั้นดีล จุดอนุมัติ จุดที่ข้อมูลเกิด และทางที่ข้อมูลต้องเข้าระบบ',
-    do: 'ผู้เรียนวาด workflow หนึ่งหน้าและลองวางดีลจริง 10 รายการลงในขั้นเดียวกัน',
+    do: 'ผู้เรียนวาดขั้นตอนขายหนึ่งหน้าและลองวางดีลจริง 10 รายการลงในขั้นเดียวกัน',
     why: 'ทุกคนเรียกสถานะดีลเหมือนกัน และหัวหน้าเห็นว่าดีลใดกำลังหลุด',
   },
   {
-    number: '04',
-    title: 'แยกงานที่เซลล์ทำออกจากยอดที่ได้',
+    number: '03',
+    title: 'การเลือกตัวเลขที่หัวหน้าใช้ติดตามทีมทุกวัน',
     learn: 'ผู้เรียนแยกกิจกรรมที่เซลล์ทำออกจากผลลัพธ์ยอดขาย และเลือกตัวเลขนำที่หัวหน้าดูทุกวัน',
     do: 'ผู้เรียนเลือกกิจกรรมที่ต้องบันทึกและกำหนดตัวเลข 3 ถึง 5 ตัวสำหรับรายงานหัวหน้า',
     why: 'หัวหน้าติดตามและโค้ชทีมจากหลักฐาน โดยไม่ต้องไล่ถามทีละคน',
   },
   {
+    number: '04',
+    title: 'การรวมข้อมูลฝ่ายขายไว้ที่เดียวและตั้งกติกาใช้ AI',
+    learn: 'ผู้เรียนรู้ว่าข้อมูลอยู่ที่ไหน ใครถือ ข้อมูลไหนส่งให้ AI ได้ และข้อมูลไหนห้ามออกนอกบริษัท',
+    do: 'ผู้เรียนให้ AI อ่านไฟล์ที่ปิดชื่อแล้วหาช่องซ้ำกับช่องหาย วาดแผนที่ข้อมูล และเขียนกติกาใช้ AI ของทีมขาย',
+    why: 'ระบบเก็บเฉพาะข้อมูลที่หัวหน้าต้องใช้ และทีมใช้ AI กับข้อมูลลูกค้าได้โดยไม่รั่ว',
+  },
+  {
     number: '05',
-    title: 'เล่าข้อมูลให้คนตัดสินใจ',
+    title: 'การเล่าตัวเลขให้หัวหน้า ลูกค้า และ AI เข้าใจ',
     learn: 'ผู้เรียนใช้หลักหนึ่งภาพ หนึ่งประเด็น หนึ่งการตัดสินใจ และตรวจกราฟที่ทำให้คนเข้าใจผิด',
-    do: 'ผู้เรียนเขียนแผนรายงานเช้าหนึ่งหน้าและซ้อมเล่าตัวเลขให้หัวหน้าหรือลูกค้าเห็นประเด็น',
+    do: 'ผู้เรียนเขียนแผนรายงานเช้าหนึ่งหน้าที่หัวหน้าเปิดแล้วรู้ว่าต้องตามใคร',
     why: 'รายงานช่วยให้หัวหน้าตัดสินใจได้ และกลายเป็นใบสั่งงานที่ชัดสำหรับ AI ในวันที่สอง',
   },
   {
     number: '06',
-    title: 'เขียนแฟ้มประจำตัว AI และใบสั่งงาน',
-    learn: 'ผู้เรียนกำหนดบริบท กฎข้อมูล แผนงาน และสเปกที่ AI ต้องทำตาม ก่อนให้ AI แตะชุดระบบตั้งต้น',
-    do: 'ผู้เรียนให้ AI สัมภาษณ์แล้วร่างแฟ้มประจำตัวฝ่ายขาย พร้อมใบสั่งงานจาก workflow ของบริษัท',
-    why: 'AI เข้าใจบริษัทตั้งแต่รอบแรกและปรับระบบตามแบบที่ตกลงไว้',
+    title: 'การตั้ง AI Agent Office ให้ช่วยทำเอกสารฝ่ายขาย',
+    learn: 'ผู้เรียนรู้ว่าผู้ช่วย AI ที่สั่งงานผ่านแชททำงานยังไง แล้วเขียนแฟ้มประจำตัวให้ AI รู้จักฝ่ายขายของบริษัท',
+    do: 'ในห้องผมพาทำผ่าน Telegram ต่อกับ Claude หรือ ChatGPT ก็ได้ ส่วนคนที่ใช้ ChatGPT อยู่แล้วเลือกทำผ่าน ChatGPT Dots ได้ แล้วผู้เรียนลองสั่งร่างใบเสนอราคาจากมือถือ',
+    why: 'คุณกลับบ้านคืนแรกพร้อมผู้ช่วยที่ทำเอกสารฝ่ายขายได้ และวันที่สองใช้แฟ้มนี้สั่ง AI สร้างระบบต่อได้ทันที',
   },
   {
     number: '07',
-    title: 'ปรับ CRM กลางและย้ายข้อมูล',
-    learn: 'ผู้เรียนออกแบบขั้นดีล ช่องบังคับ สิทธิ์ผู้ใช้ และวิธีย้ายข้อมูลไม่ให้ซ้ำหรือหาย',
-    do: 'ผู้เรียนปรับ CRM ตั้งต้น นำเข้าดีล และตรวจตัวเลขจากคำถามข้อมูลเทียบกับข้อมูลจริง',
-    why: 'ข้อมูลลูกค้าอยู่กับบริษัทและคนถัดไปรับช่วงดีลต่อได้',
+    title: 'การมองงานขายเป็นระบบและออกแบบระบบก่อนสร้าง',
+    learn: 'ผู้เรียนรู้ว่าระบบขายมี 3 ชนิด และต้องทำระดับต้องได้ให้ใช้งานได้ก่อนขยับไประดับท้าทาย โดยแผนผังระบบต้องบอกว่าใครใช้ ข้อมูลอยู่ที่ไหน งานไหนระบบทำเอง และใครอนุมัติ',
+    do: 'ผู้เรียนแปลงแบบงานขายจากวันแรกเป็นแผนผังระบบบนกระดาษ แล้วเดินด่านตรวจ 5 ข้อกับทีมผู้ช่วยสอนก่อนเริ่มสร้าง',
+    why: 'คุณรู้ว่าจะสั่ง AI สร้างอะไรและหยุดที่ระดับไหน ก่อนเสียเวลาสั่งแก้หลายรอบ',
   },
   {
     number: '08',
-    title: 'เชื่อม LINE เพื่อบันทึกงานขาย',
+    title: 'การแปลงแบบระบบเป็นคำสั่งงานที่ AI ทำตามได้',
+    learn: 'ผู้เรียนเขียนแผนงานและสเปกที่ AI ต้องทำตาม ก่อนให้ AI แตะชุดระบบตั้งต้น',
+    do: 'ผู้เรียนเขียนใบสั่งงานจากแผนผังระบบ แล้วให้ AI ตอบกลับว่าจะแก้อะไรในชุดตั้งต้นบ้าง',
+    why: 'AI ปรับระบบตามแบบที่ตกลงไว้ตั้งแต่รอบแรก',
+  },
+  {
+    number: '09',
+    title: 'การสร้าง CRM ที่เก็บลูกค้าทุกรายไว้ที่เดียว',
+    learn: 'ผู้เรียนออกแบบขั้นดีล ช่องบังคับ สิทธิ์ผู้ใช้ และวิธีย้ายข้อมูลไม่ให้ซ้ำหรือหาย',
+    do: 'ผู้เรียนปรับ CRM ตั้งต้น นำเข้าดีล 10 รายการ และตรวจตัวเลขด้วยมือเทียบกับข้อมูลจริง',
+    why: 'ข้อมูลลูกค้าอยู่กับบริษัทและคนถัดไปรับช่วงดีลต่อได้',
+  },
+  {
+    number: '10',
+    title: 'การสร้างบอท LINE ให้เซลล์บันทึกงานจากมือถือ',
     learn: 'ผู้เรียนแยกข้อความที่เป็นข้อมูลออกจากคำสั่ง และออกแบบการบันทึกที่สั้นและคาดเดาได้',
     do: 'ผู้เรียนพิมพ์ผลเยี่ยมจากมือถือ แล้วตรวจว่ารายการเดียวกันเข้า CRM พร้อมวันติดตาม',
     why: 'เซลล์บันทึกผ่านแอปที่ใช้ทุกวัน และหัวหน้าได้ข้อมูลโดยไม่เพิ่มงานกรอกซ้ำ',
   },
   {
-    number: '09',
-    title: 'สร้างรายงานติดตามและสรุปเช้า',
+    number: '11',
+    title: 'การสร้างรายงานเช้าที่หัวหน้าเห็นงานต้องตาม',
     learn: 'ผู้เรียนเลือกว่างานใดให้ AI วิเคราะห์ งานใดใช้กติกา และระบบต้องแจ้งอย่างไรเมื่อสรุปไม่ออก',
-    do: 'ผู้เรียนสร้างรายงานจากแผนวันที่หนึ่ง แล้วตั้งสรุปดีลที่ต้องตามและวาระประชุม 15 นาที',
+    do: 'ผู้เรียนสร้างรายงานจากแผนวันแรก หรือให้ผู้ช่วย AI ตัวเดียวกันส่งสรุปเช้าให้หัวหน้า',
     why: 'หัวหน้าเริ่มวันจากงานที่ต้องจัดการและตัวเลขที่ตรวจที่มาได้',
   },
   {
-    number: '10',
-    title: 'ผ่านด่านก่อนเริ่มนำร่อง',
-    learn: 'ผู้เรียนเข้าใจสิทธิ์ กุญแจระบบ การแยกของทดลอง backup PDPA และนโยบายใช้ AI',
-    do: 'ผู้เรียนเปิดผู้ตรวจอิสระ ไล่ checklist ทำระบบให้พังแล้วซ่อม ตั้ง backup และระบุเจ้าของระบบ',
+    number: '12',
+    title: 'การตรวจระบบและทำแผนสำรองข้อมูลก่อนให้ทีมทดลองใช้',
+    learn: 'ผู้เรียนเข้าใจสิทธิ์ผู้ใช้ กุญแจระบบ การแยกของทดลอง backup และ PDPA',
+    do: 'ผู้เรียนเปิดผู้ตรวจในแชทใหม่ ไล่ checklist ทำระบบให้พังแล้วซ่อม ตั้ง backup และระบุเจ้าของระบบ',
     why: 'ทีมรู้ว่าต้องทำอะไรให้ครบก่อนเริ่มใช้กับลูกค้าจริงระหว่างแผนนำร่อง 30 วัน',
   },
 ];
-
-const outcomes = [
-  ['โมดูล 1 ถึง 3', 'แผนที่ข้อมูลและ workflow', 'ผู้เรียนเห็นว่าข้อมูลขายอยู่ที่ไหน ต้องไหลผ่านใคร และจุดใดต้องมีคนอนุมัติ'],
-  ['โมดูล 4 ถึง 7', 'CRM กลางที่ปรับแล้ว', 'ผู้เรียนมีดีลจริงหรือข้อมูลสมมติอย่างน้อย 10 รายการ พร้อมขั้นดีลและวันติดตาม'],
-  ['โมดูล 8', 'LINE บันทึกงานขาย', 'เซลล์ส่งผลนัดหรือผลเยี่ยมหนึ่งรายการ แล้วข้อมูลเข้า CRM ได้ในห้อง'],
-  ['โมดูล 9', 'รายงานเช้าสำหรับหัวหน้า', 'หัวหน้าเห็นดีลเลยกำหนด งานที่ต้องตาม และที่มาของตัวเลขจากข้อมูลชุดเดียวกัน'],
-  ['โมดูล 10', 'แผนนำร่อง 30 วัน', 'ผู้เรียนรู้ว่าจะเริ่มกับใคร ตรวจอะไร ปรับอะไร และใครเป็นเจ้าของระบบในบริษัท'],
+const moduleDays = [
+  { title: DAY_ONE, items: modules.slice(0, 6) },
+  { title: DAY_TWO, items: modules.slice(6) },
 ];
 
 const comparisonRows = [
@@ -181,7 +236,7 @@ const faqs = [
   },
   {
     q: 'คนที่เขียนโค้ดไม่เป็นจะทำตามได้ไหม',
-    a: 'ผู้เรียนทำตามได้ เพราะทุกคนเริ่มจากชุดระบบตั้งต้นและใช้ AI ช่วยปรับตามแบบของบริษัท โดยไม่ได้เริ่มสร้างทุกอย่างจากหน้าว่าง ผู้เรียนต้องใช้คอมพิวเตอร์และทำตามเช็กลิสต์เตรียมเครื่องก่อนวันเรียน',
+    a: 'ทำตามได้ครับ คลาสนี้เป็นระดับเริ่มต้น ผู้เรียนที่เคยใช้ AI แบบแชทก็เรียนได้ เพราะทุกคนเริ่มจากชุดระบบตั้งต้นและใช้ AI ช่วยปรับตามแบบของบริษัท โดยไม่ได้เริ่มสร้างทุกอย่างจากหน้าว่าง ผู้เรียนต้องใช้โน้ตบุ๊กและทำตามเช็กลิสต์เตรียมเครื่องก่อนวันเรียน',
   },
   {
     q: 'ถ้าบริษัทเอาข้อมูลออกมาไม่ได้ต้องทำอย่างไร',
@@ -200,6 +255,10 @@ const faqs = [
     a: 'ผู้เรียนรุ่นแรกได้วิดีโอแยกตามโมดูลดู 1 ปีในกลุ่ม Facebook ปิดและหน้าเว็บ กลุ่ม LINE สำหรับถามเรื่องการนำไปใช้ ลิงก์ส่งการบ้านแบบไม่บังคับ และใบประกาศสำหรับผู้เข้าเรียน',
   },
   {
+    q: 'เรียนที่ไหน เดินทางยังไง',
+    a: `คลาสจัดที่${VENUE} (${VENUE_EN}) ย่านอโศก ผู้เรียนเดินเชื่อมจากสถานี BTS อโศก และ MRT สุขุมวิท ผ่านศูนย์การค้าเทอร์มินอล 21 ได้เลย ทีมงานจะส่งชื่อห้องและแผนที่ให้ในแชทหลังยืนยันที่นั่ง`,
+  },
+  {
     q: 'บริษัทชำระเงินและใช้เอกสารได้ไหม',
     a: 'บริษัทชำระผ่านบัตรเครดิตหรือโอนเข้าบัญชีได้ และทีมงานออกใบเสร็จสำหรับใช้เบิกค่าอบรมกับองค์กรได้',
   },
@@ -208,12 +267,23 @@ const faqs = [
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Event',
-  name: product.name,
+  name: CLASS_NAME_EN,
+  alternateName: CLASS_NAME_TH,
   startDate: '2027-01-30',
   endDate: '2027-01-31',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventScheduled',
-  location: { '@type': 'Place', name: VENUE },
+  location: {
+    '@type': 'Place',
+    name: VENUE_EN,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '2 Sukhumvit Soi 19',
+      addressLocality: 'Bangkok',
+      postalCode: '10110',
+      addressCountry: 'TH',
+    },
+  },
   offers: {
     '@type': 'Offer',
     price: product.amount,
@@ -230,14 +300,14 @@ const schema = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="description" content="คลาสสดสองวันสำหรับเจ้าของและหัวหน้าฝ่ายขายที่อยากให้ทีมบันทึกงานผ่าน LINE และเห็นดีลที่ต้องตามในรายงานเช้า" />
+    <meta name="description" content={`${CLASS_NAME_EN} ${CLASS_NAME_TH} คลาสสด 2 วัน ${DATE} ที่${VENUE} อโศก`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Trirong:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>{product.name}</title>
+    <title>{`${CLASS_NAME_EN} | Public รุ่นแรก`}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body class="min-h-screen overflow-x-hidden bg-ivory text-warm-ink">
@@ -263,19 +333,20 @@ const schema = {
       <section data-section="hero" class="border-b border-[#c9c2b2] pb-12 pt-8 md:py-20">
         <div class="mx-auto max-w-6xl px-margin-page">
           <div class="max-w-4xl">
-            <p class="text-sm font-semibold text-[#b02b3c]">คลาสสด 2 วัน สำหรับเจ้าของและหัวหน้าฝ่ายขาย</p>
-            <h1 class="mt-4 text-balance font-serif text-[clamp(1.5rem,7.4vw,2rem)] font-semibold leading-[1.34] tracking-[-0.03em] text-navy sm:text-4xl md:text-5xl md:leading-[1.22]">
+            <p class="text-sm font-semibold text-[#b02b3c]">Public รุ่นแรก สำหรับเจ้าของและหัวหน้าฝ่ายขาย</p>
+            <h1 class="mt-4 text-balance font-serif text-[clamp(1.4rem,6.9vw,2rem)] font-semibold leading-[1.34] text-navy sm:text-4xl md:text-5xl md:leading-[1.22]">
               <span class="block">บริษัทซื้อ CRM มาแล้ว</span>
               <span class="block">แต่หัวหน้ายังต้องไล่ถาม</span>
               <span class="block">เซลล์ทีละคนว่าดีลไหนต้องตาม</span>
             </h1>
-            <p class="mt-5 text-balance text-xl font-bold leading-8 text-navy md:text-2xl">
-              ปั้นทีมขาย × AI : สร้างระบบบริหารฝ่ายขายที่ทีมใช้จริง
-            </p>
+            <div class="mt-6 border-l-4 border-coral pl-4" data-class-name>
+              <p lang="en" class="font-sans text-2xl font-semibold leading-tight text-navy md:text-3xl"><span class="inline-block">Sales System Design</span> <span class="inline-block">with AI Agents</span></p>
+              <p class="mt-2 text-balance text-lg font-semibold leading-7 text-navy/85 md:text-xl">{CLASS_NAME_TH}</p>
+            </div>
           </div>
 
           <div class="mt-8 grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
-            <figure class="relative lg:order-2">
+            <figure class="relative order-2">
               <div class="tape" aria-hidden="true"></div>
               <img
                 src="/lp/inhouse/hero-pointing.jpg"
@@ -288,21 +359,77 @@ const schema = {
               <figcaption class="mt-3 text-sm leading-6 text-warm-ink/65">ผู้เรียนลงมือทำบนโน้ตบุ๊กของตัวเองระหว่างคลาส</figcaption>
             </figure>
 
-            <div class="lg:order-1">
-              <p class="text-lg leading-8 text-warm-ink/80">
-                ในสองวันนี้ คุณจะออกแบบข้อมูลและขั้นตอนงานขายของทีมก่อน แล้วค่อยให้ AI ปรับระบบตั้งต้น จนเซลล์บันทึกผลเยี่ยมผ่าน LINE และหัวหน้าเห็นงานค้างในรายงานเช้า โดยทดลองกับข้อมูลในห้องเรียนจริง
+            <div class="order-1">
+              <ul class="space-y-3 border-y border-[#c9c2b2] py-4 leading-7 text-navy" data-class-facts>
+                <li class="flex gap-3">
+                  <svg class="mt-1 h-5 w-5 shrink-0 text-navy/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+                  <span class="font-semibold">{DATE}</span>
+                </li>
+                <li class="flex gap-3">
+                  <svg class="mt-1 h-5 w-5 shrink-0 text-navy/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg>
+                  <span><span class="block font-semibold">{VENUE}</span><span class="block text-sm leading-6 text-warm-ink/70">{VENUE_TRANSIT}</span></span>
+                </li>
+                <li class="flex gap-3">
+                  <svg class="mt-1 h-5 w-5 shrink-0 text-navy/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+                  <span><span class="block font-semibold">{TIME}</span><span class="block text-sm leading-6 text-warm-ink/70">{SEATS}</span></span>
+                </li>
+              </ul>
+              <p class="mt-6 text-lg leading-8 text-warm-ink/80">
+                วันแรกคุณออกแบบงานขายจากปัญหาของทีมตัวเอง พอวันที่สองคุณก็เปลี่ยนแบบนั้นเป็นแผนผังระบบ แล้วค่อยให้ AI สร้าง CRM บอท LINE และรายงานเช้าตามแบบ ก่อนกลับไปทดลองกับทีม 30 วันครับ
               </p>
-              <div class="mt-6 border-y border-[#c9c2b2] py-4 font-semibold leading-7 text-navy">
-                <p>{DATE}</p>
-                <p>{VENUE} รับ 25 ถึง 35 ท่าน</p>
-              </div>
+              <p class="mt-3 text-sm leading-6 text-warm-ink/65">ไม่ต้องเขียนโค้ดเป็น เคยใช้ AI แบบแชทก็เรียนได้ครับ</p>
               <div id="hero-booking" class="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
                 <span data-p1-booking>
                   <CTAButton href={lineUrl} label="ทัก LINE เล่าโจทย์ทีมคุณ" size="lg" external />
                 </span>
-                <p class="text-sm leading-6 text-warm-ink/65">ทีมงานจะถามจำนวนผู้เรียนและประเภทธุรกิจก่อนยืนยันที่นั่ง</p>
+                <p class="text-sm leading-6 text-warm-ink/70">แอดไลน์ <strong class="font-semibold text-navy">{SITE.social.lineOaId}</strong> แล้วพิมพ์ รุ่นแรก</p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="outcomes" data-section="outcomes" class="border-b border-[#c9c2b2] bg-surface py-14 md:py-20" aria-labelledby="outcomes-title">
+        <div class="mx-auto max-w-6xl px-margin-page">
+          <h2 id="outcomes-title" class="text-balance font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl">สิ่งที่คุณได้กลับไป</h2>
+          <p class="mt-5 max-w-4xl text-balance text-lg leading-8 text-warm-ink/80">ระบบพื้นฐานที่ปรับกับข้อมูลของบริษัทและทดลองในห้องแล้ว พร้อมแผนนำร่องกับทีม 30&nbsp;วัน</p>
+
+          <div class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+            {takeaways.map((item, index) => (
+              <article class="border-t-2 border-navy pt-6" data-takeaway>
+                <div class="flex items-center gap-3">
+                  <span class="flex shrink-0 text-navy" aria-hidden="true">
+                    {item.icon === 'blueprint' && (
+                      <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /><path d="M6.5 10v4.5a2 2 0 0 0 2 2H14M17.5 14V9.5a2 2 0 0 0-2-2H10" /></svg>
+                    )}
+                    {item.icon === 'office' && (
+                      <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21 4-8.5 16-2.6-6.9L3 10.5 21 4Z" /><path d="m9.9 13.1 4.6-4.6" /></svg>
+                    )}
+                    {item.icon === 'system' && (
+                      <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" /><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5" /><path d="M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12" /></svg>
+                    )}
+                  </span>
+                  <span class="font-sans text-sm font-semibold tabular-nums text-coral">{`0${index + 1}`}</span>
+                </div>
+                <h3 class="mt-5 font-sans text-xl font-semibold leading-7 text-navy">{item.title}</h3>
+                <p class="mt-1 font-semibold leading-7 text-navy/80">{item.line}</p>
+                <p class="mt-4 leading-7 text-warm-ink/75">{item.detail}</p>
+                <p class="mt-3 text-sm font-semibold text-warm-ink/60">{item.modules}</p>
+              </article>
+            ))}
+          </div>
+
+          <div class="relative mt-12 grid gap-8 border-l-2 border-coral pl-7 md:grid-cols-3 md:border-l-0 md:border-t-2 md:pl-0 md:pt-8">
+            {[
+              'ในห้องเรียน 2 วัน ผู้เรียนได้ระบบพื้นฐานที่ทดลองกับข้อมูลแล้ว',
+              'ใน 30 วันแรก ผู้เรียนนำร่องกับเซลล์ 2 ถึง 3 คน ย้ายดีลที่เหลือ และปรับรายงานให้ตรงกับหัวหน้า',
+              'พอผ่าน checklist ความปลอดภัยและมีเจ้าของระบบแล้ว บริษัทจึงขยายให้ทั้งทีมใช้',
+            ].map((item, index) => (
+              <div class="relative md:px-3">
+                <span class="absolute -left-[2.15rem] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-coral text-xs font-bold text-white md:-top-[2.7rem] md:left-3">{index + 1}</span>
+                <p class="leading-7 text-warm-ink/80">{item}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -437,7 +564,7 @@ const schema = {
         </div>
       </section>
 
-      <section data-section="winning-zone" class="border-b border-[#c9c2b2] bg-sand py-14 md:py-20">
+      <section data-section="winning-zone" class="py-14 md:py-20">
         <div class="mx-auto max-w-5xl px-margin-page">
           <h2 class="text-balance font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl">
             <span class="inline-block">ใครๆก็สั่ง AI สร้างระบบได้</span> <span class="inline-block">แต่ถ้าไม่ออกแบบงานขายก่อน</span> <span class="inline-block">เซลล์ก็กลับไปจดในมือถือเหมือนเดิม</span>
@@ -448,40 +575,10 @@ const schema = {
         </div>
       </section>
 
-      <section id="outcomes" data-section="outcomes" class="py-14 md:py-20">
-        <div class="mx-auto max-w-6xl px-margin-page">
-          <h2 class="max-w-4xl text-balance font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl"><span class="inline-block">ของที่ผู้เรียนทำเสร็จในห้อง</span> <span class="inline-block">ก่อนกลับไปเริ่มกับทีม</span></h2>
-          <p class="mt-5 max-w-4xl text-lg leading-8 text-warm-ink/80">ระบบพื้นฐานที่ปรับกับข้อมูลของบริษัทและทดลองในห้องแล้ว พร้อมแผนนำร่องกับทีม 30&nbsp;วัน</p>
-
-          <div class="mt-10 divide-y divide-[#c9c2b2] border-y border-[#c9c2b2]">
-            {outcomes.map(([moduleLabel, title, detail]) => (
-              <article class="grid gap-4 p-6 md:grid-cols-[9rem_14rem_1fr] md:items-start">
-                <p class="text-sm font-semibold text-coral">{moduleLabel}</p>
-                <h3 class="font-sans text-lg font-semibold text-navy">{title}</h3>
-                <p class="leading-7 text-warm-ink/75">{detail}</p>
-              </article>
-            ))}
-          </div>
-
-          <div class="relative mt-12 grid gap-8 border-l-2 border-coral pl-7 md:grid-cols-3 md:border-l-0 md:border-t-2 md:pl-0 md:pt-8">
-            {[
-              'ในห้องเรียน 2 วัน ผู้เรียนได้ระบบพื้นฐานที่ทดลองกับข้อมูลแล้ว',
-              'ใน 30 วันแรก ผู้เรียนนำร่องกับเซลล์ 2 ถึง 3 คน ย้ายดีลที่เหลือ และปรับรายงานให้ตรงกับหัวหน้า',
-              'พอผ่าน checklist ความปลอดภัยและมีเจ้าของระบบแล้ว บริษัทจึงขยายให้ทั้งทีมใช้',
-            ].map((item, index) => (
-              <div class="relative md:px-3">
-                <span class="absolute -left-[2.15rem] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-coral text-xs font-bold text-white md:-top-[2.7rem] md:left-3">{index + 1}</span>
-                <p class="leading-7 text-warm-ink/80">{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="modules" data-section="modules" class="border-y border-[#c9c2b2] bg-sand py-14 md:py-20">
         <div class="mx-auto max-w-6xl px-margin-page">
-          <p class="text-sm font-semibold text-[#b02b3c]">2 วัน 10 โมดูล</p>
-          <h2 class="mt-3 max-w-4xl text-balance font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl"><span class="inline-block">วันแรกออกแบบงานขาย</span> <span class="inline-block">วันที่สองให้ AI ปรับระบบตามแบบ</span></h2>
+          <p class="text-sm font-semibold text-[#b02b3c]">2 วัน 12 โมดูล</p>
+          <h2 class="mt-3 max-w-4xl text-balance font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl"><span class="inline-block">วันแรกออกแบบงานขาย</span> <span class="inline-block">วันที่สองออกแบบระบบแล้วให้ AI สร้าง</span></h2>
 
           <div class="mt-10 hidden md:block" data-module-desktop>
             <table class="w-full border-collapse overflow-hidden rounded-2xl border border-[#c9c2b2] bg-surface text-left paper-shadow">
@@ -495,32 +592,26 @@ const schema = {
                 </tr>
               </thead>
               <tbody>
-                <tr class="bg-[#ece6da] text-navy"><th colspan="5" class="px-4 py-3 text-sm font-semibold">วันที่หนึ่ง ออกแบบระบบจาก data และ workflow ของบริษัท</th></tr>
-                {modules.slice(0, 5).map((item) => (
-                  <tr class="border-t border-[#c9c2b2] align-top">
-                    <td class="px-4 py-5 font-sans text-lg font-semibold tabular-nums text-coral">{item.number}</td>
-                    <td class="px-4 py-5 font-semibold leading-6 text-navy">{item.title}</td>
-                    <td class="px-4 py-5 text-sm leading-6 text-warm-ink/75">{item.learn}</td>
-                    <td class="px-4 py-5 text-sm leading-6 text-warm-ink/75">{item.do}</td>
-                    <td class="px-4 py-5 text-sm leading-6 text-warm-ink/75">{item.why}</td>
-                  </tr>
-                ))}
-                <tr class="bg-[#ece6da] text-navy"><th colspan="5" class="px-4 py-3 text-sm font-semibold">วันที่สอง ให้ AI ปรับระบบตามแบบ แล้วทดลองกับข้อมูล</th></tr>
-                {modules.slice(5).map((item) => (
-                  <tr class="border-t border-[#c9c2b2] align-top">
-                    <td class="px-4 py-5 font-sans text-lg font-semibold tabular-nums text-coral">{item.number}</td>
-                    <td class="px-4 py-5 font-semibold leading-6 text-navy">{item.title}</td>
-                    <td class="px-4 py-5 text-sm leading-6 text-warm-ink/75">{item.learn}</td>
-                    <td class="px-4 py-5 text-sm leading-6 text-warm-ink/75">{item.do}</td>
-                    <td class="px-4 py-5 text-sm leading-6 text-warm-ink/75">{item.why}</td>
-                  </tr>
+                {moduleDays.map((day) => (
+                  <>
+                    <tr class="bg-[#ece6da] text-navy"><th colspan="5" class="px-4 py-3 text-sm font-semibold">{day.title}</th></tr>
+                    {day.items.map((item) => (
+                      <tr class="border-t border-[#c9c2b2] align-top">
+                        <td class="px-4 py-5 font-sans text-lg font-semibold tabular-nums text-coral">{item.number}</td>
+                        <td class="px-4 py-5 font-semibold leading-6 text-navy">{item.title}</td>
+                        <td class="px-4 py-5 text-sm leading-6 text-warm-ink/75">{item.learn}</td>
+                        <td class="px-4 py-5 text-sm leading-6 text-warm-ink/75">{item.do}</td>
+                        <td class="px-4 py-5 text-sm leading-6 text-warm-ink/75">{item.why}</td>
+                      </tr>
+                    ))}
+                  </>
                 ))}
               </tbody>
             </table>
           </div>
 
           <div class="mt-8 space-y-8 md:hidden" data-module-mobile>
-            {[{ title: 'วันที่หนึ่ง ออกแบบระบบจาก data และ workflow ของบริษัท', items: modules.slice(0, 5) }, { title: 'วันที่สอง ให้ AI ปรับระบบตามแบบ แล้วทดลองกับข้อมูล', items: modules.slice(5) }].map((day, dayIndex) => (
+            {moduleDays.map((day, dayIndex) => (
               <div>
                 <h3 class="font-sans text-lg font-semibold leading-7 text-navy">{day.title}</h3>
                 <div class="mt-4 space-y-3">
@@ -568,8 +659,8 @@ const schema = {
                   <p class="mt-2 leading-7 text-white/70">ผมสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน เลยเห็นว่าระบบแบบไหนทีมจะยอมใช้</p>
                 </div>
                 <div class="p-6 sm:pr-0">
-                  <p class="font-sans text-lg font-semibold">ผู้สอน FutureSkill ปี 2026 และผู้สอนให้มหาวิทยาลัยกับองค์กร</p>
-                  <p class="mt-2 leading-7 text-white/70">ผมนำทั้งบทเรียนจากคน งานขาย และระบบมาอยู่ในห้องเดียวกัน</p>
+                  <p class="font-sans text-lg font-semibold">ผู้สอน FutureSkill ปี 2026</p>
+                  <p class="mt-2 leading-7 text-white/70">ผมใช้ AI Agent ในบริษัทตัวเองทุกวัน แล้วเอาระบบที่ใช้จริงมาสอนในห้องครับ</p>
                 </div>
               </div>
             </div>
@@ -643,24 +734,63 @@ const schema = {
         </div>
       </section>
 
+      <section data-section="cost" class="py-14 md:py-20" aria-labelledby="cost-title">
+        <div class="mx-auto max-w-5xl px-margin-page">
+          <h2 id="cost-title" class="text-balance font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl">
+            <span class="inline-block">งานแอดมินที่ดูแลเซลล์ 2 คน</span> <span class="inline-block">ใช้เงินมากกว่า AI ราว {COST_RATIO} เท่าต่อปี</span>
+          </h2>
+
+          <figure class="mt-10" data-cost-chart>
+            <div class="space-y-7">
+              <div>
+                <p class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <span class="font-semibold text-navy">แอดมิน 1 คน ดูแลเซลล์ 2 คน</span>
+                  <span class="font-sans text-xl font-semibold tabular-nums text-navy">{baht(ADMIN_YEAR)} บาท</span>
+                </p>
+                <div class="mt-2 h-9 w-full rounded-md bg-[#b9b2a3]" role="presentation"></div>
+              </div>
+              <div>
+                <p class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <span class="font-semibold text-navy">AI Agent ทำงานบันทึกและเอกสาร</span>
+                  <span class="font-sans text-xl font-semibold tabular-nums text-[#b02b3c]">{baht(AI_YEAR)} บาท</span>
+                </p>
+                <div class="relative mt-2 h-9 w-full rounded-md border-2 border-dashed border-[#c9c2b2]" role="presentation">
+                  <div class="absolute inset-y-0 left-0 rounded-l-[0.25rem] bg-coral" style={`width:${AI_BAR_PERCENT}%`}></div>
+                  <span class="absolute inset-y-0 right-3 flex items-center text-sm font-semibold tabular-nums text-warm-ink/70">ส่วนต่างราว {baht(COST_GAP)} บาท</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="mt-6 text-sm leading-6 text-warm-ink/70">
+              ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท รวมประกันสังคม กับบัญชี AI 20 USD ต่อเดือน ตัวเลขทั้งสองแถวเป็นบาทต่อปี โดย AI ช่วยงานบันทึก เอกสาร และรายงาน ส่วนงานโทรประสานกับลูกค้ายังต้องใช้คนครับ
+            </figcaption>
+          </figure>
+
+          <div class="mt-10 flex flex-col gap-2 rounded-2xl border-2 border-navy bg-surface p-6 sm:flex-row sm:items-baseline sm:justify-between">
+            <p class="font-semibold text-navy">ค่าเรียน</p>
+            <p><span class="font-serif text-3xl font-semibold tabular-nums text-navy">{baht(product.amount)}</span> <span class="text-warm-ink/70">บาท จ่ายครั้งเดียว</span></p>
+          </div>
+        </div>
+      </section>
+
       <section data-section="pricing" class="bg-navy py-14 text-white md:py-20">
         <div class="mx-auto max-w-5xl px-margin-page">
           <p class="text-sm font-semibold text-coral-soft">ค่าเรียนรุ่นแรก</p>
           <p class="mt-4 font-serif text-5xl font-semibold tabular-nums md:text-6xl">{priceLabel}</p>
-          <p class="mt-3 text-lg text-white/75">ต่อท่าน ราคาเดียว</p>
+          <p class="mt-3 text-lg text-white/75">ต่อท่าน ราคาเดียว จ่ายครั้งเดียว</p>
           <p class="mt-6 max-w-3xl text-lg leading-8 text-white/80">
-            คุณกลับไปพร้อมชิ้นงาน 5 ชิ้นที่ทดลองในห้องแล้ว และแผนนำร่องกับทีม 30 วัน ส่วนผู้เรียนรุ่นแรกยังได้วิดีโอทบทวน 1 ปี กลุ่ม LINE และใบประกาศ
+            คุณกลับไปพร้อมหลักคิด System Design ผู้ช่วย AI Agent Office และระบบ AI ฝ่ายขายที่ทดลองในห้องแล้ว พร้อมแผนนำร่องกับทีม 30 วัน ส่วนผู้เรียนรุ่นแรกยังได้วิดีโอทบทวน 1 ปี กลุ่ม LINE และใบประกาศ
           </p>
           <div class="mt-6 grid gap-2 text-sm leading-6 text-white/75 sm:grid-cols-2">
             <p>รูดบัตรเครดิตได้ หรือโอนเข้าบัญชีบริษัท</p>
             <p>บริษัทออกใบเสร็จสำหรับองค์กรได้</p>
-            <p>{DATE}</p>
-            <p>{VENUE} รับ 25 ถึง 35 ท่าน</p>
+            <p>{DATE} เวลา 09:00 ถึง 17:00</p>
+            <p>{VENUE} {SEATS}</p>
           </div>
           <div class="mt-8">
             <span data-p1-booking>
               <CTAButton href={lineUrl} label="ทัก LINE จองรุ่นแรก" size="lg" external />
             </span>
+            <p class="mt-3 text-sm leading-6 text-white/75">แอดไลน์ <strong class="font-semibold text-white">{SITE.social.lineOaId}</strong> แล้วพิมพ์ รุ่นแรก</p>
           </div>
 
           <aside class="mt-10 rounded-2xl border border-white/25 bg-white/5 p-6">
@@ -696,7 +826,7 @@ const schema = {
       <section id="closing" data-section="closing" class="border-t border-[#c9c2b2] bg-sand py-14 md:py-20">
         <div class="mx-auto max-w-4xl px-margin-page">
           <h2 class="text-balance font-serif text-3xl font-semibold leading-tight text-navy md:text-5xl">เล่าโจทย์ทีมขายของคุณมาใน LINE ได้เลยครับ</h2>
-          <p class="mt-5 text-lg leading-8 text-warm-ink/75">ตอนทักมา คุณพิมพ์คำว่า รุ่นแรก แล้วตอบสองข้อนี้ได้เลย</p>
+          <p class="mt-5 text-lg leading-8 text-warm-ink/75">คุณแอดไลน์ <strong class="font-semibold text-navy">{SITE.social.lineOaId}</strong> แล้วพิมพ์คำว่า รุ่นแรก จากนั้นตอบสองข้อนี้ได้เลย</p>
           <ol class="mt-6 list-decimal space-y-3 pl-6 text-lg font-semibold leading-7 text-navy">
             <li>มากี่ท่าน</li>
             <li>ธุรกิจชื่ออะไร ทำเกี่ยวกับด้านไหน</li>

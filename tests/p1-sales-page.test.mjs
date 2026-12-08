@@ -46,11 +46,15 @@ test('P1 publishes the round-two hero, approved identity, date, price and noinde
     html,
     /<h1\b[^>]*>[\s\S]*บริษัทซื้อ CRM มาแล้ว[\s\S]*แต่หัวหน้ายังต้องไล่ถาม[\s\S]*เซลล์ทีละคนว่าดีลไหนต้องตาม[\s\S]*<\/h1>/,
   );
-  assert.match(
-    html,
-    /<\/h1>[\s\S]{0,1200}ปั้นทีมขาย × AI : สร้างระบบบริหารฝ่ายขายที่ทีมใช้จริง/,
-  );
-  assert.match(text, /30 ถึง 31 มกราคม 2027 เวลา 09:00 ถึง 17:00/);
+  assert.match(html, /<\/h1>[\s\S]{0,1200}Sales System Design<\/span> <span[^>]*>with AI Agents/);
+  assert.match(text, /Sales System Design with AI Agents/);
+  assert.match(html, /<\/h1>[\s\S]{0,1500}สอนออกแบบและสร้างระบบบริหารฝ่ายขายด้วย AI Agent/);
+  assert.match(text, /Public รุ่นแรก/);
+  assert.match(text, /เสาร์ 30 ถึง อาทิตย์ 31 ม\.ค\. 2570/);
+  assert.match(text, /คลาสสด 2 วัน เวลา 09:00 ถึง 17:00/);
+  assert.match(text, /โรงแรมแกรนด์ เซ็นเตอร์ พอยต์ เทอร์มินอล 21/);
+  assert.match(text, /BTS อโศก และ MRT สุขุมวิท/);
+  assert.doesNotMatch(text, /ปั้นทีมขาย × AI : |ชื่อโรงแรมกำลังยืนยัน|โรงแรมติดรถไฟฟ้า|2027/);
   assert.match(text, /28,470/);
   assert.match(html, /<meta\s+name="robots"\s+content="noindex,\s*nofollow"/i);
   assert.match(html, /<meta\s+name="viewport"\s+content="width=device-width,\s*initial-scale=1"/i);
@@ -81,16 +85,17 @@ test('P1 follows the approved round-two section order and workflow signature', (
   const html = pageHtml();
   const sections = [
     'hero',
+    'outcomes',
     'two-teams',
     'one-work-cycle',
     'testimonials',
     'crm-ready',
     'winning-zone',
-    'outcomes',
     'modules',
     'instructor',
     'fit',
     'bonuses',
+    'cost',
     'pricing',
     'faq',
     'closing',
@@ -115,8 +120,12 @@ test('P1 renders one module source for desktop and expandable mobile layouts', (
 
   assert.match(html, /class="[^"]*hidden md:block[^"]*"[^>]*data-module-desktop/);
   assert.match(html, /class="[^"]*md:hidden[^"]*"[^>]*data-module-mobile/);
-  assert.match(html, /วันที่หนึ่ง ออกแบบระบบจาก data และ workflow ของบริษัท/);
-  assert.match(html, /วันที่สอง ให้ AI ปรับระบบตามแบบ แล้วทดลองกับข้อมูล/);
+  assert.match(html, /วันที่ 1 ปูพื้นฐานฝ่ายขาย และออกแบบงานขายจากปัญหาของทีม/);
+  assert.match(html, /วันที่ 2 ออกแบบระบบก่อน แล้วค่อยให้ AI ลงมือสร้าง/);
+  const mobile = html.slice(html.indexOf('data-module-mobile'), html.indexOf('data-section="instructor"'));
+  assert.equal([...mobile.matchAll(/<details\b/g)].length, 12, 'mobile list shows all 12 v10 modules');
+  assert.match(html, /การตั้ง AI Agent Office ให้ช่วยทำเอกสารฝ่ายขาย/);
+  assert.match(html, /การมองงานขายเป็นระบบและออกแบบระบบก่อนสร้าง/);
   assert.match(html, /<details\b[^>]*\bopen\b/);
 });
 
@@ -158,7 +167,7 @@ test('P1 states the bounded outcome and paid-AI requirement', () => {
   assert.match(text, /AI แบบเสียเงิน/);
   assert.match(text, /25 ถึง 35 ท่าน/);
   assert.match(text, /ค่าใช้จ่ายต่อเนื่อง/);
-  assert.match(text, /คุณกลับไปพร้อมชิ้นงาน 5 ชิ้นที่ทดลองในห้องแล้ว/);
+  assert.match(text, /คุณกลับไปพร้อมหลักคิด System Design ผู้ช่วย AI Agent Office และระบบ AI ฝ่ายขายที่ทดลองในห้องแล้ว/);
   assert.match(text, /เล่าโจทย์ทีมขายของคุณมาใน LINE ได้เลยครับ/);
 });
 
@@ -187,4 +196,44 @@ test('mobile sticky booking stays hidden until the hero button has scrolled abov
   const html = pageHtml();
   assert.match(html, /getBoundingClientRect\(\)\.bottom < 0/);
   assert.match(html, /addEventListener\('scroll'/);
+});
+
+test('P1 says the same things as the locked mobile poster', () => {
+  const html = pageHtml();
+  const text = visibleText(html);
+
+  for (const line of [
+    'สิ่งที่คุณได้กลับไป',
+    'หลักคิด System Design',
+    'สำหรับออกแบบระบบงานในฝ่ายขาย',
+    'AI Agent Office',
+    'ผู้ช่วย AI ที่คุณสั่งงานผ่าน Telegram',
+    'ระบบ AI ฝ่ายขายที่ใช้งานได้จริง',
+    'CRM บอท LINE และระบบเอกสาร',
+    'งานแอดมินที่ดูแลเซลล์ 2 คน',
+    'ใช้เงินมากกว่า AI ราว 30 เท่าต่อปี',
+    'แอดมิน 1 คน ดูแลเซลล์ 2 คน',
+    '250,500 บาท',
+    'AI Agent ทำงานบันทึกและเอกสาร',
+    '8,400 บาท',
+    'ส่วนต่างราว 242,100 บาท',
+    '28,470 บาท จ่ายครั้งเดียว',
+    'ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท รวมประกันสังคม กับบัญชี AI 20 USD ต่อเดือน',
+    'แอดไลน์ @011xgvap แล้วพิมพ์ รุ่นแรก',
+    'ผู้สอน FutureSkill ปี 2026',
+    'ใช้ AI Agent ในบริษัทตัวเองทุกวัน',
+  ]) {
+    assert.ok(text.includes(line), `poster line missing on page: ${line}`);
+  }
+  assert.equal([...html.matchAll(/data-takeaway/g)].length, 3);
+  // AI bar length is true to scale against the admin bar (8,400 of 250,500).
+  assert.match(html, /style="width:3\.35%"/);
+  assert.doesNotMatch(text, /ที่นั่งเหลือ|ขึ้นราคา|ด่วน|หมดเขต/);
+});
+
+test('old P1 URL redirects to /p1 and the old cohort shows no taken seats', () => {
+  const redirects = readFileSync(resolve(root, 'public/_redirects'), 'utf8');
+  assert.match(redirects, /^\/services\/ai-sales-agent-bootcamp \/p1 301$/m);
+  const oldData = readFileSync(resolve(root, 'src/data/product-details/p1.ts'), 'utf8');
+  assert.match(oldData, /seatsTaken: 0,/);
 });

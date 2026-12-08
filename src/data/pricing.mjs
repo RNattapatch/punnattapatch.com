@@ -102,19 +102,20 @@ export const CATALOG = {
     note: 'T4 · Workflow Pilot Day 1 บริษัท 1 วัน — เอางานซ้ำ 1 เรื่องมาแยกหน้าที่คน/AI แล้วสร้าง Safe Sandbox ให้ทีมลองรันเอง · Artifact 4 ชิ้น: Workflow Map + Safe Sandbox + Human–AI Responsibility Brief + Stop/Revise/Install Decision Memo · Sandbox ไม่ใช่ production (งาน build จริง = daruma-starter/custom) · SSOT: wiki strategy-t1-t4-5a-offer-bonus-system · เปิดขายแบบ Warm/Organic Harvest Test ก่อน Cold · สลับ status เป็น live เมื่อ LP ขึ้นจริง',
   },
   'public-p1-bootcamp': {
-    // 2026-12-02: รุ่นแรกของ "ปั้นทีมขาย × AI" ใช้ราคาเดียวต่อคนตาม OUTLINE-DRAFT-v9
+    // 2026-12-02: รุ่นแรกใช้ราคาเดียวต่อคน (ปันเคาะ 2026-11-25)
+    // 2026-12-08: ชื่อคลาสตาม OUTLINE-DRAFT-v10 (ปันล็อก 2026-12-07) · วันและโรงแรมปันยืนยัน 2026-12-08
     amount: 28470,
     url: '/p1',
-    name: 'ปั้นทีมขาย × AI : สร้างระบบบริหารฝ่ายขายที่ทีมใช้จริง',
-    nameEn: 'Sales Team × AI: Sales Management System',
+    name: 'สอนออกแบบและสร้างระบบบริหารฝ่ายขายด้วย AI Agent',
+    nameEn: 'Sales System Design with AI Agents',
     kind: 'public',
-    duration: 'คลาสสด 2 วัน วันเสาร์ที่ 30 ถึงอาทิตย์ที่ 31 มกราคม 2027 กรุงเทพฯ โรงแรมติดรถไฟฟ้า ชื่อโรงแรมกำลังยืนยัน',
-    headline: 'ออกแบบ data และ workflow ของทีมขายก่อน แล้วให้ AI ปรับ CRM กลาง บอท LINE บันทึกงานขาย และรายงานเช้าให้ตรงกับบริษัท',
+    duration: 'คลาสสด 2 วัน เสาร์ 30 ถึง อาทิตย์ 31 ม.ค. 2570 เวลา 09:00 ถึง 17:00 โรงแรมแกรนด์ เซ็นเตอร์ พอยต์ เทอร์มินอล 21 อโศก เดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท',
+    headline: 'วันแรกออกแบบงานขายจากปัญหาของทีม วันที่สองออกแบบระบบแล้วให้ AI สร้าง CRM บอท LINE และรายงานเช้า พร้อมผู้ช่วย AI Agent Office ที่สั่งงานผ่าน Telegram',
     audience: 'เจ้าของธุรกิจ ทายาท ผู้จัดการฝ่ายขาย HR และ Senior Sales ที่มีทีมขายอยู่แล้วและต้องการวางระบบบริหารฝ่ายขาย',
     image: '/services/thumbs/p1-ai-sales-agent-bootcamp.jpg',
     status: 'live',
     botQuote: true,
-    note: 'Public P1 รุ่นแรก ปั้นทีมขาย × AI · ฿28,470 ต่อคน ราคาเดียว · รับ 25 ถึง 35 ท่าน · วันที่ 1 ออกแบบ data จุดเจ็บ workflow activity และ KPI · วันที่ 2 ใช้ AI ปรับชุดระบบตั้งต้น ได้แก่ CRM กลาง บอท LINE บันทึกงานขาย รายงานติดตามเซลล์ สรุปเช้า และ checklist ความปลอดภัยกับ backup · ผลลัพธ์คือระบบพื้นฐานที่ทดลองในห้องพร้อมแผนนำร่องกับทีม 30 วัน ไม่ใช่ระบบที่เปิดใช้กับลูกค้าจริงได้ทันที · ผู้เรียนต้องมีบัญชี AI แบบเสียเงินตาม TERMS.ai_account · หลังคลาสมีวิดีโอย้อนหลัง 1 ปี กลุ่ม LINE ลิงก์ส่งการบ้านแบบไม่บังคับ และใบประกาศ · SSOT เนื้อหา: output/docs/course-outline-public-p1/OUTLINE-DRAFT-v9-funnel-lab-fixes.md',
+    note: 'Public P1 รุ่นแรก Sales System Design with AI Agents · ฿28,470 ต่อคน ราคาเดียว จ่ายครั้งเดียว · ระดับเริ่มต้น · รับ 25 ถึง 35 ท่าน · เสาร์ 30 ถึง อาทิตย์ 31 ม.ค. 2570 · โรงแรมแกรนด์ เซ็นเตอร์ พอยต์ เทอร์มินอล 21 (Grande Centre Point Hotel Terminal 21) อโศก · วันที่ 1 ออกแบบงานขายจากปัญหาของทีม (จุดเจ็บ ขั้นตอนขาย ตัวเลข data กติกาใช้ AI) และตั้ง AI Agent Office ผ่าน Telegram ช่วยทำเอกสาร · วันที่ 2 ออกแบบระบบก่อน แล้วให้ AI สร้าง CRM บอท LINE รายงานเช้า และตรวจระบบกับ backup · ผลลัพธ์คือระบบพื้นฐานที่ทดลองในห้องพร้อมแผนนำร่องกับทีม 30 วัน ไม่ใช่ระบบที่เปิดใช้กับลูกค้าจริงได้ทันที · ผู้เรียนต้องมีบัญชี AI แบบเสียเงินตาม TERMS.ai_account · หลังคลาสมีวิดีโอย้อนหลัง 1 ปี กลุ่ม LINE ลิงก์ส่งการบ้านแบบไม่บังคับ และใบประกาศ · จองทาง LINE @011xgvap พิมพ์ รุ่นแรก · SSOT เนื้อหา: output/docs/course-outline-public-p1/OUTLINE-DRAFT-v10-beginner-rename.md',
   },
   'public-p1-bootcamp-standard': {
     // ราคา legacy ของ P1 รุ่นเดิม เก็บ key ไว้กัน consumer เก่าพัง
