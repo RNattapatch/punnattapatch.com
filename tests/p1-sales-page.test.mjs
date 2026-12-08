@@ -46,7 +46,7 @@ test('P1 publishes the round-two hero, approved identity, date, price and noinde
   assert.match(html, /<h1\b[^>]*>[\s\S]*Sales System[\s\S]*Design with[\s\S]*AI Agents[\s\S]*<\/h1>/);
   assert.match(text, /Sales System Design with AI Agents/);
   assert.match(html, /<\/h1>[\s\S]{0,600}สอนออกแบบและสร้างระบบ<\/span>\s*<span[^>]*>บริหารฝ่ายขายด้วย AI Agent/);
-  assert.match(html, /data-section="hero"[\s\S]*src="\/p1\/hero\/pun-cutout\.webp"[\s\S]*data-section="intro"/);
+  assert.match(html, /data-section="hero"[\s\S]*src="\/p1\/hero\/pun-ceo-seated\.webp"[\s\S]*data-section="intro"/);
   assert.match(
     html,
     /data-section="intro"[\s\S]*<h2\b[^>]*>[\s\S]*บริษัทซื้อ CRM มาแล้ว[\s\S]*แต่หัวหน้ายังต้องไล่ถาม[\s\S]*เซลล์ทีละคนว่าดีลไหนต้องตาม[\s\S]*<\/h2>/,
@@ -96,6 +96,7 @@ test('P1 follows the approved round-two section order and workflow signature', (
     'winning-zone',
     'modules',
     'instructor',
+    'speaking',
     'fit',
     'bonuses',
     'cost',
@@ -136,6 +137,9 @@ test('P1 uses the approved real imagery and full-color eager logo wall', () => {
   const html = pageHtml();
 
   assert.match(html, /src="\/lp\/inhouse\/hero-pointing\.jpg"/);
+  // Pun 2026-12-08: show him speaking at several real events.
+  const speaking = html.slice(html.indexOf('data-speaking-gallery'), html.indexOf('data-section="fit"'));
+  assert.equal((speaking.match(/src="\/p1\/speaking\/[a-z-]+\.webp"/g) || []).length, 6);
   assert.match(html, /src="\/lp\/inhouse\/pun-ceo-profile\.jpg"/);
   assert.match(html, /src="\/lp\/inhouse\/class-full\.jpg"/);
   assert.doesNotMatch(html, /team-selfie\.jpg|receipt-3\.webp/);
