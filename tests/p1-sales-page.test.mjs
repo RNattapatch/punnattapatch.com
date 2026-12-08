@@ -83,15 +83,28 @@ test('every P1 booking action opens LINE with the first-cohort prompt', () => {
   }
 });
 
+test('every P1 LINE action is a green LINE button and the page never prints the LINE ID', () => {
+  const html = pageHtml();
+  const tags = [...html.matchAll(/<span\b[^>]*data-p1-booking[^>]*>\s*(<a\b[^>]*>[\s\S]*?<\/a>)/gi)].map((match) => match[1]);
+  assert.ok(tags.length >= 5);
+  for (const tag of tags) {
+    assert.match(tag, /class="[^"]*\bv-line\b/);
+    assert.match(tag, /src="\/p1\/line-logo-96\.png"/);
+  }
+  // Pun 2026-12-08: no LINE ID on screen, the button opens the chat with รุ่นแรก typed in.
+  assert.doesNotMatch(visibleText(html), /@011xgvap|แอดไลน์/);
+});
+
 test('P1 follows the approved round-two section order and workflow signature', () => {
   const html = pageHtml();
   const sections = [
     'hero',
     'intro',
+    // Pun 2026-12-08: proof (logos, counts, chats) comes right after the first pain point.
+    'testimonials',
     'outcomes',
     'two-teams',
     'one-work-cycle',
-    'testimonials',
     'crm-ready',
     'winning-zone',
     'modules',
@@ -139,13 +152,17 @@ test('P1 uses the approved real imagery and full-color eager logo wall', () => {
   assert.match(html, /src="\/lp\/inhouse\/hero-pointing\.jpg"/);
   // Pun 2026-12-08: show him speaking at several real events.
   const speaking = html.slice(html.indexOf('data-speaking-gallery'), html.indexOf('data-section="fit"'));
-  assert.equal((speaking.match(/src="\/p1\/speaking\/[a-z-]+\.webp"/g) || []).length, 6);
+  assert.equal((speaking.match(/src="\/p1\/speaking\/[a-z-]+\.webp"/g) || []).length, 13);
+  const groups = html.slice(html.indexOf('data-group-photos'), html.indexOf('data-org-chart'));
+  assert.equal((groups.match(/src="\/p1\/group\/[a-z-]+\.webp"/g) || []).length, 4);
   assert.match(html, /src="\/lp\/inhouse\/pun-ceo-profile\.jpg"/);
   assert.match(html, /src="\/lp\/inhouse\/class-full\.jpg"/);
   assert.doesNotMatch(html, /team-selfie\.jpg|receipt-3\.webp/);
 
   const logoImages = [...html.matchAll(/<img\b[^>]*data-client-logo[^>]*>/gi)].map((match) => match[0]);
-  assert.equal(logoImages.length, 8);
+  // Pun 2026-12-08: every organization he has served, minus the kindergarten (no school logos on P1).
+  assert.equal(logoImages.length, 26);
+  assert.doesNotMatch(html, /denla/i);
   for (const image of logoImages) {
     assert.match(image, /loading="eager"/);
     assert.match(image, /\bwidth="\d+"/);
@@ -226,7 +243,6 @@ test('P1 says the same things as the locked mobile poster', () => {
     'ส่วนต่างราว 242,100 บาท',
     '28,470 บาท จ่ายครั้งเดียว',
     'ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท รวมประกันสังคม กับบัญชี AI 20 USD ต่อเดือน',
-    'แอดไลน์ @011xgvap แล้วพิมพ์ รุ่นแรก',
     'ผู้สอน FutureSkill ปี 2026',
     'ใช้ AI Agent ในบริษัทตัวเองทุกวัน',
   ]) {
