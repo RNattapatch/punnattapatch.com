@@ -99,10 +99,12 @@ test('P1 follows the approved round-two section order and workflow signature', (
   const html = pageHtml();
   const sections = [
     'hero',
-    'intro',
-    // Pun 2026-12-08: proof (logos, counts, chats) comes right after the first pain point.
-    'testimonials',
+    // Pun 2026-12-09: what you learn and take back first, then who it fits, so a reader gets the class at once.
     'outcomes',
+    'fit',
+    // Pun 2026-12-08: proof (logos, counts, chats) comes right after the first pain point.
+    'intro',
+    'testimonials',
     'two-teams',
     'one-work-cycle',
     'crm-ready',
@@ -110,7 +112,6 @@ test('P1 follows the approved round-two section order and workflow signature', (
     'modules',
     'instructor',
     'speaking',
-    'fit',
     'bonuses',
     'cost',
     'pricing',
@@ -151,8 +152,8 @@ test('P1 uses the approved real imagery and full-color eager logo wall', () => {
 
   assert.match(html, /src="\/lp\/inhouse\/hero-pointing\.jpg"/);
   // Pun 2026-12-08: show him speaking at several real events.
-  const speaking = html.slice(html.indexOf('data-speaking-gallery'), html.indexOf('data-section="fit"'));
-  assert.equal((speaking.match(/src="\/p1\/speaking\/[a-z-]+\.webp"/g) || []).length, 13);
+  const speaking = html.slice(html.indexOf('data-speaking-gallery'), html.indexOf('data-section="bonuses"'));
+  assert.equal((speaking.match(/src="\/p1\/speaking\/[a-z-]+\.webp"/g) || []).length, 12);
   const groups = html.slice(html.indexOf('data-group-photos'), html.indexOf('data-org-chart'));
   assert.equal((groups.match(/src="\/p1\/group\/[a-z-]+\.webp"/g) || []).length, 4);
   assert.match(html, /src="\/lp\/inhouse\/pun-ceo-profile\.jpg"/);
@@ -162,7 +163,8 @@ test('P1 uses the approved real imagery and full-color eager logo wall', () => {
   const logoImages = [...html.matchAll(/<img\b[^>]*data-client-logo[^>]*>/gi)].map((match) => match[0]);
   // Pun 2026-12-08: every organization he has served, minus the kindergarten (no school logos on P1).
   assert.equal(logoImages.length, 26);
-  assert.doesNotMatch(html, /denla/i);
+  // The kindergarten logo stays off the wall; its teacher's praise chat is allowed (Pun 2026-12-09).
+  assert.doesNotMatch(logoImages.join(''), /denla/i);
   for (const image of logoImages) {
     assert.match(image, /loading="eager"/);
     assert.match(image, /\bwidth="\d+"/);
@@ -259,4 +261,15 @@ test('old P1 URL redirects to /p1 and the old cohort shows no taken seats', () =
   assert.match(redirects, /^\/services\/ai-sales-agent-bootcamp \/p1 301$/m);
   const oldData = readFileSync(resolve(root, 'src/data/product-details/p1.ts'), 'utf8');
   assert.match(oldData, /seatsTaken: 0,/);
+});
+
+test('P1 opens with what the class teaches beside a real class photo, and never shows the BIS photo', () => {
+  const html = pageHtml();
+  const outcomes = html.slice(html.indexOf('data-section="outcomes"'), html.indexOf('data-section="fit"'));
+  assert.match(outcomes, /src="\/p1\/learn\/class-group\.webp"/);
+  assert.match(outcomes, /data-p1-booking/);
+  // Pun 2026-12-09: workshop-seated (Footage f105) is Pun attending Dr. Saengsuk's BIS class, not one he ran.
+  assert.doesNotMatch(html, /workshop-seated/);
+  const testimonials = html.slice(html.indexOf('data-section="testimonials"'));
+  assert.ok(testimonials.indexOf('denla-repeat-workshop') < testimonials.indexOf('ving-thanks'), 'teacher praise chat comes first');
 });
