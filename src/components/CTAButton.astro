@@ -5,13 +5,16 @@ interface Props {
   variant?: 'primary' | 'ghost' | 'line';
   size?: 'md' | 'lg';
   external?: boolean;
+  [key: `data-${string}`]: string | undefined;
 }
-const { href, label, variant = 'primary', size = 'md', external = false } = Astro.props;
+// Extra data-* attributes pass through so pages can tag CTAs for ContactTracking.
+const { href, label, variant = 'primary', size = 'md', external = false, ...rest } = Astro.props;
 ---
 
 <a
   href={href}
   class:list={['cta-btn', `v-${variant}`, `s-${size}`]}
+  {...rest}
   {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
 >
   {variant === 'line' && <img src="/p1/line-logo-96.png" alt="" width="28" height="28" class="line-mark" />}

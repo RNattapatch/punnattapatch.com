@@ -8,15 +8,18 @@ interface Props {
   bookLabel?: string;
   lineLabel?: string;
   class?: string;
+  location?: string;
 }
-const { lineUrl, size = 'lg', bookLabel = 'Book Now จองที่นั่ง', lineLabel = 'สอบถามรายละเอียด', class: extra = '' } = Astro.props;
+const { lineUrl, size = 'lg', bookLabel = 'Book Now จองที่นั่ง', lineLabel = 'สอบถามรายละเอียด', class: extra = '', location } = Astro.props;
+// data-contact-cta lets ContactTracking fire FormStart (Book Now) or Contact (LINE) per button location.
+const track = location ? { 'data-contact-cta': '', 'data-cta-location': location, 'data-product-code': 'public-p1-bootcamp' } : {};
 ---
 
 <div class:list={['flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center', extra]} data-p1-actions>
   <span data-p1-book class="flex *:w-full sm:*:w-auto">
-    <CTAButton href="#book" label={bookLabel} size={size} />
+    <CTAButton href="#book" label={bookLabel} size={size} {...track} data-cta-event={location ? "P1BookNow" : undefined} />
   </span>
   <span data-p1-booking class="flex *:w-full sm:*:w-auto">
-    <CTAButton href={lineUrl} label={lineLabel} size={size} variant="line" external />
+    <CTAButton href={lineUrl} label={lineLabel} size={size} variant="line" external {...track} />
   </span>
 </div>

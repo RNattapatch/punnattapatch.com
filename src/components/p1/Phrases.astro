@@ -1,0 +1,9 @@
+---
+// Thai headings break only between phrases: "a / b / c" → one inline-block per phrase; ==word== gets the coral accent.
+interface Props { text: string; block?: boolean }
+const { text, block = false } = Astro.props;
+const phrases = text.split(' / ').map((phrase) => phrase.split(/==(.+?)==/).map((seg, i) => ({ seg, on: i % 2 === 1 })));
+---
+{phrases.map((parts) => (
+  <><span class:list={[block ? 'block' : 'inline-block']}>{parts.map((p) => (p.on ? <span class="text-[#DD4155]">{p.seg}</span> : p.seg))}</span>{' '}</>
+))}
