@@ -1,5 +1,6 @@
 ---
 import CTAButton from '../../components/CTAButton.astro';
+import P1BookActions from '../../components/P1BookActions.astro';
 import { CATALOG, fmtPrice, TERMS } from '../../data/pricing.mjs';
 import { SITE } from '../../data/site';
 import { CLIENT_LOGOS } from '../../data/product-details/client-logos';
@@ -21,7 +22,12 @@ if (DATE_PHRASES.join(' ') !== DATE || VENUE_PHRASES.join(' ') !== VENUE) {
 }
 const VENUE_EN = 'Grande Centre Point Hotel Terminal 21';
 const VENUE_TRANSIT = 'ย่านอโศก เดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท';
-const SEATS = 'รับ 25 ถึง 35 ท่าน';
+// Pun 2026-12-09: the first cohort takes 20 people only.
+const SEATS = 'รับแค่ 20 ท่านเท่านั้น';
+const CARD_LINE = 'รับชำระด้วยบัตรเครดิตผ่าน Stripe หรือโอนเข้าบัญชีบริษัท';
+// Pun's own Stripe Payment Link for this cohort (one link, adjustable quantity).
+// shortcut: empty until Pun opens his Stripe account; the Book Now form then saves the booking and Pun sends payment steps himself.
+const STRIPE_PAYMENT_LINK = '';
 
 // Cost example from the poster (sources in the poster folder's QC.md): admin salary 20,000 + employer social security 875 a month, AI account 20 USD rounded to 700 baht a month.
 const ADMIN_YEAR = (20000 + 875) * 12;
@@ -341,7 +347,7 @@ const schema = {
   </head>
   <body class="min-h-screen overflow-x-hidden bg-ivory text-warm-ink">
     <div class="bg-navy px-3 py-2.5 text-center text-sm font-semibold leading-5 text-white">
-      รูดบัตรเครดิตได้ หรือโอนเข้าบัญชีบริษัท
+      {CARD_LINE}
     </div>
 
     <header class="border-b border-[#c9c2b2] bg-surface">
@@ -352,9 +358,7 @@ const schema = {
           <a href="#modules" class="hover:text-coral">เนื้อหา 2 วัน</a>
           <a href="#faq" class="hover:text-coral">คำถาม</a>
         </nav>
-        <span data-p1-booking class="hidden md:inline-flex">
-          <CTAButton href={lineUrl} label="ถามทาง LINE" size="md" variant="line" external />
-        </span>
+        <P1BookActions lineUrl={lineUrl} size="md" bookLabel="Book Now" lineLabel="สอบถาม" class="hidden md:flex" />
       </div>
     </header>
 
@@ -386,6 +390,10 @@ const schema = {
               <li class="flex gap-2.5">
                 <svg class="mt-0.5 h-5 w-5 shrink-0 text-[#a9d6e5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
                 <span class="font-semibold">คลาสสด 2 วัน</span>
+              </li>
+              <li class="flex gap-2.5" data-seats>
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16 14.6c2.3.1 4 1.6 4.5 4.4" /></svg>
+                <span class="font-semibold text-coral-soft">{SEATS}</span>
               </li>
             </ul>
 
@@ -432,11 +440,9 @@ const schema = {
               </p>
               <p class="mt-3 text-sm leading-6 text-warm-ink/65">ไม่ต้องเขียนโค้ดเป็น เคยใช้ AI แบบแชทก็เรียนได้ครับ</p>
               <p class="mt-5 border-y border-[#c9c2b2] py-4 font-semibold leading-7 text-navy"><span class="block">{TIME}</span><span class="block">{SEATS}</span><span class="mt-1 block text-sm font-normal leading-6 text-warm-ink/70">{VENUE}</span><span class="block text-sm font-normal leading-6 text-warm-ink/70">{VENUE_TRANSIT}</span></p>
-              <div id="hero-booking" class="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                <span data-p1-booking>
-                  <CTAButton href={lineUrl} label="ทัก LINE เล่าโจทย์ทีมคุณ" size="lg" variant="line" external />
-                </span>
-                <p class="text-sm leading-6 text-warm-ink/70"><span class="inline-block">กดแล้วแชทจะมีคำว่า รุ่นแรก</span> <span class="inline-block">พิมพ์รอไว้ให้ครับ</span></p>
+              <div id="hero-booking" class="mt-7">
+                <P1BookActions lineUrl={lineUrl} />
+                <p class="mt-3 text-sm leading-6 text-warm-ink/70"><span class="inline-block">กด Book Now เพื่อกรอกชื่อแล้วชำระด้วยบัตรได้เลย</span> <span class="inline-block">หรือทัก LINE ถามก่อนก็ได้ครับ</span></p>
               </div>
             </div>
             <figure class="relative" data-learn-photo>
@@ -999,16 +1005,13 @@ const schema = {
             คุณกลับไปพร้อมหลักคิด System Design ผู้ช่วย AI Agent Office และระบบ AI ฝ่ายขายที่ทดลองในห้องแล้ว พร้อมแผนนำร่องกับทีม 30 วัน ส่วนผู้เรียนรุ่นแรกยังได้วิดีโอทบทวน 1 ปี กลุ่ม LINE และใบประกาศ
           </p>
           <div class="mt-6 grid gap-2 text-sm leading-6 text-white/75 sm:grid-cols-2">
-            <p>รูดบัตรเครดิตได้ หรือโอนเข้าบัญชีบริษัท</p>
+            <p>{CARD_LINE}</p>
             <p>บริษัทออกใบเสร็จสำหรับองค์กรได้</p>
             <p>{DATE} เวลา 09:00 ถึง 17:00</p>
             <p>{VENUE} {SEATS}</p>
           </div>
           <div class="mt-8">
-            <span data-p1-booking>
-              <CTAButton href={lineUrl} label="ทัก LINE จองรุ่นแรก" size="lg" variant="line" external />
-            </span>
-            <p class="mt-3 text-sm leading-6 text-white/75">กดแล้วแชทจะมีคำว่า รุ่นแรก พิมพ์รอไว้ให้ครับ</p>
+            <P1BookActions lineUrl={lineUrl} />
           </div>
 
           <aside class="mt-10 rounded-2xl border border-white/25 bg-white/5 p-6">
@@ -1018,6 +1021,42 @@ const schema = {
               <p>ผู้เรียนต้องมีโน้ตบุ๊กของตัวเอง ทำตามคลิปตั้งค่า และสร้าง LINE OA สำหรับใช้เรียนก่อนวันจริง</p>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section id="book" data-section="book" class="scroll-mt-4 border-b border-[#c9c2b2] bg-surface py-14 md:py-20" aria-labelledby="book-title">
+        <div class="mx-auto grid max-w-5xl items-start gap-10 px-margin-page lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div>
+            <p class="text-sm font-semibold text-[#b02b3c]">Book Now</p>
+            <h2 id="book-title" class="mt-3 text-balance font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl"><span class="inline-block">จองที่นั่งรุ่นแรก</span> <span class="inline-block">แล้วชำระด้วยบัตรได้เลย</span></h2>
+            <p class="mt-5 font-serif text-4xl font-semibold tabular-nums text-navy">{priceLabel} <span class="font-sans text-lg font-normal text-warm-ink/70">ต่อท่าน</span></p>
+            <div class="mt-6 space-y-3 border-t border-[#c9c2b2] pt-5 leading-7 text-warm-ink/80">
+              <p class="font-semibold text-coral">{SEATS}</p>
+              <p><span class="block">{DATE_PHRASES.map((phrase) => <span class="inline-block">{phrase}&nbsp;</span>)}</span><span class="block">เวลา 09:00 ถึง 17:00</span><span class="block">{VENUE_PHRASES.map((phrase) => <span class="inline-block">{phrase}&nbsp;</span>)}</span></p>
+              <p>พอกรอกชื่อแล้ว ระบบจะพาไปหน้าชำระเงินของ Stripe ที่รับบัตรเครดิตและเดบิต แล้วคุณเลือกจำนวนที่นั่งได้ในหน้านั้นครับ</p>
+              <p class="text-sm leading-6 text-warm-ink/65">ถ้าบริษัทอยากโอนเข้าบัญชีแทน ทัก LINE ได้เลยครับ</p>
+            </div>
+          </div>
+
+          <form id="p1-book-form" class="rounded-2xl border border-[#c9c2b2] bg-ivory p-5 paper-shadow sm:p-7" novalidate data-payment-link={STRIPE_PAYMENT_LINK}>
+            <input name="honeypot-name" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+            <div class="space-y-4">
+              <label class="block text-[0.95rem] font-semibold text-navy">ชื่อผู้ติดต่อ<input name="name" required autocomplete="name" autocapitalize="words" enterkeyhint="next" class="mt-2 block w-full rounded-xl border border-[#c9c2b2] bg-white px-4 py-3 text-base text-warm-ink focus:border-coral focus:outline-2 focus:outline-offset-2 focus:outline-coral/30" /></label>
+              <label class="block text-[0.95rem] font-semibold text-navy">ชื่อบริษัท<input name="company" required autocomplete="organization" enterkeyhint="next" placeholder="เช่น บจก. สยามเครื่องจักรกล" class="mt-2 block w-full rounded-xl border border-[#c9c2b2] bg-white px-4 py-3 text-base text-warm-ink focus:border-coral focus:outline-2 focus:outline-offset-2 focus:outline-coral/30" /></label>
+              <label class="block text-[0.95rem] font-semibold text-navy">เบอร์โทร<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" pattern={"(\\+66|0)[0-9\\s\\-]{8,12}"} title="กรอกเบอร์โทร เช่น 0812345678" enterkeyhint="next" placeholder="เช่น 0812345678" class="mt-2 block w-full rounded-xl border border-[#c9c2b2] bg-white px-4 py-3 text-base text-warm-ink focus:border-coral focus:outline-2 focus:outline-offset-2 focus:outline-coral/30" /></label>
+              <label class="block text-[0.95rem] font-semibold text-navy">อีเมลสำหรับรับใบเสร็จ<input name="email" required type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="name@company.com" class="mt-2 block w-full rounded-xl border border-[#c9c2b2] bg-white px-4 py-3 text-base text-warm-ink focus:border-coral focus:outline-2 focus:outline-offset-2 focus:outline-coral/30" /></label>
+              <label class="flex cursor-pointer items-start gap-3 pt-1"><input name="consent" type="checkbox" required class="checkbox checkbox-sm mt-0.5" /><span class="text-sm leading-6 text-warm-ink/75">ยินยอมให้ติดต่อกลับตาม <a href="/privacy" class="font-semibold text-navy underline">นโยบายความเป็นส่วนตัว</a></span></label>
+            </div>
+            <p id="p1-book-error" role="alert" class="mt-5 hidden rounded-xl border border-[#b02b3c]/40 bg-[#b02b3c]/5 p-4 text-sm leading-6 text-[#8a1f2e]"></p>
+            <button type="submit" class="cta-submit mt-6 flex w-full items-center justify-center rounded-[var(--pun-radius-btn)] bg-coral px-6 py-3.5 text-[1.05rem] font-semibold text-white transition hover:opacity-90 active:scale-[0.97] disabled:opacity-60 motion-reduce:transition-none" data-submit-label={STRIPE_PAYMENT_LINK ? 'Book Now ไปหน้าชำระเงิน' : 'Book Now ส่งข้อมูลจอง'}>{STRIPE_PAYMENT_LINK ? 'Book Now ไปหน้าชำระเงิน' : 'Book Now ส่งข้อมูลจอง'}</button>
+            <div id="p1-book-done" class="mt-5 hidden rounded-xl border border-navy/20 bg-white p-4 leading-7 text-navy" role="status"></div>
+            <div class="mt-6 border-t border-[#c9c2b2] pt-5">
+              <p class="text-sm leading-6 text-warm-ink/70">ยังมีคำถามก่อนจอง ทัก LINE ได้ครับ</p>
+              <span data-p1-booking class="mt-3 flex *:w-full">
+                <CTAButton href={lineUrl} label="สอบถามรายละเอียด" size="lg" variant="line" external />
+              </span>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -1043,19 +1082,17 @@ const schema = {
 
       <section id="closing" data-section="closing" class="border-t border-[#c9c2b2] bg-sand py-14 md:py-20">
         <div class="mx-auto max-w-4xl px-margin-page">
-          <h2 class="text-balance font-serif text-3xl font-semibold leading-tight text-navy md:text-5xl">เล่าโจทย์ทีมขายของคุณมาใน LINE ได้เลยครับ</h2>
-          <p class="mt-5 text-lg leading-8 text-warm-ink/75">พอคุณกดปุ่มด้านล่าง แชท LINE จะเปิดพร้อมคำว่า รุ่นแรก แล้วคุณตอบสองข้อนี้ต่อได้เลยครับ</p>
+          <h2 class="text-balance font-serif text-3xl font-semibold leading-tight text-navy md:text-5xl"><span class="inline-block">จองที่นั่งรุ่นแรกได้เลย</span> <span class="inline-block">หรือทัก LINE สอบถามรายละเอียดก่อนก็ได้ครับ</span></h2>
+          <p class="mt-5 text-lg leading-8 text-warm-ink/75">ถ้าคุณกดปุ่ม LINE แชทจะเปิดพร้อมคำว่า รุ่นแรก แล้วคุณตอบสองข้อนี้ต่อได้เลยครับ</p>
           <ol class="mt-6 list-decimal space-y-3 pl-6 text-lg font-semibold leading-7 text-navy">
             <li>มากี่ท่าน</li>
             <li>ธุรกิจชื่ออะไร ทำเกี่ยวกับด้านไหน</li>
           </ol>
           <p class="mt-5 leading-7 text-warm-ink/65">เช่น รุ่นแรก 2 ท่าน บริษัทสมใจฟู้ด ขายวัตถุดิบอาหารให้ร้านอาหาร</p>
           <div class="mt-8">
-            <span data-p1-booking>
-              <CTAButton href={lineUrl} label="ทัก LINE จองรุ่นแรก" size="lg" variant="line" external />
-            </span>
+            <P1BookActions lineUrl={lineUrl} />
           </div>
-          <p class="mt-5 text-sm leading-6 text-warm-ink/65">ทีมงานจะเช็กความเหมาะสม จำนวนที่นั่ง และส่งขั้นตอนชำระให้ในแชท</p>
+          <p class="mt-5 text-sm leading-6 text-warm-ink/65">รุ่นแรกรับแค่ 20 ท่าน ทีมงานจะยืนยันที่นั่งให้หลังได้รับชำระเงินครับ</p>
         </div>
       </section>
     </main>
@@ -1066,20 +1103,27 @@ const schema = {
       data-sticky-booking
       aria-hidden="true"
     >
-      <span data-p1-booking class="sticky-booking-button block">
-        <CTAButton href={lineUrl} label="ทัก LINE เล่าโจทย์ทีมคุณ" size="lg" variant="line" external />
-      </span>
+      <div class="grid grid-cols-2 gap-2">
+        <span data-p1-book class="sticky-booking-button block">
+          <CTAButton href="#book" label="Book Now" size="lg" />
+        </span>
+        <span data-p1-booking class="sticky-booking-button block">
+          <CTAButton href={lineUrl} label="สอบถาม" size="lg" variant="line" external />
+        </span>
+      </div>
     </div>
 
     <script is:inline>
       const stickyBooking = document.querySelector('[data-sticky-booking]');
       const heroBooking = document.querySelector('#hero-booking');
       const closingSection = document.querySelector('#closing');
+      const bookSection = document.querySelector('#book');
       let heroPassed = false;
       let closingVisible = false;
+      let bookVisible = false;
 
       const renderStickyBooking = () => {
-        const shouldShow = heroPassed && !closingVisible;
+        const shouldShow = heroPassed && !closingVisible && !bookVisible;
         stickyBooking?.classList.toggle('translate-y-full', !shouldShow);
         stickyBooking?.classList.toggle('opacity-0', !shouldShow);
         stickyBooking?.classList.toggle('pointer-events-none', !shouldShow);
@@ -1102,6 +1146,13 @@ const schema = {
           renderStickyBooking();
         }, { threshold: 0.05 });
         closingObserver.observe(closingSection);
+        // The Book Now form has its own buttons, so the bar steps aside instead of covering the submit button.
+        if (bookSection) {
+          new IntersectionObserver(([entry]) => {
+            bookVisible = entry.isIntersecting;
+            renderStickyBooking();
+          }, { threshold: 0.05 }).observe(bookSection);
+        }
       }
     </script>
 
@@ -1130,5 +1181,90 @@ const schema = {
         }
       }
     </style>
+    <script>
+      // Book Now: save the booking through the same lead pipe as /booking, then hand over to Pun's Stripe Payment Link.
+      import { makeReference, submitLeadFallback } from '../../scripts/lead-fallback';
+
+      const WEBHOOK = 'https://form-hook.punnattapatch.com/webhook/intake-form-v2';
+      const form = document.querySelector<HTMLFormElement>('#p1-book-form');
+      const error = document.querySelector<HTMLElement>('#p1-book-error');
+      const done = document.querySelector<HTMLElement>('#p1-book-done');
+      const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+      form?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        if (String(data.get('honeypot-name') || '').trim()) return;
+        const text = (key: string) => String(data.get(key) || '').trim();
+        const paymentLink = form.dataset.paymentLink || '';
+        const reference = makeReference('P1');
+        const now = new Date().toISOString();
+        const query = new URLSearchParams(window.location.search);
+        const email = text('email');
+        const payload: Record<string, unknown> = {
+          name: text('name'),
+          company: text('company'),
+          phone: text('phone').replace(/[\s()-]/g, ''),
+          email,
+          consent: 'on',
+          source: 'website-p1',
+          source_page: 'p1',
+          booking_type: 'p1-public-class',
+          comment: [
+            'Book Now คลาส P1 รุ่นแรก (30 ถึง 31 ม.ค. 2570)',
+            paymentLink ? 'ส่งต่อไปหน้าชำระเงิน Stripe แล้ว' : 'ยังไม่มีลิงก์ Stripe ต้องส่งขั้นตอนชำระให้ลูกค้าเอง',
+          ].join(' / '),
+          utm_source: query.get('utm_source') || '',
+          utm_medium: query.get('utm_medium') || '',
+          utm_campaign: query.get('utm_campaign') || '',
+          utm_content: query.get('utm_content') || '',
+          utm_term: query.get('utm_term') || '',
+          submittedAt: now,
+          submitted_at: now,
+          path: `${window.location.pathname}${window.location.search}`,
+          referrer: document.referrer,
+          _meta: { reference, page: window.location.pathname, user_agent: navigator.userAgent, referrer: document.referrer || '' },
+        };
+
+        if (submit) { submit.disabled = true; submit.textContent = 'กำลังส่ง...'; }
+        error?.classList.add('hidden');
+
+        let sent = false;
+        try {
+          const response = await fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true });
+          sent = response.ok;
+        } catch (err) {
+          console.error('[p1-book] form-hook post failed', err);
+        }
+        if (!sent) sent = await submitLeadFallback(payload, reference);
+
+        if (!sent) {
+          // The error stays until the next try, so nobody leaves thinking the booking went through.
+          if (error) {
+            error.textContent = `ระบบรับข้อมูลขัดข้องชั่วคราว ข้อมูลยังไม่ถึงผม ข้อมูลที่กรอกไว้ยังอยู่ กดส่งซ้ำได้ หรือทัก LINE ด้านล่างพร้อมเลขอ้างอิง ${reference} ครับ`;
+            error.classList.remove('hidden');
+            error.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          if (submit) { submit.disabled = false; submit.textContent = submit.dataset.submitLabel || 'Book Now'; }
+          return;
+        }
+
+        if (paymentLink) {
+          const checkout = new URL(paymentLink);
+          if (email) checkout.searchParams.set('prefilled_email', email);
+          checkout.searchParams.set('client_reference_id', reference);
+          window.location.href = checkout.toString();
+          return;
+        }
+
+        if (submit) submit.textContent = 'ส่งข้อมูลจองแล้ว';
+        if (done) {
+          done.textContent = `ได้รับข้อมูลจองแล้วครับ เลขอ้างอิง ${reference} ผมจะติดต่อกลับเพื่อส่งขั้นตอนชำระเงินและยืนยันที่นั่งให้ครับ`;
+          done.classList.remove('hidden');
+          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    </script>
   </body>
 </html>

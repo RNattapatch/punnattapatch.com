@@ -64,7 +64,7 @@ test('P1 publishes the round-two hero, approved identity, date, price and noinde
 
 test('credit-card payment is visible in the upper half of the page', () => {
   const text = visibleText(pageHtml());
-  const cardIndex = text.indexOf('รูดบัตรเครดิตได้ หรือโอนเข้าบัญชีบริษัท');
+  const cardIndex = text.indexOf('รับชำระด้วยบัตรเครดิตผ่าน Stripe หรือโอนเข้าบัญชีบริษัท');
   assert.ok(cardIndex >= 0, 'the page must say that credit-card payment is available');
   assert.ok(cardIndex < text.length / 2, 'credit-card payment must appear before the page midpoint');
 });
@@ -115,6 +115,7 @@ test('P1 follows the approved round-two section order and workflow signature', (
     'bonuses',
     'cost',
     'pricing',
+    'book',
     'faq',
     'closing',
   ];
@@ -191,10 +192,12 @@ test('P1 states the bounded outcome and paid-AI requirement', () => {
 
   assert.match(text, /ระบบพื้นฐานที่ปรับกับข้อมูลของบริษัทและทดลองในห้องแล้ว พร้อมแผนนำร่องกับทีม 30 วัน/);
   assert.match(text, /AI แบบเสียเงิน/);
-  assert.match(text, /25 ถึง 35 ท่าน/);
+  assert.match(text, /รับแค่ 20 ท่านเท่านั้น/);
   assert.match(text, /ค่าใช้จ่ายต่อเนื่อง/);
   assert.match(text, /คุณกลับไปพร้อมหลักคิด System Design ผู้ช่วย AI Agent Office และระบบ AI ฝ่ายขายที่ทดลองในห้องแล้ว/);
-  assert.match(text, /เล่าโจทย์ทีมขายของคุณมาใน LINE ได้เลยครับ/);
+  // Pun 2026-12-09: LINE is for questions (สอบถามรายละเอียด), never เล่าโจทย์.
+  assert.match(text, /สอบถามรายละเอียด/);
+  assert.doesNotMatch(text, /เล่าโจทย์/);
 });
 
 test('P1 shows real corporate testimonials with the approved learner and organization counts', () => {
@@ -272,4 +275,32 @@ test('P1 opens with what the class teaches beside a real class photo, and never 
   assert.doesNotMatch(html, /workshop-seated/);
   const testimonials = html.slice(html.indexOf('data-section="testimonials"'));
   assert.ok(testimonials.indexOf('denla-repeat-workshop') < testimonials.indexOf('ving-thanks'), 'teacher praise chat comes first');
+});
+
+test('P1 shows 20 seats in the hero and pairs every LINE button with Book Now', () => {
+  const html = pageHtml();
+  const hero = visibleText(html.slice(html.indexOf('data-section="hero"'), html.indexOf('data-section="outcomes"')));
+  assert.match(hero, /รับแค่ 20 ท่านเท่านั้น/);
+  const groups = [...html.matchAll(/<div\b[^>]*data-p1-actions[^>]*>([\s\S]*?)<\/div>/gi)].map((m) => m[1]);
+  assert.ok(groups.length >= 4, 'header, learn, pricing and closing need a Book Now + LINE pair');
+  for (const group of groups) {
+    assert.match(group, /data-p1-book[\s\S]*href="#book"/);
+    assert.match(group, /data-p1-booking[\s\S]*v-line/);
+  }
+  const sticky = html.slice(html.indexOf('data-sticky-booking'));
+  assert.match(sticky, /href="#book"/);
+  assert.match(sticky, /v-line/);
+});
+
+test('P1 Book Now form collects the contact fields and hands over to Stripe', () => {
+  const html = pageHtml();
+  const book = html.slice(html.indexOf('data-section="book"'), html.indexOf('data-section="faq"'));
+  assert.match(book, /<form\b[^>]*id="p1-book-form"/);
+  for (const name of ['name', 'company', 'phone', 'email', 'consent', 'honeypot-name']) {
+    assert.match(book, new RegExp(`name="${name}"`), `missing field ${name}`);
+  }
+  assert.match(book, /type="email"[^>]*autocomplete="email"|autocomplete="email"[^>]*type="email"|type="email"/);
+  assert.match(book, /role="alert"/);
+  assert.match(visibleText(book), /Stripe/);
+  assert.match(book, /data-p1-booking/);
 });

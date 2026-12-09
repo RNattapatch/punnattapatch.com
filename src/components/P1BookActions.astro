@@ -1,0 +1,22 @@
+---
+// P1 decision points: Book Now (pays on the page) always sits next to the LINE button (Pun 2026-12-09).
+import CTAButton from './CTAButton.astro';
+
+interface Props {
+  lineUrl: string;
+  size?: 'md' | 'lg';
+  bookLabel?: string;
+  lineLabel?: string;
+  class?: string;
+}
+const { lineUrl, size = 'lg', bookLabel = 'Book Now จองที่นั่ง', lineLabel = 'สอบถามรายละเอียด', class: extra = '' } = Astro.props;
+---
+
+<div class:list={['flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center', extra]} data-p1-actions>
+  <span data-p1-book class="flex *:w-full sm:*:w-auto">
+    <CTAButton href="#book" label={bookLabel} size={size} />
+  </span>
+  <span data-p1-booking class="flex *:w-full sm:*:w-auto">
+    <CTAButton href={lineUrl} label={lineLabel} size={size} variant="line" external />
+  </span>
+</div>
