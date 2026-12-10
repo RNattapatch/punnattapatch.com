@@ -1,9 +1,24 @@
 ---
 // Thai headings break only between phrases: "a / b / c" → one inline-block per phrase; ==word== gets the coral accent.
-interface Props { text: string; block?: boolean }
-const { text, block = false } = Astro.props;
-const phrases = text.split(' / ').map((phrase) => phrase.split(/==(.+?)==/).map((seg, i) => ({ seg, on: i % 2 === 1 })));
+// `words` mode: break only at the spaces already in the text. Chrome ignores word-break: keep-all for Thai and its
+// dictionary splits compounds (เครื่อง|มือ, ฝ่าย|ขาย), so those render nowrap. No invisible characters are added.
+interface Props { text: string; block?: boolean; words?: boolean }
+const { text, block = false, words = false } = Astro.props;
+// Pairs kept in one phrase: names, AI + next word, number + unit.
+const KEEP = /ใช้ AI|AI Agent|AI (?=[^\s/])|ใน (?=\d)|Senior Sales|Use Case|Customer Academy|Business Academy|\d[\d,.]* (?:ล้าน|วัน|ท่าน|สัปดาห์|องค์กร|คน|USD|ปี|โมดูล|เรื่อง|ช่วง|เล่ม)|ปี \d{4}/g;
+const COMPOUNDS = ['เครื่องมือ', 'ทุกวัน', 'ทุกครั้ง', 'ทุกขั้น', 'รายละเอียด', 'ฝ่ายขาย', 'ทีมขาย', 'ยอดขาย', 'บัตรเครดิต', 'ผู้สมัคร', 'ผู้สอน', 'ผู้เรียน', 'ผู้ช่วย', 'คำปรึกษา', 'ลูกค้า', 'ล้านบาท', 'ใบเสนอราคา', 'ประกาศนียบัตร', 'พื้นฐาน', 'นำร่อง', 'ต้นแบบ', 'วิดีโอ', 'ข้อมูล', 'ประสบการณ์'];
+const GLUE = new RegExp(`(${COMPOUNDS.join('|')})`);
+const SEP = '\u0001'; // placeholder while splitting, never rendered
+const chunks = words
+  ? text.replace(KEEP, (m) => m.replaceAll(' ', SEP)).split(' ').map((c) => c.replaceAll(SEP, ' '))
+  : text.split(' / ');
+const phrases = chunks.map((phrase) => phrase.split(/==(.+?)==/).map((seg, i) => ({
+  on: i % 2 === 1,
+  parts: seg.split(GLUE).filter(Boolean).map((t) => ({ t, nowrap: COMPOUNDS.includes(t) })),
+})));
 ---
-{phrases.map((parts) => (
-  <><span class:list={[block ? 'block' : 'inline-block']}>{parts.map((p) => (p.on ? <span class="text-[#DD4155]">{p.seg}</span> : p.seg))}</span>{' '}</>
+{phrases.map((segs) => (
+  <><span class:list={[block ? 'block' : 'inline-block']}>{segs.map((s) => (
+    <span class:list={[s.on && 'text-[#DD4155]']}>{s.parts.map((p) => (p.nowrap ? <span class="whitespace-nowrap">{p.t}</span> : p.t))}</span>
+  ))}</span>{' '}</>
 ))}

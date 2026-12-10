@@ -17,6 +17,7 @@ function visibleText(html) {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
     .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<\/?span\b[^>]*>/gi, '') // inline spans (phrase and nowrap wrappers) add no space
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;|&#160;/gi, ' ')
     .replace(/&amp;/gi, '&')
@@ -105,18 +106,18 @@ test('top of the page runs class name, what you learn, fit, proof, instructor (P
 
 test('curriculum shows a 2-day timeline above the 12-module list (Pun 2026-12-10)', () => {
   const html = pageHtml();
-  const tl = html.indexOf('data-timeline'), list = html.indexOf('<details', tl);
+  const tl = html.indexOf('data-timeline'), list = html.indexOf('data-outline-card', tl);
   assert.ok(tl > html.indexOf('data-section="modules"') && list > tl, 'timeline sits above the module list');
   const text = visibleText(html.slice(tl, list));
   for (const s of ['วันที่ 1', 'วันที่ 2', 'โมดูล 01 ถึง 03', 'โมดูล 06', 'โมดูล 12']) assert.ok(text.includes(s), s);
   const modules = html.slice(html.indexOf('data-section="modules"'), html.indexOf('data-section="free"'));
-  assert.equal((modules.match(/<details/g) ?? []).length, 12, 'all 12 modules stay');
+  assert.equal((modules.match(/data-module/g) ?? []).length, 12, 'all 12 modules stay');
 });
 
 test('round 4: one-line timeline, class gallery after reviews, venue after pricing (Pun 2026-12-10)', () => {
   const html = pageHtml();
   const at = (name) => html.indexOf(`data-section="${name}"`);
-  const tl = html.slice(html.indexOf('data-timeline'), html.indexOf('<details', html.indexOf('data-timeline')));
+  const tl = html.slice(html.indexOf('data-timeline'), html.indexOf('data-outline-card', html.indexOf('data-timeline')));
   assert.equal((tl.match(/data-timeline-step/g) ?? []).length, 6, 'six stops on one line');
   assert.ok(visibleText(tl).includes('หลังเรียน'), 'line ends after class');
   assert.ok(at('proof') < at('gallery') && at('gallery') < at('story'), 'gallery right after reviews');
@@ -150,4 +151,26 @@ test('after-payment page shows next steps and stays out of search', () => {
   assert.match(html, /next-step-7-p1-confirmed\.png/);
   assert.match(html, /@pun_nattapatch/);
   assert.match(html, /\/p1\/line-qr\.png/);
+});
+
+test('round 5: CRM problems, 2027 update, FutureSkill, why, differs, outline, bonus (Pun 2026-12-10)', () => {
+  const html = pageHtml();
+  const at = (name) => html.indexOf(`data-section="${name}"`);
+  const order = ['hero', 'problems', 'outcomes', 'proof', 'update2027', 'gallery', 'story', 'why-class', 'differs', 'modules', 'bonus', 'pricing'].map(at);
+  assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), `section order ${order}`);
+  const problems = html.slice(at('problems'), at('outcomes'));
+  assert.ok((problems.match(/<li/g) ?? []).length >= 9, 'problem boxes');
+  const update = visibleText(html.slice(at('update2027'), at('gallery')));
+  for (const s of ['2027', 'ChatGPT Dots', 'Claude Opus 5.5', 'GPT 6.2', 'Gemini 4', '30 องค์กร']) assert.ok(update.includes(s), s);
+  const fs = html.slice(html.indexOf('data-futureskill'), at('why'));
+  assert.match(fs, /futureskill-logo\.png/);
+  assert.match(fs, /futureskill-instructor\.webp/);
+  const fsText = visibleText(fs);
+  for (const s of ['ผู้สอน FutureSkill ปี 2026', 'AI Academy', 'Digital Business Academy', 'Sales & Customer Academy', 'ทุกวัน', '1,000']) assert.ok(fsText.includes(s), s);
+  assert.doesNotMatch(fsText, /รับรอง|แต่งตั้ง|อันดับ 1|บนแพลตฟอร์ม|ยอดขาย/, 'FutureSkill wording rules');
+  const modules = html.slice(at('modules'), at('free'));
+  assert.doesNotMatch(modules, /<details/, 'module blocks are always open');
+  const bonus = visibleText(html.slice(at('bonus'), at('pricing')));
+  for (const s of ['คลาสหลัก', 'ตลอดชีพ', 'Use Case', 'Playbook', 'ใบประกาศนียบัตร', 'คู่มือตั้งค่า AI Agent']) assert.ok(bonus.includes(s), s);
+  assert.doesNotMatch(bonus, /฿|มูลค่า/, 'no bonus value until Pun sets one');
 });
