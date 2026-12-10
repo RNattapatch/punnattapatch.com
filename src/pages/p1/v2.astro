@@ -301,6 +301,9 @@ const schema = {
 };
 
 const costTitle = `งานบันทึก เอกสาร และรายงาน / ใช้ AI ถูกกว่าจ้างคนเพิ่ม==ราว ${COST_RATIO} เท่า==`;
+// /p1/v2-light renders this page with light = true: white surfaces, same layout and coral accent (Pun 2026-12-10).
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
 const wrap = 'mx-auto w-full max-w-[1080px] px-5 md:px-8';
 const eyebrow = 'text-[0.95rem] font-semibold text-[#8E8E93]';
 const h2 = 'text-balance text-[1.7rem] font-bold leading-[1.32] text-white md:text-[2.4rem] md:leading-[1.25]';
@@ -313,7 +316,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content={light ? '#FFFFFF' : '#000000'} />
     <meta name="description" content={`${CLASS_NAME_EN} ${CLASS_NAME_TH} คลาสสด 2 วัน ${DATE} ที่${VENUE} อโศก`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -322,7 +325,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <MetaPixel />
   </head>
-  <body class="p1v2 min-h-screen overflow-x-hidden bg-black text-[#E5E5EA] antialiased">
+  <body class:list={['p1v2 min-h-screen overflow-x-hidden bg-black text-[#E5E5EA] antialiased', light && 'p1light']}>
     <div class="border-b border-white/10 px-4 py-2.5 text-center text-sm font-medium leading-5 text-[#E5E5EA]">
       Public รุ่นแรก <span class="font-semibold text-white">รับแค่ {SEATS} ท่าน</span> และจ่ายด้วยบัตรเครดิตได้
     </div>
@@ -1080,6 +1083,37 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
       .p1v2 .p1-choice[aria-expanded='true'] { border-color: #DD4155; box-shadow: inset 0 0 0 1px #DD4155; }
       .p1v2 .p1-choice:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
       .p1v2 .p1-choice-num { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; background: #DD4155; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+      /* Light variation (/p1/v2-light): black surfaces turn white, the navy stage hero and coral parts stay as they are.
+         Overrides are unlayered, so they win over Tailwind's utility layer. */
+      body.p1v2.p1light { background: #fff; color: #3A3A3C; }
+      .p1light .bg-black { background-color: #fff; }
+      .p1light .bg-black\/90 { background-color: rgb(255 255 255 / .9); }
+      .p1light .bg-black\/95 { background-color: rgb(255 255 255 / .95); }
+      .p1light .bg-\[\#1C1C1E\] { background-color: #F5F5F7; }
+      .p1light .bg-white\/\[0\.06\] { background-color: rgb(0 0 0 / .06); }
+      .p1light .bg-white\/10 { background-color: rgb(0 0 0 / .06); }
+      .p1light .bg-white\/20 { background-color: rgb(0 0 0 / .12); }
+      .p1light .bg-\[\#48484A\] { background-color: #C7C7CC; }
+      .p1light .bg-white { outline: 1px solid rgb(0 0 0 / .08); outline-offset: -1px; }
+      .p1light .bg-white.text-black { background-color: #1D1D1F; color: #fff; outline: 0; }
+      .p1light .text-white:not(.p1-stage *):not(.bg-\[\#DD4155\]):not(.from-black\/80) { color: #1D1D1F; }
+      .p1light .text-\[\#E5E5EA\]:not(.p1-stage *) { color: #3A3A3C; }
+      .p1light .text-\[\#8E8E93\]:not(.p1-stage *) { color: #6E6E73; }
+      /* Small coral text uses a deeper shade of the same coral so it reads at 4.5:1 on white; headings keep #DD4155. */
+      .p1light .text-\[\#DD4155\]:not(.p1-stage *):not(:is(h1, h2, h3) *):not(:is(h1, h2, h3)) { color: #C8374B; }
+      .p1light .border-white\/10:not(.p1-stage *), .p1light .divide-white\/10 > * { border-color: rgb(0 0 0 / .1); }
+      .p1light .border-white\/15, .p1light .divide-white\/15 > * { border-color: rgb(0 0 0 / .12); }
+      .p1light .border-white\/20 { border-color: rgb(0 0 0 / .16); }
+      .p1light .border-white\/25 { border-color: rgb(0 0 0 / .2); }
+      .p1light .hover\:border-white:hover { border-color: #1D1D1F; }
+      .p1light .decoration-white\/30:not(.p1-stage *) { text-decoration-color: rgb(0 0 0 / .3); }
+      .p1light .hover\:decoration-white:not(.p1-stage *):hover { text-decoration-color: #1D1D1F; }
+      .p1light .p1-stage { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .34) 0 7px, rgb(255 255 255 / .05) 15px, rgb(0 0 0 / .30) 24px, rgb(0 0 0 / .05) 32px, rgb(0 0 0 / .34) 40px), linear-gradient(#0d3a5c, #072b4e 50%, #061d36); }
+      @media (min-width: 768px) { .p1light .p1-stage { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .34) 0 13px, rgb(255 255 255 / .05) 27px, rgb(0 0 0 / .30) 43px, rgb(0 0 0 / .05) 58px, rgb(0 0 0 / .34) 72px), linear-gradient(#0d3a5c, #072b4e 50%, #061d36); } }
+      .p1light .p1-input { border-color: rgb(0 0 0 / .16); background: #fff; color: #1D1D1F; }
+      .p1light .p1-choice { border-color: rgb(0 0 0 / .12); background: #fff; }
+      .p1light .p1-choice:hover { border-color: rgb(0 0 0 / .3); }
+      .p1light .p1-choice:focus-visible, .p1light .cta-btn:focus-visible { outline-color: #1D1D1F; }
     </style>
 
     <script>

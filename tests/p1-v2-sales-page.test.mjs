@@ -174,3 +174,17 @@ test('round 5: CRM problems, 2027 update, FutureSkill, why, differs, outline, bo
   for (const s of ['คลาสหลัก', 'ตลอดชีพ', 'Use Case', 'Playbook', 'ใบประกาศนียบัตร', 'คู่มือตั้งค่า AI Agent']) assert.ok(bonus.includes(s), s);
   assert.doesNotMatch(bonus, /฿|มูลค่า/, 'no bonus value until Pun sets one');
 });
+
+test('light variation /p1/v2-light is the same page with white surfaces (Pun 2026-12-10)', () => {
+  const lightPath = resolve(root, 'dist/p1/v2-light.html');
+  assert.ok(existsSync(lightPath), 'pnpm build must create the /p1/v2-light route');
+  const light = readFileSync(lightPath, 'utf8');
+  const dark = pageHtml();
+  assert.match(light, /<body class="[^"]*\bp1light\b/);
+  assert.doesNotMatch(dark, /<body class="[^"]*\bp1light\b/);
+  assert.match(light, /name="robots" content="noindex, nofollow"/);
+  assert.match(light, /name="theme-color" content="#FFFFFF"/);
+  assert.equal(visibleText(light), visibleText(dark), 'same copy as v2');
+  const sitemap = readFileSync(resolve(root, 'dist/sitemap-0.xml'), 'utf8');
+  assert.doesNotMatch(sitemap, /p1\/v2-light/, 'draft stays out of the sitemap');
+});
