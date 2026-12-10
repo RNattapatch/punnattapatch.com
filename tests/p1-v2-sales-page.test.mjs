@@ -86,6 +86,19 @@ test('v2 stays out of search and keeps the booking form wired', () => {
     assert.match(html, new RegExp(`name="${name}"`), `form field ${name}`);
   }
   assert.doesNotMatch(html, /\/p1\/group\/IMG_60(19|2[0-46-7])/i, 'banned group photos stay out');
-  const logos = html.slice(html.indexOf('data-section="logos"'), html.indexOf('data-section="outcomes"'));
+  const logos = html.slice(html.indexOf('data-logos'), html.indexOf('</ul>', html.indexOf('data-logos')));
   assert.doesNotMatch(logos, /denla/i, 'no school logo on the wall');
+});
+
+test('top of the page runs class name, what you learn, fit, proof, instructor (Pun 2026-12-10)', () => {
+  const html = pageHtml();
+  const at = (name) => html.indexOf(`data-section="${name}"`);
+  const order = ['hero', 'outcomes', 'fit', 'proof', 'story'].map(at);
+  assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), `section order ${order}`);
+  const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
+  assert.equal(visibleText(h1), 'Sales System Design with AI Agents');
+  assert.match(html, /\/p1\/pun-stage-cutout\.webp/, 'R2-4 stage photo is the hero image');
+  const stats = visibleText(html.slice(at('proof'), html.indexOf('data-logos')));
+  assert.match(stats, /1,000\+ ผู้เรียน/);
+  assert.match(stats, /30\+ องค์กร/);
 });

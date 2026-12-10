@@ -163,7 +163,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
     <meta name="description" content={`${CLASS_NAME_EN} ${CLASS_NAME_TH} คลาสสด 2 วัน ${DATE} ที่${VENUE} อโศก`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
     <title>{`${CLASS_NAME_EN} | Public รุ่นแรก`}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <MetaPixel />
@@ -186,55 +186,39 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
     </header>
 
     <main id="top">
-      <!-- 1 Hero: pain + gain + objection + real scarcity + free kit (checklist 1.1 to 1.5) -->
-      <section data-section="hero" class="pt-8 md:pt-14" aria-labelledby="hero-title">
-        <div class:list={[wrap, 'grid items-center gap-8 md:grid-cols-[1.05fr_0.95fr] md:gap-12']}>
-          <div>
-            <p class={eyebrow}><span lang="en">{CLASS_NAME_EN}</span></p>
-            <p class="mt-1 text-sm text-[#8E8E93]">{CLASS_NAME_TH}</p>
-            <h1 id="hero-title" class="mt-5 text-balance text-[1.95rem] font-bold leading-[1.28] text-white md:text-[2.9rem] md:leading-[1.2]">
-              <Phrases text="เจ้าของหลายคนคิดว่า / ซื้อ CRM แล้วเซลล์จะกรอกเอง / แต่หัวหน้ายัง==ต้องไล่ถาม== / ทีละคนอยู่ดี" />
-            </h1>
-            <p class:list={[body, 'mt-5 max-w-[34rem]']}>
-              ในคลาสสด 2 วันนี้ คุณสร้างระบบต้นแบบที่มี CRM เก็บลูกค้าไว้ที่เดียว บอท LINE ให้เซลล์บันทึกงาน และรายงานเช้าให้หัวหน้า โดยคุณเขียนโค้ดไม่เป็นก็ทำตามได้ครับ
-            </p>
-            <ul class="mt-6 space-y-2.5 text-[1rem] leading-6 text-[#E5E5EA]" data-class-facts>
-              <li class="flex gap-3"><svg class="mt-0.5 size-5 flex-none text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span>{DATE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="inline-block text-[#8E8E93]">09:00 ถึง 17:00</span></span></li>
-              <li class="flex gap-3"><svg class="mt-0.5 size-5 flex-none text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg><span>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="block text-sm text-[#8E8E93]">เดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท</span></span></li>
-              <li class="flex gap-3" data-seats><svg class="mt-0.5 size-5 flex-none text-[#DD4155]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16 14.6c2.3.1 4 1.6 4.5 4.4" /></svg><span class="font-semibold text-white">คลาสสด 2 วัน รุ่นแรกรับแค่ {SEATS} ท่านเท่านั้น</span></li>
+      <!-- 1 Hero: class name first on the R2-4 stage look Pun picked from the carousel set on 2026-12-10 (checklist 1.1 to 1.5) -->
+      <section data-section="hero" class="p1-stage overflow-hidden" aria-labelledby="hero-title">
+        <div class:list={[wrap, 'grid grid-cols-[44%_56%] md:grid-cols-[0.9fr_1.1fr] md:gap-x-10']}>
+          <figure class="p1-cutout relative -ml-5 h-[22rem] overflow-hidden sm:h-[28rem] md:row-span-2 md:-ml-8 md:h-[44rem]" data-hero-photo>
+            <img src="/p1/pun-stage-cutout.webp" alt="ปัน ณัฐพัชร์ ถือไมค์บรรยายบนเวที" width="551" height="1280" fetchpriority="high" class="absolute left-0 top-6 w-full max-w-none md:top-12" />
+          </figure>
+          <div class="min-w-0 pt-8 sm:pt-12 md:pt-20">
+            <p class="inline-block rounded-lg bg-[#DD4155] px-2.5 py-1 text-sm font-bold text-white">Public รุ่นแรก</p>
+            <h1 id="hero-title" lang="en" class="p1-en-display mt-4 text-[1.7rem] font-bold leading-[1.04] text-white min-[390px]:text-[1.95rem] sm:text-[3rem] md:text-[3.1rem] lg:text-[4.5rem]"><span class="inline-block">Sales System</span> <span class="inline-block">Design with</span> <span class="inline-block text-[#FF8A97]">AI Agents</span></h1>
+            <p class="mt-4 text-[0.95rem] font-semibold leading-[1.5] text-[#F5E6C8] sm:text-[1.1rem] md:text-[1.35rem]"><Phrases text="สอนออกแบบและสร้างระบบ / บริหารฝ่ายขาย / ด้วย AI Agent" /></p>
+            <p class="mt-4 flex gap-2 text-[0.95rem] font-semibold leading-6 text-white sm:text-[1.05rem] md:text-[1.2rem]" data-class-date><svg class="mt-0.5 size-5 flex-none text-[#F5E6C8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span>{DATE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}</span></p>
+          </div>
+          <div id="hero-booking" class="col-span-2 pb-12 pt-2 md:col-span-1 md:col-start-2 md:pb-20 md:pt-8">
+            <ul class="space-y-2.5 text-[1rem] leading-6 text-[#E5E5EA]" data-class-facts>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg><span>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="block text-sm text-[#C9D6DF]">เดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท</span></span></li>
+              <li class="flex gap-3" data-seats><svg class="mt-0.5 size-5 flex-none text-[#FF8A97]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16 14.6c2.3.1 4 1.6 4.5 4.4" /></svg><span class="font-semibold text-white">คลาสสด 2 วัน รุ่นแรกรับแค่ {SEATS} ท่านเท่านั้น</span></li>
             </ul>
-            <div id="hero-booking" class="mt-7">
+            <div class="mt-6">
               <P1BookActions lineUrl={lineUrl} location="hero" />
-              <p class="mt-3 flex items-center gap-2 text-sm text-[#8E8E93]" data-card-line>
+              <p class="mt-3 flex items-center gap-2 text-sm text-[#C9D6DF]" data-card-line>
                 <svg class="size-[18px] flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" /><path d="M2.5 10h19M6 15h4" /></svg>
                 จ่ายด้วยบัตรเครดิตหรือเดบิตผ่าน Stripe บนหน้านี้ได้เลย
               </p>
-              <a href="#free" class="mt-4 inline-block text-[0.95rem] text-[#E5E5EA] underline decoration-white/30 underline-offset-4 hover:decoration-white">ถ้ายังไม่แน่ใจ คุณรับชุดตั้งทีมขาย 8 ชิ้นฟรีไปดูก่อนได้ครับ</a>
+              <a href="#free" class="mt-4 inline-block text-[0.95rem] text-[#E5E5EA] underline decoration-white/30 underline-offset-4 hover:decoration-white"><Phrases text="ถ้ายังไม่แน่ใจ / คุณรับชุดตั้งทีมขาย 8 ชิ้นฟรีไปดูก่อนได้ครับ" /></a>
             </div>
           </div>
-          <figure class="-mx-5 md:mx-0">
-            <img src="/p1/speaking/dashboard-teaching.webp" alt="ผู้เรียนนั่งรอบโต๊ะเปิดแล็ปท็อปทำตาม ขณะคุณปันชี้หน้าจอแดชบอร์ดฝ่ายขาย" width="1200" height="901" fetchpriority="high" class="aspect-[4/3] w-full object-cover md:aspect-[4/5] md:rounded-2xl" style="object-position:55% 45%" />
-            <figcaption class="px-5 pt-3 text-sm text-[#8E8E93] md:px-0">ผู้เรียนลงมือทำบนโน้ตบุ๊กของตัวเองระหว่างคลาสที่ผมสอน</figcaption>
-          </figure>
         </div>
       </section>
 
-      <!-- 2 Logos (checklist 3.1, 9.6) -->
-      <section data-section="logos" class="mt-14 border-y border-white/10 py-10" aria-labelledby="logos-title">
-        <div class={wrap}>
-          <h2 id="logos-title" class="text-[0.95rem] font-semibold text-[#8E8E93]">องค์กรที่ผมเคยเข้าไปสอน อบรม และให้คำปรึกษา</h2>
-          <ul class="mt-5 grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8">
-            {proofLogos.map((logo) => (
-              <li class="flex h-14 items-center justify-center rounded-lg bg-white p-2"><img src={logo.src} alt={logo.alt} loading="lazy" decoding="async" class="max-h-9 w-auto max-w-full object-contain" /></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <!-- 3 Takeaways (checklist 10.1) -->
+      <!-- 2 Takeaways (checklist 10.1) -->
       <section id="outcomes" data-section="outcomes" class="py-16 md:py-24" aria-labelledby="outcomes-title">
         <div class={wrap}>
-          <p class={eyebrow}>สิ่งที่คุณได้จากคลาสสด 2 วัน</p>
+          <p class={eyebrow}>สิ่งที่คุณจะได้เรียนในคลาสนี้</p>
           <h2 id="outcomes-title" class:list={[h2, 'mt-3']}><Phrases text="คุณกลับไปพร้อม==ของ 3 ชิ้น== / ที่เอาไปนำร่องกับทีมต่อได้" /></h2>
           <ol class="mt-10 grid gap-4 md:grid-cols-3">
             {takeaways.map((item, i) => (
@@ -254,7 +238,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 4 Fit (checklist 2.1) -->
+      <!-- 3 Fit (checklist 2.1) -->
       <section data-section="fit" class="bg-[#1C1C1E] py-16 md:py-20" aria-label="คลาสนี้เหมาะกับใคร">
         <div class:list={[wrap, 'grid gap-12 md:grid-cols-2']}>
           <div>
@@ -276,8 +260,104 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 5 Before / after (checklist 2.2, 2.3) -->
-      <section data-section="gains" class="py-16 md:py-24" aria-labelledby="gains-title">
+      <!-- 4 Proof: learner and organization counts Pun gave on 2026-12-10, logos, chat reviews (checklist 3.1, 3.2, 9.6, 14.1) -->
+      <section data-section="proof" class="py-16 md:py-24" aria-labelledby="proof-title">
+        <div class={wrap}>
+          <h2 id="proof-title" class={eyebrow}>คนที่เคยเรียนกับผม</h2>
+          <div class="mt-6 grid grid-cols-2 divide-x divide-white/15" data-proof-stats>
+            <div class="pr-4 md:pr-10">
+              <p class="text-[3rem] font-bold leading-none text-[#DD4155] tabular-nums sm:text-[4rem] md:text-[6.5rem]">1,000+</p>
+              <p class="mt-3 text-[1.05rem] font-semibold text-white md:text-[1.4rem]">ผู้เรียน</p>
+              <p class="mt-1 text-sm leading-6 text-[#8E8E93] md:text-base"><Phrases text="ที่เคยเรียนกับผม / ในคลาสและเวทีอบรม" /></p>
+            </div>
+            <div class="pl-5 md:pl-10">
+              <p class="text-[3rem] font-bold leading-none text-[#DD4155] tabular-nums sm:text-[4rem] md:text-[6.5rem]">30+</p>
+              <p class="mt-3 text-[1.05rem] font-semibold text-white md:text-[1.4rem]">องค์กร</p>
+              <p class="mt-1 text-sm leading-6 text-[#8E8E93] md:text-base"><Phrases text="ที่เชิญผมไปสอน / อบรม และให้คำปรึกษา" /></p>
+            </div>
+          </div>
+          <h3 class="mt-14 text-[0.95rem] font-semibold text-[#8E8E93]">ตัวอย่างองค์กรที่ผมเคยเข้าไปสอน</h3>
+          <ul data-logos class="mt-5 grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8">
+            {proofLogos.map((logo) => (
+              <li class="flex h-14 items-center justify-center rounded-lg bg-white p-2"><img src={logo.src} alt={logo.alt} loading="lazy" decoding="async" class="max-h-9 w-auto max-w-full object-contain" /></li>
+            ))}
+          </ul>
+          <h3 class="mt-16 text-[1.4rem] font-bold leading-snug text-white md:text-[1.8rem]"><Phrases text="เสียงจากทีมที่เคยเรียนกับผม / จากแชตจริง" /></h3>
+          <p class:list={[body, 'mt-3']}>ผมปิดชื่อคนพิมพ์ไว้เพื่อความเป็นส่วนตัว แต่ทุกภาพมาจากข้อความจริงครับ</p>
+          <div class="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
+            {testimonials.map((t) => (
+              <figure class="mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-black">
+                <img src={t.src} alt={t.alt} width={t.width} height={t.height} loading="lazy" decoding="async" class="w-full" />
+                <figcaption class="px-4 py-3 text-sm leading-6 text-[#E5E5EA]">{t.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4" data-group-photos>
+            {groupPhotos.map((photo) => (
+              <img src={`/p1/group/${photo.file}.webp`} alt={photo.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-xl object-cover" style={`object-position:${photo.focus}`} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Story (checklist 5.1, 9.1, 11.1) -->
+      <section data-section="story" class="bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="story-title">
+        <div class:list={[wrap, 'grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14']}>
+          <figure class="-mx-5 md:mx-0">
+            <img src="/lp/inhouse/pun-ceo-profile.jpg" alt="ปัน ณัฐพัชร์ ผู้สอนคลาสนี้" width="800" height="1000" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover md:rounded-2xl" />
+          </figure>
+          <div>
+            <p class={eyebrow}>ผู้สอน ปัน ณัฐพัชร์</p>
+            <h2 id="story-title" class:list={[h2, 'mt-3']}><Phrases text="ผมเคยเริ่มจาก==ยอดติดลบ== / แล้ววางระบบทีมขายเอง" /></h2>
+            <p class:list={[body, 'mt-6']}>
+              ผมเคยเริ่มจากธุรกิจที่ยอดติดลบ ตอนนั้นผมต้องวางระบบทีมขายกับเก็บ data เองทั้งหมด จนปั้นยอดขายได้ 100 ล้านบาทภายใน 1 ปี พอผมสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน ผมก็เห็นว่าทีมจะยอมใช้ระบบก็ต่อเมื่อระบบช่วยงานที่เขาเจอทุกวัน เลยในคลาสนี้ คุณจะออกแบบงานขายของทีมก่อน แล้วค่อยให้ AI สร้างครับ
+            </p>
+            <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl bg-black p-5">
+                <dt class="text-[2rem] font-bold leading-none text-white">100 ล้านบาท</dt>
+                <dd class="mt-3 text-[0.98rem] leading-[1.65] text-[#E5E5EA]">ยอดขายที่ผมปั้นได้ภายใน 1 ปี หลังเริ่มจากยอดติดลบ</dd>
+              </div>
+              <div class="rounded-2xl bg-black p-5">
+                <dt class="text-[2rem] font-bold leading-none text-white">ทุกวัน</dt>
+                <dd class="mt-3 text-[0.98rem] leading-[1.65] text-[#E5E5EA]">ผมใช้ AI Agent ในบริษัทตัวเองทุกวัน แล้วเอาระบบที่ใช้จริงมาสอน</dd>
+              </div>
+            </dl>
+            <p class="mt-5 text-sm text-[#8E8E93]">ผู้สอน FutureSkill ปี 2026</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Why me: learners per organization (checklist 9.5, 11.1) -->
+      <section data-section="why" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="why-title">
+        <div class:list={[wrap, 'grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center']}>
+          <div>
+            <h2 id="why-title" class={h2}><Phrases text="ผมสอนมาแล้วตั้งแต่ทีม 16 คน / จนถึงเวที ==300 คน==" /></h2>
+            <p class:list={[body, 'mt-5']}>ผมสอน อบรม และให้คำปรึกษากับทีมขาย ทีมโรงงาน และทีมหลายแผนก โดยทุกงานเริ่มจากโจทย์ที่องค์กรใช้จริงครับ</p>
+            <figure class="mt-8" data-org-chart>
+              <ul class="space-y-5">
+                {orgBars.map((org, i) => (
+                  <li>
+                    <p class="flex items-baseline justify-between gap-3"><span class="font-semibold text-white">{org.name}</span><span class:list={['flex-none font-bold tabular-nums', i === 0 ? 'text-[#DD4155]' : 'text-white']}>{org.count}+ คน</span></p>
+                    <div class="mt-2 h-2.5 rounded-full bg-white/[0.06]" role="presentation"><div class:list={['h-full rounded-full', i === 0 ? 'bg-[#DD4155]' : 'bg-[#48484A]']} style={`width:${Math.max((org.count / ORG_SCALE_MAX) * 100, 2).toFixed(1)}%`}></div></div>
+                    <p class="mt-1.5 text-sm leading-6 text-[#8E8E93]">{org.detail}</p>
+                  </li>
+                ))}
+                <li class="border-t border-white/10 pt-4">
+                  <p class="font-semibold text-white">VING Intertrade <span class="font-normal text-[#8E8E93]">ทีมหลายแผนก</span></p>
+                  <p class="mt-1.5 text-sm leading-6 text-[#8E8E93]">ผมสอนคลาส 3 วันจากงานจริงของทีม แล้วทีมก็ต่อยอดไปใช้ AI ทั้งบริษัท</p>
+                </li>
+              </ul>
+              <figcaption class="mt-5 text-xs leading-5 text-[#8E8E93]">จำนวนผู้เข้าร่วมของแต่ละงาน แท่งใช้สเกลเดียวกัน 0 ถึง 300 คน ส่วน VING Intertrade ไม่มีตัวเลขผู้เข้าร่วมจึงไม่มีแท่ง</figcaption>
+            </figure>
+          </div>
+          <figure class="-mx-5 md:mx-0">
+            <img src="/p1/speaking/ai-slide.webp" alt="คุณปันถือไมค์บรรยายหน้าสไลด์เรื่อง AI" width="1200" height="800" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover md:rounded-2xl" style="object-position:65% 45%" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- 7 Before / after (checklist 2.2, 2.3) -->
+      <section data-section="gains" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="gains-title">
         <div class={wrap}>
           <h2 id="gains-title" class={h2}><Phrases text="หัวหน้าไม่ควรต้องไล่ถาม / เพื่อรู้ว่าแต่ละดีล==อยู่ตรงไหน==" /></h2>
           <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
@@ -293,34 +373,39 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 6 Story (checklist 5.1, 9.1, 11.1) -->
-      <section data-section="story" class="pb-16 md:pb-24" aria-labelledby="story-title">
-        <div class:list={[wrap, 'grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14']}>
-          <figure class="-mx-5 md:mx-0">
-            <img src="/lp/inhouse/pun-ceo-profile.jpg" alt="ปัน ณัฐพัชร์ ผู้สอนคลาสนี้" width="800" height="1000" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover md:rounded-2xl" />
-          </figure>
-          <div>
-            <p class={eyebrow}>ผู้สอน ปัน ณัฐพัชร์</p>
-            <h2 id="story-title" class:list={[h2, 'mt-3']}><Phrases text="ผมเคยเริ่มจาก==ยอดติดลบ== / แล้ววางระบบทีมขายเอง" /></h2>
-            <p class:list={[body, 'mt-6']}>
-              ผมเคยเริ่มจากธุรกิจที่ยอดติดลบ ตอนนั้นผมต้องวางระบบทีมขายกับเก็บ data เองทั้งหมด จนปั้นยอดขายได้ 100 ล้านบาทภายใน 1 ปี แต่สิ่งที่ผมเรียนรู้คือทีมจะยอมใช้ระบบก็ต่อเมื่อระบบช่วยงานที่เขาเจอทุกวัน เลยในคลาสนี้ คุณจะออกแบบงานขายของทีมก่อน แล้วค่อยให้ AI สร้างครับ
-            </p>
-            <dl class="mt-8 grid gap-4 sm:grid-cols-2">
-              <div class="rounded-2xl bg-[#1C1C1E] p-5">
-                <dt class="text-[2rem] font-bold leading-none text-white tabular-nums">1,000+</dt>
-                <dd class="mt-3 text-[0.98rem] leading-[1.65] text-[#E5E5EA]">ผมสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน เลยเห็นว่าระบบแบบไหนทีมยอมใช้</dd>
+      <!-- 8 Curriculum (checklist 10.2, 12.1) -->
+      <section id="modules" data-section="modules" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="modules-title">
+        <div class={wrap}>
+          <p class={eyebrow}>เนื้อหาตลอด 2 วัน 12 โมดูล</p>
+          <h2 id="modules-title" class:list={[h2, 'mt-3']}><Phrases text="คุณออกแบบระบบก่อน / แล้วค่อยให้ ==AI ลงมือสร้าง==" /></h2>
+          <p class:list={[body, 'mt-5 max-w-[40rem]']}>วันแรกคุณปูพื้นฐานฝ่ายขายและออกแบบงานจากปัญหาของทีม พอวันที่สองคุณก็เปลี่ยนแบบงานเป็นแผนผังระบบ แล้วให้ AI สร้างตามแบบนั้น กดแต่ละโมดูลเพื่อดูว่าเรียนอะไร ทำอะไรในห้องครับ</p>
+          <div class="mt-10 grid gap-10 md:grid-cols-2">
+            {moduleDays.map((day) => (
+              <div>
+                <h3 class="border-b border-white/15 pb-3 text-[1.1rem] font-bold text-white">{day.title}</h3>
+                <div class="divide-y divide-white/10">
+                  {day.items.map((m) => (
+                    <details class="group py-1">
+                      <summary class="flex cursor-pointer list-none items-start gap-4 py-3.5 [&::-webkit-details-marker]:hidden">
+                        <span class="w-8 flex-none pt-0.5 text-[0.95rem] font-bold text-[#DD4155] tabular-nums">{m.number}</span>
+                        <span class="flex-1 text-[1rem] font-medium leading-snug text-white">{m.title}</span>
+                        <svg class="mt-1 size-4 flex-none text-[#8E8E93] transition group-open:rotate-45 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                      </summary>
+                      <dl class="mb-4 ml-12 space-y-2 text-[0.95rem] leading-[1.65]">
+                        <div><dt class="inline font-semibold text-white">เรียน </dt><dd class="inline text-[#E5E5EA]">{m.learn}</dd></div>
+                        <div><dt class="inline font-semibold text-white">ทำในห้อง </dt><dd class="inline text-[#E5E5EA]">{m.do}</dd></div>
+                        <div><dt class="inline font-semibold text-white">ได้อะไร </dt><dd class="inline text-[#E5E5EA]">{m.why}</dd></div>
+                      </dl>
+                    </details>
+                  ))}
+                </div>
               </div>
-              <div class="rounded-2xl bg-[#1C1C1E] p-5">
-                <dt class="text-[2rem] font-bold leading-none text-white">ทุกวัน</dt>
-                <dd class="mt-3 text-[0.98rem] leading-[1.65] text-[#E5E5EA]">ผมใช้ AI Agent ในบริษัทตัวเองทุกวัน แล้วเอาระบบที่ใช้จริงมาสอน</dd>
-              </div>
-            </dl>
-            <p class="mt-5 text-sm text-[#8E8E93]">ผู้สอน FutureSkill ปี 2026</p>
+            ))}
           </div>
         </div>
       </section>
 
-      <!-- 7 Free before deciding (checklist 1.5) -->
+      <!-- 9 Free before deciding (checklist 1.5) -->
       <section id="free" data-section="free" class="scroll-mt-20 bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="free-title">
         <div class:list={[wrap, 'grid gap-12 md:grid-cols-2']}>
           <div>
@@ -355,89 +440,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 8 Curriculum (checklist 10.2, 12.1) -->
-      <section id="modules" data-section="modules" class="py-16 md:py-24" aria-labelledby="modules-title">
-        <div class={wrap}>
-          <p class={eyebrow}>เนื้อหาตลอด 2 วัน 12 โมดูล</p>
-          <h2 id="modules-title" class:list={[h2, 'mt-3']}><Phrases text="คุณออกแบบระบบก่อน / แล้วค่อยให้ ==AI ลงมือสร้าง==" /></h2>
-          <p class:list={[body, 'mt-5 max-w-[40rem]']}>วันแรกคุณปูพื้นฐานฝ่ายขายและออกแบบงานจากปัญหาของทีม พอวันที่สองคุณก็เปลี่ยนแบบงานเป็นแผนผังระบบ แล้วให้ AI สร้างตามแบบนั้น กดแต่ละโมดูลเพื่อดูว่าเรียนอะไร ทำอะไรในห้องครับ</p>
-          <div class="mt-10 grid gap-10 md:grid-cols-2">
-            {moduleDays.map((day) => (
-              <div>
-                <h3 class="border-b border-white/15 pb-3 text-[1.1rem] font-bold text-white">{day.title}</h3>
-                <div class="divide-y divide-white/10">
-                  {day.items.map((m) => (
-                    <details class="group py-1">
-                      <summary class="flex cursor-pointer list-none items-start gap-4 py-3.5 [&::-webkit-details-marker]:hidden">
-                        <span class="w-8 flex-none pt-0.5 text-[0.95rem] font-bold text-[#DD4155] tabular-nums">{m.number}</span>
-                        <span class="flex-1 text-[1rem] font-medium leading-snug text-white">{m.title}</span>
-                        <svg class="mt-1 size-4 flex-none text-[#8E8E93] transition group-open:rotate-45 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-                      </summary>
-                      <dl class="mb-4 ml-12 space-y-2 text-[0.95rem] leading-[1.65]">
-                        <div><dt class="inline font-semibold text-white">เรียน </dt><dd class="inline text-[#E5E5EA]">{m.learn}</dd></div>
-                        <div><dt class="inline font-semibold text-white">ทำในห้อง </dt><dd class="inline text-[#E5E5EA]">{m.do}</dd></div>
-                        <div><dt class="inline font-semibold text-white">ได้อะไร </dt><dd class="inline text-[#E5E5EA]">{m.why}</dd></div>
-                      </dl>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <!-- 9 Why me: learners per organization (checklist 9.5, 11.1) -->
-      <section data-section="why" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="why-title">
-        <div class:list={[wrap, 'grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center']}>
-          <div>
-            <h2 id="why-title" class={h2}><Phrases text="ผมสอนมาแล้วตั้งแต่ทีม 16 คน / จนถึงเวที ==300 คน==" /></h2>
-            <p class:list={[body, 'mt-5']}>ผมสอน อบรม และให้คำปรึกษากับทีมขาย ทีมโรงงาน และทีมหลายแผนก โดยทุกงานเริ่มจากโจทย์ที่องค์กรใช้จริงครับ</p>
-            <figure class="mt-8" data-org-chart>
-              <ul class="space-y-5">
-                {orgBars.map((org, i) => (
-                  <li>
-                    <p class="flex items-baseline justify-between gap-3"><span class="font-semibold text-white">{org.name}</span><span class:list={['flex-none font-bold tabular-nums', i === 0 ? 'text-[#DD4155]' : 'text-white']}>{org.count}+ คน</span></p>
-                    <div class="mt-2 h-2.5 rounded-full bg-white/[0.06]" role="presentation"><div class:list={['h-full rounded-full', i === 0 ? 'bg-[#DD4155]' : 'bg-[#48484A]']} style={`width:${Math.max((org.count / ORG_SCALE_MAX) * 100, 2).toFixed(1)}%`}></div></div>
-                    <p class="mt-1.5 text-sm leading-6 text-[#8E8E93]">{org.detail}</p>
-                  </li>
-                ))}
-                <li class="border-t border-white/10 pt-4">
-                  <p class="font-semibold text-white">VING Intertrade <span class="font-normal text-[#8E8E93]">ทีมหลายแผนก</span></p>
-                  <p class="mt-1.5 text-sm leading-6 text-[#8E8E93]">ผมสอนคลาส 3 วันจากงานจริงของทีม แล้วทีมก็ต่อยอดไปใช้ AI ทั้งบริษัท</p>
-                </li>
-              </ul>
-              <figcaption class="mt-5 text-xs leading-5 text-[#8E8E93]">จำนวนผู้เข้าร่วมของแต่ละงาน แท่งใช้สเกลเดียวกัน 0 ถึง 300 คน ส่วน VING Intertrade ไม่มีตัวเลขผู้เข้าร่วมจึงไม่มีแท่ง</figcaption>
-            </figure>
-          </div>
-          <figure class="-mx-5 md:mx-0">
-            <img src="/p1/speaking/ai-slide.webp" alt="คุณปันถือไมค์บรรยายหน้าสไลด์เรื่อง AI" width="1200" height="800" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover md:rounded-2xl" style="object-position:65% 45%" />
-          </figure>
-        </div>
-      </section>
-
-      <!-- 10 Reviews (checklist 3.2, 14.1) -->
-      <section data-section="reviews" class="bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="reviews-title">
-        <div class={wrap}>
-          <h2 id="reviews-title" class={h2}><Phrases text="เสียงจากทีมที่เคยเรียนกับผม / จากแชตจริง" /></h2>
-          <p class:list={[body, 'mt-4']}>ผมปิดชื่อคนพิมพ์ไว้เพื่อความเป็นส่วนตัว แต่ทุกภาพมาจากข้อความจริงครับ</p>
-          <div class="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
-            {testimonials.map((t) => (
-              <figure class="mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-black">
-                <img src={t.src} alt={t.alt} width={t.width} height={t.height} loading="lazy" decoding="async" class="w-full" />
-                <figcaption class="px-4 py-3 text-sm leading-6 text-[#E5E5EA]">{t.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4" data-group-photos>
-            {groupPhotos.map((photo) => (
-              <img src={`/p1/group/${photo.file}.webp`} alt={photo.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-xl object-cover" style={`object-position:${photo.focus}`} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <!-- 11 Cost chart (chartosaur plan G1) -->
+      <!-- 10 Cost chart (chartosaur plan G1) -->
       <section data-section="cost" class="py-16 md:py-24" aria-labelledby="cost-title">
         <div class:list={[wrap, 'max-w-[860px]']}>
           <h2 id="cost-title" class={h2}><Phrases text={costTitle} /></h2>
@@ -459,7 +462,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 12 Price + friction reducers (checklist 4, 15.1) -->
+      <!-- 11 Price + friction reducers (checklist 4, 15.1) -->
       <section id="pricing" data-section="pricing" class="bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="pricing-title">
         <div class={wrap}>
           <div class="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
@@ -508,7 +511,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 13 Book Now form (checklist 6.2) -->
+      <!-- 12 Book Now form (checklist 6.2) -->
       <section id="book" data-section="book" class="scroll-mt-20 py-16 md:py-24" aria-labelledby="book-title">
         <div class:list={[wrap, 'grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14']}>
           <div>
@@ -544,7 +547,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 14 FAQ (checklist 13.1) -->
+      <!-- 13 FAQ (checklist 13.1) -->
       <section id="faq" data-section="faq" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="faq-title">
         <div class:list={[wrap, 'max-w-[860px]']}>
           <h2 id="faq-title" class={h2}>คำถามที่เจ้าของมักถามก่อนจอง</h2>
@@ -562,7 +565,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 15 Closing (checklist 6.1) -->
+      <!-- 14 Closing (checklist 6.1) -->
       <section id="closing" data-section="closing" class="bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="closing-title">
         <div class:list={[wrap, 'grid grid-cols-1 items-center gap-10 md:grid-cols-[1.2fr_0.8fr]']}>
           <div>
@@ -575,11 +578,11 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
             <P1BookActions lineUrl={lineUrl} class="mt-8" location="closing" />
             <p class="mt-5 text-sm text-[#8E8E93]">รุ่นแรกรับแค่ {SEATS} ท่าน ทีมงานยืนยันที่นั่งให้หลังได้รับชำระเงินครับ</p>
           </div>
-          <div class="flex items-center gap-5 rounded-2xl bg-black p-6 md:flex-col md:text-center" data-line-qr>
-            <img src="/p1/line-qr.png" alt={`QR code LINE ${LINE_ID}`} width="540" height="540" loading="lazy" class="size-32 flex-none rounded-lg bg-white p-2 md:size-48" />
+          <div class="flex items-center gap-4 rounded-2xl bg-black p-5 sm:gap-5 sm:p-6 md:flex-col md:text-center" data-line-qr>
+            <img src="/p1/line-qr.png" alt={`QR code LINE ${LINE_ID}`} width="540" height="540" loading="lazy" class="size-24 flex-none rounded-lg bg-white p-2 sm:size-32 md:size-48" />
             <div>
               <p class="text-sm text-[#8E8E93]">สแกนเพื่อทัก LINE</p>
-              <p class="mt-1 text-[1.3rem] font-bold text-white">{LINE_ID}</p>
+              <p class="mt-1 text-[1.15rem] font-bold text-white sm:text-[1.3rem]">{LINE_ID}</p>
             </div>
           </div>
         </div>
@@ -604,6 +607,11 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
       body.p1v2 { font-family: 'IBM Plex Sans Thai', sans-serif; background: #000; background-image: none; }
       body.p1v2::before { display: none; }
       .p1v2 .cta-btn { font-family: inherit; }
+      /* Hero stage = carousel R2-4 (nop-stage): navy curtain, Pun's cut-out with a soft bottom fade, serif class name. */
+      .p1v2 .p1-stage { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .34) 0 7px, rgb(255 255 255 / .05) 15px, rgb(0 0 0 / .30) 24px, rgb(0 0 0 / .05) 32px, rgb(0 0 0 / .34) 40px), linear-gradient(#0d3a5c, #072b4e 45%, #040f1e 85%, #000); }
+      @media (min-width: 768px) { .p1v2 .p1-stage { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .34) 0 13px, rgb(255 255 255 / .05) 27px, rgb(0 0 0 / .30) 43px, rgb(0 0 0 / .05) 58px, rgb(0 0 0 / .34) 72px), linear-gradient(#0d3a5c, #072b4e 45%, #040f1e 85%, #000); } }
+      .p1v2 .p1-cutout { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+      .p1v2 .p1-en-display { font-family: 'Playfair Display', serif; }
       .p1v2 .p1-input { margin-top: 0.5rem; display: block; width: 100%; border-radius: 0.75rem; border: 1px solid rgb(255 255 255 / 0.16); background: #000; padding: 0.75rem 1rem; font-size: 1rem; color: #fff; }
       .p1v2 .p1-input::placeholder { color: #6E6E73; }
       .p1v2 .p1-input:focus { border-color: #DD4155; outline: 2px solid rgb(221 65 85 / 0.35); outline-offset: 2px; }
