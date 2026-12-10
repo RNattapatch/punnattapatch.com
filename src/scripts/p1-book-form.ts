@@ -6,6 +6,27 @@ const form = document.querySelector<HTMLFormElement>('#p1-book-form');
 const error = document.querySelector<HTMLElement>('#p1-book-error');
 const done = document.querySelector<HTMLElement>('#p1-book-done');
 const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+const transferPanel = document.querySelector<HTMLElement>('#p1-transfer');
+const METHOD_TITLE: Record<string, string> = { transfer: 'โอนชำระ กรอกข้อมูลผู้ติดต่อก่อนครับ', card: 'ชำระด้วยบัตรเครดิต กรอกข้อมูลผู้ติดต่อก่อนครับ' };
+
+// v2: the form stays hidden until the visitor picks transfer or card (Pun 2026-12-10).
+document.querySelectorAll<HTMLButtonElement>('[data-method]').forEach((choice) => {
+  choice.addEventListener('click', () => {
+    if (!form || !submit) return;
+    const method = choice.dataset.method || '';
+    const field = form.querySelector<HTMLInputElement>('input[name="payment_method"]');
+    if (field) field.value = method;
+    document.querySelectorAll('[data-method]').forEach((b) => b.setAttribute('aria-expanded', String(b === choice)));
+    const title = form.querySelector<HTMLElement>('[data-method-title]');
+    if (title) title.textContent = METHOD_TITLE[method] || '';
+    submit.dataset.submitLabel = (method === 'transfer' ? submit.dataset.labelTransfer : submit.dataset.labelCard) || 'Book Now';
+    if (!submit.disabled) submit.textContent = submit.dataset.submitLabel;
+    transferPanel?.classList.add('hidden');
+    form.classList.remove('hidden');
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    form.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true });
+  });
+});
 
 form?.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -13,7 +34,8 @@ form?.addEventListener('submit', async (event) => {
   const data = new FormData(form);
   if (String(data.get('honeypot-name') || '').trim()) return;
   const text = (key: string) => String(data.get(key) || '').trim();
-  const paymentLink = form.dataset.paymentLink || '';
+  const method = text('payment_method');
+  const paymentLink = method === 'transfer' ? '' : form.dataset.paymentLink || '';
   const reference = makeReference('P1');
   const now = new Date().toISOString();
   const query = new URLSearchParams(window.location.search);
@@ -27,9 +49,10 @@ form?.addEventListener('submit', async (event) => {
     source: 'website-p1',
     source_page: 'p1',
     booking_type: 'p1-public-class',
+    payment_method: method || 'card',
     comment: [
       'Book Now คลาส P1 รุ่นแรก (30 ถึง 31 ม.ค. 2570)',
-      paymentLink ? 'ส่งต่อไปหน้าชำระเงิน Stripe แล้ว' : 'ยังไม่มีลิงก์ Stripe ต้องส่งขั้นตอนชำระให้ลูกค้าเอง',
+      method === 'transfer' ? 'เลือกโอนชำระ รอสลิปทาง LINE' : paymentLink ? 'ส่งต่อไปหน้าชำระเงิน Stripe แล้ว' : 'ยังไม่มีลิงก์ Stripe ต้องส่งขั้นตอนชำระให้ลูกค้าเอง',
     ].join(' / '),
     utm_source: query.get('utm_source') || '',
     utm_medium: query.get('utm_medium') || '',
@@ -70,6 +93,22 @@ form?.addEventListener('submit', async (event) => {
     // Lead = third tracking goal next to Contact (LINE) and FormStart (Book Now click).
     (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq?.('track', 'Lead', { content_name: 'p1-book-now', content_ids: ['public-p1-bootcamp'] });
   } catch {}
+
+  if (method === 'transfer' && transferPanel) {
+    const ref = transferPanel.querySelector<HTMLElement>('[data-transfer-ref]');
+    if (ref) ref.textContent = reference;
+    // Prefill the LINE chat so the slip arrives with the reference and company the team matches against.
+    transferPanel.querySelectorAll<HTMLAnchorElement>('[data-cta-location="book-transfer"]').forEach((link) => {
+      const base = link.href.split('?')[0];
+      link.href = `${base}?${encodeURIComponent(`ส่งสลิปค่าคลาส P1\nเลขอ้างอิง ${reference}\nบริษัท ${text('company')}\nผู้ติดต่อ ${text('name')}`)}`;
+    });
+    form.classList.add('hidden');
+    transferPanel.classList.remove('hidden');
+    transferPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    transferPanel.focus({ preventScroll: true });
+    if (submit) { submit.disabled = false; submit.textContent = submit.dataset.submitLabel || 'Book Now'; }
+    return;
+  }
 
   if (paymentLink) {
     const checkout = new URL(paymentLink);

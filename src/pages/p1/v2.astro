@@ -22,6 +22,8 @@ const baht = (value: number) => value.toLocaleString('en-US');
 // Pun's own Stripe Payment Link for this cohort (one link, adjustable quantity).
 // shortcut: empty until Pun opens his Stripe account; the Book Now form then saves the booking and Pun sends payment steps himself.
 const STRIPE_PAYMENT_LINK = '';
+// Transfer details: Pun sends these (PromptPay QR image + bank account). Empty values show a visible "waiting" box so nobody ships without them.
+const TRANSFER = { promptpayQr: '', bank: '', accountNo: '', accountName: '' };
 
 const LINE_ID = '@pun_nattapatch';
 const linePrompt = `รุ่นแรก\nมากี่ท่าน\nธุรกิจชื่ออะไร ทำเกี่ยวกับด้านไหน`;
@@ -90,7 +92,7 @@ const orgBars = [
 
 const frictionReducers = [
   { icon: 'card', title: 'จ่ายด้วยบัตรเครดิตได้', detail: 'คุณจ่ายด้วยบัตรเครดิตหรือเดบิตผ่าน Stripe บนหน้านี้ได้เลย' },
-  { icon: 'bank', title: 'โอนเข้าบัญชีบริษัทได้', detail: `ทัก LINE ${LINE_ID} แล้วทีมงานส่งรายละเอียดการโอนให้` },
+  { icon: 'bank', title: 'โอนชำระได้', detail: `คุณเลือกโอนชำระตอนจอง แล้วส่งสลิปให้ทีมงานทาง LINE ${LINE_ID}` },
   { icon: 'receipt', title: 'บริษัทใช้เบิกได้', detail: 'ทีมงานออกใบเสร็จให้บริษัทใช้เบิกค่าอบรม' },
   { icon: 'people', title: `ห้องเล็ก ${SEATS} ท่าน`, detail: 'คุณถามสดและลงมือทำระบบต้นแบบได้ตลอด 2 วัน' },
   { icon: 'code', title: 'เขียนโค้ดไม่เป็นก็เรียนได้', detail: 'คุณเริ่มจากชุดระบบตั้งต้น แล้วให้ AI ช่วยปรับทีละส่วน' },
@@ -119,34 +121,79 @@ const faqs = [
   { q: 'ระบบที่ทำในห้องพร้อมใช้กับลูกค้าจริงทันทีไหม', a: 'ยังไม่พร้อมทันทีครับ เพราะคุณต้องผ่าน checklist ความปลอดภัย ย้ายข้อมูลที่เหลือ และนำร่องกับทีมกลุ่มเล็กตามแผน 30 วันก่อน' },
   { q: 'หลังเรียนมีค่าใช้จ่ายต่อเนื่องอะไรบ้าง', a: 'มีค่าบัญชี AI โควตาข้อความ LINE OA ฐานข้อมูล และที่วางระบบตามการใช้งานจริงครับ ทีมงานจะส่งตารางค่าใช้จ่ายให้ดูก่อนวันเรียน' },
   { q: 'หลังคลาสมีคนช่วยไหม', a: 'คุณถามเรื่องนำไปใช้ในกลุ่ม LINE และกลับมาดูวิดีโอแยกโมดูลได้ 1 ปีครับ แต่คลาสนี้ไม่รวมการพาเชื่อม API หรือสร้างระบบให้ทั้งบริษัท' },
-  { q: 'เรียนที่ไหน เดินทางยังไง', a: `คลาสจัดที่${VENUE} (${VENUE_EN}) ย่านอโศก คุณเดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท ผ่านศูนย์การค้าเทอร์มินอล 21 ได้เลย แล้วทีมงานจะส่งชื่อห้องกับแผนที่ให้หลังยืนยันที่นั่งครับ` },
-  { q: 'บริษัทจ่ายเงินและรับใบเสร็จได้ไหม', a: 'บริษัทจ่ายด้วยบัตรเครดิตหรือเดบิตผ่าน Stripe หรือโอนเข้าบัญชีบริษัทได้ครับ แล้วทีมงานออกใบเสร็จให้ใช้เบิกค่าอบรม โดยต้องชำระเต็มจำนวนก่อนยืนยันที่นั่ง' },
+  { q: 'เรียนที่ไหน เดินทางยังไง', a: `คลาสจัดที่${VENUE} (${VENUE_EN}) ย่านอโศก คุณเดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท ผ่านศูนย์การค้าเทอร์มินอล 21 ได้เลย ถ้าขับรถมา คุณก็จอดรถที่โรงแรมได้ฟรี แล้วทีมงานจะส่งชื่อห้องให้หลังยืนยันที่นั่งครับ` },
+  { q: 'บริษัทจ่ายเงินและรับใบเสร็จได้ไหม', a: 'บริษัทเลือกโอนชำระผ่านพร้อมเพย์หรือบัญชีธนาคาร หรือจ่ายด้วยบัตรเครดิตและเดบิตผ่าน Stripe ได้ครับ แล้วทีมงานออกใบเสร็จให้ใช้เบิกค่าอบรม โดยต้องชำระเต็มจำนวนก่อนยืนยันที่นั่ง' },
 ];
 
-const proofLogos = CLIENT_LOGOS.filter((logo) => !logo.src.includes('denla'));
-// Timeline above the module list (Pun 2026-12-10): one glance at what each part of the 2 days covers; module numbers match the list below.
-const timeline = [
-  {
-    label: 'วันที่ 1',
-    title: 'ปูพื้นฐานฝ่ายขาย / และออกแบบงานขายจากปัญหาของทีม',
-    steps: [
-      { mods: 'โมดูล 01 ถึง 03', title: 'หาจุดติดขัดของทีม', detail: 'คุณวางขั้นตอนขาย / แล้วเลือกตัวเลข / ที่หัวหน้าดูทุกวัน' },
-      { mods: 'โมดูล 04 ถึง 05', title: 'รวมข้อมูลไว้ที่เดียว', detail: 'คุณตั้งกติกาใช้ AI / แล้วเล่าตัวเลข / ให้ทั้งคนและ AI เข้าใจ' },
-      { mods: 'โมดูล 06', title: 'ตั้ง AI Agent Office', detail: 'ท้ายวันแรกคุณสั่งผู้ช่วย AI / ทำเอกสารจากมือถือ / ผ่าน Telegram ได้', outcome: 'จบวันได้ AI Agent Office' },
-    ],
-  },
-  {
-    label: 'วันที่ 2',
-    title: 'ออกแบบระบบก่อน / แล้วค่อยให้ AI ลงมือสร้าง',
-    steps: [
-      { mods: 'โมดูล 07 ถึง 08', title: 'ออกแบบระบบก่อนสร้าง', detail: 'คุณแปลงแบบระบบ / เป็นคำสั่งงานที่ AI ทำตามได้' },
-      { mods: 'โมดูล 09 ถึง 11', title: 'สร้าง CRM บอท LINE และรายงานเช้า', detail: 'คุณทดลองกับข้อมูลในห้อง / จนระบบต้นแบบใช้งานได้' },
-      { mods: 'โมดูล 12', title: 'ตรวจระบบและสำรองข้อมูล', detail: 'พอตรวจระบบเสร็จ / คุณก็กลับไปนำร่อง / กับทีมกลุ่มเล็กต่ออีก 30 วัน', outcome: 'จบวันได้ระบบ AI ฝ่ายขายต้นแบบ' },
-    ],
-  },
+// Class atmosphere gallery (Pun 2026-12-10: more photos, bigger). v1 photos Pun approved + footage-library picks where Pun teaches.
+// Skipped on purpose: BIS photos (Pun was a learner there), denla group shots, anything Pun switched off in Footage Center.
+// First 15 show at once (5 rows of big + 2 small); the rest open with one tap so the page stays scannable.
+const GALLERY_FIRST = 15;
+const classPhotos = [
+  { src: '/p1/speaking/seminar-qa.webp', alt: 'คุณปันยืนตอบคำถามช่วงถามตอบหน้าจอใหญ่', focus: '50% 55%' },
+  { src: '/p1/class/f2308.webp', alt: 'คุณปันสอนหน้าจอในห้องคอมพิวเตอร์ที่ผู้เรียนนั่งเต็มห้อง' },
+  { src: '/p1/class/f2011.webp', alt: 'คุณปันถือไมค์ชี้ไปที่ผู้เรียนระหว่างสอน' },
+  { src: '/p1/group/full-room.webp', alt: 'ผู้เรียนนั่งเต็มห้องอบรมพร้อมแล็ปท็อปบนโต๊ะ หันมายิ้มให้กล้องหลังจบคลาส', focus: '50% 60%' },
+  { src: '/p1/speaking/inhouse-team.webp', alt: 'คุณปันสอนทีมงานในห้องประชุมของบริษัท ผู้เรียนเปิดโน้ตบุ๊กทำตาม', focus: '40% 45%' },
+  { src: '/p1/class/f1996.webp', alt: 'คุณปันชี้สไลด์ถามผู้เรียนว่าตอนนี้ใช้ AI แบบไหน' },
+  { src: '/p1/class/f2023.webp', alt: 'ภาพหมู่ผู้เข้าร่วมเต็มห้องสัมมนาหลังจบงาน' },
+  { src: '/p1/speaking/computer-room.webp', alt: 'คุณปันสอนในห้องคอมพิวเตอร์ที่ผู้เรียนลงมือทำตาม', focus: '60% 40%' },
+  { src: '/p1/class/f610.webp', alt: 'ผู้เรียนทำเวิร์กช็อปบนโน้ตบุ๊กในห้องผนังอิฐ' },
+  { src: '/p1/speaking/dashboard-teaching.webp', alt: 'คุณปันชี้หน้าจอแดชบอร์ดสอนทีมที่นั่งเปิดแล็ปท็อปรอบโต๊ะ', focus: '55% 45%' },
+  { src: '/p1/class/f2013.webp', alt: 'คุณปันตอบคำถามผู้เรียนช่วงถามตอบในห้องสัมมนา' },
+  { src: '/p1/speaking/selfie-classroom.webp', alt: 'คุณปันเซลฟีกับผู้เรียนเต็มห้องเรียน', focus: '50% 70%' },
+  { src: '/p1/group/inhouse-class.webp', alt: 'คุณปันยืนหน้าห้องอบรมในองค์กร ทีมงานใส่เสื้อเขียวนั่งเรียนพร้อมแล็ปท็อป' },
+  { src: '/p1/class/f2360.webp', alt: 'คุณปันถือไมค์บรรยายหน้าจอในห้องคอมพิวเตอร์' },
+  { src: '/p1/speaking/pointing-learners.webp', alt: 'คุณปันชี้รีโมตไปที่จอขณะผู้เรียนนั่งฟังและหัวเราะ', focus: '45% 40%' },
+  { src: '/p1/group/seminar-crowd.webp', alt: 'ภาพหมู่ผู้เข้าร่วมสัมมนาเต็มห้องชูมือหลังจบงาน' },
+  { src: '/p1/class/f597.webp', alt: 'ผู้เรียนนั่งเปิดโน้ตบุ๊กทำตามสไลด์ในห้องอบรม' },
+  { src: '/p1/speaking/seminar-seated.webp', alt: 'คุณปันนั่งถือไมค์ตอบคำถามผู้เรียน', focus: '50% 30%' },
+  { src: '/p1/class/f2366.webp', alt: 'ผู้เรียนนั่งหน้าคอมพิวเตอร์ในห้องอบรมของมหาวิทยาลัย' },
+  { src: '/p1/speaking/selfie-workshop.webp', alt: 'คุณปันเซลฟีกับผู้เรียนที่กำลังทำงานบนคอมพิวเตอร์ในเวิร์กช็อป', focus: '45% 70%' },
+  { src: '/p1/class/f2010.webp', alt: 'คุณปันถือไมค์อธิบายให้ผู้เรียนฟัง', focus: '50% 30%' },
+  { src: '/p1/group/ai-next-flight.webp', alt: 'ภาพหมู่คุณปันกับผู้เข้าร่วมงาน AI NEXT FLIGHT หน้าจอเวที', focus: '50% 55%' },
+  { src: '/p1/class/f748.webp', alt: 'ผู้เรียนเปิดโน้ตบุ๊กในคลาส Advance AI and Business Automation' },
+  { src: '/p1/speaking/seminar-pointing.webp', alt: 'คุณปันชี้มือขณะบรรยายในห้องสัมมนา', focus: '60% 35%' },
+  { src: '/p1/class/f559.webp', alt: 'คุณปันเซลฟีกับผู้เรียนที่กำลังทำเวิร์กช็อปบนโน้ตบุ๊ก' },
+  { src: '/p1/class/f570.webp', alt: 'ทีมงานในองค์กรนั่งเรียนคลาส Advance AI and Business Automation' },
+  { src: '/p1/speaking/selfie-wave.webp', alt: 'คุณปันเซลฟีกับผู้เรียนที่โบกมือทักทายในห้องเรียน', focus: '50% 85%' },
 ];
+// Venue block (Pun 2026-12-10). Hotel photos: official hotel images + meeting rooms Pun sent; map image is the hotel's own.
+const venuePerks = [
+  { icon: 'train', title: 'ติดรถไฟฟ้า 2 สาย', detail: 'คุณเดินเชื่อมจาก BTS อโศก / และ MRT สุขุมวิท / ผ่านเทอร์มินอล 21 ได้เลย' },
+  { icon: 'car', title: 'จอดรถฟรี', detail: 'ผู้เรียนที่ขับรถมา / จอดรถที่โรงแรมได้ฟรี' },
+  { icon: 'lunch', title: 'รวมอาหารกลางวันทั้ง 2 วัน', detail: 'ค่าสมัครรวมอาหารกลางวัน / ของทั้ง 2 วันไว้แล้ว' },
+  { icon: 'coffee', title: 'กาแฟและของว่างเช้าบ่าย', detail: 'ทีมงานเตรียมกาแฟกับของว่าง / ให้ทั้งรอบเช้าและรอบบ่าย / ทั้ง 2 วัน' },
+  { icon: 'wifi', title: 'Wi-Fi และปลั๊กไฟทุกที่นั่ง', detail: 'คุณแค่เอาแล็ปท็อปมา / ก็พร้อมเรียนได้เลย' },
+  { icon: 'hotel', title: 'มาจากต่างจังหวัด', detail: 'คุณแจ้งทีมงานได้ / แล้วจะได้ส่วนลดค่าห้องพัก / พิเศษของโรงแรม' },
+];
+const venuePhotos = [
+  { src: '/p1/venue/exterior.webp', alt: `ตึก${VENUE} ตอนกลางคืน ติดศูนย์การค้าเทอร์มินอล 21 และรถไฟฟ้า BTS`, caption: 'ตัวโรงแรมติดศูนย์การค้าเทอร์มินอล 21', big: true },
+  { src: '/p1/venue/meeting-2.webp', alt: 'ห้องประชุมของโรงแรมจัดโต๊ะแบบห้องเรียน มีจอใหญ่หน้าห้องและหน้าต่างวิวเมือง', caption: 'ห้องประชุมของโรงแรม' },
+  { src: '/p1/venue/meeting-1.webp', alt: 'ห้องประชุมของโรงแรมมีจอโปรเจกเตอร์ 2 จอ จัดโต๊ะเรียงแถว', caption: 'ห้องประชุมของโรงแรม' },
+  { src: '/p1/venue/meeting-3.webp', alt: 'ห้องประชุมของโรงแรมมุมกว้าง เห็นโต๊ะเรียนและหน้าต่างบานใหญ่', caption: 'ห้องประชุมของโรงแรม' },
+  { src: '/p1/venue/pool.webp', alt: 'สระว่ายน้ำของโรงแรมกลางตึกสูงย่านอโศก', caption: 'สระว่ายน้ำของโรงแรม' },
+  { src: '/p1/venue/ballroom.webp', alt: 'ห้องจัดเลี้ยงและสัมมนาขนาดใหญ่ของโรงแรม เพดานโคมไฟคริสตัล', caption: 'ห้องสัมมนาใหญ่' },
+];
+const MAP_QUERY = encodeURIComponent('Grande Centre Point Hotel Terminal 21 Bangkok');
+const proofLogos = CLIENT_LOGOS.filter((logo) => !logo.src.includes('denla'));
+// Timeline above the module list (Pun 2026-12-10): one long line from day 1 to after class; module numbers match the list below.
+const timelineItems = [
+  { kind: 'day', label: 'วันที่ 1', title: 'ปูพื้นฐานฝ่ายขาย / และออกแบบงานขายจากปัญหาของทีม' },
+  { kind: 'step', mods: 'โมดูล 01 ถึง 03', title: 'หาจุดติดขัดของทีม', detail: 'คุณวางขั้นตอนขาย / แล้วเลือกตัวเลข / ที่หัวหน้าดูทุกวัน' },
+  { kind: 'step', mods: 'โมดูล 04 ถึง 05', title: 'รวมข้อมูลไว้ที่เดียว', detail: 'คุณตั้งกติกาใช้ AI / แล้วเล่าตัวเลข / ให้ทั้งคนและ AI เข้าใจ' },
+  { kind: 'step', mods: 'โมดูล 06', title: 'ตั้ง AI Agent Office', detail: 'ท้ายวันแรกคุณสั่งผู้ช่วย AI / ทำเอกสารจากมือถือ / ผ่าน Telegram ได้', outcome: 'จบวันได้ AI Agent Office' },
+  { kind: 'day', label: 'วันที่ 2', title: 'ออกแบบระบบก่อน / แล้วค่อยให้ AI ลงมือสร้าง' },
+  { kind: 'step', mods: 'โมดูล 07 ถึง 08', title: 'ออกแบบระบบก่อนสร้าง', detail: 'คุณแปลงแบบระบบ / เป็นคำสั่งงานที่ AI ทำตามได้' },
+  { kind: 'step', mods: 'โมดูล 09 ถึง 11', title: 'สร้าง CRM บอท LINE และรายงานเช้า', detail: 'คุณทดลองกับข้อมูลในห้อง / จนระบบต้นแบบใช้งานได้' },
+  { kind: 'step', mods: 'โมดูล 12', title: 'ตรวจระบบและสำรองข้อมูล', detail: 'คุณตรวจระบบ / แล้วทำแผนสำรองข้อมูล / ก่อนให้ทีมทดลองใช้', outcome: 'จบวันได้ระบบ AI ฝ่ายขายต้นแบบ' },
+  { kind: 'end', label: 'หลังเรียน', title: 'นำร่องกับทีมกลุ่มเล็ก 30 วัน', detail: 'คุณกลับไปทดลองระบบกับทีม / แล้วถามเรื่องนำไปใช้ / ในกลุ่ม LINE ได้' },
+];
+// Steps alternate sides on desktop along the one centre line.
+let stepCount = 0;
+const timeline = timelineItems.map((item) => (item.kind === 'step' ? { ...item, right: stepCount++ % 2 === 1 } : item));
 // Timeline day titles must stay the DAY_ONE / DAY_TWO wording.
-if (timeline.some((d, i) => `${d.label} ${d.title.replaceAll(' / ', ' ')}` !== [DAY_ONE, DAY_TWO][i])) throw new Error('P1 timeline drifted from DAY_ONE or DAY_TWO');
+if (timeline.filter((d) => d.kind === 'day').some((d, i) => `${d.label} ${d.title.replaceAll(' / ', ' ')}` !== [DAY_ONE, DAY_TWO][i])) throw new Error('P1 timeline drifted from DAY_ONE or DAY_TWO');
 const moduleDays = [
   { title: DAY_ONE, items: modules.slice(0, 6) },
   { title: DAY_TWO, items: modules.slice(6) },
@@ -315,15 +362,29 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
               </figure>
             ))}
           </div>
-          <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4" data-group-photos>
-            {groupPhotos.map((photo) => (
-              <img src={`/p1/group/${photo.file}.webp`} alt={photo.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-xl object-cover" style={`object-position:${photo.focus}`} />
-            ))}
-          </div>
         </div>
       </section>
 
-      <!-- 5 Story (checklist 5.1, 9.1, 11.1) -->
+      <!-- 5 Class gallery: real rooms Pun taught in (checklist 3.4, 9.1) -->
+      <section data-section="gallery" class="py-16 md:py-24" aria-labelledby="gallery-title">
+        <div class={wrap}>
+          <p class={eyebrow}>บรรยากาศคลาสที่ผมเคยไปสอน</p>
+          <h2 id="gallery-title" class:list={[h2, 'mt-3']}><Phrases text="ภาพจาก==คลาสที่ผมสอนจริง== / ตั้งแต่ห้องประชุมเล็ก / จนถึงห้องสัมมนา" /></h2>
+          <p class:list={[body, 'mt-5 max-w-[40rem]']}>ผมรวมภาพจากคลาสที่ผมเข้าไปสอนในองค์กร มหาวิทยาลัย และงานสัมมนาไว้ตรงนี้ครับ</p>
+        </div>
+        <div class="mx-auto mt-10 grid w-full max-w-[1280px] grid-flow-dense auto-rows-[10.5rem] grid-cols-2 gap-1.5 px-1.5 sm:auto-rows-[13rem] md:auto-rows-[15rem] md:grid-cols-3 md:gap-3 md:px-8" data-class-gallery>
+          {classPhotos.map((photo, i) => (
+            <figure class:list={['overflow-hidden rounded-lg md:rounded-xl', i % 3 === 0 && 'col-span-2 row-span-2', i % 6 === 3 && 'md:col-start-2', i >= GALLERY_FIRST && 'hidden']} data-gallery-more={i >= GALLERY_FIRST ? '' : undefined}>
+              <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" class="size-full object-cover" style={photo.focus ? `object-position:${photo.focus}` : undefined} />
+            </figure>
+          ))}
+        </div>
+        <div class="mt-8 text-center">
+          <button type="button" class="rounded-full border border-white/25 px-6 py-3 text-[1rem] font-semibold text-white transition hover:border-white active:scale-[0.97]" data-gallery-toggle>ดูภาพบรรยากาศเพิ่มอีก {classPhotos.length - GALLERY_FIRST} ภาพ</button>
+        </div>
+      </section>
+
+      <!-- 6 Story (checklist 5.1, 9.1, 11.1) -->
       <section data-section="story" class="bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="story-title">
         <div class:list={[wrap, 'grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14']}>
           <figure class="-mx-5 md:mx-0">
@@ -350,7 +411,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 6 Why me: learners per organization (checklist 9.5, 11.1) -->
+      <!-- 7 Why me: learners per organization (checklist 9.5, 11.1) -->
       <section data-section="why" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="why-title">
         <div class:list={[wrap, 'grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center']}>
           <div>
@@ -379,7 +440,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 7 Before / after (checklist 2.2, 2.3) -->
+      <!-- 8 Before / after (checklist 2.2, 2.3) -->
       <section data-section="gains" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="gains-title">
         <div class={wrap}>
           <h2 id="gains-title" class={h2}><Phrases text="หัวหน้าไม่ควรต้องไล่ถาม / เพื่อรู้ว่าแต่ละดีล==อยู่ตรงไหน==" /></h2>
@@ -396,32 +457,31 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 8 Curriculum (checklist 10.2, 12.1) -->
+      <!-- 9 Curriculum (checklist 10.2, 12.1) -->
       <section id="modules" data-section="modules" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="modules-title">
         <div class={wrap}>
           <p class={eyebrow}>เนื้อหาตลอด 2 วัน 12 โมดูล</p>
           <h2 id="modules-title" class:list={[h2, 'mt-3']}><Phrases text="คุณออกแบบระบบก่อน / แล้วค่อยให้ ==AI ลงมือสร้าง==" /></h2>
           <p class:list={[body, 'mt-5 max-w-[40rem]']}>วันแรกคุณปูพื้นฐานฝ่ายขายและออกแบบงานจากปัญหาของทีม พอวันที่สองคุณก็เปลี่ยนแบบงานเป็นแผนผังระบบ แล้วให้ AI สร้างตามแบบนั้นครับ</p>
-          <div class="mt-10 space-y-4" data-timeline>
-            {timeline.map((day) => (
-              <div class="rounded-2xl bg-[#1C1C1E] p-5 md:p-8">
-                <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="rounded-md bg-white px-2 py-0.5 text-sm font-bold text-black">{day.label}</span><span class="text-[1.05rem] font-bold text-white md:text-[1.15rem]"><Phrases text={day.title} /></span></p>
-                <div class="relative mt-6">
-                  <div class="absolute bottom-3 left-[7px] top-2 w-0.5 bg-white/15 md:bottom-auto md:left-2 md:right-2 md:top-[7px] md:h-0.5 md:w-auto" aria-hidden="true"></div>
-                  <ol class="relative grid gap-6 md:grid-cols-3 md:gap-6">
-                    {day.steps.map((step) => (
-                      <li class="relative pl-8 md:pl-0 md:pt-9">
-                        <span class:list={['absolute left-0 top-1 size-4 rounded-full border-2 md:top-0', step.outcome ? 'border-[#DD4155] bg-[#DD4155]' : 'border-[#8E8E93] bg-[#1C1C1E]']} aria-hidden="true"></span>
-                        <p class="text-sm font-semibold text-[#DD4155] tabular-nums">{step.mods}</p>
-                        <p class="mt-1 text-[1.05rem] font-bold leading-snug text-white">{step.title}</p>
-                        <p class="mt-1.5 text-[0.95rem] leading-[1.65] text-[#E5E5EA]"><Phrases text={step.detail} /></p>
-                        {step.outcome && <p class="mt-3 inline-block rounded-full border border-[#DD4155]/70 px-3 py-1 text-sm font-semibold text-white">{step.outcome}</p>}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              </div>
-            ))}
+          <div class="relative mt-12" data-timeline>
+            <div class="absolute bottom-10 left-[11px] top-3 w-0.5 bg-white/20 md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></div>
+            <ol class="relative space-y-9 md:space-y-8">
+              {timeline.map((item) => item.kind === 'step' ? (
+                <li class:list={['relative pl-10 md:w-1/2', item.right ? 'md:ml-auto md:pl-12' : 'md:pl-0 md:pr-12 md:text-right']} data-timeline-step>
+                  <span class:list={['absolute left-1 top-1 size-4 rounded-full border-2', item.right ? 'md:-left-2' : 'md:-right-2 md:left-auto', item.outcome ? 'border-[#DD4155] bg-[#DD4155]' : 'border-[#8E8E93] bg-black']} aria-hidden="true"></span>
+                  <p class="text-sm font-semibold text-[#DD4155] tabular-nums">{item.mods}</p>
+                  <p class="mt-1 text-[1.1rem] font-bold leading-snug text-white">{item.title}</p>
+                  <p class="mt-1.5 text-[0.98rem] leading-[1.65] text-[#E5E5EA]"><Phrases text={item.detail} /></p>
+                  {item.outcome && <p class="mt-3 inline-block rounded-full border border-[#DD4155]/70 px-3 py-1 text-sm font-semibold text-white">{item.outcome}</p>}
+                </li>
+              ) : (
+                <li class="relative pl-10 md:pl-0 md:text-center" data-timeline-marker>
+                  <span class:list={['relative -ml-10 inline-block rounded-md px-2.5 py-1 text-sm font-bold md:ml-0', item.kind === 'end' ? 'bg-[#DD4155] text-white' : 'bg-white text-black']}>{item.label}</span>
+                  <p class="mt-3"><span class="inline-block bg-black text-[1.15rem] font-bold leading-snug text-white md:px-4 md:text-[1.3rem]"><Phrases text={item.title} /></span></p>
+                  {item.detail && <p class="mt-1.5"><span class="inline-block bg-black text-[0.98rem] leading-[1.65] text-[#E5E5EA] md:px-4"><Phrases text={item.detail} /></span></p>}
+                </li>
+              ))}
+            </ol>
           </div>
           <h3 class="mt-14 text-[1.2rem] font-bold text-white">รายละเอียดแต่ละโมดูล</h3>
           <p class="mt-2 text-[1rem] leading-[1.7] text-[#E5E5EA]"><Phrases text="คุณกดแต่ละโมดูล / เพื่อดูว่าเรียนอะไร และทำอะไรในห้องได้ครับ" /></p>
@@ -451,7 +511,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 9 Free before deciding (checklist 1.5) -->
+      <!-- 10 Free before deciding (checklist 1.5) -->
       <section id="free" data-section="free" class="scroll-mt-20 bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="free-title">
         <div class:list={[wrap, 'grid gap-12 md:grid-cols-2']}>
           <div>
@@ -486,7 +546,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 10 Cost chart (chartosaur plan G1) -->
+      <!-- 11 Cost chart (chartosaur plan G1) -->
       <section data-section="cost" class="py-16 md:py-24" aria-labelledby="cost-title">
         <div class:list={[wrap, 'max-w-[860px]']}>
           <h2 id="cost-title" class={h2}><Phrases text={costTitle} /></h2>
@@ -508,7 +568,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 11 Price + friction reducers (checklist 4, 15.1) -->
+      <!-- 12 Price + friction reducers (checklist 4, 15.1) -->
       <section id="pricing" data-section="pricing" class="bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="pricing-title">
         <div class={wrap}>
           <div class="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
@@ -518,6 +578,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
               <ul class="mt-6 space-y-1.5 text-[1rem] leading-7 text-[#E5E5EA]">
                 <li>{DATE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="inline-block">09:00 ถึง 17:00</span></li>
                 <li>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}</li>
+                <li><span class="inline-block">ค่าสมัครรวมอาหารกลางวัน&nbsp;</span><span class="inline-block">กาแฟ และของว่าง ทั้ง 2 วัน</span></li>
                 <li class="font-semibold text-white">รุ่นแรกรับแค่ {SEATS} ท่านเท่านั้น</li>
                 <li class="text-[#8E8E93]">ชำระเต็มจำนวนก่อนยืนยันที่นั่ง</li>
               </ul>
@@ -557,43 +618,147 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 12 Book Now form (checklist 6.2) -->
+      <!-- 13 Venue: photos, perks, map (Pun 2026-12-10) -->
+      <section id="venue" data-section="venue" class="py-16 md:py-24" aria-labelledby="venue-title">
+        <div class={wrap}>
+          <p class={eyebrow}>สถานที่เรียน</p>
+          <h2 id="venue-title" class:list={[h2, 'mt-3']}><Phrases text={`เรียนที่${VENUE_PHRASES.join(' / ')} / ==ติดรถไฟฟ้า 2 สาย== เดินทางสะดวก`} /></h2>
+          <div class="mt-10 grid auto-rows-[10.5rem] grid-cols-2 gap-1.5 sm:auto-rows-[13rem] md:auto-rows-[14rem] md:grid-cols-3 md:gap-3" data-venue-photos>
+            {venuePhotos.map((photo) => (
+              <figure class:list={['relative overflow-hidden rounded-lg md:rounded-xl', photo.big && 'col-span-2 row-span-2']}>
+                <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" class="size-full object-cover" />
+                <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2.5 pt-8 text-sm font-medium text-white">{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-venue-perks>
+            {venuePerks.map((perk) => (
+              <li class="flex gap-4 rounded-2xl bg-[#1C1C1E] p-5">
+                <svg class="size-6 flex-none text-[#DD4155]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  {perk.icon === 'train' && <><rect x="6" y="3" width="12" height="13" rx="3" /><path d="M6 10h12M9 16l-1 4M15 16l1 4" /></>}
+                  {perk.icon === 'car' && <><path d="M5 16V11l2-5h10l2 5v5" /><path d="M3.5 16h17v3h-17zM7 19v1.5M17 19v1.5M5 11h14" /></>}
+                  {perk.icon === 'lunch' && <><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10" /><path d="M16 3c-1.7 1.4-2.5 3.6-2.5 6.5V13H17V3zM17 13v8" /></>}
+                  {perk.icon === 'coffee' && <><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" /><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3" /></>}
+                  {perk.icon === 'wifi' && <><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0" /><circle cx="12" cy="19" r="1" /></>}
+                  {perk.icon === 'hotel' && <><path d="M4 21V4h11v17M15 9h5v12M2.5 21h19" /><path d="M7.5 8h1M10.5 8h1M7.5 12h1M10.5 12h1M7.5 16h1M10.5 16h1" /></>}
+                </svg>
+                <div>
+                  <p class="font-bold text-white">{perk.title}</p>
+                  <p class="mt-1 text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><Phrases text={perk.detail} /></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-10 grid gap-3 md:grid-cols-2" data-venue-map>
+            <div class="overflow-hidden rounded-2xl bg-[#1C1C1E]">
+              <iframe title={`แผนที่ Google Maps ${VENUE}`} src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="block aspect-[4/3] w-full border-0 md:h-full md:min-h-[22rem]"></iframe>
+            </div>
+            <figure class="overflow-hidden rounded-2xl bg-white">
+              <img src="/p1/venue/map.webp" alt={`แผนที่ทางไป${VENUE} ระหว่าง BTS อโศก และ MRT สุขุมวิท`} width="1027" height="650" loading="lazy" decoding="async" class="w-full" />
+            </figure>
+          </div>
+          <p class="mt-5 text-[1rem] leading-[1.7] text-[#E5E5EA]">{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="inline-block">2 ซอยสุขุมวิท 19</span> <span class="inline-block">ติดเทอร์มินอล 21</span></p>
+          <a href={`https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`} target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">เปิดแผนที่ใน Google Maps</a>
+        </div>
+      </section>
+
+      <!-- 14 Book Now: 3 choices first, the form opens only after transfer or card is picked (Pun 2026-12-10) -->
       <section id="book" data-section="book" class="scroll-mt-20 py-16 md:py-24" aria-labelledby="book-title">
         <div class:list={[wrap, 'grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14']}>
           <div>
             <p class={eyebrow}>Book Now</p>
-            <h2 id="book-title" class:list={[h2, 'mt-3']}><Phrases text="จองที่นั่งรุ่นแรก / แล้วจ่ายด้วย==บัตร==ได้เลย" /></h2>
+            <h2 id="book-title" class:list={[h2, 'mt-3']}><Phrases text="คุณเลือกวิธีจอง / ที่==สะดวกที่สุด==ได้เลย" /></h2>
             <p class="mt-6 text-[2.2rem] font-bold leading-none text-white tabular-nums">{priceLabel} <span class="text-[1rem] font-normal text-[#8E8E93]">ต่อท่าน</span></p>
             <div class:list={[body, 'mt-6 space-y-3 border-t border-white/10 pt-5']}>
               <p class="font-semibold text-white">รุ่นแรกรับแค่ {SEATS} ท่านเท่านั้น</p>
-              <p>พอคุณกรอกข้อมูลผู้ติดต่อแล้ว ระบบจะพาไปหน้า Stripe ให้เลือกจำนวนที่นั่งและจ่ายด้วยบัตรเครดิตหรือเดบิตครับ</p>
-              <p class="text-[0.95rem] text-[#8E8E93]">ถ้าบริษัทอยากโอนเข้าบัญชีแทน ทัก LINE {LINE_ID} แล้วทีมงานส่งรายละเอียดให้ครับ</p>
+              <p>คุณกรอกข้อมูลผู้ติดต่อครั้งเดียว แล้วโอนชำระหรือจ่ายด้วยบัตรได้เลย พอชำระเสร็จ ทีมงานจะส่ง QR เข้ากลุ่ม LINE ของรุ่นกับขั้นตอนเตรียมตัวให้ครับ</p>
+              <p class="text-[0.95rem] text-[#8E8E93]">ชำระเต็มจำนวนก่อนยืนยันที่นั่ง</p>
             </div>
           </div>
 
-          <form id="p1-book-form" class="rounded-2xl bg-[#1C1C1E] p-5 sm:p-7" novalidate data-payment-link={STRIPE_PAYMENT_LINK}>
-            <input name="honeypot-name" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
-            <div class="space-y-4">
-              <label class="block text-[0.95rem] font-semibold text-white">ชื่อผู้ติดต่อ<input name="name" required autocomplete="name" autocapitalize="words" enterkeyhint="next" class="p1-input" /></label>
-              <label class="block text-[0.95rem] font-semibold text-white">ชื่อบริษัท<input name="company" required autocomplete="organization" enterkeyhint="next" placeholder="เช่น บจก. สยามเครื่องจักรกล" class="p1-input" /></label>
-              <label class="block text-[0.95rem] font-semibold text-white">เบอร์โทร<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" pattern={"(\\+66|0)[0-9\\s\\-]{8,12}"} title="กรอกเบอร์โทร เช่น 0812345678" enterkeyhint="next" placeholder="เช่น 0812345678" class="p1-input" /></label>
-              <label class="block text-[0.95rem] font-semibold text-white">อีเมลสำหรับรับใบเสร็จ<input name="email" required type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="name@company.com" class="p1-input" /></label>
-              <label class="flex cursor-pointer items-start gap-3 pt-1"><input name="consent" type="checkbox" required class="mt-1 size-[18px] flex-none accent-[#DD4155]" /><span class="text-sm leading-6 text-[#E5E5EA]">ยินยอมให้ติดต่อกลับตาม <a href="/privacy" class="font-semibold text-white underline">นโยบายความเป็นส่วนตัว</a></span></label>
+          <div class="min-w-0 rounded-2xl bg-[#1C1C1E] p-4 sm:p-7">
+            <div class="space-y-3" data-book-choices>
+              <button type="button" data-method="transfer" aria-controls="p1-book-form" aria-expanded="false" class="p1-choice">
+                <span class="p1-choice-num">1</span>
+                <span class="min-w-0 flex-1 text-left"><span class="block text-[1.1rem] font-bold text-white">โอนชำระ</span><span class="mt-0.5 block text-[0.92rem] leading-[1.55] text-[#E5E5EA]"><Phrases text="โอนผ่านพร้อมเพย์ / หรือบัญชีธนาคาร / แล้วส่งสลิปทาง LINE" /></span></span>
+                <svg class="size-5 flex-none text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+              </button>
+              <button type="button" data-method="card" aria-controls="p1-book-form" aria-expanded="false" class="p1-choice">
+                <span class="p1-choice-num">2</span>
+                <span class="min-w-0 flex-1 text-left"><span class="block text-[1.1rem] font-bold text-white">ชำระด้วยบัตรเครดิต</span><span class="mt-0.5 block text-[0.92rem] leading-[1.55] text-[#E5E5EA]"><Phrases text="จ่ายผ่านหน้า Stripe / ด้วยบัตรเครดิตหรือเดบิต" /></span></span>
+                <svg class="size-5 flex-none text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+              </button>
+              <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-black p-3 sm:gap-4 sm:p-4" data-book-line>
+                <span class="p1-choice-num">3</span>
+                <span data-p1-booking class="flex min-w-0 flex-1 *:w-full">
+                  <CTAButton href={lineUrl} label="สอบถามรายละเอียด" size="lg" variant="line" external data-contact-cta="" data-cta-location="book-choices" data-product-code="public-p1-bootcamp" />
+                </span>
+              </div>
             </div>
-            <p id="p1-book-error" role="alert" class="mt-5 hidden rounded-xl border border-[#DD4155]/60 bg-[#DD4155]/10 p-4 text-sm leading-6 text-white"></p>
-            <button type="submit" class="mt-6 flex w-full items-center justify-center rounded-[var(--pun-radius-btn)] bg-[#DD4155] px-6 py-3.5 text-[1.05rem] font-semibold text-white transition hover:opacity-90 active:scale-[0.97] disabled:opacity-60 motion-reduce:transition-none" data-submit-label={STRIPE_PAYMENT_LINK ? 'Book Now ไปหน้าชำระเงิน' : 'Book Now ส่งข้อมูลจอง'}>{STRIPE_PAYMENT_LINK ? 'Book Now ไปหน้าชำระเงิน' : 'Book Now ส่งข้อมูลจอง'}</button>
-            <div id="p1-book-done" class="mt-5 hidden rounded-xl bg-black p-4 leading-7 text-white" role="status"></div>
-            <div class="mt-6 border-t border-white/10 pt-5">
-              <p class="text-sm leading-6 text-[#8E8E93]">ยังมีคำถามก่อนจอง ทัก LINE {LINE_ID} ได้ครับ</p>
-              <span data-p1-booking class="mt-3 flex *:w-full">
-                <CTAButton href={lineUrl} label="สอบถามรายละเอียด" size="lg" variant="line" external data-contact-cta="" data-cta-location="book-form" data-product-code="public-p1-bootcamp" />
+
+            <form id="p1-book-form" class="mt-6 hidden scroll-mt-24 border-t border-white/10 pt-6" novalidate data-payment-link={STRIPE_PAYMENT_LINK}>
+              <p class="text-[1.05rem] font-bold text-white" data-method-title></p>
+              <input type="hidden" name="payment_method" value="" />
+              <input name="honeypot-name" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+              <div class="mt-4 space-y-4">
+                <label class="block text-[0.95rem] font-semibold text-white">ชื่อผู้ติดต่อ<input name="name" required autocomplete="name" autocapitalize="words" enterkeyhint="next" class="p1-input" /></label>
+                <label class="block text-[0.95rem] font-semibold text-white">ชื่อบริษัท<input name="company" required autocomplete="organization" enterkeyhint="next" placeholder="เช่น บจก. สยามเครื่องจักรกล" class="p1-input" /></label>
+                <label class="block text-[0.95rem] font-semibold text-white">เบอร์โทร<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" pattern={"(\\+66|0)[0-9\\s\\-]{8,12}"} title="กรอกเบอร์โทร เช่น 0812345678" enterkeyhint="next" placeholder="เช่น 0812345678" class="p1-input" /></label>
+                <label class="block text-[0.95rem] font-semibold text-white">อีเมลสำหรับรับใบเสร็จ<input name="email" required type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="name@company.com" class="p1-input" /></label>
+                <label class="flex cursor-pointer items-start gap-3 pt-1"><input name="consent" type="checkbox" required class="mt-1 size-[18px] flex-none accent-[#DD4155]" /><span class="text-sm leading-6 text-[#E5E5EA]">ยินยอมให้ติดต่อกลับตาม <a href="/privacy" class="font-semibold text-white underline">นโยบายความเป็นส่วนตัว</a></span></label>
+              </div>
+              <p id="p1-book-error" role="alert" class="mt-5 hidden rounded-xl border border-[#DD4155]/60 bg-[#DD4155]/10 p-4 text-sm leading-6 text-white"></p>
+              <button type="submit" class="mt-6 flex w-full items-center justify-center rounded-[var(--pun-radius-btn)] bg-[#DD4155] px-6 py-3.5 text-[1.05rem] font-semibold text-white transition hover:opacity-90 active:scale-[0.97] disabled:opacity-60 motion-reduce:transition-none" data-label-transfer="Book Now ดูช่องทางโอน" data-label-card={STRIPE_PAYMENT_LINK ? 'Book Now ไปหน้าชำระด้วยบัตร' : 'Book Now ส่งข้อมูลจอง'}>Book Now</button>
+              <div id="p1-book-done" class="mt-5 hidden rounded-xl bg-black p-4 leading-7 text-white" role="status"></div>
+            </form>
+
+            <div id="p1-transfer" class="mt-6 hidden scroll-mt-24 border-t border-white/10 pt-6" data-transfer-panel tabindex="-1">
+              <p class="text-[1.15rem] font-bold text-white">ได้รับข้อมูลจองแล้วครับ</p>
+              <p class="mt-1 text-[0.95rem] leading-[1.6] text-[#E5E5EA]">เลขอ้างอิงของคุณคือ <span class="font-semibold text-white tabular-nums" data-transfer-ref></span></p>
+              <ol class="mt-6 space-y-6">
+                <li class="flex gap-4">
+                  <span class="p1-choice-num">1</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="font-bold text-white">โอนชำระ {priceLabel}</p>
+                    <div class="mt-3 grid gap-4 rounded-xl bg-black p-4 sm:grid-cols-[9rem_1fr] sm:items-center" data-transfer-details>
+                      {TRANSFER.promptpayQr
+                        ? <img src={TRANSFER.promptpayQr} alt="QR พร้อมเพย์สำหรับโอนค่าคลาส" width="400" height="400" class="size-36 rounded-lg bg-white p-1.5" />
+                        : <div class="grid size-36 place-items-center rounded-lg border-2 border-dashed border-[#DD4155] p-3 text-center text-sm font-semibold text-[#DD4155]">รอใส่ QR พร้อมเพย์</div>}
+                      <dl class="space-y-1.5 text-[0.95rem] leading-[1.5] text-[#E5E5EA]">
+                        <div><dt class="inline text-[#8E8E93]">ธนาคาร </dt><dd class="inline font-semibold text-white">{TRANSFER.bank || 'รอใส่ชื่อธนาคาร'}</dd></div>
+                        <div><dt class="inline text-[#8E8E93]">เลขที่บัญชี </dt><dd class="inline font-semibold text-white tabular-nums" data-account-no>{TRANSFER.accountNo || 'รอใส่เลขบัญชี'}</dd></div>
+                        <div><dt class="inline text-[#8E8E93]">ชื่อบัญชี </dt><dd class="inline font-semibold text-white">{TRANSFER.accountName || 'รอใส่ชื่อบัญชี'}</dd></div>
+                      </dl>
+                    </div>
+                  </div>
+                </li>
+                <li class="flex gap-4">
+                  <span class="p1-choice-num">2</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="font-bold text-white">แอด LINE {LINE_ID}</p>
+                    <div class="mt-3 flex items-center gap-4">
+                      <img src="/p1/line-qr.png" alt={`QR code LINE ${LINE_ID}`} width="540" height="540" loading="lazy" class="size-24 flex-none rounded-lg bg-white p-1.5" />
+                      <p class="text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><Phrases text="คุณสแกน QR / หรือกดปุ่มด้านล่าง / เพื่อเปิดแชท" /></p>
+                    </div>
+                  </div>
+                </li>
+                <li class="flex gap-4">
+                  <span class="p1-choice-num">3</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="font-bold text-white">ส่งสลิปเข้ามาในแชทได้เลย</p>
+                    <p class="mt-1 text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><Phrases text="พอทีมงานเช็กยอด / ตรงกับข้อมูลที่คุณกรอก / ก็จะส่ง QR เข้ากลุ่ม LINE ของรุ่น / กับขั้นตอนเตรียมตัวให้ครับ" /></p>
+                  </div>
+                </li>
+              </ol>
+              <span data-p1-booking class="mt-6 flex *:w-full">
+                <CTAButton href={lineUrl} label="เปิด LINE เพื่อส่งสลิป" size="lg" variant="line" external data-contact-cta="" data-cta-location="book-transfer" data-product-code="public-p1-bootcamp" />
               </span>
             </div>
-          </form>
+          </div>
         </div>
       </section>
 
-      <!-- 13 FAQ (checklist 13.1) -->
+      <!-- 15 FAQ (checklist 13.1) -->
       <section id="faq" data-section="faq" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="faq-title">
         <div class:list={[wrap, 'max-w-[860px]']}>
           <h2 id="faq-title" class={h2}>คำถามที่เจ้าของมักถามก่อนจอง</h2>
@@ -611,7 +776,7 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         </div>
       </section>
 
-      <!-- 14 Closing (checklist 6.1) -->
+      <!-- 16 Closing (checklist 6.1) -->
       <section id="closing" data-section="closing" class="bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="closing-title">
         <div class:list={[wrap, 'grid grid-cols-1 items-center gap-10 md:grid-cols-[1.2fr_0.8fr]']}>
           <div>
@@ -662,10 +827,21 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
       .p1v2 .p1-input::placeholder { color: #6E6E73; }
       .p1v2 .p1-input:focus { border-color: #DD4155; outline: 2px solid rgb(221 65 85 / 0.35); outline-offset: 2px; }
       .p1v2 .cta-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .p1v2 .p1-choice { display: flex; width: 100%; align-items: center; gap: 0.75rem; border-radius: 0.75rem; border: 1px solid rgb(255 255 255 / 0.1); background: #000; padding: 0.875rem; cursor: pointer; touch-action: manipulation; transition: border-color .15s ease, scale .1s ease-out; }
+      .p1v2 .p1-choice:hover { border-color: rgb(255 255 255 / 0.3); }
+      .p1v2 .p1-choice:active { scale: 0.98; }
+      .p1v2 .p1-choice[aria-expanded='true'] { border-color: #DD4155; box-shadow: inset 0 0 0 1px #DD4155; }
+      .p1v2 .p1-choice:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .p1v2 .p1-choice-num { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; background: #DD4155; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
     </style>
 
     <script>
       import '../../scripts/p1-book-form';
+
+      document.querySelector('[data-gallery-toggle]')?.addEventListener('click', (event) => {
+        document.querySelectorAll('[data-gallery-more]').forEach((el) => el.classList.remove('hidden'));
+        (event.currentTarget as HTMLElement).remove();
+      });
 
       // Sticky bar: show after the hero buttons scroll away, hide over the form and the closing block (both have their own buttons).
       const sticky = document.querySelector<HTMLElement>('[data-sticky-booking]');

@@ -112,3 +112,42 @@ test('curriculum shows a 2-day timeline above the 12-module list (Pun 2026-12-10
   const modules = html.slice(html.indexOf('data-section="modules"'), html.indexOf('data-section="free"'));
   assert.equal((modules.match(/<details/g) ?? []).length, 12, 'all 12 modules stay');
 });
+
+test('round 4: one-line timeline, class gallery after reviews, venue after pricing (Pun 2026-12-10)', () => {
+  const html = pageHtml();
+  const at = (name) => html.indexOf(`data-section="${name}"`);
+  const tl = html.slice(html.indexOf('data-timeline'), html.indexOf('<details', html.indexOf('data-timeline')));
+  assert.equal((tl.match(/data-timeline-step/g) ?? []).length, 6, 'six stops on one line');
+  assert.ok(visibleText(tl).includes('หลังเรียน'), 'line ends after class');
+  assert.ok(at('proof') < at('gallery') && at('gallery') < at('story'), 'gallery right after reviews');
+  const gallery = html.slice(at('gallery'), at('story'));
+  assert.ok((gallery.match(/<img/g) ?? []).length >= 20, 'many class photos');
+  assert.doesNotMatch(gallery, /bis-stage|IMG_1391|IMG_4630/, 'no BIS (Pun was a learner) or swapped selfies');
+  assert.ok(at('pricing') < at('venue') && at('venue') < at('book'), 'venue right after pricing');
+  const venue = html.slice(at('venue'), at('book'));
+  assert.match(venue, /google\.com\/maps\?q=[^"]+output=embed/, 'Google Map embed');
+  assert.match(venue, /loading="lazy"/);
+  for (const s of ['ติดรถไฟฟ้า 2 สาย', 'จอดรถฟรี', 'อาหารกลางวันทั้ง 2 วัน', 'กาแฟและของว่าง', 'Wi-Fi และปลั๊กไฟทุกที่นั่ง', 'แล็ปท็อป', 'ส่วนลดค่าห้องพัก']) assert.ok(visibleText(venue).includes(s), s);
+});
+
+test('Book Now offers 3 choices; the form opens only for transfer or card (Pun 2026-12-10)', () => {
+  const html = pageHtml();
+  const book = html.slice(html.indexOf('data-section="book"'), html.indexOf('data-section="faq"'));
+  const choices = book.slice(book.indexOf('data-book-choices'), book.indexOf('id="p1-book-form"'));
+  assert.match(choices, /data-method="transfer"/);
+  assert.match(choices, /data-method="card"/);
+  assert.match(choices, /สอบถามรายละเอียด/);
+  assert.match(book, /id="p1-book-form" class="[^"]*\bhidden\b/, 'form hidden until a choice');
+  assert.match(book, /name="payment_method"/);
+  const transfer = visibleText(book.slice(book.indexOf('data-transfer-panel')));
+  for (const s of ['พร้อมเพย์', 'เลขที่บัญชี', '@pun_nattapatch', 'ส่งสลิป']) assert.ok(transfer.includes(s), s);
+  assert.match(book.slice(book.indexOf('data-transfer-panel')), /\/p1\/line-qr\.png/, 'official LINE QR next to the ID');
+});
+
+test('after-payment page shows next steps and stays out of search', () => {
+  const html = readFileSync(resolve(root, 'dist/p1/paid.html'), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(html, /next-step-7-p1-confirmed\.png/);
+  assert.match(html, /@pun_nattapatch/);
+  assert.match(html, /\/p1\/line-qr\.png/);
+});
