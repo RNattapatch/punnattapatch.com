@@ -102,3 +102,13 @@ test('top of the page runs class name, what you learn, fit, proof, instructor (P
   assert.match(stats, /1,000\+ ผู้เรียน/);
   assert.match(stats, /30\+ องค์กร/);
 });
+
+test('curriculum shows a 2-day timeline above the 12-module list (Pun 2026-12-10)', () => {
+  const html = pageHtml();
+  const tl = html.indexOf('data-timeline'), list = html.indexOf('<details', tl);
+  assert.ok(tl > html.indexOf('data-section="modules"') && list > tl, 'timeline sits above the module list');
+  const text = visibleText(html.slice(tl, list));
+  for (const s of ['วันที่ 1', 'วันที่ 2', 'โมดูล 01 ถึง 03', 'โมดูล 06', 'โมดูล 12']) assert.ok(text.includes(s), s);
+  const modules = html.slice(html.indexOf('data-section="modules"'), html.indexOf('data-section="free"'));
+  assert.equal((modules.match(/<details/g) ?? []).length, 12, 'all 12 modules stay');
+});

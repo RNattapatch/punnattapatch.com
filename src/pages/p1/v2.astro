@@ -124,6 +124,29 @@ const faqs = [
 ];
 
 const proofLogos = CLIENT_LOGOS.filter((logo) => !logo.src.includes('denla'));
+// Timeline above the module list (Pun 2026-12-10): one glance at what each part of the 2 days covers; module numbers match the list below.
+const timeline = [
+  {
+    label: 'วันที่ 1',
+    title: 'ปูพื้นฐานฝ่ายขาย / และออกแบบงานขายจากปัญหาของทีม',
+    steps: [
+      { mods: 'โมดูล 01 ถึง 03', title: 'หาจุดติดขัดของทีม', detail: 'คุณวางขั้นตอนขาย / แล้วเลือกตัวเลข / ที่หัวหน้าดูทุกวัน' },
+      { mods: 'โมดูล 04 ถึง 05', title: 'รวมข้อมูลไว้ที่เดียว', detail: 'คุณตั้งกติกาใช้ AI / แล้วเล่าตัวเลข / ให้ทั้งคนและ AI เข้าใจ' },
+      { mods: 'โมดูล 06', title: 'ตั้ง AI Agent Office', detail: 'ท้ายวันแรกคุณสั่งผู้ช่วย AI / ทำเอกสารจากมือถือ / ผ่าน Telegram ได้', outcome: 'จบวันได้ AI Agent Office' },
+    ],
+  },
+  {
+    label: 'วันที่ 2',
+    title: 'ออกแบบระบบก่อน / แล้วค่อยให้ AI ลงมือสร้าง',
+    steps: [
+      { mods: 'โมดูล 07 ถึง 08', title: 'ออกแบบระบบก่อนสร้าง', detail: 'คุณแปลงแบบระบบ / เป็นคำสั่งงานที่ AI ทำตามได้' },
+      { mods: 'โมดูล 09 ถึง 11', title: 'สร้าง CRM บอท LINE และรายงานเช้า', detail: 'คุณทดลองกับข้อมูลในห้อง / จนระบบต้นแบบใช้งานได้' },
+      { mods: 'โมดูล 12', title: 'ตรวจระบบและสำรองข้อมูล', detail: 'พอตรวจระบบเสร็จ / คุณก็กลับไปนำร่อง / กับทีมกลุ่มเล็กต่ออีก 30 วัน', outcome: 'จบวันได้ระบบ AI ฝ่ายขายต้นแบบ' },
+    ],
+  },
+];
+// Timeline day titles must stay the DAY_ONE / DAY_TWO wording.
+if (timeline.some((d, i) => `${d.label} ${d.title.replaceAll(' / ', ' ')}` !== [DAY_ONE, DAY_TWO][i])) throw new Error('P1 timeline drifted from DAY_ONE or DAY_TWO');
 const moduleDays = [
   { title: DAY_ONE, items: modules.slice(0, 6) },
   { title: DAY_TWO, items: modules.slice(6) },
@@ -378,8 +401,31 @@ const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
         <div class={wrap}>
           <p class={eyebrow}>เนื้อหาตลอด 2 วัน 12 โมดูล</p>
           <h2 id="modules-title" class:list={[h2, 'mt-3']}><Phrases text="คุณออกแบบระบบก่อน / แล้วค่อยให้ ==AI ลงมือสร้าง==" /></h2>
-          <p class:list={[body, 'mt-5 max-w-[40rem]']}>วันแรกคุณปูพื้นฐานฝ่ายขายและออกแบบงานจากปัญหาของทีม พอวันที่สองคุณก็เปลี่ยนแบบงานเป็นแผนผังระบบ แล้วให้ AI สร้างตามแบบนั้น กดแต่ละโมดูลเพื่อดูว่าเรียนอะไร ทำอะไรในห้องครับ</p>
-          <div class="mt-10 grid gap-10 md:grid-cols-2">
+          <p class:list={[body, 'mt-5 max-w-[40rem]']}>วันแรกคุณปูพื้นฐานฝ่ายขายและออกแบบงานจากปัญหาของทีม พอวันที่สองคุณก็เปลี่ยนแบบงานเป็นแผนผังระบบ แล้วให้ AI สร้างตามแบบนั้นครับ</p>
+          <div class="mt-10 space-y-4" data-timeline>
+            {timeline.map((day) => (
+              <div class="rounded-2xl bg-[#1C1C1E] p-5 md:p-8">
+                <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="rounded-md bg-white px-2 py-0.5 text-sm font-bold text-black">{day.label}</span><span class="text-[1.05rem] font-bold text-white md:text-[1.15rem]"><Phrases text={day.title} /></span></p>
+                <div class="relative mt-6">
+                  <div class="absolute bottom-3 left-[7px] top-2 w-0.5 bg-white/15 md:bottom-auto md:left-2 md:right-2 md:top-[7px] md:h-0.5 md:w-auto" aria-hidden="true"></div>
+                  <ol class="relative grid gap-6 md:grid-cols-3 md:gap-6">
+                    {day.steps.map((step) => (
+                      <li class="relative pl-8 md:pl-0 md:pt-9">
+                        <span class:list={['absolute left-0 top-1 size-4 rounded-full border-2 md:top-0', step.outcome ? 'border-[#DD4155] bg-[#DD4155]' : 'border-[#8E8E93] bg-[#1C1C1E]']} aria-hidden="true"></span>
+                        <p class="text-sm font-semibold text-[#DD4155] tabular-nums">{step.mods}</p>
+                        <p class="mt-1 text-[1.05rem] font-bold leading-snug text-white">{step.title}</p>
+                        <p class="mt-1.5 text-[0.95rem] leading-[1.65] text-[#E5E5EA]"><Phrases text={step.detail} /></p>
+                        {step.outcome && <p class="mt-3 inline-block rounded-full border border-[#DD4155]/70 px-3 py-1 text-sm font-semibold text-white">{step.outcome}</p>}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            ))}
+          </div>
+          <h3 class="mt-14 text-[1.2rem] font-bold text-white">รายละเอียดแต่ละโมดูล</h3>
+          <p class="mt-2 text-[1rem] leading-[1.7] text-[#E5E5EA]"><Phrases text="คุณกดแต่ละโมดูล / เพื่อดูว่าเรียนอะไร และทำอะไรในห้องได้ครับ" /></p>
+          <div class="mt-8 grid gap-10 md:grid-cols-2">
             {moduleDays.map((day) => (
               <div>
                 <h3 class="border-b border-white/15 pb-3 text-[1.1rem] font-bold text-white">{day.title}</h3>
