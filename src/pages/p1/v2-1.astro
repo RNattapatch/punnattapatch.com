@@ -8,6 +8,7 @@ import openaiLogo from '../../assets/ai-logos/openai.svg?raw';
 import CTAButton from '../../components/CTAButton.astro';
 import P1BookActions from '../../components/P1BookActions.astro';
 import Phrases from '../../components/p1/Phrases.astro';
+import P1BrandCapsule from '../../components/p1/P1BrandCapsule.astro';
 import P1Icon from '../../components/p1/P1Icon.astro';
 import MetaPixel from '../../components/MetaPixel.astro';
 import ContactTracking from '../../components/ContactTracking.astro';
@@ -41,21 +42,21 @@ const takeaways = [
     title: 'หลักคิด System Design',
     line: 'สำหรับออกแบบระบบงานในฝ่ายขาย',
     detail: 'คุณออกแบบงานในฝ่ายขายก่อนเลือกเครื่องมือ แล้วคุณก็รู้ว่า งานไหนให้คนทำ และงานไหนให้ AI ช่วย',
-    modules: 'โมดูล 1 ถึง 5 และ 7',
+    modules: 'โมดูล 1 ถึง 6 และ 8',
     icons: ['workflow'],
   },
   {
     title: 'AI Agent Office',
-    line: 'ผู้ช่วย AI แบบสำเร็จรูป และแบบ Telegram ที่คุณสร้างเอง',
+    line: 'AI Agent สำเร็จรูป และ Custom AI Agent ที่สร้างมาเพื่อคุณ',
     detail: 'ท้ายวันแรกคุณสั่งผู้ช่วย AI จากมือถือ เช่นให้ร่างใบเสนอราคา โดยผู้ช่วยอ่านราคาจากไฟล์ของบริษัท แต่คนต้องอนุมัติก่อนส่งทุกครั้ง',
-    modules: 'โมดูล 6',
+    modules: 'โมดูล 7',
     icons: ['telegram'],
   },
   {
     title: 'ระบบ AI ฝ่ายขายที่ใช้งานได้จริง',
     line: 'CRM บอท LINE และรายงานเช้า',
-    detail: 'วันที่สองคุณสร้าง CRM ที่เก็บลูกค้าไว้ที่เดียว บอท LINE ให้เซลล์บันทึกงาน และรายงานเช้าให้หัวหน้า แล้วทดลองกับข้อมูล ในห้อง ก่อนกลับไปนำร่อง 30 วันกับทีม',
-    modules: 'โมดูล 8 ถึง 12',
+    detail: 'วันที่สองคุณสร้าง CRM ที่เก็บลูกค้าไว้ที่เดียว บอท LINE ให้เซลล์บันทึกงาน และรายงานเช้าให้หัวหน้า แล้วทดลองกับข้อมูล ในห้องจนระบบใช้งานได้',
+    modules: 'โมดูล 9 ถึง 13',
     icons: ['contacts', 'line', 'sunrise'],
   },
 ];
@@ -109,39 +110,46 @@ const agentWays = [
     label: 'แบบที่ 1',
     title: 'AI Agent สำเร็จรูป',
     line: 'ChatGPT Dots / Claude Duet / และ Gemini agent',
-    brands: ['openai', 'claude', 'gemini'] as Brand[],
+    brands: ['openai', 'claude', 'gemini'],
     points: [
+      { icon: 'cloud', text: 'AI Agent สำเร็จรูปทำงานอยู่บน Cloud ของผู้ให้บริการ ถึงคุณปิดคอมไปแล้ว AI ก็ยังทำงานต่อได้' },
       { icon: 'clock', text: 'คุณตั้งค่าครั้งแรกเสร็จในราว 3 นาที โดยไม่ต้องตั้งบอทเอง' },
-      { icon: 'smartphone', text: 'พอคุณสั่งงานผ่านแอป ในมือถือหรือคอมแล้ว AI ก็ทำงานต่อบนคลาวด์ได้ แม้คุณปิดแชทไปแล้ว' },
       { icon: 'card', text: 'ตอนนี้คุณใช้ได้ในบัญชี ChatGPT Plus หรือ Claude Pro ที่คลาสกำหนดอยู่แล้ว โดยไม่ต้องจ่ายเพิ่มครับ' },
     ],
     fit: 'เหมาะกับทีมที่อยากเริ่มใช้เร็ว โดยไม่ต้องตั้งระบบเอง',
   },
   {
     label: 'แบบที่ 2',
-    title: 'AI Agent ที่สร้างเองตามหน้างาน',
-    line: 'ผู้ช่วย AI ผ่าน Telegram / แบบที่ผมใช้ในบริษัททุกวัน',
-    brands: [] as Brand[],
+    title: 'Custom AI Agent',
+    line: 'Agent ที่สร้างมาเพื่อคุณ / สั่งงานผ่าน Telegram',
+    brands: [],
     points: [
-      { icon: 'database', text: 'คุณให้ AI อ่านไฟล์ราคา และเอกสารของบริษัทเอง แล้วทำงาน ตามหน้างานของทีมคุณ' },
-      { icon: 'terminal', text: 'คุณกำหนดให้ระบบคิดราคา และเลขเอกสารจากไฟล์ AI เลยไม่ต้องเดาตัวเลขเอง' },
-      { icon: 'shield', text: 'คุณตั้งกติกาเองว่างานไหน ต้องให้คนอนุมัติ ก่อนส่งออกไปครับ' },
+      { icon: 'laptop', text: 'Custom AI Agent ทำงานบนคอมพิวเตอร์ของคุณ เลยอ่านไฟล์ราคา และเอกสารของบริษัทได้เอง' },
+      { icon: 'sliders', text: 'คุณออกแบบกฎการทำงาน ได้เต็มที่ ทั้งการคิดราคา เลขเอกสาร และงานไหน ต้องให้คนอนุมัติ ก่อนส่ง' },
+      { icon: 'workflow', text: 'คุณวาง Workflow ได้โดยไม่มีข้อจำกัด แล้วสั่งงาน จากมือถือผ่าน Telegram ได้เลยครับ' },
     ],
-    fit: 'เหมาะกับทีมที่อยากให้ AI ทำตามกติกาของบริษัท และมีคอมที่เปิดไว้ให้ AI ทำงานได้',
+    fit: 'เหมาะกับทีมที่อยากให้ AI ทำตามกติกาของบริษัทเต็มที่ และเปิดคอมไว้ให้ AI ทำงานได้',
   },
 ];
 
 const updates2027: { title: string; detail: string; tags: Tag[]; icon?: string }[] = [
-  { title: 'AI Agent สำเร็จรูปของ ChatGPT Claude และ Gemini', detail: 'ผมปรับเนื้อหารุ่นนี้ให้ใช้กับ AI Agent สำเร็จรูปของทั้ง 3 ค่ายแล้ว โดยคุณได้ลองให้ ChatGPT Dots หรือ Claude Duet ช่วยทำเอกสารฝ่ายขาย แล้วเห็นว่า Gemini agent เหมาะกับงานแบบไหน ก่อนเลือกใช้กับทีม', tags: agentTags },
-  { icon: 'sparkle', title: 'AI Frontier Model รุ่นล่าสุด', detail: 'ผมปรับคำสั่งงานและตัวอย่างในห้อง ให้ใช้กับ AI รุ่นใหม่ล่าสุดของแต่ละค่ายได้', tags: [
+  { title: 'AI Agent สำเร็จรูปของ ChatGPT Claude และ Gemini', detail: 'คลาสนี้ปรับเนื้อหาให้ใช้กับ AI Agent สำเร็จรูปของทั้ง 3 ค่ายแล้ว โดยคุณได้ลองให้ ChatGPT Dots หรือ Claude Duet ช่วยทำเอกสารฝ่ายขาย แล้วเห็นว่า Gemini agent เหมาะกับงานแบบไหน ก่อนเลือกใช้กับทีม', tags: agentTags },
+  { icon: 'sparkle', title: 'AI Frontier Model รุ่นล่าสุด', detail: 'คลาสนี้ปรับคำสั่งงานและตัวอย่างในห้อง ให้ใช้กับ AI รุ่นใหม่ล่าสุดของแต่ละค่ายได้', tags: [
     { label: 'Claude Opus 5.5', brand: 'claude' }, { label: 'Claude Fable 5.2', brand: 'claude' }, { label: 'GPT 6.2', brand: 'openai' }, { label: 'Gemini 4', brand: 'gemini' },
   ] },
-  { icon: 'briefcase', title: 'เนื้อหาฝ่ายขาย จากงานจริง', detail: 'ผมพัฒนาเนื้อหาฝ่ายขายจากประสบการณ์ปั้นทีมขายจริงมากกว่า 30 องค์กร', tags: [] },
+  { icon: 'briefcase', title: 'เนื้อหาฝ่ายขาย จากงานจริง', detail: 'คลาสนี้พัฒนาเนื้อหาฝ่ายขาย จากประสบการณ์ ปั้นทีมขายจริง มากกว่า 30 องค์กร', tags: [] },
   { icon: 'lock', title: 'กติกาให้ AI ทำงานแทนอย่างปลอดภัย', detail: 'พอ AI Agent ทำงานเองได้มากขึ้น คุณก็ต้องตั้งกติกาว่าข้อมูลไหนส่งให้ AI ได้ แล้วให้คนอนุมัติก่อน AI ส่งงานออกทุกครั้ง', tags: [] },
 ];
 
 // FutureSkill block: wording per wiki/pages/moat-futureskill-instructor-third-party-teaching-proof.md (logo on white, paired with proof rings 1 and 2).
 const academies = ['AI Academy', 'Digital Business Academy', 'Sales & Customer Academy'];
+// Where to see Pun's work (Pun 2026-12-11). Articles = the public /insights page on the live site.
+const channels = [
+  { icon: 'facebook', name: 'Facebook', handle: 'Pun Nattapatch', href: 'https://www.facebook.com/profile.php?id=61584893736763' },
+  { icon: 'instagram', name: 'Instagram', handle: '@pun_nattapatch', href: SITE.social.instagram },
+  { icon: 'tiktok', name: 'TikTok', handle: '@pun_nattapatch', href: SITE.social.tiktok },
+  { icon: 'article', name: 'บทความ', handle: 'บทเรียน 100 ล้าน', href: `${SITE.url}/insights` },
+];
 
 // Why this class + how it differs (Pun 2026-12-10).
 const whyClass = [
@@ -152,10 +160,10 @@ const whyClass = [
   { icon: 'train', title: 'เรียนใจกลางเมือง ติดรถไฟฟ้า', detail: 'คุณเดินเชื่อมจาก BTS อโศกกับ MRT สุขุมวิท มาถึงโรงแรมได้เลย', href: '#venue' },
 ];
 const differs = [
-  { title: 'สร้างจากประสบการณ์จริง ของผู้สอน', detail: 'ผมเอาสิ่งที่เข้าไปช่วยวางระบบฝ่ายขาย และเอา AI Agent ไปใช้ในธุรกิจจริง มาเรียงเป็นบทเรียนในคลาสนี้' },
+  { title: 'สร้างจากประสบการณ์จริง ของผู้สอน', detail: 'คลาสนี้เรียงบทเรียนจากงานที่ผมเข้าไปช่วยวางระบบฝ่ายขาย และจาก AI Agent ที่ผมใช้ในธุรกิจจริง' },
   { title: 'สอน 2 มุมในคลาสเดียว', detail: 'คุณเรียนทั้งมุมของคนคุมฝ่ายขาย และมุมของคนหยิบ AI Agent มาใช้กับทีม' },
-  { title: 'เขียนโค้ดไม่เป็นก็เรียนได้', detail: 'ผมสอนด้วยภาษาที่เข้าใจง่าย แล้วคุณก็ใช้ AI ช่วยสร้างตามแบบที่ออกแบบไว้' },
-  { title: 'เรียนจบได้ระบบไปใช้จริง', detail: 'คุณกลับไปพร้อมระบบฝ่ายขายต้นแบบ ที่นำร่องกับทีมต่อได้ทันที' },
+  { title: 'เขียนโค้ดไม่เป็นก็เรียนได้', detail: 'คลาสนี้สอนด้วยภาษาที่เข้าใจง่าย แล้วคุณก็ใช้ AI ช่วยสร้างตามแบบที่ออกแบบไว้' },
+  { title: 'เรียนจบได้ระบบไปใช้จริง', detail: 'คุณกลับไปพร้อมระบบฝ่ายขาย ที่เอาไปใช้กับทีมต่อได้ทันที' },
 ];
 const principles = [
   { icon: 'percent', title: 'ค่าคอมมิชชั่นกับ KPI เซลล์', detail: 'คุณออกแบบค่าคอมกับ KPI ที่ทำให้บริษัทโต โดยเจ้าของไม่ต้อง คอยบี้ทีมตลอดเวลา' },
@@ -166,18 +174,18 @@ const principles = [
 // Class outline card above the module blocks (Pun 2026-12-10: like อ.เบิร์ด's curriculum card, in our design).
 // Topic chips carry the same icon as their module card and timeline step (Pun 2026-12-11).
 const outlineTags = [
-  { icon: 'search', label: 'จุดติดขัดของทีม' }, { icon: 'funnel', label: 'ขั้นตอนขาย' }, { icon: 'target', label: 'KPI ทีมขาย' },
+  { icon: 'percent', label: 'Sales Management' }, { icon: 'search', label: 'จุดติดขัดของทีม' }, { icon: 'funnel', label: 'ขั้นตอนขาย' }, { icon: 'target', label: 'KPI ทีมขาย' },
   { icon: 'database', label: 'ข้อมูลที่เดียว' }, { icon: 'lock', label: 'กติกาใช้ AI' }, { icon: 'chart', label: 'เล่าตัวเลข' },
   { icon: 'telegram', label: 'AI Agent Office' }, { icon: 'workflow', label: 'System Design' }, { icon: 'terminal', label: 'คำสั่งงาน AI' },
   { icon: 'contacts', label: 'CRM' }, { icon: 'line', label: 'บอท LINE' }, { icon: 'sunrise', label: 'รายงานเช้า' }, { icon: 'cloud', label: 'สำรองข้อมูล' },
 ];
 const MODULE_ICONS: Record<string, string> = {
-  '01': 'search', '02': 'funnel', '03': 'target', '04': 'database', '05': 'chart', '06': 'telegram',
-  '07': 'workflow', '08': 'terminal', '09': 'contacts', '10': 'line', '11': 'sunrise', '12': 'shield',
+  '01': 'percent', '02': 'search', '03': 'funnel', '04': 'target', '05': 'database', '06': 'chart', '07': 'telegram',
+  '08': 'workflow', '09': 'terminal', '10': 'contacts', '11': 'line', '12': 'sunrise', '13': 'shield',
 };
 const outlineFor = [
   { who: 'เจ้าของและทายาท', need: 'อยากเห็นภาพเดียวกับหัวหน้า และรู้ว่าดีลไหนต้องตาม' },
-  { who: 'หัวหน้าฝ่ายขาย HR และ Senior Sales', need: 'ดูแลระบบของทีม แล้วพาทีมนำร่องต่ออีก 30 วัน' },
+  { who: 'หัวหน้าฝ่ายขาย HR และ Senior Sales', need: 'ดูแลระบบของทีม และอยากให้ทีมขายใช้ AI ช่วยงานทุกวัน' },
 ];
 
 // Bonus block (Pun 2026-12-10): the class itself first, then 5 bonuses in Pun's order.
@@ -196,12 +204,14 @@ const span5 = ['md:col-span-2', 'md:col-span-2', 'md:col-span-2', 'md:col-span-3
 const fit = [
   'คุณเป็นเจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR หรือ Senior Sales ที่ดูแลระบบของทีม',
   'ทีมของคุณมีข้อมูลขายอยู่แล้ว แต่กระจายอยู่ใน LINE Excel CRM และโปรแกรมบัญชี',
-  'คุณพร้อมเลือกคนกลุ่มเล็ก มานำร่องระบบต่ออีก 30 วันหลังเรียน',
+  'คุณอยากพัฒนาทีมขาย และวางระบบให้ฝ่ายขายของคุณโตเองได้',
+  'คุณอยากเอา AI มาใช้ในการพัฒนาฝ่ายขาย',
 ];
 const notFit = [
   'คุณทำงานคนเดียวและยังไม่มีทีมขาย',
-  'คุณอยากเรียนเขียนโปรแกรมเป็นอาชีพ หรืออยากให้ผมเชื่อม API ระบบเดิมให้เสร็จในห้อง',
-  'ทีมของคุณยังไม่พร้อมตั้งเจ้าของระบบและดูแลช่วงนำร่อง',
+  'คุณกำลังอยากเริ่มทำธุรกิจ และกำลังศึกษาหาไอเดีย',
+  'คุณเชื่อทุกอย่างที่ AI บอกคุณ',
+  'คุณยังไม่อยากจ้างเซลล์ แต่อยากให้ AI ขายของแทนคน',
 ];
 
 // Value proposition rows: functional, emotional, social (checklist 2.2 and 2.3).
@@ -250,17 +260,17 @@ const prepare = [
   'เช็กลิสต์เตรียมเครื่องที่ทีมงานส่งให้ ทำให้ครบก่อนวันเรียน',
 ];
 const limits = [
-  'ระบบที่คุณสร้างในห้องยังไม่ใช่ระบบที่เปิดใช้ทั้งบริษัททันที เพราะคุณต้องนำร่องกับทีมกลุ่มเล็กต่ออีก 30 วัน',
+  'ในห้องคุณสร้างระบบจากชุดข้อมูลตัวอย่าง แล้วค่อยย้ายข้อมูลจริงของทีมเข้าไปหลังเรียน',
   'คุณต้องมีบัญชี AI แบบเสียเงินของตัวเอง',
   'บอท LINE ที่คุณสร้างในคลาส มีไว้ให้เซลล์บันทึกงานเข้า CRM แล้วรายงานเช้าก็บอกหัวหน้าว่าดีลไหนต้องตาม แต่บอทไม่ได้ตอบแชทลูกค้าแทนทีม',
   'หลังเรียนทีมจะมีค่าใช้จ่ายต่อเนื่อง ทั้งบัญชี AI LINE OA ฐานข้อมูล และที่วางระบบ โดยทีมงานจะส่งตารางค่าใช้จ่ายให้ดูก่อนวันเรียน',
 ];
 
 const faqs = [
-  { q: 'คลาสนี้เหมาะกับใคร', a: 'คลาสนี้เหมาะกับเจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR หรือ Senior Sales ที่ดูแลระบบของทีม และพร้อมนำร่องกับคนกลุ่มเล็กต่ออีก 30 วันครับ' },
+  { q: 'คลาสนี้เหมาะกับใคร', a: 'คลาสนี้เหมาะกับเจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR หรือ Senior Sales ที่ดูแลระบบของทีม และอยากเอา AI มาพัฒนาฝ่ายขายครับ' },
   { q: 'ถ้าเขียนโค้ดไม่เป็น จะทำตามได้ไหม', a: 'ทำตามได้ครับ เพราะทุกคนเริ่มจากชุดระบบตั้งต้น แล้วใช้ AI ช่วยปรับตามแบบที่ออกแบบไว้ โดยไม่ต้องเริ่มสร้างจากหน้าว่าง' },
-  { q: 'ถ้าข้อมูลบริษัทเอาออกมาไม่ได้ จะเรียนได้ไหม', a: 'เรียนได้ครับ ในห้องมีชุดข้อมูลบริษัทวัตถุดิบอาหารสมมติให้ทำครบทุกขั้น แล้วคุณค่อยกลับไปย้ายข้อมูลจริงตอนนำร่อง โดยห้ามนำข้อมูลส่วนบุคคล ที่ยังไม่ได้รับอนุญาตเข้าห้อง' },
-  { q: 'ระบบที่ทำในห้องพร้อมใช้กับลูกค้าจริงทันทีไหม', a: 'ยังไม่พร้อมทันทีครับ เพราะคุณต้องผ่าน checklist ความปลอดภัย ย้ายข้อมูลที่เหลือ และนำร่องกับทีมกลุ่มเล็กตามแผน 30 วันก่อน' },
+  { q: 'ถ้าข้อมูลบริษัทเอาออกมาไม่ได้ จะเรียนได้ไหม', a: 'เรียนได้ครับ ในห้องมีชุดข้อมูลบริษัทวัตถุดิบอาหารสมมติให้ทำครบทุกขั้น แล้วคุณค่อยกลับไปย้ายข้อมูลจริงหลังเรียน โดยห้ามนำข้อมูลส่วนบุคคล ที่ยังไม่ได้รับอนุญาตเข้าห้อง' },
+  { q: 'ระบบที่ทำในห้องเอาไปใช้กับทีมได้เลยไหม', a: 'ใช้ได้ครับ เพราะวันที่สองคุณตรวจระบบตาม checklist ความปลอดภัย และทำแผนสำรองข้อมูลในห้องแล้ว พอกลับไปคุณก็ย้ายข้อมูลจริงของทีมเข้าระบบ' },
   { q: 'บอท LINE ในคลาสตอบแชทลูกค้าแทนทีมได้ไหม', a: 'ไม่ได้ครับ บอท LINE ในคลาสนี้มีไว้ให้เซลล์บันทึกงานและการตามลูกค้าเข้า CRM แล้วรายงานเช้าก็บอกหัวหน้าว่าดีลไหนต้องตาม ส่วนการตอบแชทลูกค้า ยังเป็นงานของทีมเหมือนเดิม' },
   { q: 'หลังเรียนมีค่าใช้จ่ายต่อเนื่องอะไรบ้าง', a: 'มีค่าบัญชี AI โควตาข้อความ LINE OA ฐานข้อมูล และที่วางระบบตามการใช้งานจริงครับ ทีมงานจะส่งตารางค่าใช้จ่ายให้ดูก่อนวันเรียน' },
   { q: 'หลังคลาสมีคนช่วยไหม', a: 'คุณถามเรื่องนำไปใช้ในกลุ่ม LINE ของรุ่นได้ตลอดชีพ และกลับมาดูวิดีโอแยกโมดูลได้ 1 ปีครับ แต่คลาสนี้ไม่รวมการพาเชื่อม API หรือสร้างระบบให้ทั้งบริษัท' },
@@ -308,7 +318,7 @@ const venuePerks = [
   { icon: 'lunch', title: 'รวมอาหารกลางวันทั้ง 2 วัน', detail: 'ค่าสมัครรวมอาหารกลางวัน / ของทั้ง 2 วันไว้แล้ว' },
   { icon: 'coffee', title: 'กาแฟและของว่างเช้าบ่าย', detail: 'ทีมงานเตรียมกาแฟกับของว่าง / ให้ทั้งรอบเช้าและรอบบ่าย / ทั้ง 2 วัน' },
   { icon: 'wifi', title: 'Wi-Fi และปลั๊กไฟทุกที่นั่ง', detail: 'คุณแค่เอาแล็ปท็อปมา / ก็พร้อมเรียนได้เลย' },
-  { icon: 'hotel', title: 'มาจากต่างจังหวัด', detail: 'คุณแจ้งทีมงานได้ / แล้วจะได้ส่วนลดค่าห้องพัก / พิเศษของโรงแรม' },
+  { icon: 'hotel', title: 'ส่วนลดราคาพิเศษ สำหรับการจองห้องพัก', detail: 'ผู้เรียนที่มาจากต่างจังหวัด / แจ้งทีมงานตอนจองคลาส / แล้วรับส่วนลดได้เลย' },
 ];
 const venuePhotos = [
   { src: '/p1/venue/exterior.webp', alt: `ตึก${VENUE} ตอนกลางคืน ติดศูนย์การค้าเทอร์มินอล 21 และรถไฟฟ้า BTS`, caption: 'ตัวโรงแรมติดศูนย์การค้าเทอร์มินอล 21', big: true },
@@ -318,19 +328,24 @@ const venuePhotos = [
   { src: '/p1/venue/pool.webp', alt: 'สระว่ายน้ำของโรงแรมกลางตึกสูงย่านอโศก', caption: 'สระว่ายน้ำของโรงแรม' },
   { src: '/p1/venue/ballroom.webp', alt: 'ห้องจัดเลี้ยงและสัมมนาขนาดใหญ่ของโรงแรม เพดานโคมไฟคริสตัล', caption: 'ห้องสัมมนาใหญ่' },
 ];
+const transit = [
+  { logo: '/p1/transit/bts.svg', alt: 'โลโก้รถไฟฟ้า BTS', station: 'BTS อโศก', line: 'สายสีเขียว สุขุมวิท' },
+  { logo: '/p1/transit/mrt.svg', alt: 'โลโก้รถไฟฟ้า MRT', station: 'MRT สุขุมวิท', line: 'สายสีน้ำเงิน' },
+];
 const MAP_QUERY = encodeURIComponent('Grande Centre Point Hotel Terminal 21 Bangkok');
 const proofLogos = CLIENT_LOGOS.filter((logo) => !logo.src.includes('denla'));
 // Timeline above the module list (Pun 2026-12-10): one long line from day 1 to after class; module numbers match the list below.
 const timelineItems = [
   { kind: 'day', label: 'วันที่ 1', title: 'ปูพื้นฐานฝ่ายขาย / และออกแบบงานขาย / จากปัญหาของทีม' },
-  { kind: 'step', icon: 'search', mods: 'โมดูล 01 ถึง 03', title: 'หาจุดติดขัดของทีม', detail: 'คุณวางขั้นตอนขาย / แล้วเลือกตัวเลข / ที่หัวหน้าดูทุกวัน' },
-  { kind: 'step', icon: 'database', mods: 'โมดูล 04 ถึง 05', title: 'รวมข้อมูลไว้ที่เดียว', detail: 'คุณตั้งกติกาใช้ AI / แล้วเล่าตัวเลข / ให้ทั้งคนและ AI เข้าใจ' },
-  { kind: 'step', icon: 'telegram', mods: 'โมดูล 06', title: 'ตั้ง AI Agent Office', detail: 'ท้ายวันแรกคุณสร้างผู้ช่วย AI / ทั้งแบบสำเร็จรูป / และแบบ Telegram ที่ทำเองตามงาน', outcome: 'จบวันได้ AI Agent Office' },
+  { kind: 'step', icon: 'percent', mods: 'โมดูล 01', title: 'Sales Management Fundamental', detail: 'คุณวางค่าคอมกับ KPI / แล้วเรียนวิธีหาเซลล์ / บริหารทีม และวัดผลเซลล์' },
+  { kind: 'step', icon: 'search', mods: 'โมดูล 02 ถึง 04', title: 'หาจุดติดขัดของทีม', detail: 'คุณวางขั้นตอนขาย / แล้วเลือกตัวเลข / ที่หัวหน้าดูทุกวัน' },
+  { kind: 'step', icon: 'database', mods: 'โมดูล 05 ถึง 06', title: 'รวมข้อมูลไว้ที่เดียว', detail: 'คุณตั้งกติกาใช้ AI / แล้วเล่าตัวเลข / ให้ทั้งคนและ AI เข้าใจ' },
+  { kind: 'step', icon: 'telegram', mods: 'โมดูล 07', title: 'ตั้ง AI Agent Office', detail: 'ท้ายวันแรกคุณสร้าง AI Agent / ทั้งแบบสำเร็จรูป / และ Custom AI Agent', outcome: 'จบวันได้ AI Agent Office' },
   { kind: 'day', label: 'วันที่ 2', title: 'ออกแบบระบบก่อน / แล้วค่อยให้ AI ลงมือสร้าง' },
-  { kind: 'step', icon: 'workflow', mods: 'โมดูล 07 ถึง 08', title: 'ออกแบบระบบก่อนสร้าง', detail: 'คุณแปลงแบบระบบ / เป็นคำสั่งงานที่ AI ทำตามได้' },
-  { kind: 'step', icon: 'line', mods: 'โมดูล 09 ถึง 11', title: 'สร้าง CRM บอท LINE และรายงานเช้า', detail: 'คุณทดลองกับข้อมูลในห้อง / จนระบบต้นแบบใช้งานได้' },
-  { kind: 'step', icon: 'shield', mods: 'โมดูล 12', title: 'ตรวจระบบและสำรองข้อมูล', detail: 'คุณตรวจระบบ / แล้วทำแผนสำรองข้อมูล / ก่อนให้ทีมทดลองใช้', outcome: 'จบวันได้ระบบ AI ฝ่ายขายต้นแบบ' },
-  { kind: 'end', label: 'หลังเรียน', title: 'นำร่องกับทีมกลุ่มเล็ก 30 วัน', detail: 'คุณกลับไปทดลองระบบกับทีม / แล้วถามเรื่องนำไปใช้ / ในกลุ่ม LINE ได้' },
+  { kind: 'step', icon: 'workflow', mods: 'โมดูล 08 ถึง 09', title: 'ออกแบบระบบก่อนสร้าง', detail: 'คุณแปลงแบบระบบ / เป็นคำสั่งงานที่ AI ทำตามได้' },
+  { kind: 'step', icon: 'line', mods: 'โมดูล 10 ถึง 12', title: 'สร้าง CRM บอท LINE และรายงานเช้า', detail: 'คุณทดลองกับข้อมูลในห้อง / จนระบบต้นแบบใช้งานได้' },
+  { kind: 'step', icon: 'shield', mods: 'โมดูล 13', title: 'ตรวจระบบและสำรองข้อมูล', detail: 'คุณตรวจระบบ / แล้วทำแผนสำรองข้อมูล / ก่อนให้ทีมทดลองใช้', outcome: 'จบวันได้ระบบ AI ฝ่ายขายต้นแบบ' },
+  { kind: 'end', label: 'หลังเรียน', title: 'กลับไปใช้กับทีมขายของคุณ', detail: 'คุณเอาระบบไปใช้กับทีม / แล้วถามเรื่องนำไปใช้ / ในกลุ่ม LINE ของรุ่นได้' },
 ];
 // Steps alternate sides on desktop along the one centre line.
 let stepCount = 0;
@@ -338,9 +353,19 @@ const timeline = timelineItems.map((item) => (item.kind === 'step' ? { ...item, 
 // Timeline day titles must stay the DAY_ONE / DAY_TWO wording (spaces and phrase breaks may differ, words may not).
 const bare = (t: string) => t.replace(/[ /]/g, '');
 if (timeline.filter((d) => d.kind === 'day').some((d, i) => bare(`${d.label}${d.title}`) !== bare([DAY_ONE, DAY_TWO][i]))) throw new Error('P1 timeline drifted from DAY_ONE or DAY_TWO');
+const salesMgmtModule = {
+  number: '00',
+  title: 'Sales Management Fundamental ค่าคอม KPI และการบริหารทีมขาย',
+  learn: 'ผู้เรียนออกแบบค่าคอมกับ KPI ที่ทำให้บริษัทโต โดยเจ้าของไม่ต้อง คอยบี้ทีมตลอดเวลา แล้วเรียนวิธีหาเซลล์ บริหารทีมขาย และวัดผลเซลล์',
+  do: 'ผมเล่าเทคนิคและ know-how ที่ผมเจอจากการปั้นทีมขายจริง แล้วผู้เรียนก็ประยุกต์ใช้กับ AI ในงานบริหารทีมขายของตัวเอง',
+  why: 'ทีมขายรู้ว่าบริษัทวัดผลอะไร แล้วคุณก็ใช้ know-how นี้ร่วมกับ AI ได้ทันที',
+};
+const fixedModules = modules.map((m) => m.number === '12' ? { ...m, why: 'ทีมรู้ว่าต้องทำอะไรให้ครบ ก่อนเริ่มใช้กับลูกค้าจริง' } : m);
+const classModules = [salesMgmtModule, ...fixedModules].map((m, i) => ({ ...m, number: String(i + 1).padStart(2, '0') }));
+const DAY_ONE_COUNT = 7;
 const moduleDays = [
-  { title: DAY_ONE, items: modules.slice(0, 6) },
-  { title: DAY_TWO, items: modules.slice(6) },
+  { title: DAY_ONE, items: classModules.slice(0, DAY_ONE_COUNT) },
+  { title: DAY_TWO, items: classModules.slice(DAY_ONE_COUNT) },
 ];
 
 const schema = {
@@ -385,13 +410,13 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
-    <title>{`${CLASS_NAME_EN} | Public รุ่นแรก`}</title>
+    <title>{`${CLASS_NAME_EN} | คลาส Public On-site`}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <MetaPixel />
   </head>
   <body class:list={['p1v2 min-h-screen overflow-x-hidden bg-black text-[#E5E5EA] antialiased', light && 'p1light']}>
     <div class="border-b border-white/10 px-4 py-2.5 text-center text-sm font-medium leading-5 text-[#E5E5EA]">
-      Public รุ่นแรก <span class="font-semibold text-white">รับแค่ {SEATS} ท่าน</span> และจ่ายด้วยบัตรเครดิตได้
+      คลาส Public On-site <span class="font-semibold text-white">รับแค่ {SEATS} ท่าน</span> และจ่ายด้วยบัตรเครดิตได้
     </div>
 
     <header class="sticky top-0 z-30 border-b border-white/10 bg-black/90 backdrop-blur-sm">
@@ -414,12 +439,15 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <img src="/p1/pun-stage-cutout.webp" alt="ปัน ณัฐพัชร์ ถือไมค์บรรยายบนเวที" width="551" height="1280" fetchpriority="high" class="absolute left-0 top-6 w-full max-w-none md:top-12" />
           </figure>
           <div class="min-w-0 pt-8 sm:pt-12 md:pt-20">
-            <p class="inline-block rounded-lg bg-[#DD4155] px-2.5 py-1 text-sm font-bold text-white">Public รุ่นแรก</p>
+            <p class="inline-block max-w-full rounded-lg bg-[#DD4155] px-2.5 py-1 text-sm font-bold leading-snug text-white" data-hero-badge><Phrases text="คลาส Public On-site / เปิดตามคำเรียกร้อง / ของทุกคน" /></p>
             <h1 id="hero-title" lang="en" class="p1-en-display mt-4 text-[1.7rem] font-bold leading-[1.04] text-white min-[390px]:text-[1.95rem] sm:text-[3rem] md:text-[3.1rem] lg:text-[4.5rem]"><span class="inline-block">Sales System</span> <span class="inline-block">Design with</span> <span class="inline-block text-[#FF8A97]">AI Agents</span></h1>
             <p class="mt-4 text-[0.95rem] font-semibold leading-[1.5] text-[#F5E6C8] sm:text-[1.1rem] md:text-[1.35rem]"><Phrases text="สอนออกแบบและสร้างระบบ / บริหารฝ่ายขาย / ด้วย AI Agent" /></p>
+            <!-- Brand capsule (Pun 2026-12-11): under the subtitle on desktop; phones get a full-size one above the facts, since this column is too narrow there -->
+            <P1BrandCapsule class="mt-5 hidden md:inline-flex" />
             <p class="mt-4 flex gap-2 text-[0.95rem] font-semibold leading-6 text-white sm:text-[1.05rem] md:text-[1.2rem]" data-class-date><svg class="mt-0.5 size-5 flex-none text-[#F5E6C8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span>{DATE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}</span></p>
           </div>
           <div id="hero-booking" class="col-span-2 pb-12 pt-2 md:col-span-1 md:col-start-2 md:pb-20 md:pt-8">
+            <P1BrandCapsule class="mb-6 inline-flex md:hidden" />
             <ul class="space-y-2.5 text-[1rem] leading-6 text-[#E5E5EA]" data-class-facts>
               <!-- Funnel Lab fix 1: the 5-second glance failed on all 3 screenshot sets because the hero never said who the class is for. Wording = fit[0]. -->
               <li class="flex gap-3" data-hero-fit><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" /></svg><span>คลาสนี้เหมาะกับ <span class="font-semibold text-white">เจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR และ Senior Sales</span> ที่ดูแลระบบของทีม</span></li>
@@ -442,7 +470,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <section data-section="problems" class="py-16 md:py-24" aria-labelledby="problems-title">
         <div class={wrap}>
           <p class={eyebrowRow}><P1Icon name="alert" class="size-[18px] flex-none text-[#DD4155]" />ปัญหาที่เจ้าของธุรกิจเล่าให้ผมฟัง</p>
-          <h2 id="problems-title" class:list={[h2, 'mt-3']}><Phrases text="ถ้าฝ่ายขายของคุณ==เจอแบบนี้== / ผมออกแบบคลาสนี้มาเพื่อคุณ" /></h2>
+          <h2 id="problems-title" class:list={[h2, 'mt-3']}><Phrases text="ถ้าฝ่ายขายของคุณ==เจอแบบนี้== / คลาสนี้ออกแบบมาเพื่อคุณ" /></h2>
           <p class:list={[body, 'mt-5 max-w-[42rem]']}><Phrases words text="ผมรวบรวมจากที่เจ้าของธุรกิจเล่าให้ฟัง ตอนขอคำปรึกษากับผม แล้วเรียงจากเรื่องที่เจอบ่อยที่สุดครับ" /></p>
           <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-problems>
             {problems.map((p) => (
@@ -463,7 +491,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <section id="outcomes" data-section="outcomes" class="py-16 md:py-24" aria-labelledby="outcomes-title">
         <div class={wrap}>
           <p class={eyebrowRow}><P1Icon name="package" class="size-[18px] flex-none text-[#DD4155]" />สิ่งที่คุณจะได้เรียนในคลาสนี้</p>
-          <h2 id="outcomes-title" class:list={[h2, 'mt-3']}><Phrases text="คุณกลับไปพร้อม==ของ 3 ชิ้น== / ที่เอาไปนำร่องกับทีมต่อได้" /></h2>
+          <h2 id="outcomes-title" class:list={[h2, 'mt-3']}><Phrases text="จบคลาสนี้ไปคุณจะได้==3 สิ่งนี้== / กลับไปใช้ในฝ่ายขาย / ของคุณทันที" /></h2>
           <ol class="mt-10 grid gap-4 md:grid-cols-3">
             {takeaways.map((item, i) => (
               <li class="rounded-2xl bg-[#1C1C1E] p-6">
@@ -547,7 +575,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         <div class={wrap}>
           <p class="inline-block rounded-lg bg-[#DD4155] px-2.5 py-1 text-sm font-bold text-white">อัปเดตเนื้อหารับปี 2027</p>
           <h2 id="update-title" class:list={[h2, 'mt-4']}><Phrases text="คุณได้เรียนเนื้อหา / ที่==อัปเดตรับปี 2027==แล้ว" /></h2>
-          <p class:list={[body, 'mt-5 max-w-[40rem]']}>พอบริษัท AI ปล่อยรุ่นใหม่แทบทุกเดือน ผมก็ปรับเนื้อหารุ่นนี้ใหม่ 4 เรื่องก่อนเปิดคลาสครับ</p>
+          <p class:list={[body, 'mt-5 max-w-[40rem]']}>พอบริษัท AI ปล่อยรุ่นใหม่แทบทุกเดือน คลาสนี้ก็ปรับเนื้อหาตามทุกรุ่น โดยรุ่นนี้ปรับใหม่ 4 เรื่องก่อนเปิดคลาสครับ</p>
           <ol class="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-6" data-updates>
             {updates2027.map((u, i) => i === 0 ? (
               <li class="rounded-2xl bg-black p-6 sm:col-span-2 md:col-span-6 md:grid md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-10 md:p-8" data-update-agents>
@@ -596,7 +624,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         <div class={wrap}>
           <p class={eyebrowRow}><P1Icon name="bot" class="size-[18px] flex-none text-[#DD4155]" />สร้าง AI Agent ในคลาส</p>
           <h2 id="agent-ways-title" class:list={[h2, 'mt-3']}><Phrases text="คุณสร้าง AI Agent ได้==ทั้ง 2 แบบ== / แล้วเลือกแบบที่เข้ากับทีม" /></h2>
-          <p class:list={[body, 'mt-5 max-w-[44rem]']}><Phrases words text="ผมใช้ AI Agent ผ่าน Telegram ช่วยงานในบริษัทตัวเองทุกวัน แต่พอเดือนธันวาคม ChatGPT กับ Claude ปล่อย AI Agent สำเร็จรูปออกมา เจ้าของที่ไม่อยากตั้งระบบเอง ก็เริ่มได้ง่ายขึ้นมาก ผมเลยลองให้ ChatGPT Dots ทำงานขาย 4 งานก่อนเอามาสอน ทั้งร่างใบเสนอราคา สรุปดีลที่ต้องตาม ร่างข้อความตามลูกค้า และตั้งรายงานเช้า แล้วผลออกมาถูกครบทั้ง 4 งาน ในคลาสนี้คุณเลยได้สร้างทั้ง 2 แบบ แล้วรู้ว่างานไหนของทีม ควรใช้แบบไหนครับ" /></p>
+          <p class:list={[body, 'mt-5 max-w-[44rem]']}><Phrases words text="ผมใช้ Custom AI Agent ผ่าน Telegram ช่วยงานในบริษัทตัวเองทุกวัน แต่พอเดือนธันวาคม ChatGPT กับ Claude ปล่อย AI Agent สำเร็จรูปออกมา เจ้าของที่ไม่อยากตั้งระบบเอง ก็เริ่มได้ง่ายขึ้นมาก ผมเลยลองให้ ChatGPT Dots ทำงานขาย 4 งานก่อนเอามาสอน ทั้งร่างใบเสนอราคา สรุปดีลที่ต้องตาม ร่างข้อความตามลูกค้า และตั้งรายงานเช้า แล้วผลออกมาถูกครบทั้ง 4 งาน ในคลาสนี้คุณเลยได้สร้างทั้ง 2 แบบ แล้วรู้ว่างานไหนของทีม ควรใช้แบบไหนครับ" /></p>
           <ol class="mt-10 grid gap-3 md:grid-cols-2" data-agent-ways>
             {agentWays.map((w) => (
               <li class="flex flex-col rounded-2xl bg-[#1C1C1E] p-6 md:p-8">
@@ -631,6 +659,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             ))}
           </ol>
           <p class:list={[body, 'mt-8 max-w-[44rem]']} data-agent-core><Phrases words text="คุณใช้หลักเดียวกันกับทั้ง 2 แบบ คือเขียนแฟ้มประจำตัวให้ AI รู้จักฝ่ายขายของบริษัท ให้ AI อ่านราคาจากไฟล์ และให้คนอนุมัติก่อนส่งงานออกทุกครั้ง พอเครื่องมือเปลี่ยนในปีหน้า คุณก็ยังใช้หลักนี้ต่อได้ครับ" /></p>
+          <P1BookActions lineUrl={lineUrl} class="mt-10" location="agent-ways" />
         </div>
       </section>
 
@@ -661,7 +690,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           </figure>
           <div>
             <p class={eyebrowRow}><P1Icon name="mic" class="size-[18px] flex-none text-[#DD4155]" />ผู้สอน ปัน ณัฐพัชร์</p>
-            <h2 id="story-title" class:list={[h2, 'mt-3']}><Phrases text="ผมเคยเริ่มจาก==ยอดติดลบ== / แล้ววางระบบทีมขายเอง" /></h2>
+            <h2 id="story-title" class:list={[h2, 'mt-3']}><Phrases text="ผมเคยปั้นทีมขาย / จาก==ติดลบสู่ 100 ล้าน== / ภายใน 1 ปี" /></h2>
             <p class:list={[body, 'mt-6']}>
               <Phrases words text="ผมเคยเริ่มจากธุรกิจที่ยอดติดลบ ตอนนั้นผมต้องวางระบบทีมขายกับเก็บ data เองทั้งหมด จนปั้นยอดขายได้ 100 ล้านบาทภายใน 1 ปี พอผมสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน ผมก็เห็นว่าทีมจะยอมใช้ระบบ ก็ต่อเมื่อระบบช่วยงานที่เขาเจอทุกวัน เลยในคลาสนี้ คุณจะออกแบบงานขายของทีมก่อน แล้วค่อยให้ AI สร้างครับ" />
             </p>
@@ -675,6 +704,30 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                 <dd class="mt-3 text-[0.98rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text="ผมใช้ AI Agent ในบริษัทตัวเองทุกวัน แล้วเอาระบบที่ใช้จริงมาสอน" /></dd>
               </div>
             </dl>
+            <!-- Pun 2026-12-11: where to see his work + his private services. Facebook = the page Pun confirmed on 2026-09-24. -->
+            <div class="mt-8" data-channels>
+              <p class="text-[1.05rem] font-semibold text-white">คุณดูผลงานต่างๆ ของผมได้ทาง</p>
+              <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                {channels.map((c) => (
+                  <li>
+                    <a href={c.href} target="_blank" rel="me noopener" class="flex h-full items-center gap-3 rounded-xl bg-black p-3 transition hover:bg-white/10">
+                      <P1Icon name={c.icon} class="size-10 flex-none" />
+                      <span class="min-w-0 leading-tight"><span class="block font-semibold text-white">{c.name}</span><span class="block truncate text-sm text-[#AEAEB2]">{c.handle}</span></span>
+                    </a>
+                  </li>
+                ))}
+                <li class="sm:col-span-2">
+                  <a href={SITE.social.line} target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl bg-black p-3 transition hover:bg-white/10">
+                    <img src="/p1/line-qr.png" alt={`QR Code LINE ${LINE_ID}`} width="96" height="96" loading="lazy" class="size-20 flex-none rounded-lg bg-white p-1" />
+                    <span class="flex min-w-0 items-center gap-3"><P1Icon name="line" class="size-10 flex-none" /><span class="leading-tight"><span class="block font-semibold text-white">LINE OA</span><span class="block text-sm text-[#AEAEB2]">{LINE_ID}</span></span></span>
+                  </a>
+                </li>
+              </ul>
+              <div class="mt-6 rounded-2xl border border-white/15 p-5" data-services-cta>
+                <p class="text-[1.05rem] font-semibold leading-[1.6] text-white"><Phrases words text="นอกจากนี้ผมยังมีบริการ Consult และ In-house Training แบบ Private ที่จัดในองค์กรของคุณครับ" /></p>
+                <a href={`${SITE.url}/services`} target="_blank" rel="noopener" data-cta-location="instructor-services" class="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[0.95rem] font-bold text-black transition hover:bg-white/85">สนใจดูรายละเอียด คลิกเลย<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+              </div>
+            </div>
           </div>
         </div>
         <!-- FutureSkill Instructor block (Pun 2026-12-10): FS artwork + logo on white, paired with proof rings 1 and 2 -->
@@ -758,7 +811,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         <div class={wrap}>
           <p class={eyebrowRow}><P1Icon name="sparkle" class="size-[18px] flex-none text-[#DD4155]" />คลาสนี้ต่างจากคลาส AI อื่นยังไง</p>
           <h2 id="differs-title" class:list={[h2, 'mt-3']}><Phrases text="คลาสนี้โฟกัสที่การสร้าง / ==ระบบฝ่ายขายด้วย AI Agent==" /></h2>
-          <p class:list={[body, 'mt-5 max-w-[40rem]']}>ผมเริ่มคลาสนี้จากฝ่ายขายของคุณก่อน แล้วค่อยเลือกงานที่ให้ AI Agent ทำแทนครับ</p>
+          <p class:list={[body, 'mt-5 max-w-[40rem]']}>คลาสนี้เริ่มจากฝ่ายขายของคุณก่อน แล้วค่อยเลือกงานที่ให้ AI Agent ทำแทนครับ</p>
           <div class="mt-10 grid gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-12">
             <ol class="divide-y divide-white/10 border-y border-white/10" data-differs>
               {differs.map((d, i) => (
@@ -809,7 +862,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 13 Curriculum (checklist 10.2, 12.1) -->
       <section id="modules" data-section="modules" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="modules-title">
         <div class={wrap}>
-          <p class={eyebrowRow}><P1Icon name="calendar" class="size-[18px] flex-none text-[#DD4155]" />เนื้อหาตลอด 2 วัน 12 โมดูล</p>
+          <p class={eyebrowRow}><P1Icon name="calendar" class="size-[18px] flex-none text-[#DD4155]" />เนื้อหาตลอด 2 วัน {classModules.length} โมดูล</p>
           <h2 id="modules-title" class:list={[h2, 'mt-3']}><Phrases text="คุณออกแบบระบบก่อน / แล้วค่อยให้ ==AI ลงมือสร้าง==" /></h2>
           <p class:list={[body, 'mt-5 max-w-[40rem]']}>วันแรกคุณปูพื้นฐานฝ่ายขายและออกแบบงานจากปัญหาของทีม พอวันที่สองคุณก็เปลี่ยนแบบงานเป็นแผนผังระบบ แล้วให้ AI สร้างตามแบบนั้นครับ</p>
           <div class="relative mt-12" data-timeline>
@@ -853,7 +906,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <!-- Funnel Lab fix 8: the timeline above already shows the 2 days, so the 12 module cards fold away until someone asks for them. -->
           <details class="group mt-10" data-outline-details>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl border border-white/15 px-5 py-4 text-[1.05rem] font-semibold text-white transition hover:border-white/40 [&::-webkit-details-marker]:hidden">
-              <span>ดูรายละเอียดทีละโมดูล ครบ 12 โมดูล</span>
+              <span>ดูรายละเอียดทีละโมดูล ครบ {classModules.length} โมดูล</span>
               <svg class="size-5 flex-none text-[#AEAEB2] transition group-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </summary>
           <div class="mt-10 space-y-12" data-outline-blocks>
@@ -945,9 +998,9 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <div class="mt-10 rounded-2xl border border-[#DD4155]/60 bg-[#1C1C1E] p-5 sm:p-8" data-bonus-core>
             <p class="inline-block rounded-md bg-[#DD4155] px-2.5 py-1 text-sm font-bold text-white">คลาสหลัก</p>
             <h3 lang="en" class="mt-4 text-[1.5rem] font-bold leading-snug text-white md:text-[2rem]">{CLASS_NAME_EN}</h3>
-            <p class:list={[body, 'mt-2']}><Phrases words text="คุณเรียนสด 2 วันครบ 12 โมดูล แล้วดูวิดีโอทบทวนแยกโมดูลต่อได้ 1 ปีครับ" /></p>
+            <p class:list={[body, 'mt-2']}><Phrases words text={`คุณเรียนสด 2 วันครบ ${classModules.length} โมดูล แล้วดูวิดีโอทบทวนแยกโมดูลต่อได้ 1 ปีครับ`} /></p>
             <!-- Funnel Lab fix 8: the 12 module titles were listed here a second time; a link back to the curriculum replaces them. -->
-            <a href="#modules" class="mt-5 inline-flex items-center gap-2 text-[0.98rem] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">ดูเนื้อหาทั้ง 12 โมดูล</a>
+            <a href="#modules" class="mt-5 inline-flex items-center gap-2 text-[0.98rem] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">ดูเนื้อหาทั้ง {classModules.length} โมดูล</a>
           </div>
           <ul class="mt-3 grid gap-3 sm:grid-cols-2 md:grid-cols-6" data-bonuses>
             {bonuses.map((b, i) => (
@@ -1022,6 +1075,15 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         <div class={wrap}>
           <p class={eyebrowRow}><P1Icon name="pin" class="size-[18px] flex-none text-[#DD4155]" />สถานที่เรียน</p>
           <h2 id="venue-title" class:list={[h2, 'mt-3']}><Phrases text={`เรียนที่${VENUE_PHRASES.join(' / ')} / ==ติดรถไฟฟ้า 2 สาย== เดินทางสะดวก`} /></h2>
+          <!-- Pun 2026-12-11: show both train logos (public-domain files from Wikimedia Commons) so "near both lines" reads at a glance -->
+          <ul class="mt-6 flex flex-wrap gap-3" data-transit>
+            {transit.map((t) => (
+              <li class="flex items-center gap-3 rounded-2xl bg-[#1C1C1E] py-2.5 pl-2.5 pr-5">
+                <span class="flex size-12 flex-none items-center justify-center rounded-xl bg-white p-1.5"><img src={t.logo} alt={t.alt} width="40" height="40" loading="lazy" class="max-h-full w-full object-contain" /></span>
+                <span class="leading-tight"><span class="block font-bold text-white">{t.station}</span><span class="block text-sm text-[#AEAEB2]">{t.line}</span></span>
+              </li>
+            ))}
+          </ul>
           <div class="mt-10 grid auto-rows-[10.5rem] grid-cols-2 gap-1.5 sm:auto-rows-[13rem] md:auto-rows-[14rem] md:grid-cols-3 md:gap-3" data-venue-photos>
             {venuePhotos.map((photo) => (
               <figure class:list={['relative overflow-hidden rounded-lg md:rounded-xl', photo.big && 'col-span-2 row-span-2']}>
@@ -1218,6 +1280,11 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       body.p1v2 { font-family: 'IBM Plex Sans Thai', sans-serif; background: #000; background-image: none; }
       body.p1v2::before { display: none; }
       .p1v2 .cta-btn { font-family: inherit; }
+      /* Pun 2026-12-11: Book Now glows on a slow double beat. Only ::after opacity animates, so no layout or paint per frame. */
+      .p1v2 [data-p1-book] .cta-btn:not([data-cta-location="header"]) { position: relative; isolation: isolate; }
+      .p1v2 [data-p1-book] .cta-btn:not([data-cta-location="header"])::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: 0 0 22px 6px rgb(221 65 85 / .7); opacity: 0; pointer-events: none; animation: p1-beat 2.6s ease-out infinite; }
+      @keyframes p1-beat { 0%, 60%, 100% { opacity: 0; } 12% { opacity: 1; } 24% { opacity: .3; } 36% { opacity: .9; } }
+      @media (prefers-reduced-motion: reduce) { .p1v2 [data-p1-book] .cta-btn:not([data-cta-location="header"])::after { animation: none !important; opacity: .55; } }
       /* Hero stage = carousel R2-4 (nop-stage): navy curtain, Pun's cut-out with a soft bottom fade, serif class name. */
       .p1v2 .p1-stage { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .34) 0 7px, rgb(255 255 255 / .05) 15px, rgb(0 0 0 / .30) 24px, rgb(0 0 0 / .05) 32px, rgb(0 0 0 / .34) 40px), linear-gradient(#0d3a5c, #072b4e 45%, #040f1e 85%, #000); }
       @media (min-width: 768px) { .p1v2 .p1-stage { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .34) 0 13px, rgb(255 255 255 / .05) 27px, rgb(0 0 0 / .30) 43px, rgb(0 0 0 / .05) 58px, rgb(0 0 0 / .34) 72px), linear-gradient(#0d3a5c, #072b4e 45%, #040f1e 85%, #000); } }

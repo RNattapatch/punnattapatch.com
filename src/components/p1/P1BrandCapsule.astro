@@ -1,0 +1,15 @@
+---
+// Pun's logo capsule from the carousel covers (approved 2026-11-25): white pill, grey-suit avatar, name, coral core phrase, grey handle.
+// Pun 2026-12-11: the P1 hero shows it under the class subtitle with "ปั้นทีมขาย × AI Agent", large enough to read at a glance.
+// class must carry the display (inline-flex, or hidden md:inline-flex) so two display utilities never fight.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<p class:list={['max-w-full items-center gap-3 rounded-full bg-white py-1.5 pl-1.5 pr-6 shadow-[0_10px_30px_rgb(0_0_0/.35)]', cls]} data-brand-capsule>
+  <img src="/p1/avatar-pun.webp" alt="" width="56" height="56" class="size-14 flex-none rounded-full object-cover" />
+  <span class="min-w-0 leading-tight">
+    <span class="block text-[1rem] font-semibold text-[#1D1D1F]">ปัน ณัฐพัชร์</span>
+    <span class="block whitespace-nowrap text-[1.2rem] font-bold text-[#DD4155]">ปั้นทีมขาย × AI Agent</span>
+    <span class="block text-[0.95rem] text-[#6E6E73]">@pun_nattapatch</span>
+  </span>
+</p>
