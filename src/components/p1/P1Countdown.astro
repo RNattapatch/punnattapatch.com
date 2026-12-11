@@ -2,25 +2,26 @@
 // Countdown to the first class morning + seats booked (Pun 2026-12-11: top of page, the payment block and the instructor block).
 // Without JS (or before it runs) the class date shows instead; once the class has started the numbers give way to a line, never negatives.
 // booked comes from one constant on the page and never moves on its own: it must equal real paid bookings.
-interface Props { variant?: 'bar' | 'card'; start: string; dateLabel: string; booked: number; seats: number; class?: string }
-const { variant = 'card', start, dateLabel, booked, seats, class: cls = '' } = Astro.props;
+// The bar is one fixed-height line (it sticks to the top of the page), so phones get shorter labels: dateShort, "อีก" and no trailing "ที่นั่ง".
+interface Props { variant?: 'bar' | 'card'; start: string; dateLabel: string; dateShort?: string; booked: number; seats: number; class?: string }
+const { variant = 'card', start, dateLabel, dateShort = dateLabel, booked, seats, class: cls = '' } = Astro.props;
 if (!(booked >= 0 && booked <= seats)) throw new Error(`P1Countdown: booked ${booked} is outside 0 to ${seats}`);
 const left = seats - booked;
 const pct = Math.round((booked / seats) * 100);
 const units = [['d', 'วัน'], ['h', 'ชั่วโมง'], ['m', 'นาที'], ['s', 'วินาที']];
 ---
 {variant === 'bar' ? (
-  <div class:list={['group flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-sm leading-5', cls]} data-countdown data-start={start}>
-    <span class="flex items-center gap-2">
+  <div class:list={['group flex h-10 items-center justify-center gap-x-3 whitespace-nowrap text-[0.8125rem] leading-5 sm:gap-x-5 sm:text-sm', cls]} data-countdown data-start={start}>
+    <span class="flex items-center gap-1.5 sm:gap-2">
       <svg class="size-4 flex-none text-[#FF8A97]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
-      <span class="group-data-[state=done]:hidden group-data-[state=live]:hidden">เริ่มเรียน {dateLabel}</span>
-      <span class="hidden group-data-[state=live]:inline">นับถอยหลังถึงวันเรียน <b class="font-semibold text-white tabular-nums"><span data-cd="d">0</span> วัน <span data-cd="h">00</span>:<span data-cd="m">00</span>:<span data-cd="s">00</span></b></span>
+      <span class="group-data-[state=done]:hidden group-data-[state=live]:hidden">เริ่มเรียน{' '}<span class="sm:hidden">{dateShort}</span><span class="hidden sm:inline">{dateLabel}</span></span>
+      <span class="hidden group-data-[state=live]:inline"><span class="sm:hidden">เรียนในอีก</span><span class="hidden sm:inline">นับถอยหลังถึงวันเรียน</span>{' '}<b class="font-semibold text-white tabular-nums"><span data-cd="d">0</span> วัน <span data-cd="h">00</span>:<span data-cd="m">00</span>:<span data-cd="s">00</span></b></span>
       <span class="hidden group-data-[state=done]:inline">ถึงวันเรียนแล้ว</span>
     </span>
-    <span class="flex items-center gap-2" data-seats-booked={booked}>
-      <span>จองแล้ว <b class="font-semibold text-white tabular-nums">{booked}/{seats}</b> ที่นั่ง</span>
-      <span class="h-1.5 w-14 overflow-hidden rounded-full bg-[#8E8E93]/40" aria-hidden="true"><span class="block h-full rounded-full bg-[#DD4155]" style={`width:${pct}%`}></span></span>
-      <span class="font-semibold text-[#FF8A97]">{left > 0 ? `เหลือ ${left} ที่นั่ง` : 'ที่นั่งเต็มแล้ว'}</span>
+    <span class="flex items-center gap-1.5 sm:gap-2" data-seats-booked={booked}>
+      <span>จองแล้ว{' '}<b class="font-semibold text-white tabular-nums">{booked}/{seats}</b><span class="hidden sm:inline"> ที่นั่ง</span></span>
+      <span class="hidden h-1.5 w-8 overflow-hidden rounded-full bg-[#8E8E93]/40 min-[400px]:block sm:w-14" aria-hidden="true"><span class="block h-full rounded-full bg-[#DD4155]" style={`width:${pct}%`}></span></span>
+      <span class="font-semibold text-[#FF8A97]">{left > 0 ? <>เหลือ {left}<span class="hidden sm:inline"> ที่นั่ง</span></> : 'เต็มแล้ว'}</span>
     </span>
   </div>
 ) : (
