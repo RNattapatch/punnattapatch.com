@@ -9,6 +9,7 @@ import CTAButton from '../../components/CTAButton.astro';
 import P1BookActions from '../../components/P1BookActions.astro';
 import Phrases from '../../components/p1/Phrases.astro';
 import P1BrandCapsule from '../../components/p1/P1BrandCapsule.astro';
+import P1Countdown from '../../components/p1/P1Countdown.astro';
 import P1Icon from '../../components/p1/P1Icon.astro';
 import MetaPixel from '../../components/MetaPixel.astro';
 import ContactTracking from '../../components/ContactTracking.astro';
@@ -31,6 +32,12 @@ const STRIPE_PAYMENT_LINK = '';
 const TRANSFER = { promptpayQr: '', bank: '', accountNo: '', accountName: '' };
 
 const LINE_ID = '@pun_nattapatch';
+// Countdown + seats (Pun 2026-12-11). SEATS_BOOKED is the one place to change the booked count: it must always equal real paid bookings.
+// Pun said 7 of 20 on 2026-12-11; the parent session is confirming that 7 is the real count today.
+const SEATS_BOOKED = 7;
+const CLASS_START = '2027-01-30T09:00:00+07:00';
+const START_LABEL = 'เสาร์ 30 ม.ค. 2570 เวลา 09:00';
+
 const linePrompt = `รุ่นแรก\nมากี่ท่าน\nธุรกิจชื่ออะไร ทำเกี่ยวกับด้านไหน`;
 const lineUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeURIComponent(linePrompt)}`;
 // The free kit is sent by the LINE bot when someone types this keyword (live since 2026-11, 3 requests 25 Nov to 5 Dec).
@@ -384,6 +391,7 @@ const schema = {
   },
   offers: { '@type': 'Offer', price: product.amount, priceCurrency: 'THB', availability: 'https://schema.org/InStock', url: 'https://punnattapatch.com/p1' },
 };
+if (schema.startDate !== CLASS_START.slice(0, 10)) throw new Error('P1 countdown start drifted from the event date');
 
 const costTitle = `งานบันทึก เอกสาร และรายงาน / ใช้ AI ถูกกว่าจ้างคนเพิ่ม==ราว ${COST_RATIO} เท่า==`;
 // /p1/v2-light renders this page with light = true: white surfaces, same layout and coral accent (Pun 2026-12-10).
@@ -415,8 +423,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
     <MetaPixel />
   </head>
   <body class:list={['p1v2 min-h-screen overflow-x-hidden bg-black text-[#E5E5EA] antialiased', light && 'p1light']}>
-    <div class="border-b border-white/10 px-4 py-2.5 text-center text-sm font-medium leading-5 text-[#E5E5EA]">
-      คลาส Public On-site <span class="font-semibold text-white">รับแค่ {SEATS} ท่าน</span> และจ่ายด้วยบัตรเครดิตได้
+    <div class="border-b border-white/10 px-4 py-2.5 font-medium text-[#E5E5EA]" data-top-countdown>
+      <P1Countdown variant="bar" start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} />
     </div>
 
     <header class="sticky top-0 z-30 border-b border-white/10 bg-black/90 backdrop-blur-sm">
@@ -750,6 +758,15 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               </ul>
               <p class="mt-6 text-[0.98rem] leading-[1.7] text-[#E5E5EA]">ผมใช้ AI Agent ในบริษัทตัวเองทุกวัน และสัมภาษณ์ผู้สมัครมาแล้วมากกว่า 1,000 คน เลยเอาทั้งสองเรื่องมาสอนในคลาสนี้ครับ</p>
             </div>
+          </div>
+        </div>
+        <div class:list={[wrap, 'mt-10']} data-instructor-book>
+          <div class="grid items-center gap-6 md:grid-cols-2 md:gap-10">
+            <div>
+              <h3 class="text-[1.3rem] font-bold leading-snug text-white md:text-[1.6rem]"><Phrases text={`ผมรับรุ่นนี้แค่ ${SEATS} ท่าน / เพราะอยากช่วยคุณแก้ / ตรงที่ติดได้ทันทีครับ`} /></h3>
+              <P1BookActions lineUrl={lineUrl} class="mt-6" location="instructor" />
+            </div>
+            <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} />
           </div>
         </div>
       </section>
@@ -1130,8 +1147,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <p class={eyebrowRow}><P1Icon name="ticket" class="size-[18px] flex-none text-[#DD4155]" />Book Now</p>
             <h2 id="book-title" class:list={[h2, 'mt-3']}><Phrases text="คุณเลือกวิธีจอง / ที่==สะดวกที่สุด==ได้เลย" /></h2>
             <p class="mt-6 text-[2.2rem] font-bold leading-none text-white tabular-nums">{priceLabel} <span class="text-[1rem] font-normal text-[#AEAEB2]">ต่อท่าน</span></p>
+            <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} class="mt-6" />
             <div class:list={[body, 'mt-6 space-y-3 border-t border-white/10 pt-5']}>
-              <p class="font-semibold text-white">รุ่นแรกรับแค่ {SEATS} ท่านเท่านั้น</p>
               <p>คุณกรอกข้อมูลผู้ติดต่อครั้งเดียว แล้วโอนชำระหรือจ่ายด้วยบัตรได้เลย พอชำระเสร็จ ทีมงานจะส่ง QR เข้ากลุ่ม LINE ของรุ่นกับขั้นตอนเตรียมตัวให้ครับ</p>
               <p class="text-[0.95rem] text-[#AEAEB2]">ชำระเต็มจำนวนก่อนยืนยันที่นั่ง</p>
             </div>

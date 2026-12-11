@@ -1,0 +1,75 @@
+---
+// Countdown to the first class morning + seats booked (Pun 2026-12-11: top of page, the payment block and the instructor block).
+// Without JS (or before it runs) the class date shows instead; once the class has started the numbers give way to a line, never negatives.
+// booked comes from one constant on the page and never moves on its own: it must equal real paid bookings.
+interface Props { variant?: 'bar' | 'card'; start: string; dateLabel: string; booked: number; seats: number; class?: string }
+const { variant = 'card', start, dateLabel, booked, seats, class: cls = '' } = Astro.props;
+if (!(booked >= 0 && booked <= seats)) throw new Error(`P1Countdown: booked ${booked} is outside 0 to ${seats}`);
+const left = seats - booked;
+const pct = Math.round((booked / seats) * 100);
+const units = [['d', 'วัน'], ['h', 'ชั่วโมง'], ['m', 'นาที'], ['s', 'วินาที']];
+---
+{variant === 'bar' ? (
+  <div class:list={['group flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-sm leading-5', cls]} data-countdown data-start={start}>
+    <span class="flex items-center gap-2">
+      <svg class="size-4 flex-none text-[#FF8A97]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+      <span class="group-data-[state=done]:hidden group-data-[state=live]:hidden">เริ่มเรียน {dateLabel}</span>
+      <span class="hidden group-data-[state=live]:inline">นับถอยหลังถึงวันเรียน <b class="font-semibold text-white tabular-nums"><span data-cd="d">0</span> วัน <span data-cd="h">00</span>:<span data-cd="m">00</span>:<span data-cd="s">00</span></b></span>
+      <span class="hidden group-data-[state=done]:inline">ถึงวันเรียนแล้ว</span>
+    </span>
+    <span class="flex items-center gap-2" data-seats-booked={booked}>
+      <span>จองแล้ว <b class="font-semibold text-white tabular-nums">{booked}/{seats}</b> ที่นั่ง</span>
+      <span class="h-1.5 w-14 overflow-hidden rounded-full bg-[#8E8E93]/40" aria-hidden="true"><span class="block h-full rounded-full bg-[#DD4155]" style={`width:${pct}%`}></span></span>
+      <span class="font-semibold text-[#FF8A97]">{left > 0 ? `เหลือ ${left} ที่นั่ง` : 'ที่นั่งเต็มแล้ว'}</span>
+    </span>
+  </div>
+) : (
+  <div class:list={['group rounded-2xl bg-black p-5 ring-1 ring-[#DD4155]/60 sm:p-6', cls]} data-countdown data-start={start}>
+    <p class="flex items-center gap-2 text-sm font-semibold text-[#AEAEB2]">
+      <svg class="size-4 flex-none text-[#DD4155]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+      นับถอยหลังถึงวันเรียน
+    </p>
+    <div class="mt-3 flex min-h-[4.5rem] items-center">
+      <p class="text-[1.15rem] font-bold leading-snug text-white group-data-[state=done]:hidden group-data-[state=live]:hidden">เริ่มเรียน {dateLabel}</p>
+      <p class="hidden text-[1.15rem] font-bold text-white group-data-[state=done]:block">ถึงวันเรียนแล้ว</p>
+      <ol class="hidden w-full grid-cols-4 gap-2 group-data-[state=live]:grid">
+        {units.map(([k, label]) => (
+          <li class="rounded-xl bg-[#1C1C1E] px-1 py-2 text-center">
+            <span class="block text-[1.7rem] font-bold leading-none text-white tabular-nums sm:text-[2rem]" data-cd={k}>{k === 'd' ? '0' : '00'}</span>
+            <span class="mt-1 block text-xs text-[#AEAEB2]">{label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="mt-5" data-seats-booked={booked}>
+      <div class="flex items-baseline justify-between gap-3 text-[0.95rem]">
+        <span class="text-[#E5E5EA]">จองแล้ว <b class="text-[1.15rem] font-bold text-white tabular-nums">{booked}/{seats}</b> ที่นั่ง</span>
+        <span class="font-semibold text-[#DD4155]">{left > 0 ? `เหลือ ${left} ที่นั่ง` : 'ที่นั่งเต็มแล้ว'}</span>
+      </div>
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-[#8E8E93]/30" role="img" aria-label={`จองแล้ว ${booked} จาก ${seats} ที่นั่ง`}><div class="h-full rounded-full bg-[#DD4155]" style={`width:${pct}%`}></div></div>
+    </div>
+  </div>
+)}
+
+<script>
+  // One timer for every countdown on the page; it only touches text that changed and stops once the class starts.
+  const boxes = [...document.querySelectorAll<HTMLElement>('[data-countdown]')];
+  const start = boxes.length ? Date.parse(boxes[0].dataset.start ?? '') : NaN;
+  if (!Number.isNaN(start)) {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const slots = boxes.flatMap((b) => [...b.querySelectorAll<HTMLElement>('[data-cd]')]);
+    const tick = () => {
+      const left = Math.floor((start - Date.now()) / 1000);
+      if (left <= 0) {
+        boxes.forEach((b) => { b.dataset.state = 'done'; });
+        clearInterval(timer);
+        return;
+      }
+      const v: Record<string, string> = { d: String(Math.floor(left / 86400)), h: pad(Math.floor((left % 86400) / 3600)), m: pad(Math.floor((left % 3600) / 60)), s: pad(left % 60) };
+      for (const el of slots) { const t = v[el.dataset.cd!]; if (el.textContent !== t) el.textContent = t; }
+      boxes.forEach((b) => { if (b.dataset.state !== 'live') b.dataset.state = 'live'; });
+    };
+    const timer = setInterval(tick, 1000);
+    tick();
+  }
+</script>
