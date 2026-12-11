@@ -244,7 +244,7 @@ const orgBars = [
 ];
 
 const frictionReducers = [
-  { icon: 'card', title: 'จ่ายด้วยบัตรเครดิตได้', detail: 'คุณจ่ายด้วยบัตรเครดิต หรือเดบิตผ่าน Stripe บนหน้านี้ได้เลย' },
+  { icon: 'card', title: 'จ่ายด้วยบัตรเครดิตได้', detail: 'คุณจ่ายด้วยบัตรเครดิตผ่าน Stripe บนหน้านี้ได้เลย' },
   { icon: 'bank', title: 'โอนชำระได้', detail: `คุณเลือกโอนชำระตอนจอง แล้วส่งสลิปให้ทีมงาน ทาง LINE ${LINE_ID}` },
   { icon: 'receipt', title: 'บริษัทใช้เบิกได้', detail: 'ทีมงานออกใบเสร็จให้บริษัทใช้เบิกค่าอบรม' },
   { icon: 'people', title: `ห้องเล็ก ${SEATS} ท่าน`, detail: 'คุณถามสดและลงมือทำระบบต้นแบบ ได้ตลอด 2 วัน' },
@@ -271,38 +271,39 @@ const faqs = [
   { q: 'หลังเรียนมีค่าใช้จ่ายต่อเนื่องอะไรบ้าง', a: 'มีค่าบัญชี AI โควตาข้อความ LINE OA ฐานข้อมูล และที่วางระบบตามการใช้งานจริงครับ ทีมงานจะส่งตารางค่าใช้จ่ายให้ดูก่อนวันเรียน' },
   { q: 'หลังคลาสมีคนช่วยไหม', a: 'คุณถามเรื่องนำไปใช้ในกลุ่ม LINE ของรุ่นได้ตลอดชีพ และกลับมาดูวิดีโอแยกโมดูลได้ 1 ปีครับ แต่คลาสนี้ไม่รวมการพาเชื่อม API หรือสร้างระบบให้ทั้งบริษัท' },
   { q: 'เรียนที่ไหน เดินทางยังไง', a: `คลาสจัดที่${VENUE} (${VENUE_EN}) ย่านอโศก คุณเดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท ผ่านศูนย์การค้าเทอร์มินอล 21 ได้เลย ถ้าขับรถมา คุณก็จอดรถที่โรงแรมได้ฟรีครับ` },
-  { q: 'บริษัทจ่ายเงินและรับใบเสร็จได้ไหม', a: 'บริษัทเลือกโอนชำระผ่านพร้อมเพย์หรือบัญชีธนาคาร หรือจ่ายด้วยบัตรเครดิตและเดบิตผ่าน Stripe ได้ครับ แล้วทีมงานออกใบเสร็จให้ใช้เบิกค่าอบรม โดยต้องชำระเต็มจำนวนก่อนยืนยันที่นั่ง' },
+  { q: 'บริษัทจ่ายเงินและรับใบเสร็จได้ไหม', a: 'บริษัทเลือกโอนชำระผ่านพร้อมเพย์หรือบัญชีธนาคาร หรือจ่ายด้วยบัตรเครดิตผ่าน Stripe ได้ครับ แล้วทีมงานออกใบเสร็จให้ใช้เบิกค่าอบรม โดยต้องชำระเต็มจำนวนก่อนยืนยันที่นั่ง' },
 ];
 
 // Class atmosphere gallery (Pun 2026-12-10: more photos, bigger). v1 photos Pun approved + footage-library picks where Pun teaches.
 // Skipped on purpose: BIS photos (Pun was a learner there), denla group shots, anything Pun switched off in Footage Center.
-// v2.1 (Funnel Lab fix 8): first 6 show at once (2 rows of big + 2 small); the rest open with one tap so the page stays scannable.
-const GALLERY_FIRST = 6;
+// v2.1 (Funnel Lab fix 8): the first blocks show at once, the rest open with one tap so the page stays scannable.
+// Pun 2026-12-11: his 8 picks lead (crowd shots, slides, hands-on), so 3 full blocks of big + 2 small show before the tap.
+const GALLERY_FIRST = 9;
 const classPhotos = [
-  { src: '/p1/speaking/seminar-qa.webp', alt: 'คุณปันยืนตอบคำถามช่วงถามตอบหน้าจอใหญ่', focus: '50% 55%' },
-  { src: '/p1/class/f2308.webp', alt: 'คุณปันสอนหน้าจอในห้องคอมพิวเตอร์ที่ผู้เรียนนั่งเต็มห้อง' },
-  { src: '/p1/class/f2011.webp', alt: 'คุณปันถือไมค์ชี้ไปที่ผู้เรียนระหว่างสอน' },
-  { src: '/p1/group/full-room.webp', alt: 'ผู้เรียนนั่งเต็มห้องอบรมพร้อมแล็ปท็อปบนโต๊ะ หันมายิ้มให้กล้องหลังจบคลาส', focus: '50% 60%' },
-  { src: '/p1/speaking/inhouse-team.webp', alt: 'คุณปันสอนทีมงานในห้องประชุมของบริษัท ผู้เรียนเปิดโน้ตบุ๊กทำตาม', focus: '40% 45%' },
+  { src: '/p1/group/seminar-crowd.webp', alt: 'ภาพหมู่ผู้เข้าร่วมสัมมนาเต็มห้องชูมือหลังจบงาน' },
   { src: '/p1/class/f1996.webp', alt: 'คุณปันชี้สไลด์ถามผู้เรียนว่าตอนนี้ใช้ AI แบบไหน' },
+  { src: '/p1/class/f2308.webp', alt: 'คุณปันสอนหน้าจอในห้องคอมพิวเตอร์ที่ผู้เรียนนั่งเต็มห้อง' },
+  { src: '/p1/group/inhouse-class.webp', alt: 'คุณปันยืนหน้าห้องอบรมในองค์กร ทีมงานใส่เสื้อเขียวนั่งเรียนพร้อมแล็ปท็อป' },
+  { src: '/p1/class/f2366.webp', alt: 'ผู้เรียนนั่งหน้าคอมพิวเตอร์ในห้องอบรมของมหาวิทยาลัย' },
+  { src: '/p1/speaking/dashboard-teaching.webp', alt: 'คุณปันชี้หน้าจอแดชบอร์ดสอนทีมที่นั่งเปิดแล็ปท็อปรอบโต๊ะ', focus: '55% 45%' },
+  { src: '/p1/group/full-room.webp', alt: 'ผู้เรียนนั่งเต็มห้องอบรมพร้อมแล็ปท็อปบนโต๊ะ หันมายิ้มให้กล้องหลังจบคลาส', focus: '50% 60%' },
+  { src: '/p1/speaking/seminar-pointing.webp', alt: 'คุณปันชี้มือขณะบรรยายในห้องสัมมนา', focus: '60% 35%' },
+  { src: '/p1/speaking/seminar-qa.webp', alt: 'คุณปันยืนตอบคำถามช่วงถามตอบหน้าจอใหญ่', focus: '50% 55%' },
+  { src: '/p1/class/f2011.webp', alt: 'คุณปันถือไมค์ชี้ไปที่ผู้เรียนระหว่างสอน' },
+  { src: '/p1/speaking/inhouse-team.webp', alt: 'คุณปันสอนทีมงานในห้องประชุมของบริษัท ผู้เรียนเปิดโน้ตบุ๊กทำตาม', focus: '40% 45%' },
   { src: '/p1/class/f2023.webp', alt: 'ภาพหมู่ผู้เข้าร่วมเต็มห้องสัมมนาหลังจบงาน' },
   { src: '/p1/speaking/computer-room.webp', alt: 'คุณปันสอนในห้องคอมพิวเตอร์ที่ผู้เรียนลงมือทำตาม', focus: '60% 40%' },
   { src: '/p1/class/f610.webp', alt: 'ผู้เรียนทำเวิร์กช็อปบนโน้ตบุ๊กในห้องผนังอิฐ' },
-  { src: '/p1/speaking/dashboard-teaching.webp', alt: 'คุณปันชี้หน้าจอแดชบอร์ดสอนทีมที่นั่งเปิดแล็ปท็อปรอบโต๊ะ', focus: '55% 45%' },
   { src: '/p1/class/f2013.webp', alt: 'คุณปันตอบคำถามผู้เรียนช่วงถามตอบในห้องสัมมนา' },
   { src: '/p1/speaking/selfie-classroom.webp', alt: 'คุณปันเซลฟีกับผู้เรียนเต็มห้องเรียน', focus: '50% 70%' },
-  { src: '/p1/group/inhouse-class.webp', alt: 'คุณปันยืนหน้าห้องอบรมในองค์กร ทีมงานใส่เสื้อเขียวนั่งเรียนพร้อมแล็ปท็อป' },
   { src: '/p1/class/f2360.webp', alt: 'คุณปันถือไมค์บรรยายหน้าจอในห้องคอมพิวเตอร์' },
   { src: '/p1/speaking/pointing-learners.webp', alt: 'คุณปันชี้รีโมตไปที่จอขณะผู้เรียนนั่งฟังและหัวเราะ', focus: '45% 40%' },
-  { src: '/p1/group/seminar-crowd.webp', alt: 'ภาพหมู่ผู้เข้าร่วมสัมมนาเต็มห้องชูมือหลังจบงาน' },
   { src: '/p1/class/f597.webp', alt: 'ผู้เรียนนั่งเปิดโน้ตบุ๊กทำตามสไลด์ในห้องอบรม' },
   { src: '/p1/speaking/seminar-seated.webp', alt: 'คุณปันนั่งถือไมค์ตอบคำถามผู้เรียน', focus: '50% 30%' },
-  { src: '/p1/class/f2366.webp', alt: 'ผู้เรียนนั่งหน้าคอมพิวเตอร์ในห้องอบรมของมหาวิทยาลัย' },
   { src: '/p1/speaking/selfie-workshop.webp', alt: 'คุณปันเซลฟีกับผู้เรียนที่กำลังทำงานบนคอมพิวเตอร์ในเวิร์กช็อป', focus: '45% 70%' },
   { src: '/p1/class/f2010.webp', alt: 'คุณปันถือไมค์อธิบายให้ผู้เรียนฟัง', focus: '50% 30%' },
   { src: '/p1/group/ai-next-flight.webp', alt: 'ภาพหมู่คุณปันกับผู้เข้าร่วมงาน AI NEXT FLIGHT หน้าจอเวที', focus: '50% 55%' },
   { src: '/p1/class/f748.webp', alt: 'ผู้เรียนเปิดโน้ตบุ๊กในคลาส Advance AI and Business Automation' },
-  { src: '/p1/speaking/seminar-pointing.webp', alt: 'คุณปันชี้มือขณะบรรยายในห้องสัมมนา', focus: '60% 35%' },
   { src: '/p1/class/f559.webp', alt: 'คุณปันเซลฟีกับผู้เรียนที่กำลังทำเวิร์กช็อปบนโน้ตบุ๊ก' },
   { src: '/p1/class/f570.webp', alt: 'ทีมงานในองค์กรนั่งเรียนคลาส Advance AI and Business Automation' },
   { src: '/p1/speaking/selfie-wave.webp', alt: 'คุณปันเซลฟีกับผู้เรียนที่โบกมือทักทายในห้องเรียน', focus: '50% 85%' },
@@ -325,6 +326,13 @@ const venuePhotos = [
   { src: '/p1/venue/meeting-3.webp', alt: 'ห้องประชุมของโรงแรมมุมกว้าง เห็นโต๊ะเรียนและหน้าต่างบานใหญ่', caption: 'ห้องประชุมของโรงแรม' },
   { src: '/p1/venue/pool.webp', alt: 'สระว่ายน้ำของโรงแรมกลางตึกสูงย่านอโศก', caption: 'สระว่ายน้ำของโรงแรม' },
   { src: '/p1/venue/ballroom.webp', alt: 'ห้องจัดเลี้ยงและสัมมนาขนาดใหญ่ของโรงแรม เพดานโคมไฟคริสตัล', caption: 'ห้องสัมมนาใหญ่' },
+  // Pun 2026-12-11: food, dining and room photos. The hotel's own site does not load from here, so these are the hotel's photos from its Trip.com listing.
+  { src: '/p1/venue/food-spread.webp', alt: 'อาหารเช้าของโรงแรมวางเต็มโต๊ะ ไข่ดาว ไส้กรอก ติ่มซำ ผลไม้ และกาแฟลาเต้', caption: 'อาหารในห้องอาหารของโรงแรม', big: true },
+  { src: '/p1/venue/buffet-line.webp', alt: 'ไลน์บุฟเฟ่ต์ของโรงแรม มีสลัด ขนมปัง และอาหารร้อนเรียงเป็นแถว', caption: 'ไลน์บุฟเฟ่ต์ของโรงแรม' },
+  { src: '/p1/venue/dining-room.webp', alt: 'ห้องอาหารของโรงแรม โต๊ะไม้กับเก้าอี้บุนวม โคมระย้าบนเพดาน', caption: 'ห้องอาหารของโรงแรม' },
+  { src: '/p1/venue/buffet-hall.webp', alt: 'ห้องอาหารบุฟเฟ่ต์ของโรงแรมมุมกว้าง มีเคาน์เตอร์อาหารหลายจุด', caption: 'ห้องอาหารบุฟเฟ่ต์' },
+  { src: '/p1/venue/room-view.webp', alt: 'ห้องพักของโรงแรม เตียงใหญ่ติดหน้าต่างกระจกเห็นต้นไม้และตึกในเมือง', caption: 'ห้องพักวิวเมือง' },
+  { src: '/p1/venue/room.webp', alt: 'ห้องพักของโรงแรม เตียงคู่ โซฟา และทีวีจอใหญ่ หน้าต่างกระจกบานกว้าง', caption: 'ห้องพักของโรงแรม' },
 ];
 const transit = [
   { logo: '/p1/transit/bts.svg', alt: 'โลโก้รถไฟฟ้า BTS', station: 'BTS อโศก', line: 'สายสีเขียว สุขุมวิท' },
@@ -460,7 +468,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <P1BookActions lineUrl={lineUrl} location="hero" />
               <p class="mt-3 flex items-center gap-2 text-sm text-[#C9D6DF]" data-card-line>
                 <svg class="size-[18px] flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" /><path d="M2.5 10h19M6 15h4" /></svg>
-                จ่ายด้วยบัตรเครดิตหรือเดบิตผ่าน Stripe บนหน้านี้ได้เลย
+                จ่ายด้วยบัตรเครดิตผ่าน Stripe บนหน้านี้ได้เลย
               </p>
               <a href="#free" class="mt-4 inline-block text-[0.95rem] text-[#E5E5EA] underline decoration-white/30 underline-offset-4 hover:decoration-white"><Phrases text="ถ้ายังไม่แน่ใจ / คุณรับชุดตั้งทีมขาย 8 ชิ้นฟรีไปดูก่อนได้ครับ" /></a>
             </div>
@@ -1115,7 +1123,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               </li>
             ))}
           </ul>
-          <div class="mt-10 grid auto-rows-[10.5rem] grid-cols-2 gap-1.5 sm:auto-rows-[13rem] md:auto-rows-[14rem] md:grid-cols-3 md:gap-3" data-venue-photos>
+          <div class="mt-10 grid grid-flow-dense auto-rows-[10.5rem] grid-cols-2 gap-1.5 sm:auto-rows-[13rem] md:auto-rows-[14rem] md:grid-cols-3 md:gap-3" data-venue-photos>
             {venuePhotos.map((photo) => (
               <figure class:list={['relative overflow-hidden rounded-lg md:rounded-xl', photo.big && 'col-span-2 row-span-2']}>
                 <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" class="size-full object-cover" />
@@ -1177,7 +1185,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               </button>
               <button type="button" data-method="card" aria-controls="p1-book-form" aria-expanded="false" class="p1-choice">
                 <span class="p1-choice-num">2</span>
-                <span class="min-w-0 flex-1 text-left"><span class="block text-[1.1rem] font-bold text-white">ชำระด้วยบัตรเครดิต</span><span class="mt-0.5 block text-[0.92rem] leading-[1.55] text-[#E5E5EA]"><Phrases text="จ่ายผ่านหน้า Stripe / ด้วยบัตรเครดิตหรือเดบิต" /></span></span>
+                <span class="min-w-0 flex-1 text-left"><span class="block text-[1.1rem] font-bold text-white">ชำระด้วยบัตรเครดิต</span><span class="mt-0.5 block text-[0.92rem] leading-[1.55] text-[#E5E5EA]"><Phrases text="จ่ายด้วยบัตรเครดิต / ผ่านหน้า Stripe" /></span></span>
                 <svg class="size-5 flex-none text-[#AEAEB2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
               </button>
             </div>
