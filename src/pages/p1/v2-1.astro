@@ -46,7 +46,7 @@ const takeaways = [
   },
   {
     title: 'AI Agent Office',
-    line: 'ผู้ช่วย AI ที่คุณสั่งงานผ่าน Telegram',
+    line: 'ผู้ช่วย AI แบบสำเร็จรูป และแบบ Telegram ที่คุณสร้างเอง',
     detail: 'ท้ายวันแรกคุณสั่งผู้ช่วย AI จากมือถือ เช่นให้ร่างใบเสนอราคา โดยผู้ช่วยอ่านราคาจากไฟล์ของบริษัท แต่คนต้องอนุมัติก่อนส่งทุกครั้ง',
     modules: 'โมดูล 6',
     icons: ['telegram'],
@@ -54,7 +54,7 @@ const takeaways = [
   {
     title: 'ระบบ AI ฝ่ายขายที่ใช้งานได้จริง',
     line: 'CRM บอท LINE และรายงานเช้า',
-    detail: 'วันที่สองคุณสร้าง CRM ที่เก็บลูกค้าไว้ที่เดียว บอท LINE ให้เซลล์บันทึกงาน และรายงานเช้าให้หัวหน้า แล้วทดลองกับข้อมูลในห้อง ก่อนกลับไปนำร่อง 30 วันกับทีม',
+    detail: 'วันที่สองคุณสร้าง CRM ที่เก็บลูกค้าไว้ที่เดียว บอท LINE ให้เซลล์บันทึกงาน และรายงานเช้าให้หัวหน้า แล้วทดลองกับข้อมูล ในห้อง ก่อนกลับไปนำร่อง 30 วันกับทีม',
     modules: 'โมดูล 8 ถึง 12',
     icons: ['contacts', 'line', 'sunrise'],
   },
@@ -72,14 +72,14 @@ const problems = [
   { icon: 'activity', text: 'ยอดขายขึ้นๆ ลงๆ จนเจ้าของเดาไม่ได้ ว่าเดือนหน้าจะเป็นยังไง' },
   { icon: 'scatter', text: 'ข้อมูลลูกค้ากระจายอยู่ใน LINE และอยู่ในหัวของเซลล์แต่ละคน' },
   { icon: 'starUser', text: 'ทีมพึ่งเซลล์เก่งคนเดียว แล้วคนอื่นก็ตามไม่ทัน' },
-  { icon: 'chat', text: 'ลูกค้าทักเข้ามาเยอะ แต่ทีมไม่มีระบบตามจนปิดการขาย ลูกค้าเลยหลุด' },
-  { icon: 'monitor', text: 'เจ้าของอยากเห็นยอดขายตลอดเวลา แต่ข้อมูลอยู่คนละโปรแกรม ทีมเลยต้องดึงรายงาน มาเทียบเองด้วยมือ' },
+  { icon: 'chat', text: 'ลูกค้าทักเข้ามาเยอะ แต่ทีมไม่มีระบบตาม จนปิดการขาย ลูกค้าเลยหลุด' },
+  { icon: 'monitor', text: 'เจ้าของอยากเห็นยอดขาย ตลอดเวลา แต่ข้อมูลอยู่คนละโปรแกรม ทีมเลยต้องดึงรายงาน มาเทียบเองด้วยมือ' },
   { icon: 'userPlus', text: 'บริษัทขยายทีมขายแล้ว แต่ยอดยังไม่ถึงเป้า และการส่งต่องานในทีมก็ไม่สม่ำเสมอ' },
   { icon: 'gauge', text: 'หัวหน้าวัดผลทีมไม่ได้ เลยประชุมกันด้วยความรู้สึก' },
 ];
 // Funnel Lab fix 7: 5 of the 7 personas hooked by this card expected the bot to answer customers, so the card says what the bot does.
 const problemNotes: Record<string, string> = {
-  'ลูกค้าทักเข้ามาเยอะ แต่ทีมไม่มีระบบตามจนปิดการขาย ลูกค้าเลยหลุด': 'ในคลาสนี้บอท LINE ช่วยเซลล์บันทึกการตามลูกค้า แต่บอทไม่ได้ตอบแชทลูกค้าแทนทีมครับ',
+  'ลูกค้าทักเข้ามาเยอะ แต่ทีมไม่มีระบบตาม จนปิดการขาย ลูกค้าเลยหลุด': 'ในคลาสนี้บอท LINE ช่วยเซลล์บันทึกการตามลูกค้า แต่บอทไม่ได้ตอบแชทลูกค้า แทนทีมครับ',
 };
 
 // AI brand marks for the update cards (lobehub icons, official colours). OpenAI is inline so it follows the text colour in both themes.
@@ -100,6 +100,37 @@ const agentTags: Tag[] = [
   { label: 'Claude Duet', brand: 'claude' },
   { label: 'Gemini agent', brand: 'gemini' },
 ];
+// Two ways the class builds an agent (Pun 2026-12-11). Facts from the knowledge repo page
+// wiki/pages/comparison-ready-made-ai-agents-dots-grok-bot-gemini-vs-telegram-office-2026-12.md:
+// Dots passed 4 of 4 sales tasks in Pun's hand test (2026-12-07/08), first setup about 3 minutes; Dots and Duet come with
+// ChatGPT Plus / Claude Pro at no extra cost; the Telegram office runs on the team's own computer, so it needs that machine on.
+const agentWays = [
+  {
+    label: 'แบบที่ 1',
+    title: 'AI Agent สำเร็จรูป',
+    line: 'ChatGPT Dots / Claude Duet / และ Gemini agent',
+    brands: ['openai', 'claude', 'gemini'] as Brand[],
+    points: [
+      { icon: 'clock', text: 'คุณตั้งค่าครั้งแรกเสร็จในราว 3 นาที โดยไม่ต้องตั้งบอทเอง' },
+      { icon: 'smartphone', text: 'พอคุณสั่งงานผ่านแอป ในมือถือหรือคอมแล้ว AI ก็ทำงานต่อบนคลาวด์ได้ แม้คุณปิดแชทไปแล้ว' },
+      { icon: 'card', text: 'ตอนนี้คุณใช้ได้ในบัญชี ChatGPT Plus หรือ Claude Pro ที่คลาสกำหนดอยู่แล้ว โดยไม่ต้องจ่ายเพิ่มครับ' },
+    ],
+    fit: 'เหมาะกับทีมที่อยากเริ่มใช้เร็ว โดยไม่ต้องตั้งระบบเอง',
+  },
+  {
+    label: 'แบบที่ 2',
+    title: 'AI Agent ที่สร้างเองตามหน้างาน',
+    line: 'ผู้ช่วย AI ผ่าน Telegram / แบบที่ผมใช้ในบริษัททุกวัน',
+    brands: [] as Brand[],
+    points: [
+      { icon: 'database', text: 'คุณให้ AI อ่านไฟล์ราคา และเอกสารของบริษัทเอง แล้วทำงาน ตามหน้างานของทีมคุณ' },
+      { icon: 'terminal', text: 'คุณกำหนดให้ระบบคิดราคา และเลขเอกสารจากไฟล์ AI เลยไม่ต้องเดาตัวเลขเอง' },
+      { icon: 'shield', text: 'คุณตั้งกติกาเองว่างานไหน ต้องให้คนอนุมัติ ก่อนส่งออกไปครับ' },
+    ],
+    fit: 'เหมาะกับทีมที่อยากให้ AI ทำตามกติกาของบริษัท และมีคอมที่เปิดไว้ให้ AI ทำงานได้',
+  },
+];
+
 const updates2027: { title: string; detail: string; tags: Tag[]; icon?: string }[] = [
   { title: 'AI Agent สำเร็จรูปของ ChatGPT Claude และ Gemini', detail: 'ผมปรับเนื้อหารุ่นนี้ให้ใช้กับ AI Agent สำเร็จรูปของทั้ง 3 ค่ายแล้ว โดยคุณได้ลองให้ ChatGPT Dots หรือ Claude Duet ช่วยทำเอกสารฝ่ายขาย แล้วเห็นว่า Gemini agent เหมาะกับงานแบบไหน ก่อนเลือกใช้กับทีม', tags: agentTags },
   { icon: 'sparkle', title: 'AI Frontier Model รุ่นล่าสุด', detail: 'ผมปรับคำสั่งงานและตัวอย่างในห้อง ให้ใช้กับ AI รุ่นใหม่ล่าสุดของแต่ละค่ายได้', tags: [
@@ -116,7 +147,7 @@ const academies = ['AI Academy', 'Digital Business Academy', 'Sales & Customer A
 const whyClass = [
   { icon: 'laptop', title: 'ลงมือทำจริงในห้อง', detail: 'คุณลงมือสร้างระบบต้นแบบทุกโมดูล โดยเริ่มจากโจทย์ขายของบริษัทคุณเอง' },
   { icon: 'wrench', title: 'ติดตรงไหน แก้กันในห้องเลย', detail: `พอห้องรับแค่ ${SEATS} ท่าน ผมก็ช่วยแก้ได้ทันทีที่คุณติด โดยไม่ต้องรอกลับไปลองเองที่บ้าน` },
-  { icon: 'chat', title: 'ถามได้เต็มที่', detail: 'คุณถามเรื่องทีมขายของคุณเองได้ตลอด 2 วัน ทั้งระหว่างเรียนและช่วงพัก' },
+  { icon: 'chat', title: 'ถามได้เต็มที่', detail: 'คุณถามเรื่องทีมขาย ของคุณเอง ได้ตลอด 2 วัน ทั้งระหว่างเรียนและช่วงพัก' },
   { icon: 'people', title: 'ได้คอนเนคชั่นธุรกิจ', detail: 'คุณได้เจอเจ้าของ และหัวหน้าฝ่ายขายจากธุรกิจอื่น ที่กำลังวางระบบแบบเดียวกัน' },
   { icon: 'train', title: 'เรียนใจกลางเมือง ติดรถไฟฟ้า', detail: 'คุณเดินเชื่อมจาก BTS อโศกกับ MRT สุขุมวิท มาถึงโรงแรมได้เลย', href: '#venue' },
 ];
@@ -129,7 +160,7 @@ const differs = [
 const principles = [
   { icon: 'percent', title: 'ค่าคอมมิชชั่นกับ KPI เซลล์', detail: 'คุณออกแบบค่าคอมกับ KPI ที่ทำให้บริษัทโต โดยเจ้าของไม่ต้อง คอยบี้ทีมตลอดเวลา' },
   { icon: 'bot', title: 'เครื่องมือและ Workflow ด้วย AI Agent', detail: 'คุณสร้างเครื่องมือ ที่ลดงานซ้ำซ้อน แล้วเซลล์ก็มีเวลา ไปปิดการขายมากขึ้น' },
-  { icon: 'funnel', title: 'Workflow ที่ขจัดคอขวด', detail: 'คุณหาคอขวดในงานขาย แล้ววาง Workflow ใหม่ เพื่อให้ดีลเดินต่อได้โดยไม่ติดค้าง' },
+  { icon: 'funnel', title: 'Workflow ที่ขจัดคอขวด', detail: 'คุณหาคอขวดในงานขาย แล้ววาง Workflow ใหม่ เพื่อให้ดีลเดินต่อได้ โดยไม่ติดค้าง' },
 ];
 
 // Class outline card above the module blocks (Pun 2026-12-10: like อ.เบิร์ด's curriculum card, in our design).
@@ -200,10 +231,10 @@ const orgBars = [
 ];
 
 const frictionReducers = [
-  { icon: 'card', title: 'จ่ายด้วยบัตรเครดิตได้', detail: 'คุณจ่ายด้วยบัตรเครดิตหรือเดบิตผ่าน Stripe บนหน้านี้ได้เลย' },
-  { icon: 'bank', title: 'โอนชำระได้', detail: `คุณเลือกโอนชำระตอนจอง แล้วส่งสลิปให้ทีมงานทาง LINE ${LINE_ID}` },
+  { icon: 'card', title: 'จ่ายด้วยบัตรเครดิตได้', detail: 'คุณจ่ายด้วยบัตรเครดิต หรือเดบิตผ่าน Stripe บนหน้านี้ได้เลย' },
+  { icon: 'bank', title: 'โอนชำระได้', detail: `คุณเลือกโอนชำระตอนจอง แล้วส่งสลิปให้ทีมงาน ทาง LINE ${LINE_ID}` },
   { icon: 'receipt', title: 'บริษัทใช้เบิกได้', detail: 'ทีมงานออกใบเสร็จให้บริษัทใช้เบิกค่าอบรม' },
-  { icon: 'people', title: `ห้องเล็ก ${SEATS} ท่าน`, detail: 'คุณถามสดและลงมือทำระบบต้นแบบได้ตลอด 2 วัน' },
+  { icon: 'people', title: `ห้องเล็ก ${SEATS} ท่าน`, detail: 'คุณถามสดและลงมือทำระบบต้นแบบ ได้ตลอด 2 วัน' },
   { icon: 'code', title: 'เขียนโค้ดไม่เป็นก็เรียนได้', detail: 'คุณเริ่มจากชุดระบบตั้งต้น แล้วให้ AI ช่วยปรับทีละส่วน' },
   { icon: 'train', title: 'เดินทางด้วยรถไฟฟ้า', detail: 'โรงแรมอยู่ย่านอโศก เดินเชื่อมจาก BTS อโศกกับ MRT สุขุมวิท' },
 ];
@@ -228,7 +259,7 @@ const limits = [
 const faqs = [
   { q: 'คลาสนี้เหมาะกับใคร', a: 'คลาสนี้เหมาะกับเจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR หรือ Senior Sales ที่ดูแลระบบของทีม และพร้อมนำร่องกับคนกลุ่มเล็กต่ออีก 30 วันครับ' },
   { q: 'ถ้าเขียนโค้ดไม่เป็น จะทำตามได้ไหม', a: 'ทำตามได้ครับ เพราะทุกคนเริ่มจากชุดระบบตั้งต้น แล้วใช้ AI ช่วยปรับตามแบบที่ออกแบบไว้ โดยไม่ต้องเริ่มสร้างจากหน้าว่าง' },
-  { q: 'ถ้าข้อมูลบริษัทเอาออกมาไม่ได้ จะเรียนได้ไหม', a: 'เรียนได้ครับ ในห้องมีชุดข้อมูลบริษัทวัตถุดิบอาหารสมมติให้ทำครบทุกขั้น แล้วคุณค่อยกลับไปย้ายข้อมูลจริงตอนนำร่อง โดยห้ามนำข้อมูลส่วนบุคคลที่ยังไม่ได้รับอนุญาตเข้าห้อง' },
+  { q: 'ถ้าข้อมูลบริษัทเอาออกมาไม่ได้ จะเรียนได้ไหม', a: 'เรียนได้ครับ ในห้องมีชุดข้อมูลบริษัทวัตถุดิบอาหารสมมติให้ทำครบทุกขั้น แล้วคุณค่อยกลับไปย้ายข้อมูลจริงตอนนำร่อง โดยห้ามนำข้อมูลส่วนบุคคล ที่ยังไม่ได้รับอนุญาตเข้าห้อง' },
   { q: 'ระบบที่ทำในห้องพร้อมใช้กับลูกค้าจริงทันทีไหม', a: 'ยังไม่พร้อมทันทีครับ เพราะคุณต้องผ่าน checklist ความปลอดภัย ย้ายข้อมูลที่เหลือ และนำร่องกับทีมกลุ่มเล็กตามแผน 30 วันก่อน' },
   { q: 'บอท LINE ในคลาสตอบแชทลูกค้าแทนทีมได้ไหม', a: 'ไม่ได้ครับ บอท LINE ในคลาสนี้มีไว้ให้เซลล์บันทึกงานและการตามลูกค้าเข้า CRM แล้วรายงานเช้าก็บอกหัวหน้าว่าดีลไหนต้องตาม ส่วนการตอบแชทลูกค้า ยังเป็นงานของทีมเหมือนเดิม' },
   { q: 'หลังเรียนมีค่าใช้จ่ายต่อเนื่องอะไรบ้าง', a: 'มีค่าบัญชี AI โควตาข้อความ LINE OA ฐานข้อมูล และที่วางระบบตามการใช้งานจริงครับ ทีมงานจะส่งตารางค่าใช้จ่ายให้ดูก่อนวันเรียน' },
@@ -294,7 +325,7 @@ const timelineItems = [
   { kind: 'day', label: 'วันที่ 1', title: 'ปูพื้นฐานฝ่ายขาย / และออกแบบงานขาย / จากปัญหาของทีม' },
   { kind: 'step', icon: 'search', mods: 'โมดูล 01 ถึง 03', title: 'หาจุดติดขัดของทีม', detail: 'คุณวางขั้นตอนขาย / แล้วเลือกตัวเลข / ที่หัวหน้าดูทุกวัน' },
   { kind: 'step', icon: 'database', mods: 'โมดูล 04 ถึง 05', title: 'รวมข้อมูลไว้ที่เดียว', detail: 'คุณตั้งกติกาใช้ AI / แล้วเล่าตัวเลข / ให้ทั้งคนและ AI เข้าใจ' },
-  { kind: 'step', icon: 'telegram', mods: 'โมดูล 06', title: 'ตั้ง AI Agent Office', detail: 'ท้ายวันแรกคุณสั่งผู้ช่วย AI / ทำเอกสารจากมือถือ / ผ่าน Telegram ได้', outcome: 'จบวันได้ AI Agent Office' },
+  { kind: 'step', icon: 'telegram', mods: 'โมดูล 06', title: 'ตั้ง AI Agent Office', detail: 'ท้ายวันแรกคุณสร้างผู้ช่วย AI / ทั้งแบบสำเร็จรูป / และแบบ Telegram ที่ทำเองตามงาน', outcome: 'จบวันได้ AI Agent Office' },
   { kind: 'day', label: 'วันที่ 2', title: 'ออกแบบระบบก่อน / แล้วค่อยให้ AI ลงมือสร้าง' },
   { kind: 'step', icon: 'workflow', mods: 'โมดูล 07 ถึง 08', title: 'ออกแบบระบบก่อนสร้าง', detail: 'คุณแปลงแบบระบบ / เป็นคำสั่งงานที่ AI ทำตามได้' },
   { kind: 'step', icon: 'line', mods: 'โมดูล 09 ถึง 11', title: 'สร้าง CRM บอท LINE และรายงานเช้า', detail: 'คุณทดลองกับข้อมูลในห้อง / จนระบบต้นแบบใช้งานได้' },
@@ -557,6 +588,49 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <!-- 6b Two ways to build an AI Agent in class (Pun 2026-12-11): ready-made agents and a custom Telegram office -->
+      <section id="agent-ways" data-section="agent-ways" class="py-16 md:py-24" aria-labelledby="agent-ways-title">
+        <div class={wrap}>
+          <p class={eyebrowRow}><P1Icon name="bot" class="size-[18px] flex-none text-[#DD4155]" />สร้าง AI Agent ในคลาส</p>
+          <h2 id="agent-ways-title" class:list={[h2, 'mt-3']}><Phrases text="คุณสร้าง AI Agent ได้==ทั้ง 2 แบบ== / แล้วเลือกแบบที่เข้ากับทีม" /></h2>
+          <p class:list={[body, 'mt-5 max-w-[44rem]']}><Phrases words text="ผมใช้ AI Agent ผ่าน Telegram ช่วยงานในบริษัทตัวเองทุกวัน แต่พอเดือนธันวาคม ChatGPT กับ Claude ปล่อย AI Agent สำเร็จรูปออกมา เจ้าของที่ไม่อยากตั้งระบบเอง ก็เริ่มได้ง่ายขึ้นมาก ผมเลยลองให้ ChatGPT Dots ทำงานขาย 4 งานก่อนเอามาสอน ทั้งร่างใบเสนอราคา สรุปดีลที่ต้องตาม ร่างข้อความตามลูกค้า และตั้งรายงานเช้า แล้วผลออกมาถูกครบทั้ง 4 งาน ในคลาสนี้คุณเลยได้สร้างทั้ง 2 แบบ แล้วรู้ว่างานไหนของทีม ควรใช้แบบไหนครับ" /></p>
+          <ol class="mt-10 grid gap-3 md:grid-cols-2" data-agent-ways>
+            {agentWays.map((w) => (
+              <li class="flex flex-col rounded-2xl bg-[#1C1C1E] p-6 md:p-8">
+                <div class="flex items-center justify-between gap-3">
+                  <p class="inline-block rounded-lg bg-white px-2.5 py-1 text-sm font-bold text-black">{w.label}</p>
+                  <div class="flex gap-2" aria-hidden="true">
+                    {w.brands.length > 0 ? w.brands.map((b) => (
+                      <span class="flex size-10 items-center justify-center rounded-xl bg-black">
+                        {b === 'openai'
+                          ? <span class="text-white [&>svg]:size-6" set:html={openaiLogo} />
+                          : <img src={BRANDS[b].src} alt="" width="24" height="24" loading="lazy" class="size-6" />}
+                      </span>
+                    )) : <P1Icon name="telegram" class="size-10" />}
+                  </div>
+                </div>
+                <h3 class="mt-5 text-[1.3rem] font-bold leading-snug text-white"><Phrases words text={w.title} /></h3>
+                <p class="mt-1 text-[0.95rem] text-[#AEAEB2]"><Phrases text={w.line} /></p>
+                <ul class="mt-6 space-y-4">
+                  {w.points.map((pt) => (
+                    <li class="flex gap-4">
+                      <P1Icon name={pt.icon} tile />
+                      <p class="pt-1.5 text-[1rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text={pt.text} /></p>
+                    </li>
+                  ))}
+                </ul>
+                <div class="mt-auto pt-6">
+                  <p class="flex items-start gap-2.5 border-t border-white/10 pt-4 text-[0.95rem] leading-[1.6] text-white">
+                    <P1Icon name="people" class="mt-0.5 size-5 flex-none text-[#DD4155]" /><span><Phrases words text={w.fit} /></span>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class:list={[body, 'mt-8 max-w-[44rem]']} data-agent-core><Phrases words text="คุณใช้หลักเดียวกันกับทั้ง 2 แบบ คือเขียนแฟ้มประจำตัวให้ AI รู้จักฝ่ายขายของบริษัท ให้ AI อ่านราคาจากไฟล์ และให้คนอนุมัติก่อนส่งงานออกทุกครั้ง พอเครื่องมือเปลี่ยนในปีหน้า คุณก็ยังใช้หลักนี้ต่อได้ครับ" /></p>
         </div>
       </section>
 
