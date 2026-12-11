@@ -197,14 +197,19 @@ const outlineFor = [
 ];
 
 // Bonus block (Pun 2026-12-10): the class itself first, then 5 bonuses in Pun's order.
-// shortcut: no "value" figures because agents never set prices; add a value field here once Pun sends them.
+// Values (Pun 2026-12-11): community = his rate 34,900 x 12 as he set it; the 2 e-books and the playbook are Claude's picks
+// inside the ranges Pun gave (e-books in the low thousands, playbook near ten thousand and above the use-case e-book),
+// ending in 7 like the house price rule, until Pun confirms them. The certificate has no figure on purpose and stays out of the total.
 const bonuses = [
-  { icon: 'people', title: 'Community Support ตลอดชีพ', detail: 'คุณอยู่ในกลุ่ม LINE ของรุ่นได้ตลอดชีพ แล้วถามเรื่องนำระบบไปใช้กับทีม ได้ทุกเมื่อ', items: ['ถามต่อได้หลังเรียนจบ', 'รู้จักเพื่อนร่วมรุ่นที่วางระบบแบบเดียวกัน'] },
-  { icon: 'book', title: 'E-book รวม Use Case Workflow ของ AI', detail: 'คุณได้ตัวอย่าง Workflow ที่ใช้ AI ในงานขาย ไว้เลือกไปปรับใช้กับทีม', items: [] },
-  { icon: 'clipboard', title: 'Playbook บริหารฝ่ายขาย', detail: 'คุณได้เฟรมเวิร์กบริหารทีมขาย ครบ 3 ช่วง', items: ['หาเซลล์', 'พัฒนาเซลล์', 'วัดผลเซลล์'] },
-  { icon: 'award', title: 'ใบประกาศนียบัตร', detail: 'คุณได้ใบประกาศนียบัตร หลังจบกิจกรรมวันที่สอง', items: [] },
-  { icon: 'sliders', title: 'E-book คู่มือตั้งค่า AI Agent พื้นฐาน', detail: 'คุณกลับไปเปิดคู่มือ แล้วทำตามทีละขั้นได้เลย', items: [] },
+  { icon: 'people', title: 'Community Support ตลอดชีพ', detail: 'คุณอยู่ในกลุ่ม LINE ของรุ่นได้ตลอดชีพ แล้วถามเรื่องนำระบบไปใช้กับทีม ได้ทุกเมื่อ', items: ['ถามต่อได้หลังเรียนจบ', 'รู้จักเพื่อนร่วมรุ่นที่วางระบบแบบเดียวกัน'], value: 34900 * 12 },
+  { icon: 'book', title: 'E-book รวม Use Case Workflow ของ AI', detail: 'คุณได้ตัวอย่าง Workflow ที่ใช้ AI ในงานขาย ไว้เลือกไปปรับใช้กับทีม', items: [], value: 1970 },
+  { icon: 'clipboard', title: 'Playbook บริหารฝ่ายขาย', detail: 'ผมเขียนจากประสบการณ์ปั้นทีมขาย 100 ล้าน และสัมภาษณ์เซลล์มากกว่า 1,000 คน โดยแบ่งเป็น 3 ช่วง', items: ['หาเซลล์', 'พัฒนาเซลล์', 'วัดผลเซลล์'], value: 9470 },
+  { icon: 'award', title: 'ใบประกาศนียบัตร', detail: 'คุณได้ใบประกาศนียบัตร หลังจบกิจกรรมวันที่สอง', items: [], value: null },
+  { icon: 'sliders', title: 'E-book คู่มือตั้งค่า AI Agent พื้นฐาน', detail: 'คุณกลับไปเปิดคู่มือ แล้วทำตามทีละขั้นได้เลย', items: [], value: 1470 },
 ];
+// The class counts at its catalog price, so the total moves with pricing.mjs and the "you pay" line is the same number.
+const bonusTotal = product.amount + bonuses.reduce((sum, b) => sum + (b.value ?? 0), 0);
+if (bonusTotal <= product.amount) throw new Error('P1 bonus total must be above the class price');
 // md: 3 cards on the first row, 2 wider cards on the second, so 5 items never leave an orphan.
 const span5 = ['md:col-span-2', 'md:col-span-2', 'md:col-span-2', 'md:col-span-3', 'sm:col-span-2 md:col-span-3'];
 
@@ -227,16 +232,6 @@ const gains = [
   { icon: 'briefcase', label: 'งาน', before: 'หัวหน้ารวมรายงานด้วยมือทุกสัปดาห์ และไล่ถามดีลทีละคน', after: 'เซลล์บันทึกงานผ่าน LINE แล้วหัวหน้าเห็นข้อมูลรวมใน CRM กับรายงานเช้า' },
   { icon: 'heart', label: 'ความรู้สึก', before: 'หัวหน้าไม่แน่ใจว่าข้อมูลครบไหม และกลัวดีลหลุด', after: 'หัวหน้ารู้ว่าดีลไหนต้องตาม และรู้ว่าต้องถามใคร' },
   { icon: 'people', label: 'ภาพในทีม', before: 'ข้อมูลลูกค้าอยู่ใน LINE ของเซลล์ พอคนลาออก ดีลก็ไปด้วย', after: 'ทีมเก็บข้อมูลลูกค้าไว้ที่เดียว แล้วเจ้าของก็เห็นภาพเดียวกับหัวหน้า' },
-];
-
-// Free class clips are planned, not filmed (shoot plan: knowledge repo output/web-app/p1-sales-page-v2/free-clips-shoot-plan.md).
-// shortcut: src stays empty until the agency films them; the slots show "กำลังถ่ายทำ" and must get real files or be removed before launch.
-const freeClips = [
-  { title: 'วางโครงทีมขายก่อนรับคนแรก', src: '' },
-  { title: 'ตั้งค่าคอมขั้นบันไดที่เซลล์อยากไปต่อ', src: '' },
-  { title: 'เลือก KPI 3 ถึง 5 ตัวที่หัวหน้าดูทุกวัน', src: '' },
-  { title: 'ทดลองงานเซลล์ 30 60 90 วัน', src: '' },
-  { title: 'พอทีมพร้อม ให้ AI ช่วยดูแลอะไรได้บ้าง', src: '' },
 ];
 
 // Learner counts per organization (v1 cases); bars share one 0 to 300 scale. VING has no head count, so it gets a text row, no bar.
@@ -969,12 +964,15 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
 
       <!-- 14 Free before deciding (checklist 1.5) -->
       <section id="free" data-section="free" class="scroll-mt-16 md:scroll-mt-32 bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="free-title">
-        <div class:list={[wrap, 'grid gap-12 md:grid-cols-2']}>
+        <div class:list={[wrap, 'grid gap-8 md:grid-cols-2 md:items-center md:gap-12']}>
           <div>
             <p class={eyebrowRow}><P1Icon name="download" class="size-[18px] flex-none text-[#DD4155]" />รับของฟรีไปดูก่อนตัดสินใจ</p>
             <h2 id="free-title" class:list={[h2, 'mt-3']}><Phrases text="รับชุดตั้งทีมขาย ==8 ชิ้นฟรี== / แล้วลองจัดทีมของคุณก่อน" /></h2>
             <p class:list={[body, 'mt-5']}>ผมทำชุดตั้งทีมขาย 8 ชิ้นไว้ให้คุณเช็กว่าทีมยังขาดอะไร ตั้งแต่ตอนรับเซลล์จนถึงตอนวัดผลงาน แล้วคุณก็รับไปใช้ได้เลย โดยยังไม่ต้องจองคลาสครับ</p>
-            <div class="mt-7 flex items-center gap-5 rounded-2xl bg-black p-5" data-line-qr>
+          </div>
+          <!-- Pun 2026-12-11: the free clip list is off until the clips are filmed; the QR and LINE button take the right column. -->
+          <div>
+            <div class="flex items-center gap-5 rounded-2xl bg-black p-5" data-line-qr>
               <img src="/p1/line-qr.png" alt={`QR code LINE ${LINE_ID}`} width="540" height="540" loading="lazy" class="size-28 flex-none rounded-lg bg-white p-1.5" />
               <div>
                 <p class="text-sm text-[#AEAEB2]">พิมพ์คำว่า</p>
@@ -985,19 +983,6 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <span data-p1-kit class="mt-5 flex *:w-full sm:*:w-auto">
               <a href={kitUrl} target="_blank" rel="noopener noreferrer" class={lineQuiet} data-contact-cta="" data-cta-location="free-kit" data-product-code="sales-team-kit"><img src="/p1/line-logo-96.png" alt="" width="24" height="24" class="size-6 flex-none rounded-md" />รับชุดตั้งทีมขายใน LINE</a>
             </span>
-          </div>
-          <div>
-            <h3 class="text-[1.2rem] font-bold text-white">คลิปเรียนฟรีชุดตั้งทีมขาย</h3>
-            <p class="mt-2 text-[1rem] leading-[1.7] text-[#E5E5EA]">ตอนนี้ผมกำลังถ่ายคลิปชุดนี้อยู่ แล้วผมจะส่งให้ใน LINE กับคนที่รับชุดตั้งทีมขายไว้ครับ</p>
-            <ol class="mt-6 space-y-3" data-free-clips>
-              {freeClips.map((clip, i) => (
-                <li class="flex items-center gap-4 rounded-xl border border-dashed border-white/20 p-4">
-                  <span class="flex size-11 flex-none items-center justify-center rounded-lg bg-black text-[0.95rem] font-bold text-white tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="min-w-0 flex-1 text-[1rem] leading-snug text-white"><Phrases words text={clip.title} /></span>
-                  {!clip.src && <span class="flex-none rounded-full bg-white/10 px-2.5 py-1 text-sm font-medium text-[#E5E5EA]">กำลังถ่ายทำ</span>}
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
       </section>
@@ -1024,14 +1009,17 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         </div>
       </section>
 
-      <!-- 16 Bonus: the class first, then 5 bonuses in Pun's order (Pun 2026-12-10). No value figures until Pun sends them. -->
+      <!-- 16 Bonus: the class first, then 5 bonuses in Pun's order (Pun 2026-12-10), each with its value and the total struck through above the class price (Pun 2026-12-11). -->
       <section id="bonus" data-section="bonus" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="bonus-title">
         <div class={wrap}>
           <p class={eyebrowRow}><P1Icon name="gift" class="size-[18px] flex-none text-[#DD4155]" />โบนัสเมื่อจองคลาสนี้</p>
-          <h2 id="bonus-title" class:list={[h2, 'mt-3']}><Phrases text="นอกจากคลาสสด 2 วัน / คุณได้==ของอีก 5 อย่าง==ไปใช้ต่อ" /></h2>
+          <h2 id="bonus-title" class:list={[h2, 'mt-3']}><Phrases text="นอกจากเนื้อหาในคลาสสด 2 วัน / คุณได้==โบนัสอีก 5 ชิ้น== / กลับไปใช้พัฒนาฝ่ายขายต่อ" /></h2>
           <p class:list={[body, 'mt-5']}><Phrases text="ทุกอย่างรวมอยู่ในค่าเรียนแล้ว / คุณไม่ต้องจ่ายเพิ่มครับ" /></p>
           <div class="mt-10 rounded-2xl border border-[#DD4155]/60 bg-[#1C1C1E] p-5 sm:p-8" data-bonus-core>
-            <p class="inline-block rounded-md bg-[#DD4155] px-2.5 py-1 text-sm font-bold text-white">คลาสหลัก</p>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p class="inline-block rounded-md bg-[#DD4155] px-2.5 py-1 text-sm font-bold text-white">คลาสหลัก</p>
+              <p class="text-[1.05rem] text-[#E5E5EA]">มูลค่า <span class="text-[1.35rem] font-bold text-white tabular-nums">{priceLabel}</span></p>
+            </div>
             <h3 lang="en" class="mt-4 text-[1.5rem] font-bold leading-snug text-white md:text-[2rem]">{CLASS_NAME_EN}</h3>
             <p class:list={[body, 'mt-2']}><Phrases words text={`คุณเรียนสด 2 วันครบ ${classModules.length} โมดูล แล้วดูวิดีโอทบทวนแยกโมดูลต่อได้ 1 ปีครับ`} /></p>
             <!-- Funnel Lab fix 8: the 12 module titles were listed here a second time; a link back to the curriculum replaces them. -->
@@ -1039,7 +1027,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           </div>
           <ul class="mt-3 grid gap-3 sm:grid-cols-2 md:grid-cols-6" data-bonuses>
             {bonuses.map((b, i) => (
-              <li class:list={['rounded-2xl bg-[#1C1C1E] p-6', span5[i]]}>
+              <li class:list={['flex flex-col rounded-2xl bg-[#1C1C1E] p-6', span5[i]]}>
                 <div class="flex items-center justify-between gap-3">
                   <p class="text-sm font-bold text-[#DD4155] tabular-nums">โบนัส {String(i + 1).padStart(2, '0')}</p>
                   <P1Icon name={b.icon} tile />
@@ -1049,9 +1037,18 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                 {b.items.length > 0 && (
                   <ul class="mt-3 space-y-1.5">{b.items.map((x) => <li class="flex gap-2.5 text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><P1Icon name="check" class="mt-1 size-4 flex-none text-[#DD4155]" stroke={2.2} /><span><Phrases words text={x} /></span></li>)}</ul>
                 )}
+                <span class="min-h-5 flex-1" aria-hidden="true"></span>
+                <p class="border-t border-white/10 pt-4 text-[1rem] text-[#E5E5EA]" data-bonus-value>มูลค่า <span class="text-[1.35rem] font-bold text-white tabular-nums">{b.value ? `฿${baht(b.value)}` : 'ประเมินค่าไม่ได้'}</span></p>
               </li>
             ))}
           </ul>
+          <div class="mt-6 rounded-3xl bg-black p-6 text-center ring-2 ring-[#DD4155] sm:p-10" data-bonus-total>
+            <p class="text-[1.1rem] font-semibold text-[#E5E5EA] md:text-[1.3rem]">รวมมูลค่าทั้งหมด</p>
+            <p class="mt-1 text-[2.4rem] font-bold leading-tight text-[#AEAEB2] tabular-nums md:text-[3.4rem]"><s class="decoration-[#DD4155] decoration-[3px] md:decoration-4">฿{baht(bonusTotal)}</s></p>
+            <p class="mt-6 text-[1.2rem] font-semibold text-white md:text-[1.5rem]">คุณจ่ายเพียง</p>
+            <p class="mt-1 text-[3.6rem] font-bold leading-none text-[#DD4155] tabular-nums md:text-[5.5rem]">{priceLabel}</p>
+            <p class="mt-4 text-[1.2rem] font-semibold text-white md:text-[1.5rem]">ราคาคลาสเท่านั้น</p>
+          </div>
         </div>
       </section>
 
