@@ -28,8 +28,9 @@ const baht = (value: number) => value.toLocaleString('en-US');
 // Pun's own Stripe Payment Link for this cohort (one link, adjustable quantity).
 // shortcut: empty until Pun opens his Stripe account; the Book Now form then saves the booking and Pun sends payment steps himself.
 const STRIPE_PAYMENT_LINK = '';
-// Transfer details: Pun sends these (PromptPay QR image + bank account). Empty values show a visible "waiting" box so nobody ships without them.
-const TRANSFER = { promptpayQr: '', bank: '', accountNo: '', accountName: '' };
+// Transfer details (Pun 2026-12-11): the same KBank account Doc Bot prints on quotations (clients/_internal/doc-bot/config/seller.json).
+// Cash goes to this account only, never through Stripe (fees). No PromptPay QR yet, so the QR tile is left out until one is added.
+const TRANSFER = { promptpayQr: '', bank: 'กสิกรไทย สาขาเอสพลานาด รัชดาภิเษก', accountNo: '192-3-46057-4', accountName: 'นาย ณัฐพัชร์ รุขพันธ์เมธี' };
 
 const LINE_ID = '@pun_nattapatch';
 // Countdown + seats (Pun 2026-12-11). SEATS_BOOKED is the one place to change the booked count: it must always equal real paid bookings.
@@ -272,7 +273,7 @@ const faqs = [
   { q: 'หลังเรียนมีค่าใช้จ่ายต่อเนื่องอะไรบ้าง', a: 'มีค่าบัญชี AI โควตาข้อความ LINE OA ฐานข้อมูล และที่วางระบบตามการใช้งานจริงครับ ทีมงานจะส่งตารางค่าใช้จ่ายให้ดูก่อนวันเรียน' },
   { q: 'หลังคลาสมีคนช่วยไหม', a: 'คุณถามเรื่องนำไปใช้ในกลุ่ม LINE ของรุ่นได้ตลอดชีพ และกลับมาดูวิดีโอแยกโมดูลได้ 1 ปีครับ แต่คลาสนี้ไม่รวมการพาเชื่อม API หรือสร้างระบบให้ทั้งบริษัท' },
   { q: 'เรียนที่ไหน เดินทางยังไง', a: `คลาสจัดที่${VENUE} (${VENUE_EN}) ย่านอโศก คุณเดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท ผ่านศูนย์การค้าเทอร์มินอล 21 ได้เลย ถ้าขับรถมา คุณก็จอดรถที่โรงแรมได้ฟรีครับ` },
-  { q: 'บริษัทจ่ายเงินและรับใบเสร็จได้ไหม', a: 'บริษัทเลือกโอนชำระผ่านพร้อมเพย์หรือบัญชีธนาคาร หรือจ่ายด้วยบัตรเครดิตผ่าน Stripe ได้ครับ แล้วทีมงานออกใบเสร็จให้ใช้เบิกค่าอบรม โดยต้องชำระเต็มจำนวนก่อนยืนยันที่นั่ง' },
+  { q: 'บริษัทจ่ายเงินและรับใบเสร็จได้ไหม', a: 'บริษัทเลือกโอนชำระเข้าบัญชีธนาคารกสิกรไทย หรือจ่ายด้วยบัตรเครดิตผ่าน Stripe ได้ครับ แล้วทีมงานออกใบเสร็จให้ใช้เบิกค่าอบรม โดยต้องชำระเต็มจำนวนก่อนยืนยันที่นั่ง' },
 ];
 
 // Class atmosphere gallery (Pun 2026-12-10: more photos, bigger). v1 photos Pun approved + footage-library picks where Pun teaches.
@@ -1183,7 +1184,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <div class="space-y-3" data-book-choices>
               <button type="button" data-method="transfer" aria-controls="p1-book-form" aria-expanded="false" class="p1-choice">
                 <span class="p1-choice-num">1</span>
-                <span class="min-w-0 flex-1 text-left"><span class="block text-[1.1rem] font-bold text-white">โอนชำระ</span><span class="mt-0.5 block text-[0.92rem] leading-[1.55] text-[#E5E5EA]"><Phrases text="โอนผ่านพร้อมเพย์ / หรือบัญชีธนาคาร / แล้วส่งสลิปทาง LINE" /></span></span>
+                <span class="min-w-0 flex-1 text-left"><span class="block text-[1.1rem] font-bold text-white">โอนชำระ</span><span class="mt-0.5 block text-[0.92rem] leading-[1.55] text-[#E5E5EA]"><Phrases text="โอนเข้าบัญชีกสิกรไทย / แล้วส่งสลิปทาง LINE" /></span></span>
                 <svg class="size-5 flex-none text-[#AEAEB2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
               </button>
               <button type="button" data-method="card" aria-controls="p1-book-form" aria-expanded="false" class="p1-choice">
@@ -1217,12 +1218,10 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                   <span class="p1-choice-num">1</span>
                   <div class="min-w-0 flex-1">
                     <p class="font-bold text-white">โอนชำระ {priceLabel}</p>
-                    <div class="mt-3 grid gap-4 rounded-xl bg-black p-4 sm:grid-cols-[9rem_1fr] sm:items-center" data-transfer-details>
-                      {TRANSFER.promptpayQr
-                        ? <img src={TRANSFER.promptpayQr} alt="QR พร้อมเพย์สำหรับโอนค่าคลาส" width="400" height="400" class="size-36 rounded-lg bg-white p-1.5" />
-                        : <div class="grid size-36 place-items-center rounded-lg border-2 border-dashed border-[#DD4155] p-3 text-center text-sm font-semibold text-[#DD4155]">รอใส่ QR พร้อมเพย์</div>}
+                    <div class:list={['mt-3 grid gap-4 rounded-xl bg-black p-4', TRANSFER.promptpayQr && 'sm:grid-cols-[9rem_1fr] sm:items-center']} data-transfer-details>
+                      {TRANSFER.promptpayQr && <img src={TRANSFER.promptpayQr} alt="QR พร้อมเพย์สำหรับโอนค่าคลาส" width="400" height="400" class="size-36 rounded-lg bg-white p-1.5" />}
                       <dl class="space-y-1.5 text-[0.95rem] leading-[1.5] text-[#E5E5EA]">
-                        <div><dt class="inline text-[#AEAEB2]">ธนาคาร </dt><dd class="inline font-semibold text-white">{TRANSFER.bank || 'รอใส่ชื่อธนาคาร'}</dd></div>
+                        <div><dt class="inline text-[#AEAEB2]">ธนาคาร </dt><dd class="inline font-semibold text-white">{TRANSFER.bank ? TRANSFER.bank.split(' สาขา').map((part, i) => <span class="inline-block">{i ? `สาขา${part}` : part}&nbsp;</span>) : 'รอใส่ชื่อธนาคาร'}</dd></div>
                         <div><dt class="inline text-[#AEAEB2]">เลขที่บัญชี </dt><dd class="inline font-semibold text-white tabular-nums" data-account-no>{TRANSFER.accountNo || 'รอใส่เลขบัญชี'}</dd></div>
                         <div><dt class="inline text-[#AEAEB2]">ชื่อบัญชี </dt><dd class="inline font-semibold text-white">{TRANSFER.accountName || 'รอใส่ชื่อบัญชี'}</dd></div>
                       </dl>
