@@ -8,6 +8,7 @@ import openaiLogo from '../../assets/ai-logos/openai.svg?raw';
 import CTAButton from '../../components/CTAButton.astro';
 import P1BookActions from '../../components/P1BookActions.astro';
 import Phrases from '../../components/p1/Phrases.astro';
+import P1Icon from '../../components/p1/P1Icon.astro';
 import MetaPixel from '../../components/MetaPixel.astro';
 import ContactTracking from '../../components/ContactTracking.astro';
 import { CATALOG, fmtPrice } from '../../data/pricing.mjs';
@@ -39,38 +40,42 @@ const takeaways = [
   {
     title: 'หลักคิด System Design',
     line: 'สำหรับออกแบบระบบงานในฝ่ายขาย',
-    detail: 'คุณออกแบบงานในฝ่ายขายก่อนเลือกเครื่องมือ แล้วคุณก็รู้ว่างานไหนให้คนทำ และงานไหนให้ AI ช่วย',
+    detail: 'คุณออกแบบงานในฝ่ายขายก่อนเลือกเครื่องมือ แล้วคุณก็รู้ว่า งานไหนให้คนทำ และงานไหนให้ AI ช่วย',
     modules: 'โมดูล 1 ถึง 5 และ 7',
+    icons: ['workflow'],
   },
   {
     title: 'AI Agent Office',
     line: 'ผู้ช่วย AI ที่คุณสั่งงานผ่าน Telegram',
     detail: 'ท้ายวันแรกคุณสั่งผู้ช่วย AI จากมือถือ เช่นให้ร่างใบเสนอราคา โดยผู้ช่วยอ่านราคาจากไฟล์ของบริษัท แต่คนต้องอนุมัติก่อนส่งทุกครั้ง',
     modules: 'โมดูล 6',
+    icons: ['telegram'],
   },
   {
     title: 'ระบบ AI ฝ่ายขายที่ใช้งานได้จริง',
     line: 'CRM บอท LINE และรายงานเช้า',
-    detail: 'วันที่สองคุณสร้าง CRM ที่เก็บลูกค้าไว้ที่เดียว บอท LINE ให้เซลล์บันทึกงาน และรายงานเช้าให้หัวหน้า แล้วทดลองกับข้อมูลในห้องก่อนกลับไปนำร่องกับทีม 30 วัน',
+    detail: 'วันที่สองคุณสร้าง CRM ที่เก็บลูกค้าไว้ที่เดียว บอท LINE ให้เซลล์บันทึกงาน และรายงานเช้าให้หัวหน้า แล้วทดลองกับข้อมูลในห้อง ก่อนกลับไปนำร่อง 30 วันกับทีม',
     modules: 'โมดูล 8 ถึง 12',
+    icons: ['contacts', 'line', 'sunrise'],
   },
 ];
 
 // Problems owners told Pun when they asked for consulting (CRM leads.pain_points, pulled 2026-12-10, no names), most frequent first.
 // Left out on purpose: closing by discount and slow admin chat replies, because this class does not teach them.
+// Each problem has its own icon so a reader can spot "their" card while scrolling (Pun 2026-12-11).
 const problems = [
-  'เจ้าของอยากเริ่มใช้ AI กับทีมขาย แต่ไม่รู้ว่าจะเริ่มจากงานไหน',
-  'เซลล์หมดเวลาไปกับงานเอกสาร รายงาน และการกรอกข้อมูลซ้ำทุกวัน',
-  'บริษัทยังไม่มี KPI กับค่าคอมที่ทีมรู้สึกว่ายุติธรรม และวัดผลได้จริง',
-  'เจ้าของยังต้องแบกยอด และตัดสินใจเองทุกเรื่อง เพราะทีมยังเดินงานเองไม่ได้',
-  'บริษัทเคยจ่ายค่า workshop หรือซื้อเครื่องมือมาแล้ว แต่ทีมเลิกใช้ภายใน 2 สัปดาห์',
-  'ยอดขายขึ้นๆ ลงๆ จนเจ้าของเดาไม่ได้ ว่าเดือนหน้าจะเป็นยังไง',
-  'ข้อมูลลูกค้ากระจายอยู่ใน LINE และอยู่ในหัวของเซลล์แต่ละคน',
-  'ทีมพึ่งเซลล์เก่งคนเดียว แล้วคนอื่นก็ตามไม่ทัน',
-  'ลูกค้าทักเข้ามาเยอะ แต่ทีมไม่มีระบบตามจนปิดการขาย ลูกค้าเลยหลุด',
-  'เจ้าของอยากเห็นยอดขายตลอดเวลา แต่ข้อมูลอยู่คนละโปรแกรม ทีมเลยต้องดึงรายงาน มาเทียบเองด้วยมือ',
-  'บริษัทขยายทีมขายแล้ว แต่ยอดยังไม่ถึงเป้า และการส่งต่องานในทีมก็ไม่สม่ำเสมอ',
-  'หัวหน้าวัดผลทีมไม่ได้ เลยประชุมกันด้วยความรู้สึก',
+  { icon: 'help', text: 'เจ้าของอยากเริ่มใช้ AI กับทีมขาย แต่ไม่รู้ว่าจะเริ่มจากงานไหน' },
+  { icon: 'hourglass', text: 'เซลล์หมดเวลาไปกับงานเอกสาร รายงาน และการกรอกข้อมูลซ้ำทุกวัน' },
+  { icon: 'percent', text: 'บริษัทยังไม่มี KPI กับค่าคอมที่ทีมรู้สึกว่ายุติธรรม และวัดผลได้จริง' },
+  { icon: 'weight', text: 'เจ้าของยังต้องแบกยอด และตัดสินใจเองทุกเรื่อง เพราะทีมยังเดินงานเองไม่ได้' },
+  { icon: 'calendarX', text: 'บริษัทเคยจ่ายค่า workshop หรือซื้อเครื่องมือมาแล้ว แต่ทีมเลิกใช้ภายใน 2 สัปดาห์' },
+  { icon: 'activity', text: 'ยอดขายขึ้นๆ ลงๆ จนเจ้าของเดาไม่ได้ ว่าเดือนหน้าจะเป็นยังไง' },
+  { icon: 'scatter', text: 'ข้อมูลลูกค้ากระจายอยู่ใน LINE และอยู่ในหัวของเซลล์แต่ละคน' },
+  { icon: 'starUser', text: 'ทีมพึ่งเซลล์เก่งคนเดียว แล้วคนอื่นก็ตามไม่ทัน' },
+  { icon: 'chat', text: 'ลูกค้าทักเข้ามาเยอะ แต่ทีมไม่มีระบบตามจนปิดการขาย ลูกค้าเลยหลุด' },
+  { icon: 'monitor', text: 'เจ้าของอยากเห็นยอดขายตลอดเวลา แต่ข้อมูลอยู่คนละโปรแกรม ทีมเลยต้องดึงรายงาน มาเทียบเองด้วยมือ' },
+  { icon: 'userPlus', text: 'บริษัทขยายทีมขายแล้ว แต่ยอดยังไม่ถึงเป้า และการส่งต่องานในทีมก็ไม่สม่ำเสมอ' },
+  { icon: 'gauge', text: 'หัวหน้าวัดผลทีมไม่ได้ เลยประชุมกันด้วยความรู้สึก' },
 ];
 // Funnel Lab fix 7: 5 of the 7 personas hooked by this card expected the bot to answer customers, so the card says what the bot does.
 const problemNotes: Record<string, string> = {
@@ -95,13 +100,13 @@ const agentTags: Tag[] = [
   { label: 'Claude Duet', brand: 'claude' },
   { label: 'Gemini agent', brand: 'gemini' },
 ];
-const updates2027: { title: string; detail: string; tags: Tag[] }[] = [
+const updates2027: { title: string; detail: string; tags: Tag[]; icon?: string }[] = [
   { title: 'AI Agent สำเร็จรูปของ ChatGPT Claude และ Gemini', detail: 'ผมปรับเนื้อหารุ่นนี้ให้ใช้กับ AI Agent สำเร็จรูปของทั้ง 3 ค่ายแล้ว โดยคุณได้ลองให้ ChatGPT Dots หรือ Claude Duet ช่วยทำเอกสารฝ่ายขาย แล้วเห็นว่า Gemini agent เหมาะกับงานแบบไหน ก่อนเลือกใช้กับทีม', tags: agentTags },
-  { title: 'AI Frontier Model รุ่นล่าสุด', detail: 'ผมปรับคำสั่งงานและตัวอย่างในห้อง ให้ใช้กับ AI รุ่นใหม่ล่าสุดของแต่ละค่ายได้', tags: [
+  { icon: 'sparkle', title: 'AI Frontier Model รุ่นล่าสุด', detail: 'ผมปรับคำสั่งงานและตัวอย่างในห้อง ให้ใช้กับ AI รุ่นใหม่ล่าสุดของแต่ละค่ายได้', tags: [
     { label: 'Claude Opus 5.5', brand: 'claude' }, { label: 'Claude Fable 5.2', brand: 'claude' }, { label: 'GPT 6.2', brand: 'openai' }, { label: 'Gemini 4', brand: 'gemini' },
   ] },
-  { title: 'เนื้อหาฝ่ายขายจากงานจริง', detail: 'ผมพัฒนาเนื้อหาฝ่ายขายจากประสบการณ์ปั้นทีมขายจริงมากกว่า 30 องค์กร', tags: [] },
-  { title: 'กติกาให้ AI ทำงานแทนอย่างปลอดภัย', detail: 'พอ AI Agent ทำงานเองได้มากขึ้น คุณก็ต้องตั้งกติกาว่าข้อมูลไหนส่งให้ AI ได้ แล้วให้คนอนุมัติก่อน AI ส่งงานออกทุกครั้ง', tags: [] },
+  { icon: 'briefcase', title: 'เนื้อหาฝ่ายขาย จากงานจริง', detail: 'ผมพัฒนาเนื้อหาฝ่ายขายจากประสบการณ์ปั้นทีมขายจริงมากกว่า 30 องค์กร', tags: [] },
+  { icon: 'lock', title: 'กติกาให้ AI ทำงานแทนอย่างปลอดภัย', detail: 'พอ AI Agent ทำงานเองได้มากขึ้น คุณก็ต้องตั้งกติกาว่าข้อมูลไหนส่งให้ AI ได้ แล้วให้คนอนุมัติก่อน AI ส่งงานออกทุกครั้ง', tags: [] },
 ];
 
 // FutureSkill block: wording per wiki/pages/moat-futureskill-instructor-third-party-teaching-proof.md (logo on white, paired with proof rings 1 and 2).
@@ -122,13 +127,23 @@ const differs = [
   { title: 'เรียนจบได้ระบบไปใช้จริง', detail: 'คุณกลับไปพร้อมระบบฝ่ายขายต้นแบบ ที่นำร่องกับทีมต่อได้ทันที' },
 ];
 const principles = [
-  { title: 'ค่าคอมมิชชั่นกับ KPI เซลล์', detail: 'คุณออกแบบค่าคอมกับ KPI ที่ทำให้บริษัทโต โดยเจ้าของไม่ต้อง คอยบี้ทีมตลอดเวลา' },
-  { title: 'เครื่องมือและ Workflow ด้วย AI Agent', detail: 'คุณสร้างเครื่องมือ ที่ลดงานซ้ำซ้อน แล้วเซลล์ก็มีเวลา ไปปิดการขายมากขึ้น' },
-  { title: 'Workflow ที่ขจัดคอขวด', detail: 'คุณหาคอขวดในงานขาย แล้ววาง Workflow ใหม่ เพื่อให้ดีลเดินต่อได้โดยไม่ติดค้าง' },
+  { icon: 'percent', title: 'ค่าคอมมิชชั่นกับ KPI เซลล์', detail: 'คุณออกแบบค่าคอมกับ KPI ที่ทำให้บริษัทโต โดยเจ้าของไม่ต้อง คอยบี้ทีมตลอดเวลา' },
+  { icon: 'bot', title: 'เครื่องมือและ Workflow ด้วย AI Agent', detail: 'คุณสร้างเครื่องมือ ที่ลดงานซ้ำซ้อน แล้วเซลล์ก็มีเวลา ไปปิดการขายมากขึ้น' },
+  { icon: 'funnel', title: 'Workflow ที่ขจัดคอขวด', detail: 'คุณหาคอขวดในงานขาย แล้ววาง Workflow ใหม่ เพื่อให้ดีลเดินต่อได้โดยไม่ติดค้าง' },
 ];
 
 // Class outline card above the module blocks (Pun 2026-12-10: like อ.เบิร์ด's curriculum card, in our design).
-const outlineTags = ['จุดติดขัดของทีม', 'ขั้นตอนขาย', 'KPI ทีมขาย', 'ข้อมูลที่เดียว', 'กติกาใช้ AI', 'เล่าตัวเลข', 'AI Agent Office', 'System Design', 'คำสั่งงาน AI', 'CRM', 'บอท LINE', 'รายงานเช้า', 'สำรองข้อมูล'];
+// Topic chips carry the same icon as their module card and timeline step (Pun 2026-12-11).
+const outlineTags = [
+  { icon: 'search', label: 'จุดติดขัดของทีม' }, { icon: 'funnel', label: 'ขั้นตอนขาย' }, { icon: 'target', label: 'KPI ทีมขาย' },
+  { icon: 'database', label: 'ข้อมูลที่เดียว' }, { icon: 'lock', label: 'กติกาใช้ AI' }, { icon: 'chart', label: 'เล่าตัวเลข' },
+  { icon: 'telegram', label: 'AI Agent Office' }, { icon: 'workflow', label: 'System Design' }, { icon: 'terminal', label: 'คำสั่งงาน AI' },
+  { icon: 'contacts', label: 'CRM' }, { icon: 'line', label: 'บอท LINE' }, { icon: 'sunrise', label: 'รายงานเช้า' }, { icon: 'cloud', label: 'สำรองข้อมูล' },
+];
+const MODULE_ICONS: Record<string, string> = {
+  '01': 'search', '02': 'funnel', '03': 'target', '04': 'database', '05': 'chart', '06': 'telegram',
+  '07': 'workflow', '08': 'terminal', '09': 'contacts', '10': 'line', '11': 'sunrise', '12': 'shield',
+};
 const outlineFor = [
   { who: 'เจ้าของและทายาท', need: 'อยากเห็นภาพเดียวกับหัวหน้า และรู้ว่าดีลไหนต้องตาม' },
   { who: 'หัวหน้าฝ่ายขาย HR และ Senior Sales', need: 'ดูแลระบบของทีม แล้วพาทีมนำร่องต่ออีก 30 วัน' },
@@ -137,7 +152,7 @@ const outlineFor = [
 // Bonus block (Pun 2026-12-10): the class itself first, then 5 bonuses in Pun's order.
 // shortcut: no "value" figures because agents never set prices; add a value field here once Pun sends them.
 const bonuses = [
-  { icon: 'people', title: 'Community Support ตลอดชีพ', detail: 'คุณอยู่ในกลุ่ม LINE ของรุ่นได้ตลอดชีพ แล้วถามเรื่องนำระบบไปใช้กับทีมได้ทุกเมื่อ', items: ['ถามต่อได้หลังเรียนจบ', 'รู้จักเพื่อนร่วมรุ่นที่วางระบบแบบเดียวกัน'] },
+  { icon: 'people', title: 'Community Support ตลอดชีพ', detail: 'คุณอยู่ในกลุ่ม LINE ของรุ่นได้ตลอดชีพ แล้วถามเรื่องนำระบบไปใช้กับทีม ได้ทุกเมื่อ', items: ['ถามต่อได้หลังเรียนจบ', 'รู้จักเพื่อนร่วมรุ่นที่วางระบบแบบเดียวกัน'] },
   { icon: 'book', title: 'E-book รวม Use Case Workflow ของ AI', detail: 'คุณได้ตัวอย่าง Workflow ที่ใช้ AI ในงานขาย ไว้เลือกไปปรับใช้กับทีม', items: [] },
   { icon: 'clipboard', title: 'Playbook บริหารฝ่ายขาย', detail: 'คุณได้เฟรมเวิร์กบริหารทีมขาย ครบ 3 ช่วง', items: ['หาเซลล์', 'พัฒนาเซลล์', 'วัดผลเซลล์'] },
   { icon: 'award', title: 'ใบประกาศนียบัตร', detail: 'คุณได้ใบประกาศนียบัตร หลังจบกิจกรรมวันที่สอง', items: [] },
@@ -146,24 +161,11 @@ const bonuses = [
 // md: 3 cards on the first row, 2 wider cards on the second, so 5 items never leave an orphan.
 const span5 = ['md:col-span-2', 'md:col-span-2', 'md:col-span-2', 'md:col-span-3', 'sm:col-span-2 md:col-span-3'];
 
-// Line icons (lucide-style paths) shared by the new blocks.
-const ICONS: Record<string, string> = {
-  laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/>',
-  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.9-5.9a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.5-.5-.5-2.5z"/>',
-  chat: '<path d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1-4.4A8.5 8.5 0 1 1 20.5 12z"/>',
-  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.3.1 4 1.6 4.5 4.4"/>',
-  train: '<rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l-1.5 1.5M15 20l1.5 1.5M9 16l-1 4M15 16l1 4"/>',
-  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>',
-  clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
-  award: '<circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.6-1.4 7.4 4.8-2.4 4.8 2.4-1.4-7.4"/>',
-  sliders: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
-  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
-};
 
 const fit = [
   'คุณเป็นเจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR หรือ Senior Sales ที่ดูแลระบบของทีม',
   'ทีมของคุณมีข้อมูลขายอยู่แล้ว แต่กระจายอยู่ใน LINE Excel CRM และโปรแกรมบัญชี',
-  'คุณพร้อมเลือกคนกลุ่มเล็กมานำร่องระบบต่ออีก 30 วันหลังเรียน',
+  'คุณพร้อมเลือกคนกลุ่มเล็ก มานำร่องระบบต่ออีก 30 วันหลังเรียน',
 ];
 const notFit = [
   'คุณทำงานคนเดียวและยังไม่มีทีมขาย',
@@ -173,9 +175,9 @@ const notFit = [
 
 // Value proposition rows: functional, emotional, social (checklist 2.2 and 2.3).
 const gains = [
-  { label: 'งาน', before: 'หัวหน้ารวมรายงานด้วยมือทุกสัปดาห์ และไล่ถามดีลทีละคน', after: 'เซลล์บันทึกงานผ่าน LINE แล้วหัวหน้าเห็นข้อมูลรวมใน CRM กับรายงานเช้า' },
-  { label: 'ความรู้สึก', before: 'หัวหน้าไม่แน่ใจว่าข้อมูลครบไหม และกลัวดีลหลุด', after: 'หัวหน้ารู้ว่าดีลไหนต้องตาม และรู้ว่าต้องถามใคร' },
-  { label: 'ภาพในทีม', before: 'ข้อมูลลูกค้าอยู่ใน LINE ของเซลล์ พอคนลาออก ดีลก็ไปด้วย', after: 'ทีมเก็บข้อมูลลูกค้าไว้ที่เดียว แล้วเจ้าของก็เห็นภาพเดียวกับหัวหน้า' },
+  { icon: 'briefcase', label: 'งาน', before: 'หัวหน้ารวมรายงานด้วยมือทุกสัปดาห์ และไล่ถามดีลทีละคน', after: 'เซลล์บันทึกงานผ่าน LINE แล้วหัวหน้าเห็นข้อมูลรวมใน CRM กับรายงานเช้า' },
+  { icon: 'heart', label: 'ความรู้สึก', before: 'หัวหน้าไม่แน่ใจว่าข้อมูลครบไหม และกลัวดีลหลุด', after: 'หัวหน้ารู้ว่าดีลไหนต้องตาม และรู้ว่าต้องถามใคร' },
+  { icon: 'people', label: 'ภาพในทีม', before: 'ข้อมูลลูกค้าอยู่ใน LINE ของเซลล์ พอคนลาออก ดีลก็ไปด้วย', after: 'ทีมเก็บข้อมูลลูกค้าไว้ที่เดียว แล้วเจ้าของก็เห็นภาพเดียวกับหัวหน้า' },
 ];
 
 // Free class clips are planned, not filmed (shoot plan: knowledge repo output/web-app/p1-sales-page-v2/free-clips-shoot-plan.md).
@@ -228,7 +230,7 @@ const faqs = [
   { q: 'ถ้าเขียนโค้ดไม่เป็น จะทำตามได้ไหม', a: 'ทำตามได้ครับ เพราะทุกคนเริ่มจากชุดระบบตั้งต้น แล้วใช้ AI ช่วยปรับตามแบบที่ออกแบบไว้ โดยไม่ต้องเริ่มสร้างจากหน้าว่าง' },
   { q: 'ถ้าข้อมูลบริษัทเอาออกมาไม่ได้ จะเรียนได้ไหม', a: 'เรียนได้ครับ ในห้องมีชุดข้อมูลบริษัทวัตถุดิบอาหารสมมติให้ทำครบทุกขั้น แล้วคุณค่อยกลับไปย้ายข้อมูลจริงตอนนำร่อง โดยห้ามนำข้อมูลส่วนบุคคลที่ยังไม่ได้รับอนุญาตเข้าห้อง' },
   { q: 'ระบบที่ทำในห้องพร้อมใช้กับลูกค้าจริงทันทีไหม', a: 'ยังไม่พร้อมทันทีครับ เพราะคุณต้องผ่าน checklist ความปลอดภัย ย้ายข้อมูลที่เหลือ และนำร่องกับทีมกลุ่มเล็กตามแผน 30 วันก่อน' },
-  { q: 'บอท LINE ในคลาสตอบแชทลูกค้าแทนทีมได้ไหม', a: 'ไม่ได้ครับ บอท LINE ในคลาสนี้มีไว้ให้เซลล์บันทึกงานและการตามลูกค้าเข้า CRM แล้วรายงานเช้าก็บอกหัวหน้าว่าดีลไหนต้องตาม ส่วนการตอบแชทลูกค้ายังเป็นงานของทีมเหมือนเดิม' },
+  { q: 'บอท LINE ในคลาสตอบแชทลูกค้าแทนทีมได้ไหม', a: 'ไม่ได้ครับ บอท LINE ในคลาสนี้มีไว้ให้เซลล์บันทึกงานและการตามลูกค้าเข้า CRM แล้วรายงานเช้าก็บอกหัวหน้าว่าดีลไหนต้องตาม ส่วนการตอบแชทลูกค้า ยังเป็นงานของทีมเหมือนเดิม' },
   { q: 'หลังเรียนมีค่าใช้จ่ายต่อเนื่องอะไรบ้าง', a: 'มีค่าบัญชี AI โควตาข้อความ LINE OA ฐานข้อมูล และที่วางระบบตามการใช้งานจริงครับ ทีมงานจะส่งตารางค่าใช้จ่ายให้ดูก่อนวันเรียน' },
   { q: 'หลังคลาสมีคนช่วยไหม', a: 'คุณถามเรื่องนำไปใช้ในกลุ่ม LINE ของรุ่นได้ตลอดชีพ และกลับมาดูวิดีโอแยกโมดูลได้ 1 ปีครับ แต่คลาสนี้ไม่รวมการพาเชื่อม API หรือสร้างระบบให้ทั้งบริษัท' },
   { q: 'เรียนที่ไหน เดินทางยังไง', a: `คลาสจัดที่${VENUE} (${VENUE_EN}) ย่านอโศก คุณเดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท ผ่านศูนย์การค้าเทอร์มินอล 21 ได้เลย ถ้าขับรถมา คุณก็จอดรถที่โรงแรมได้ฟรี แล้วทีมงานจะส่งชื่อห้องให้หลังยืนยันที่นั่งครับ` },
@@ -289,21 +291,22 @@ const MAP_QUERY = encodeURIComponent('Grande Centre Point Hotel Terminal 21 Bang
 const proofLogos = CLIENT_LOGOS.filter((logo) => !logo.src.includes('denla'));
 // Timeline above the module list (Pun 2026-12-10): one long line from day 1 to after class; module numbers match the list below.
 const timelineItems = [
-  { kind: 'day', label: 'วันที่ 1', title: 'ปูพื้นฐานฝ่ายขาย / และออกแบบงานขายจากปัญหาของทีม' },
-  { kind: 'step', mods: 'โมดูล 01 ถึง 03', title: 'หาจุดติดขัดของทีม', detail: 'คุณวางขั้นตอนขาย / แล้วเลือกตัวเลข / ที่หัวหน้าดูทุกวัน' },
-  { kind: 'step', mods: 'โมดูล 04 ถึง 05', title: 'รวมข้อมูลไว้ที่เดียว', detail: 'คุณตั้งกติกาใช้ AI / แล้วเล่าตัวเลข / ให้ทั้งคนและ AI เข้าใจ' },
-  { kind: 'step', mods: 'โมดูล 06', title: 'ตั้ง AI Agent Office', detail: 'ท้ายวันแรกคุณสั่งผู้ช่วย AI / ทำเอกสารจากมือถือ / ผ่าน Telegram ได้', outcome: 'จบวันได้ AI Agent Office' },
+  { kind: 'day', label: 'วันที่ 1', title: 'ปูพื้นฐานฝ่ายขาย / และออกแบบงานขาย / จากปัญหาของทีม' },
+  { kind: 'step', icon: 'search', mods: 'โมดูล 01 ถึง 03', title: 'หาจุดติดขัดของทีม', detail: 'คุณวางขั้นตอนขาย / แล้วเลือกตัวเลข / ที่หัวหน้าดูทุกวัน' },
+  { kind: 'step', icon: 'database', mods: 'โมดูล 04 ถึง 05', title: 'รวมข้อมูลไว้ที่เดียว', detail: 'คุณตั้งกติกาใช้ AI / แล้วเล่าตัวเลข / ให้ทั้งคนและ AI เข้าใจ' },
+  { kind: 'step', icon: 'telegram', mods: 'โมดูล 06', title: 'ตั้ง AI Agent Office', detail: 'ท้ายวันแรกคุณสั่งผู้ช่วย AI / ทำเอกสารจากมือถือ / ผ่าน Telegram ได้', outcome: 'จบวันได้ AI Agent Office' },
   { kind: 'day', label: 'วันที่ 2', title: 'ออกแบบระบบก่อน / แล้วค่อยให้ AI ลงมือสร้าง' },
-  { kind: 'step', mods: 'โมดูล 07 ถึง 08', title: 'ออกแบบระบบก่อนสร้าง', detail: 'คุณแปลงแบบระบบ / เป็นคำสั่งงานที่ AI ทำตามได้' },
-  { kind: 'step', mods: 'โมดูล 09 ถึง 11', title: 'สร้าง CRM บอท LINE และรายงานเช้า', detail: 'คุณทดลองกับข้อมูลในห้อง / จนระบบต้นแบบใช้งานได้' },
-  { kind: 'step', mods: 'โมดูล 12', title: 'ตรวจระบบและสำรองข้อมูล', detail: 'คุณตรวจระบบ / แล้วทำแผนสำรองข้อมูล / ก่อนให้ทีมทดลองใช้', outcome: 'จบวันได้ระบบ AI ฝ่ายขายต้นแบบ' },
+  { kind: 'step', icon: 'workflow', mods: 'โมดูล 07 ถึง 08', title: 'ออกแบบระบบก่อนสร้าง', detail: 'คุณแปลงแบบระบบ / เป็นคำสั่งงานที่ AI ทำตามได้' },
+  { kind: 'step', icon: 'line', mods: 'โมดูล 09 ถึง 11', title: 'สร้าง CRM บอท LINE และรายงานเช้า', detail: 'คุณทดลองกับข้อมูลในห้อง / จนระบบต้นแบบใช้งานได้' },
+  { kind: 'step', icon: 'shield', mods: 'โมดูล 12', title: 'ตรวจระบบและสำรองข้อมูล', detail: 'คุณตรวจระบบ / แล้วทำแผนสำรองข้อมูล / ก่อนให้ทีมทดลองใช้', outcome: 'จบวันได้ระบบ AI ฝ่ายขายต้นแบบ' },
   { kind: 'end', label: 'หลังเรียน', title: 'นำร่องกับทีมกลุ่มเล็ก 30 วัน', detail: 'คุณกลับไปทดลองระบบกับทีม / แล้วถามเรื่องนำไปใช้ / ในกลุ่ม LINE ได้' },
 ];
 // Steps alternate sides on desktop along the one centre line.
 let stepCount = 0;
 const timeline = timelineItems.map((item) => (item.kind === 'step' ? { ...item, right: stepCount++ % 2 === 1 } : item));
-// Timeline day titles must stay the DAY_ONE / DAY_TWO wording.
-if (timeline.filter((d) => d.kind === 'day').some((d, i) => `${d.label} ${d.title.replaceAll(' / ', ' ')}` !== [DAY_ONE, DAY_TWO][i])) throw new Error('P1 timeline drifted from DAY_ONE or DAY_TWO');
+// Timeline day titles must stay the DAY_ONE / DAY_TWO wording (spaces and phrase breaks may differ, words may not).
+const bare = (t: string) => t.replace(/[ /]/g, '');
+if (timeline.filter((d) => d.kind === 'day').some((d, i) => bare(`${d.label}${d.title}`) !== bare([DAY_ONE, DAY_TWO][i]))) throw new Error('P1 timeline drifted from DAY_ONE or DAY_TWO');
 const moduleDays = [
   { title: DAY_ONE, items: modules.slice(0, 6) },
   { title: DAY_TWO, items: modules.slice(6) },
@@ -334,6 +337,8 @@ const wrap = 'mx-auto w-full max-w-[1080px] px-5 md:px-8';
 const eyebrow = 'text-[0.95rem] font-semibold text-[#AEAEB2]';
 const h2 = 'text-balance text-[1.7rem] font-bold leading-[1.32] text-white md:text-[2.4rem] md:leading-[1.25]';
 const body = 'text-[1.0625rem] leading-[1.75] text-[#E5E5EA]';
+// Section label with its icon in front.
+const eyebrowRow = `${eyebrow} flex items-center gap-2`;
 // Quiet LINE button for secondary spots (free kit, "questions first"): outline, so the coral Book Now stays the one loud button (Funnel Lab fix 9).
 const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(--pun-radius-btn)] border border-white/25 px-5 py-3 text-[1rem] font-semibold text-white transition hover:border-white active:scale-[0.97] motion-reduce:transition-none';
 ---
@@ -405,16 +410,16 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 2 Problems owners told Pun, from the CRM (Pun 2026-12-10; checklist 2.1) -->
       <section data-section="problems" class="py-16 md:py-24" aria-labelledby="problems-title">
         <div class={wrap}>
-          <p class={eyebrow}>ปัญหาที่เจ้าของธุรกิจเล่าให้ผมฟัง</p>
+          <p class={eyebrowRow}><P1Icon name="alert" class="size-[18px] flex-none text-[#DD4155]" />ปัญหาที่เจ้าของธุรกิจเล่าให้ผมฟัง</p>
           <h2 id="problems-title" class:list={[h2, 'mt-3']}><Phrases text="ถ้าฝ่ายขายของคุณ==เจอแบบนี้== / ผมออกแบบคลาสนี้มาเพื่อคุณ" /></h2>
           <p class:list={[body, 'mt-5 max-w-[42rem]']}><Phrases words text="ผมรวบรวมจากที่เจ้าของธุรกิจเล่าให้ฟัง ตอนขอคำปรึกษากับผม แล้วเรียงจากเรื่องที่เจอบ่อยที่สุดครับ" /></p>
           <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-problems>
             {problems.map((p) => (
-              <li class="flex gap-3.5 rounded-2xl bg-[#1C1C1E] p-5">
-                <svg class="mt-0.5 size-5 flex-none text-[#DD4155]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.chat} />
-                <div>
-                  <p class="text-[1rem] leading-[1.65] text-white"><Phrases words text={p} /></p>
-                  {problemNotes[p] && <p class="mt-2 border-t border-white/10 pt-2 text-[0.95rem] leading-[1.6] text-[#AEAEB2]" data-bot-note><Phrases words text={problemNotes[p]} /></p>}
+              <li class="flex gap-4 rounded-2xl bg-[#1C1C1E] p-5">
+                <P1Icon name={p.icon} tile />
+                <div class="pt-1.5">
+                  <p class="text-[1rem] leading-[1.65] text-white"><Phrases words text={p.text} /></p>
+                  {problemNotes[p.text] && <p class="mt-2 border-t border-white/10 pt-2 text-[0.95rem] leading-[1.6] text-[#AEAEB2]" data-bot-note><Phrases words text={problemNotes[p.text]} /></p>}
                 </div>
               </li>
             ))}
@@ -426,12 +431,15 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 3 Takeaways (checklist 10.1) -->
       <section id="outcomes" data-section="outcomes" class="py-16 md:py-24" aria-labelledby="outcomes-title">
         <div class={wrap}>
-          <p class={eyebrow}>สิ่งที่คุณจะได้เรียนในคลาสนี้</p>
+          <p class={eyebrowRow}><P1Icon name="package" class="size-[18px] flex-none text-[#DD4155]" />สิ่งที่คุณจะได้เรียนในคลาสนี้</p>
           <h2 id="outcomes-title" class:list={[h2, 'mt-3']}><Phrases text="คุณกลับไปพร้อม==ของ 3 ชิ้น== / ที่เอาไปนำร่องกับทีมต่อได้" /></h2>
           <ol class="mt-10 grid gap-4 md:grid-cols-3">
             {takeaways.map((item, i) => (
               <li class="rounded-2xl bg-[#1C1C1E] p-6">
-                <p class="text-[3.5rem] font-bold leading-none text-[#DD4155] tabular-nums">{i + 1}</p>
+                <div class="flex items-start justify-between gap-3">
+                  <p class="text-[3.5rem] font-bold leading-none text-[#DD4155] tabular-nums">{i + 1}</p>
+                  <div class="flex gap-2">{item.icons.map((n) => <P1Icon name={n} tile />)}</div>
+                </div>
                 <h3 class="mt-5 text-[1.3rem] font-bold leading-snug text-white">{item.title}</h3>
                 <p class="mt-1 text-[0.95rem] text-[#AEAEB2]"><Phrases words text={item.line} /></p>
                 <p class:list={[body, 'mt-4 text-[1rem]']}><Phrases words text={item.detail} /></p>
@@ -471,7 +479,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 5 Proof: learner and organization counts Pun gave on 2026-12-10, logos, chat reviews (checklist 3.1, 3.2, 9.6, 14.1) -->
       <section data-section="proof" class="py-16 md:py-24" aria-labelledby="proof-title">
         <div class={wrap}>
-          <h2 id="proof-title" class={eyebrow}>คนที่เคยเรียนกับผม</h2>
+          <h2 id="proof-title" class={eyebrowRow}><P1Icon name="people" class="size-[18px] flex-none text-[#DD4155]" />คนที่เคยเรียนกับผม</h2>
           <div class="mt-6 grid grid-cols-2 divide-x divide-white/15" data-proof-stats>
             <div class="pr-4 md:pr-10">
               <p class="text-[3rem] font-bold leading-none text-[#DD4155] tabular-nums sm:text-[4rem] md:text-[6.5rem]">1,000+</p>
@@ -530,7 +538,10 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               </li>
             ) : (
               <li class:list={['rounded-2xl bg-black p-6 md:col-span-2', i === updates2027.length - 1 && 'sm:col-span-2']}>
-                <p class="text-sm font-bold text-[#DD4155] tabular-nums">อัปเดต {String(i + 1).padStart(2, '0')}</p>
+                <div class="flex items-center justify-between gap-3">
+                  <p class="text-sm font-bold text-[#DD4155] tabular-nums">อัปเดต {String(i + 1).padStart(2, '0')}</p>
+                  {u.icon && <P1Icon name={u.icon} tile />}
+                </div>
                 <h3 class="mt-2 text-[1.2rem] font-bold leading-snug text-white"><Phrases words text={u.title} /></h3>
                 <p class="mt-2 text-[1rem] leading-[1.7] text-[#E5E5EA]"><Phrases words text={u.detail} /></p>
                 {u.tags.length > 0 && (
@@ -552,7 +563,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 7 Class gallery: real rooms Pun taught in (checklist 3.4, 9.1) -->
       <section data-section="gallery" class="py-16 md:py-24" aria-labelledby="gallery-title">
         <div class={wrap}>
-          <p class={eyebrow}>บรรยากาศคลาสที่ผมเคยไปสอน</p>
+          <p class={eyebrowRow}><P1Icon name="camera" class="size-[18px] flex-none text-[#DD4155]" />บรรยากาศคลาสที่ผมเคยไปสอน</p>
           <h2 id="gallery-title" class:list={[h2, 'mt-3']}><Phrases text="ภาพจาก==คลาสที่ผมสอนจริง== / ตั้งแต่ห้องประชุมเล็ก / จนถึงห้องสัมมนา" /></h2>
           <p class:list={[body, 'mt-5 max-w-[40rem]']}>ผมรวมภาพจากคลาสที่ผมเข้าไปสอนในองค์กร มหาวิทยาลัย และงานสัมมนาไว้ตรงนี้ครับ</p>
         </div>
@@ -575,7 +586,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <img src="/lp/inhouse/pun-ceo-profile.jpg" alt="ปัน ณัฐพัชร์ ผู้สอนคลาสนี้" width="800" height="1000" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover md:rounded-2xl" />
           </figure>
           <div>
-            <p class={eyebrow}>ผู้สอน ปัน ณัฐพัชร์</p>
+            <p class={eyebrowRow}><P1Icon name="mic" class="size-[18px] flex-none text-[#DD4155]" />ผู้สอน ปัน ณัฐพัชร์</p>
             <h2 id="story-title" class:list={[h2, 'mt-3']}><Phrases text="ผมเคยเริ่มจาก==ยอดติดลบ== / แล้ววางระบบทีมขายเอง" /></h2>
             <p class:list={[body, 'mt-6']}>
               <Phrases words text="ผมเคยเริ่มจากธุรกิจที่ยอดติดลบ ตอนนั้นผมต้องวางระบบทีมขายกับเก็บ data เองทั้งหมด จนปั้นยอดขายได้ 100 ล้านบาทภายใน 1 ปี พอผมสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน ผมก็เห็นว่าทีมจะยอมใช้ระบบ ก็ต่อเมื่อระบบช่วยงานที่เขาเจอทุกวัน เลยในคลาสนี้ คุณจะออกแบบงานขายของทีมก่อน แล้วค่อยให้ AI สร้างครับ" />
@@ -605,7 +616,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <ul class="mt-6 space-y-2.5" data-academies>
                 {academies.map((a) => (
                   <li class="flex items-center gap-3 rounded-xl border border-white/15 px-4 py-3">
-                    <svg class="size-5 flex-none text-[#DD4155]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.check} />
+                    <P1Icon name="check" class="size-5 flex-none text-[#DD4155]" stroke={2} />
                     <span lang="en" class="font-semibold text-white">{a}</span>
                   </li>
                 ))}
@@ -648,7 +659,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 10 Why this class (Pun 2026-12-10) -->
       <section data-section="why-class" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="why-class-title">
         <div class={wrap}>
-          <p class={eyebrow}>ทำไมต้องเรียนคลาสนี้</p>
+          <p class={eyebrowRow}><P1Icon name="laptop" class="size-[18px] flex-none text-[#DD4155]" />ทำไมต้องเรียนคลาสนี้</p>
           <h2 id="why-class-title" class:list={[h2, 'mt-3']}><Phrases text="คุณ==ลงมือทำจริง==ในห้อง / ติดตรงไหนก็แก้กันตรงนั้น" /></h2>
           <ul class="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-6" data-why-class>
             <li class="rounded-2xl bg-[#1C1C1E] p-6 sm:col-span-2 md:col-span-6 md:p-8">
@@ -658,7 +669,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             </li>
             {whyClass.map((w, i) => (
               <li class:list={['rounded-2xl bg-[#1C1C1E] p-6', span5[i]]}>
-                <svg class="size-6 text-[#DD4155]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[w.icon]} />
+                <P1Icon name={w.icon} tile />
                 <h3 class="mt-4 text-[1.15rem] font-bold leading-snug text-white"><Phrases words text={w.title} /></h3>
                 <p class="mt-2 text-[1rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text={w.detail} /></p>
                 {w.href && <a href={w.href} class="mt-3 inline-block text-[0.95rem] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">ดูสถานที่เรียน</a>}
@@ -671,7 +682,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 11 How this class differs from other AI classes (Pun 2026-12-10; no comparison with other instructors) -->
       <section data-section="differs" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="differs-title">
         <div class={wrap}>
-          <p class={eyebrow}>คลาสนี้ต่างจากคลาส AI อื่นยังไง</p>
+          <p class={eyebrowRow}><P1Icon name="sparkle" class="size-[18px] flex-none text-[#DD4155]" />คลาสนี้ต่างจากคลาส AI อื่นยังไง</p>
           <h2 id="differs-title" class:list={[h2, 'mt-3']}><Phrases text="คลาสนี้โฟกัสที่การสร้าง / ==ระบบฝ่ายขายด้วย AI Agent==" /></h2>
           <p class:list={[body, 'mt-5 max-w-[40rem]']}>ผมเริ่มคลาสนี้จากฝ่ายขายของคุณก่อน แล้วค่อยเลือกงานที่ให้ AI Agent ทำแทนครับ</p>
           <div class="mt-10 grid gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-12">
@@ -690,9 +701,9 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <h3 class="text-[1.2rem] font-bold leading-snug text-white md:text-[1.4rem]"><Phrases text="ระบบที่คุณได้กลับไป / ครอบคลุม / หลักคิด 3 เรื่องนี้" /></h3>
               <ul class="mt-6 space-y-6">
                 {principles.map((p) => (
-                  <li class="flex gap-3.5">
-                    <svg class="mt-0.5 size-5 flex-none text-[#DD4155]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.check} />
-                    <div>
+                  <li class="flex gap-4">
+                    <P1Icon name={p.icon} tile />
+                    <div class="pt-1.5">
                       <p class="font-bold text-white"><Phrases words text={p.title} /></p>
                       <p class="mt-1 text-[1rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text={p.detail} /></p>
                     </div>
@@ -709,10 +720,10 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         <div class={wrap}>
           <h2 id="gains-title" class={h2}><Phrases text="หัวหน้าไม่ควรต้องไล่ถาม / เพื่อรู้ว่าแต่ละดีล==อยู่ตรงไหน==" /></h2>
           <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
-            <div class="hidden grid-cols-[8rem_1fr_1fr] gap-6 py-3 text-sm font-semibold text-[#AEAEB2] md:grid"><span></span><span>ก่อนเรียน</span><span class="text-white">หลังเรียน</span></div>
+            <div class="hidden grid-cols-[11rem_1fr_1fr] gap-6 py-3 text-sm font-semibold text-[#AEAEB2] md:grid"><span></span><span>ก่อนเรียน</span><span class="text-white">หลังเรียน</span></div>
             {gains.map((row) => (
-              <div class="grid gap-3 py-6 md:grid-cols-[8rem_1fr_1fr] md:gap-6">
-                <p class="text-[1.1rem] font-bold text-white">{row.label}</p>
+              <div class="grid gap-3 py-6 md:grid-cols-[11rem_1fr_1fr] md:gap-6">
+                <p class="flex items-center gap-3 text-[1.1rem] font-bold text-white"><P1Icon name={row.icon} tile />{row.label}</p>
                 <p class="text-[1rem] leading-[1.7] text-[#AEAEB2]"><span class="mr-2 text-sm font-semibold md:hidden">ก่อน</span><Phrases words text={row.before} /></p>
                 <p class="text-[1rem] leading-[1.7] text-white"><span class="mr-2 text-sm font-semibold text-[#DD4155] md:hidden">หลัง</span><Phrases words text={row.after} /></p>
               </div>
@@ -724,23 +735,24 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 13 Curriculum (checklist 10.2, 12.1) -->
       <section id="modules" data-section="modules" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="modules-title">
         <div class={wrap}>
-          <p class={eyebrow}>เนื้อหาตลอด 2 วัน 12 โมดูล</p>
+          <p class={eyebrowRow}><P1Icon name="calendar" class="size-[18px] flex-none text-[#DD4155]" />เนื้อหาตลอด 2 วัน 12 โมดูล</p>
           <h2 id="modules-title" class:list={[h2, 'mt-3']}><Phrases text="คุณออกแบบระบบก่อน / แล้วค่อยให้ ==AI ลงมือสร้าง==" /></h2>
           <p class:list={[body, 'mt-5 max-w-[40rem]']}>วันแรกคุณปูพื้นฐานฝ่ายขายและออกแบบงานจากปัญหาของทีม พอวันที่สองคุณก็เปลี่ยนแบบงานเป็นแผนผังระบบ แล้วให้ AI สร้างตามแบบนั้นครับ</p>
           <div class="relative mt-12" data-timeline>
-            <div class="absolute bottom-10 left-[11px] top-3 w-0.5 bg-white/20 md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></div>
+            <div class="absolute bottom-10 left-[17px] top-3 w-0.5 bg-white/20 md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></div>
             <ol class="relative space-y-9 md:space-y-8">
               {timeline.map((item) => item.kind === 'step' ? (
-                <li class:list={['relative pl-10 md:w-1/2', item.right ? 'md:ml-auto md:pl-12' : 'md:pl-0 md:pr-12 md:text-right']} data-timeline-step>
-                  <span class:list={['absolute left-1 top-1 size-4 rounded-full border-2', item.right ? 'md:-left-2' : 'md:-right-2 md:left-auto', item.outcome ? 'border-[#DD4155] bg-[#DD4155]' : 'border-[#AEAEB2] bg-black']} aria-hidden="true"></span>
+                <li class:list={['relative pl-14 md:w-1/2', item.right ? 'md:ml-auto md:pl-14' : 'md:pl-0 md:pr-14 md:text-right']} data-timeline-step>
+                  <!-- Icon bubble on the line (Pun 2026-12-11); Telegram and LINE steps show the app's own mark, outcome steps fill coral. -->
+                  <span class:list={['absolute -top-1.5 left-0 flex size-9 items-center justify-center rounded-full', item.right ? 'md:-left-[18px]' : 'md:-right-[18px] md:left-auto', item.icon === 'telegram' || item.icon === 'line' ? '' : item.outcome ? 'bg-[#DD4155] text-white' : 'border border-white/25 bg-black text-white']} aria-hidden="true"><P1Icon name={item.icon!} class={item.icon === 'telegram' || item.icon === 'line' ? 'size-9' : 'size-[18px]'} /></span>
                   <p class="text-sm font-semibold text-[#DD4155] tabular-nums">{item.mods}</p>
                   <p class="mt-1 text-[1.1rem] font-bold leading-snug text-white">{item.title}</p>
                   <p class="mt-1.5 text-[0.98rem] leading-[1.65] text-[#E5E5EA]"><Phrases text={item.detail} /></p>
                   {item.outcome && <p class="mt-3 inline-block rounded-full border border-[#DD4155]/70 px-3 py-1 text-sm font-semibold text-white"><Phrases words text={item.outcome} /></p>}
                 </li>
               ) : (
-                <li class="relative pl-10 md:pl-0 md:text-center" data-timeline-marker>
-                  <span class:list={['relative -ml-10 inline-block rounded-md px-2.5 py-1 text-sm font-bold md:ml-0', item.kind === 'end' ? 'bg-[#DD4155] text-white' : 'bg-white text-black']}>{item.label}</span>
+                <li class="relative pl-14 md:pl-0 md:text-center" data-timeline-marker>
+                  <span class:list={['relative -ml-14 inline-block rounded-md px-2.5 py-1 text-sm font-bold md:ml-0', item.kind === 'end' ? 'bg-[#DD4155] text-white' : 'bg-white text-black']}>{item.label}</span>
                   <p class="mt-3"><span class="inline-block bg-black text-[1.15rem] font-bold leading-snug text-white md:px-4 md:text-[1.3rem]"><Phrases text={item.title} /></span></p>
                   {item.detail && <p class="mt-1.5"><span class="inline-block bg-black text-[0.98rem] leading-[1.65] text-[#E5E5EA] md:px-4"><Phrases text={item.detail} /></span></p>}
                 </li>
@@ -751,7 +763,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <div>
               <p class="text-sm font-bold text-[#DD4155]">Class Outline</p>
               <h3 class="mt-2 text-[1.4rem] font-bold leading-snug text-white md:text-[1.8rem]"><Phrases text="เรียนสด 2 วันเต็ม / แล้วดูวิดีโอทบทวนต่อได้ 1 ปี" /></h3>
-              <ul class="mt-6 flex flex-wrap gap-2">{outlineTags.map((t) => <li class="rounded-full border border-white/15 bg-black px-3.5 py-1.5 text-sm font-medium text-white">{t}</li>)}</ul>
+              <ul class="mt-6 flex flex-wrap gap-2">{outlineTags.map((t) => <li class="flex items-center gap-1.5 rounded-full border border-white/15 bg-black py-1.5 pl-2.5 pr-3.5 text-sm font-medium text-white"><P1Icon name={t.icon} class="size-4 flex-none text-[#DD4155]" />{t.label}</li>)}</ul>
               <p class="mt-6 text-[1rem] leading-[1.7] text-[#E5E5EA]">คุณเรียนได้แม้เขียนโค้ดไม่เป็น โดยเตรียมแค่แล็ปท็อปกับบัญชี AI แบบเสียเงิน Claude หรือ ChatGPT 20 USD ต่อเดือนขึ้นไปครับ</p>
             </div>
             <div class="mt-8 space-y-5 rounded-xl bg-black p-5 md:mt-0">
@@ -777,7 +789,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                 <ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {day.items.map((m) => (
                     <li class="rounded-2xl border border-white/10 p-5" data-module>
-                      <p class="text-sm font-bold text-[#DD4155] tabular-nums">โมดูล {m.number}</p>
+                      <div class="flex items-center gap-3"><P1Icon name={MODULE_ICONS[m.number]} tile /><p class="text-sm font-bold text-[#DD4155] tabular-nums">โมดูล {m.number}</p></div>
                       <h4 class="mt-2 text-[1.05rem] font-bold leading-snug text-white"><Phrases words text={m.title} /></h4>
                       <dl class="mt-4 space-y-3 text-[0.95rem] leading-[1.65]">
                         <div><dt class="font-semibold text-[#AEAEB2]">ได้เรียน</dt><dd class="mt-0.5 text-[#E5E5EA]"><Phrases words text={m.learn.replace(/^ผู้เรียน/, 'คุณ')} /></dd></div>
@@ -797,7 +809,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <section id="free" data-section="free" class="scroll-mt-20 bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="free-title">
         <div class:list={[wrap, 'grid gap-12 md:grid-cols-2']}>
           <div>
-            <p class={eyebrow}>รับของฟรีไปดูก่อนตัดสินใจ</p>
+            <p class={eyebrowRow}><P1Icon name="download" class="size-[18px] flex-none text-[#DD4155]" />รับของฟรีไปดูก่อนตัดสินใจ</p>
             <h2 id="free-title" class:list={[h2, 'mt-3']}><Phrases text="รับชุดตั้งทีมขาย ==8 ชิ้นฟรี== / แล้วลองจัดทีมของคุณก่อน" /></h2>
             <p class:list={[body, 'mt-5']}>ผมทำชุดตั้งทีมขาย 8 ชิ้นไว้ให้คุณเช็กว่าทีมยังขาดอะไร ตั้งแต่ตอนรับเซลล์จนถึงตอนวัดผลงาน แล้วคุณก็รับไปใช้ได้เลย โดยยังไม่ต้องจองคลาสครับ</p>
             <div class="mt-7 flex items-center gap-5 rounded-2xl bg-black p-5" data-line-qr>
@@ -853,7 +865,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 16 Bonus: the class first, then 5 bonuses in Pun's order (Pun 2026-12-10). No value figures until Pun sends them. -->
       <section id="bonus" data-section="bonus" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="bonus-title">
         <div class={wrap}>
-          <p class={eyebrow}>โบนัสเมื่อจองคลาสนี้</p>
+          <p class={eyebrowRow}><P1Icon name="gift" class="size-[18px] flex-none text-[#DD4155]" />โบนัสเมื่อจองคลาสนี้</p>
           <h2 id="bonus-title" class:list={[h2, 'mt-3']}><Phrases text="นอกจากคลาสสด 2 วัน / คุณได้==ของอีก 5 อย่าง==ไปใช้ต่อ" /></h2>
           <p class:list={[body, 'mt-5']}><Phrases text="ทุกอย่างรวมอยู่ในค่าเรียนแล้ว / คุณไม่ต้องจ่ายเพิ่มครับ" /></p>
           <div class="mt-10 rounded-2xl border border-[#DD4155]/60 bg-[#1C1C1E] p-5 sm:p-8" data-bonus-core>
@@ -868,12 +880,12 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <li class:list={['rounded-2xl bg-[#1C1C1E] p-6', span5[i]]}>
                 <div class="flex items-center justify-between gap-3">
                   <p class="text-sm font-bold text-[#DD4155] tabular-nums">โบนัส {String(i + 1).padStart(2, '0')}</p>
-                  <svg class="size-6 text-[#E5E5EA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[b.icon]} />
+                  <P1Icon name={b.icon} tile />
                 </div>
                 <h3 class="mt-3 text-[1.15rem] font-bold leading-snug text-white"><Phrases words text={b.title} /></h3>
                 <p class="mt-2 text-[1rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text={b.detail} /></p>
                 {b.items.length > 0 && (
-                  <ul class="mt-3 space-y-1.5">{b.items.map((x) => <li class="flex gap-2.5 text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><svg class="mt-1 size-4 flex-none text-[#DD4155]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS.check} /><span><Phrases words text={x} /></span></li>)}</ul>
+                  <ul class="mt-3 space-y-1.5">{b.items.map((x) => <li class="flex gap-2.5 text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><P1Icon name="check" class="mt-1 size-4 flex-none text-[#DD4155]" stroke={2.2} /><span><Phrases words text={x} /></span></li>)}</ul>
                 )}
               </li>
             ))}
@@ -934,7 +946,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 18 Venue: photos, perks, map (Pun 2026-12-10) -->
       <section id="venue" data-section="venue" class="py-16 md:py-24" aria-labelledby="venue-title">
         <div class={wrap}>
-          <p class={eyebrow}>สถานที่เรียน</p>
+          <p class={eyebrowRow}><P1Icon name="pin" class="size-[18px] flex-none text-[#DD4155]" />สถานที่เรียน</p>
           <h2 id="venue-title" class:list={[h2, 'mt-3']}><Phrases text={`เรียนที่${VENUE_PHRASES.join(' / ')} / ==ติดรถไฟฟ้า 2 สาย== เดินทางสะดวก`} /></h2>
           <div class="mt-10 grid auto-rows-[10.5rem] grid-cols-2 gap-1.5 sm:auto-rows-[13rem] md:auto-rows-[14rem] md:grid-cols-3 md:gap-3" data-venue-photos>
             {venuePhotos.map((photo) => (
@@ -979,7 +991,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <section id="book" data-section="book" class="scroll-mt-20 py-16 md:py-24" aria-labelledby="book-title">
         <div class:list={[wrap, 'grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14']}>
           <div>
-            <p class={eyebrow}>Book Now</p>
+            <p class={eyebrowRow}><P1Icon name="ticket" class="size-[18px] flex-none text-[#DD4155]" />Book Now</p>
             <h2 id="book-title" class:list={[h2, 'mt-3']}><Phrases text="คุณเลือกวิธีจอง / ที่==สะดวกที่สุด==ได้เลย" /></h2>
             <p class="mt-6 text-[2.2rem] font-bold leading-none text-white tabular-nums">{priceLabel} <span class="text-[1rem] font-normal text-[#AEAEB2]">ต่อท่าน</span></p>
             <div class:list={[body, 'mt-6 space-y-3 border-t border-white/10 pt-5']}>
