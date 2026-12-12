@@ -56,7 +56,7 @@
     "use strict";
     function get(k) { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
     var quiz = get("tniw3quiz:v2"), hw = get("w3hw:v2"), seen = get("tniw3:v1");
-    var hwStarted = !!(get("w3hw:v2:img:b1f").length || hw.b2_low || hw.b3_idea || hw.b3_type);
+    var hwStarted = !!(get("w3hw:v2:img:b1f").length || hw.b2_low || get("w3hw:v2:img:b3img").length);
     // state: done | wip | seen | ""  (tiles 1, 4, 5 count toward the 3 must-dos)
     var st = {
       1: quiz.pre && quiz.pre.picks ? "done" : "",

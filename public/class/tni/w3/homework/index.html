@@ -309,34 +309,9 @@
 
     <!-- 3 -->
     <section class="card" id="st3" aria-labelledby="h3">
-      <div class="sh"><span class="num" aria-hidden="true">3</span><h2 id="h3">workflow งานวันนี้ ทางแก้ที่เลือก ชนิดระบบ และระดับ</h2><span class="tag">ในห้อง ช่วงที่ 5</span><span class="tick" id="tick3" hidden>เสร็จแล้ว</span></div>
+      <div class="sh"><span class="num" aria-hidden="true">3</span><h2 id="h3">รูปกระดาษแผ่นที่ 2 ด้านหน้า</h2><span class="tag">ในห้อง ช่วงที่ 5</span><span class="tick" id="tick3" hidden>เสร็จแล้ว</span></div>
       <p class="hint">ช่องนี้คือชิ้นสุดท้ายของการบ้าน 3 ชิ้นที่ต่อกัน ครึ่งบนของกระดาษแผ่นที่ 2 คือ workflow งานวันนี้ที่วงกล่องคะแนนต่ำสุดไว้ ส่วนครึ่งล่างคือ 10 ไอเดียที่คุณวงไว้ 3 ข้อ แล้วคุณถ่ายรูปด้านหน้าให้เห็นทั้งแผ่น</p>
       <div id="shot3"></div>
-      <div class="field">
-        <label for="f-b3_idea">ทางแก้ที่เลือก</label>
-        <p class="hint">คุณเลือก 1 ทางจากไอเดียที่วงไว้ ทางแก้นี้คือกล่องใหม่ที่คุณจะวาดแทนกล่องที่วงไว้ใน workflow ฉบับที่ 2</p>
-        <textarea id="f-b3_idea" data-k="b3_idea" rows="1" placeholder="เช่น ให้ 3 แผนกกรอกยอดลงตารางกลางเองก่อน 7 โมง แทนที่ธุรการต้องโทรตามไฟล์"></textarea>
-      </div>
-      <fieldset>
-        <legend>3 คำถาม ติ๊กข้อที่ตอบว่าใช่</legend>
-        <div id="q3Wrap"></div>
-      </fieldset>
-      <p class="calc" id="typeHint" aria-live="polite"></p>
-      <fieldset>
-        <legend>ชนิดระบบที่เลือก</legend>
-        <div id="typeWrap"></div>
-      </fieldset>
-      <p class="warn" id="typeWarn" role="status" hidden>ชนิดที่เลือกยังไม่ตรงกับข้อที่คุณตอบว่าใช่ ลองดู 3 คำถามอีกครั้ง หรือเขียนเหตุผลไว้ในช่องข้างล่าง</p>
-      <fieldset>
-        <legend>ระดับเป้าหมาย</legend>
-        <p class="hint">ทุกคนเริ่มที่ระดับ ต้องได้ ก่อน ถ้างานมีข้อมูลกลุ่ม 2 ขึ้นไป เช่น ใบสมัครหรือข้อมูลลูกค้า ข้อที่ให้แต่ละคนเห็นเฉพาะข้อมูลของตัวเองต้องมีตั้งแต่แรก หรือเลือกงานอื่นเป็นระบบแรกก่อน</p>
-        <div id="levelWrap"></div>
-      </fieldset>
-      <div class="field">
-        <label for="f-b3_why">เหตุผลที่เลือกชนิดนี้ <span class="tag">ไม่บังคับ</span></label>
-        <p class="hint">ถ้าตอบใช่มากกว่า 1 ข้อ ให้เลือกชนิดที่แก้ขั้นที่ได้คะแนนต่ำสุดในช่อง 2 ได้ตรงที่สุดก่อน แล้วเขียนเหตุผลไว้ตรงนี้</p>
-        <textarea id="f-b3_why" data-k="b3_why" rows="1" placeholder="เช่น ตอบใช่ 2 ข้อ เลยเลือก Web App เป็นระบบหลัก แล้วใช้การตั้งเวลารวมยอดเป็นตัวช่วย"></textarea>
-      </div>
       <div class="savebar"><button type="button" class="btn btn-primary" data-save="3">บันทึกช่อง 3</button><p class="msg" id="sv3" role="status" aria-live="polite"></p></div>
       <details class="ex" data-ex="3"><summary>ดูตัวอย่างช่องนี้</summary><div class="exb"></div></details>
     </section>
@@ -481,16 +456,6 @@
       ["บั๊ก (bug)", "จุดที่ระบบทำงานผิด หรือทำให้คนใช้งง"],
       ["เลขกลุ่มข้อมูล", "1 ใช้ได้เลย 2 ปิดชื่อก่อน 3 ขออนุมัติก่อน 4 ห้ามออกนอกองค์กร"],
     ];
-    const TYPES = {
-      agent: { t: "AI Agent ที่ทำงานกับไฟล์", q: "ใช้คนเดียว กับไฟล์ของตัวเองไหม", d: "คุณใช้คนเดียว กับไฟล์ของตัวเอง สร้างสัปดาห์ 4",
-        lv: ["AI ทำงานซ้ำของคุณได้ 1 งาน", "AI อ่านไฟล์ในโฟลเดอร์และใช้แม่แบบเอง", "AI ส่งร่างให้คนอนุมัติก่อนออก"] },
-      web: { t: "Web App ที่ใช้ข้อมูลกลาง", q: "หลายคนต้องเห็นข้อมูลชุดเดียวกันไหม", d: "หลายคนต้องเห็นข้อมูลชุดเดียวกัน สร้างสัปดาห์ 4 และ 5",
-        lv: ["ตารางกลางที่ทุกคนเปิดดูได้", "หน้าเว็บให้กรอกและดูข้อมูลกลาง", "แต่ละคนเห็นเฉพาะข้อมูลของตัวเอง"] },
-      auto: { t: "งานอัตโนมัติตั้งเวลา", q: "งานต้องเกิดเองตามเวลาไหม", d: "งานต้องเกิดเองตามเวลา ไม่มีใครกด สร้างสัปดาห์ 6",
-        lv: ["ตั้งเวลาให้ ChatGPT หรือ Claude ทำงานซ้ำให้", "งานเกิดเองตามเวลา แม้คุณไม่ได้เปิดแชท", "งานพังแล้วระบบแจ้งเตือนคุณ"] },
-    };
-    const TYPE_KEYS = ["agent", "web", "auto"];   // b3_q1..3 map to these in order
-    const LEVELS = [["must", "ต้องได้"], ["should", "ควรได้"], ["stretch", "ท้าทาย"]];
     const PASS = [["pass", "ผ่านแล้ว ผู้ตรวจเซ็นที่มุมกระดาษ"], ["fixed", "ยังไม่ผ่าน แก้ข้อที่วงไว้แล้ว และใส่รูปกระดาษที่แก้แล้วในช่อง 4"], ["none", "ยังไม่ได้ให้ผู้ตรวจดู"]];
     const PLAN = [
       { t: "สิ่งที่ได้เรียนรู้", en: "MY KEY LEARNINGS", sub: "3 ข้อที่ได้จากวันนี้", icon: "bulb", slots: ["1", "2", "3"], ph: ["เช่น ขั้นที่ควรแก้ก่อนคือขั้นที่ได้คะแนนต่ำสุด"] },
@@ -516,9 +481,6 @@
     const EX = {
       b2_low: "ตามไฟล์ 3 แผนก ได้ 2 คะแนน",
       b2_why: "ไฟล์มาไม่ครบทุกเช้า ธุรการต้องโทรตาม",
-      b3_idea: "ให้ 3 แผนกกรอกยอดลงตารางกลางเองก่อน 7 โมง แทนที่ธุรการต้องโทรตามไฟล์",
-      b3_q1: 0, b3_q2: 1, b3_q3: 1, b3_type: "web", b3_level: "must",
-      b3_why: "ตอบใช่ 2 ข้อ เลยเลือก Web App ที่ใช้ข้อมูลกลางเป็นระบบหลัก แล้วใช้การตั้งเวลารวมยอดทุกเช้าเป็นตัวช่วย",
       b4_groups: 1, b4_pass: "pass", b4_fixed: "เพิ่มกล่องธุรการตรวจยอดก่อนหัวหน้าเห็น",
       c0s0: "ขั้นที่ควรแก้ก่อนคือขั้นที่ได้คะแนนต่ำสุด", c0s1: "AI คือตัวคูณ ต้องแก้งานก่อนใส่ AI", c0s2: "เขียน IPO ให้น้องใหม่ทำตามได้",
       c1s0: "ให้คะแนนทุกขั้นก่อนเลือกว่าจะแก้ขั้นไหน", c1s1: "ถามคนใช้จริงก่อนคิดทางแก้", c1s2: "ติดเลขกลุ่มข้อมูลทุกกล่อง",
@@ -570,15 +532,14 @@
     // ===== derived numbers (one place, used by the page, the example, the Word file and the self-check) =====
     function calc(D, P) {
       const pics = (k) => (P && P[k]) || [];
-      const yes = TYPE_KEYS.filter((_, j) => !!Number(D["b3_q" + (j + 1)]));
-      return { yes, typeOk: has(D, "b3_type") && yes.includes(D.b3_type), p1: pics("b1f"), p2: pics("b2img"), p3: pics("b3img"), shots: pics("b4img") };
+      return { p1: pics("b1f"), p2: pics("b2img"), p3: pics("b3img"), shots: pics("b4img") };
     }
 
     // deck v13 S68: the 5 items the reviewer reads
     const RUB = [
       { id: "1", t: "บอกขั้นที่ได้คะแนนต่ำสุด", where: "ช่อง 2", d: "พิมพ์ขั้นที่ได้คะแนนต่ำสุด และเขียนว่าทำไมขั้นนั้นได้คะแนนต่ำ", ok: (D) => has(D, "b2_low") && has(D, "b2_why") },
       { id: "2", t: "มีรูปกระดาษแผ่นที่ 1", where: "ช่อง 1", d: "ถ่ายรูปกระดาษด้านหน้าให้เห็นทั้งแผ่น ทั้งคำตอบสัมภาษณ์และ IPO", ok: (D, c) => c.p1.length > 0 },
-      { id: "3", t: "ชนิดระบบตรงกับ 3 คำถาม", where: "ช่อง 3", d: "ชนิดที่เลือกตรงกับข้อที่ตอบว่าใช่ และเลือกระดับแล้ว", ok: (D, c) => c.typeOk && has(D, "b3_level") },
+      { id: "3", t: "มีรูปกระดาษแผ่นที่ 2", where: "ช่อง 3", d: "ถ่ายรูปกระดาษแผ่นที่ 2 ด้านหน้าให้เห็นทั้งแผ่น", ok: (D, c) => c.p3.length > 0 },
       { id: "4", t: "workflow ฉบับที่ 2 ครบ และติดเลขกลุ่มทุกกล่อง", where: "ช่อง 4", d: "มีรูป workflow ฉบับที่ 2 และติ๊กแล้วว่าทุกกล่องข้อมูลมีเลขกลุ่ม", ok: (D, c) => c.shots.length > 0 && !!Number(D.b4_groups) },
       { id: "5", t: "แก้ตามข้อที่ผู้ตรวจวงไว้", where: "ช่อง 4", d: "ผ่านด่านตรวจแล้ว หรือเขียนว่าแก้กล่องไหนตามที่ผู้ตรวจวงไว้", ok: (D) => D.b4_pass === "pass" || has(D, "b4_fixed") },
     ];
@@ -586,7 +547,7 @@
       ["tick0", (D) => ["fname", "lname", "nick", "dept"].every((k) => has(D, k))],
       ["tick1", (D, c) => c.p1.length > 0],
       ["tick2", (D, c) => c.p2.length > 0 && has(D, "b2_low") && has(D, "b2_why")],
-      ["tick3", (D, c) => c.p3.length > 0 && ["b3_idea", "b3_type", "b3_level"].every((k) => has(D, k))],
+      ["tick3", (D, c) => c.p3.length > 0],
       ["tick4", (D, c) => c.shots.length > 0],
       ["tick5", (D) => !!quizOf("post", D)],
       ["tick6", (D) => has(D, "commit")],
@@ -603,7 +564,8 @@
     }
     (function selfTest() {
       const c = calc(EX, EX_P);
-      console.assert(c.typeOk && c.p1.length === 1, "example type and sheet photo (S45a)");
+      console.assert(c.p1.length === 1 && c.p3.length === 1, "example has both sheet photos");
+      console.assert(!STEPS[3][1](EX, calc(EX, Object.assign({}, EX_P, { b3img: [] }))), "slot 3 needs the photo");
       console.assert([1, 2, 3, 4, 5, 6].every((i) => STEPS[i][1](EX, c)), "example fills all 6 slots");
       console.assert(!STEPS[1][1](EX, calc(EX, Object.assign({}, EX_P, { b1f: [] }))), "slot 1 needs the photo");
       console.assert(!STEPS[2][1](Object.assign({}, EX, { b2_low: "" }), c), "slot 2 needs the lowest step");
@@ -630,7 +592,7 @@
     function quizText(k, D) { const q = quizOf(k, D); return q ? `ได้ ${q.score} จาก ${q.total} ข้อ` : "ยังไม่ได้ทำ"; }
 
     // ===== one document model, rendered to the page example, the print view and the Word file =====
-    const BOX_T = ["", "รูปกระดาษแผ่นที่ 1 ด้านหน้า คำตอบสัมภาษณ์และ IPO", "รูปด้านหลัง ขั้น Define และขั้นที่ได้คะแนนต่ำสุด", "workflow งานวันนี้ ทางแก้ที่เลือก ชนิดระบบ และระดับ",
+    const BOX_T = ["", "รูปกระดาษแผ่นที่ 1 ด้านหน้า คำตอบสัมภาษณ์และ IPO", "รูปด้านหลัง ขั้น Define และขั้นที่ได้คะแนนต่ำสุด", "รูปกระดาษแผ่นที่ 2 ด้านหน้า",
       "workflow ฉบับที่ 2 ที่ใช้ทางแก้แล้ว ถ่ายรูปแนบ", "แบบทดสอบหลังเรียน 10 ข้อ", "My Learning Action Plan"];   // locked deck v13 S06
     function boxBlocks(n, D, c) {
       const kv = (l, v) => ({ kv: [l, str(v)] });
@@ -639,14 +601,7 @@
       switch (n) {
         case 1: return pics(c.p1, "b1f");
         case 2: return [...pics(c.p2, "b2img"), kv("ขั้นที่ได้คะแนนต่ำสุด", D.b2_low), kv("ทำไมขั้นนี้ได้คะแนนต่ำ", D.b2_why)];
-        case 3: return [
-          ...pics(c.p3, "b3img"),
-          kv("ทางแก้ที่เลือก", D.b3_idea),
-          kv("3 คำถามที่ตอบว่าใช่", c.yes.length ? c.yes.map((k) => TYPES[k].q.replace(/ไหม$/, "")).join(" และ ") : "ไม่มีข้อที่ติ๊ก"),
-          kv("ชนิดระบบ", D.b3_type && TYPES[D.b3_type] ? TYPES[D.b3_type].t : ""),
-          kv("ระดับเป้าหมาย", D.b3_level ? `${pick(LEVELS, D.b3_level)}${TYPES[D.b3_type] ? " " + TYPES[D.b3_type].lv[LEVELS.findIndex((x) => x[0] === D.b3_level)] : ""}` : ""),
-          kv("เหตุผล", D.b3_why),
-        ];
+        case 3: return pics(c.p3, "b3img");
         case 4: return [
           ...pics(c.shots, "b4img"),
           kv("เลขกลุ่มข้อมูล", Number(D.b4_groups) ? "ติ๊กแล้ว ทุกกล่องข้อมูลมีเลขกลุ่ม และกลุ่ม 4 ไม่มีลูกศรไปหา AI" : "ยังไม่ได้ติ๊ก"),
@@ -740,16 +695,12 @@
     }
 
     // ===== DOM builders =====
-    function chk(k, text, why) { return `<label class="check"><input type="checkbox" data-k="${k}" /><span>${text}${why ? `<span class="why">${esc(why)}</span>` : ""}</span></label>`; }
     function radio(k, v, text, small, idSmall) {
       return `<label class="radio"><input type="radio" name="r-${k}" value="${v}" data-k="${k}" /><span>${esc(text)}${small != null ? `<small${idSmall ? ` id="${idSmall}"` : ""}>${esc(small)}</small>` : ""}</span></label>`;
     }
     function buildForm() {
       $("voc").innerHTML = VOCAB.map((v) => `<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("");
       SHOT_KEYS.forEach((k, i) => { $("shot" + (i + 1)).innerHTML = shotHTML(k); });
-      $("q3Wrap").innerHTML = TYPE_KEYS.map((k, j) => chk(`b3_q${j + 1}`, `ข้อ ${j + 1} ${esc(TYPES[k].q)}`, `ถ้าใช่ เหมาะกับ ${TYPES[k].t}`)).join("");
-      $("typeWrap").innerHTML = TYPE_KEYS.map((k) => radio("b3_type", k, TYPES[k].t, TYPES[k].d)).join("");
-      $("levelWrap").innerHTML = LEVELS.map((l) => radio("b3_level", l[0], l[1], "เลือกชนิดระบบก่อน แล้วจะเห็นว่าระดับนี้คืออะไร", "lv-" + l[0])).join("");
       $("passWrap").innerHTML = PASS.map((p) => radio("b4_pass", p[0], p[1])).join("");
       $("planWrap").innerHTML = planHTML();
       $("rub").innerHTML = RUB.map((r) => `<li class="rrow"><div class="rtxt"><b>ข้อ ${r.id} ${esc(r.t)}</b><span class="rd"><a href="#st${r.where.replace(/\D/g, "")}">ไปที่${esc(r.where)}</a> ${esc(r.d)}</span></div><div><span class="pill" id="rp-${r.id}">ยังไม่ครบ</span></div></li>`).join("");
@@ -869,12 +820,6 @@
     // ===== the one refresh =====
     function refresh() {
       const c = calc(S, picsNow());
-      // slot 3
-      $("typeHint").textContent = c.yes.length
-        ? `ข้อที่ตอบใช่ชี้ไปที่ ${c.yes.map((k) => TYPES[k].t).join(" และ ")}` + (c.yes.length > 1 ? " ให้เลือกชนิดที่แก้ขั้นที่ได้คะแนนต่ำสุดได้ตรงที่สุดก่อน" : "")
-        : "";
-      $("typeWarn").hidden = !(has(S, "b3_type") && c.yes.length && !c.typeOk);
-      LEVELS.forEach((l, j) => { $("lv-" + l[0]).textContent = TYPES[S.b3_type] ? TYPES[S.b3_type].lv[j] : "เลือกชนิดระบบก่อน แล้วจะเห็นว่าระดับนี้คืออะไร"; });
       // quiz: pre in the learner card, post in slot 5
       const qzRow = (k, t, u) => { const q = quizOf(k); return `<li><span>${t}</span>${q ? `<span class="pill good">ได้ ${q.score} จาก ${q.total} ข้อ</span>` : `<a href="${u}">ยังไม่ได้ทำ กดเพื่อทำ</a>`}</li>`; };
       $("qz").innerHTML = qzRow("pre", "แบบทดสอบก่อนเรียน", "/class/tni/w3/pre-quiz/");
