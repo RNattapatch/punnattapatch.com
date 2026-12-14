@@ -48,6 +48,7 @@ export default defineConfig({
         !page.includes('/app/') && // private app hub → app.punnattapatch.com (pruned from marketing)
         !page.endsWith('/app') && // private app hub launcher — noindex
         !page.endsWith('/privacy') && // legal page — noindex; reachable via footer + direct link only
+        !page.endsWith('/p1/paid') && !page.endsWith('/p1/v2') && !page.endsWith('/p1/v2-light') && // P1 after-payment page and v2 drafts are noindex
         !page.includes('/hub/'), // Meta app legal pages (privacy · terms · data-deletion) — noindex
       // Per-URL priority + changefreq so crawlers grasp information
       // hierarchy: revenue pages (home, services, booking, quiz) rank

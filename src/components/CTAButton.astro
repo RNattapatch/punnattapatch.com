@@ -2,19 +2,23 @@
 interface Props {
   href: string;
   label: string;
-  variant?: 'primary' | 'ghost';
+  variant?: 'primary' | 'ghost' | 'line';
   size?: 'md' | 'lg';
   external?: boolean;
+  [key: `data-${string}`]: string | undefined;
 }
-const { href, label, variant = 'primary', size = 'md', external = false } = Astro.props;
+// Extra data-* attributes pass through so pages can tag CTAs for ContactTracking.
+const { href, label, variant = 'primary', size = 'md', external = false, ...rest } = Astro.props;
 ---
 
 <a
   href={href}
   class:list={['cta-btn', `v-${variant}`, `s-${size}`]}
+  {...rest}
   {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
 >
-  {label}
+  {variant === 'line' && <img src="/p1/line-logo-96.png" alt="" width="28" height="28" class="line-mark" />}
+  <span>{label}</span>
 </a>
 
 <style>
@@ -46,6 +50,18 @@ const { href, label, variant = 'primary', size = 'md', external = false } = Astr
     border: none;
   }
   .v-primary:hover { opacity: 0.9; }
+
+  /* LINE green with the official mark: the button names the channel it opens */
+  .v-line {
+    gap: 0.6rem;
+    background: #06c755;
+    color: #ffffff;
+    border: none;
+  }
+  .v-line:hover { background: #05b04a; }
+  .v-line:focus-visible { outline: 3px solid var(--pun-navy); outline-offset: 3px; }
+  .s-lg.v-line { padding-left: 1.5rem; }
+  .line-mark { width: 1.75rem; height: 1.75rem; flex: none; border-radius: 0.45rem; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
 
   /* Ghost — ink outline on paper */
   .v-ghost {
