@@ -185,3 +185,14 @@ test('V2.1 is the /p1 page and the comparison drafts are gone (Pun 2026-12-14)',
   assert.match(redirects, /^\/services\/ai-sales-agent-bootcamp \/p1 301$/m);
   assert.match(redirects, /^\/p1\/v2-1 \/p1 301$/m);
 });
+
+test('/p1 follows the device theme: white on Light, black on Dark (Pun 2026-12-14)', () => {
+  const html = pageHtml();
+  assert.match(html, /<meta name="theme-color" content="#FFFFFF" media="\(prefers-color-scheme: light\)"/);
+  assert.match(html, /<meta name="theme-color" content="#000000" media="\(prefers-color-scheme: dark\)"/);
+  const body = html.indexOf('<body'), sync = html.indexOf('data-theme-sync');
+  assert.ok(sync > body && sync < html.indexOf('data-section="hero"'), 'theme script runs before the first section paints');
+  assert.match(html, /prefers-color-scheme: light[\s\S]{0,400}classList\.toggle\('p1light'/);
+  const cssFiles = [...html.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((m) => readFileSync(resolve(root, 'dist' + m[1]), 'utf8')).join('');
+  assert.match(cssFiles, /body\.p1v2\.p1light\{background:#fff/, 'light styles ship with the page');
+});

@@ -395,7 +395,8 @@ const schema = {
 if (schema.startDate !== CLASS_START.slice(0, 10)) throw new Error('P1 countdown start drifted from the event date');
 
 const costTitle = `งานบันทึก เอกสาร และรายงาน / ใช้ AI ถูกกว่าจ้างคนเพิ่ม==ราว ${COST_RATIO} เท่า==`;
-// light = true gives white surfaces (kept from the removed /p1/v2-light draft; no route uses it now).
+// Theme follows the device (Pun 2026-12-14): the inline script at the top of <body> adds p1light when the device is set to Light.
+// light = true still forces white for a build-time preview.
 interface Props { light?: boolean }
 const { light = false } = Astro.props;
 const wrap = 'mx-auto w-full max-w-[1080px] px-5 md:px-8';
@@ -414,7 +415,9 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content={light ? '#FFFFFF' : '#000000'} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="description" content={`${CLASS_NAME_EN} ${CLASS_NAME_TH} คลาสสด 2 วัน ${DATE} ที่${VENUE} อโศก`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -424,6 +427,16 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
     <MetaPixel />
   </head>
   <body class:list={['p1v2 min-h-screen overflow-x-hidden bg-black text-[#E5E5EA] antialiased', light && 'p1light']}>
+    <script is:inline data-theme-sync>
+      // Runs before the page paints, so a Light-mode device never flashes the dark page; also follows a switch while the page is open.
+      (function () {
+        var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)');
+        if (!mq || document.body.classList.contains('p1light')) return;
+        var apply = function () { document.body.classList.toggle('p1light', mq.matches); };
+        apply();
+        mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply);
+      })();
+    </script>
     <!-- Pun 2026-12-11: the countdown strip stays on screen the whole way down. From md up the name row with Book Now and สอบถาม sticks right under it (strip = 40 px + 1 px border); phones keep only the strip at the top because their buttons live in the bottom bar. -->
     <div class="sticky top-0 z-30 border-b border-white/10 bg-black/90 px-4 font-medium text-[#E5E5EA] backdrop-blur-sm" data-top-countdown>
       <P1Countdown variant="bar" start={CLASS_START} dateLabel={START_LABEL} dateShort={START_SHORT} booked={SEATS_BOOKED} seats={SEATS} />
@@ -1341,7 +1354,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       .p1v2 .p1-choice[aria-expanded='true'] { border-color: #DD4155; box-shadow: inset 0 0 0 1px #DD4155; }
       .p1v2 .p1-choice:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
       .p1v2 .p1-choice-num { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; background: #DD4155; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
-      /* Light variation (/p1/v2-light): black surfaces turn white, the navy stage hero and coral parts stay as they are.
+      /* Light theme (device set to Light, Pun 2026-12-14): black surfaces turn white, the navy stage hero and coral parts stay as they are.
          Overrides are unlayered, so they win over Tailwind's utility layer. */
       body.p1v2.p1light { background: #fff; color: #3A3A3C; }
       .p1light .bg-black { background-color: #fff; }
@@ -1374,6 +1387,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       .p1light .p1-choice { border-color: rgb(0 0 0 / .12); background: #fff; }
       .p1light .p1-choice:hover { border-color: rgb(0 0 0 / .3); }
       .p1light .p1-choice:focus-visible, .p1light .cta-btn:focus-visible { outline-color: #1D1D1F; }
+      /* Sticky countdown bar sits on white in Light: the soft pink seats-left text is too faint there (2.3:1), so it takes the deeper coral. */
+      .p1light .group[data-countdown] .text-\[\#FF8A97\] { color: #C8283E; }
     </style>
 
     <script>
