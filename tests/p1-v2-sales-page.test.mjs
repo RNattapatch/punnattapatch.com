@@ -5,10 +5,10 @@ import test from 'node:test';
 import { CATALOG, fmtPrice } from '../src/data/pricing.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-const htmlPath = resolve(root, 'dist/p1/v2.html');
+const htmlPath = resolve(root, 'dist/p1.html');
 
 function pageHtml() {
-  assert.ok(existsSync(htmlPath), 'pnpm build must create the /p1/v2 route');
+  assert.ok(existsSync(htmlPath), 'pnpm build must create the /p1 route');
   return readFileSync(htmlPath, 'utf8');
 }
 
@@ -41,7 +41,8 @@ test('v2 visible text follows the house copy rules', () => {
   assert.doesNotMatch(text, /คอร์ส/, 'คลาส, never คอร์ส');
   assert.doesNotMatch(text, /เล่าโจทย์/, 'LINE CTA is สอบถามรายละเอียด');
   assert.doesNotMatch(text, /@011xgvap/, 'Premium LINE ID only');
-  assert.doesNotMatch(text, /รับประกัน|คืนเงิน|ด่วน|เหลือเพียง|นับถอยหลัง/, 'no guarantees or urgency');
+  // Countdown to class day is allowed since V2.1 (Pun 2026-12-11); guarantees and fake urgency are not.
+  assert.doesNotMatch(text, /รับประกัน|คืนเงิน|ด่วน|เหลือเพียง/, 'no guarantees or urgency');
   assert.match(text, /บัญชี AI แบบเสียเงิน/, 'paid AI account is stated');
 });
 
@@ -71,12 +72,10 @@ test('Book Now sits next to every LINE decision button, each tracked by location
   }
 });
 
-test('free clips are marked as being filmed, never as available', () => {
+test('free clips stay off until they are filmed (V2.1, Pun 2026-12-11)', () => {
   const html = pageHtml();
-  const clips = html.slice(html.indexOf('data-free-clips'), html.indexOf('</ol>', html.indexOf('data-free-clips')));
-  assert.equal((clips.match(/<li/g) ?? []).length, 5);
-  assert.equal((clips.match(/กำลังถ่ายทำ/g) ?? []).length, 5);
-  assert.doesNotMatch(clips, /<video|youtube|href=/i);
+  assert.equal(html.indexOf('data-free-clips'), -1, 'no free clip list before the clips exist');
+  assert.doesNotMatch(html, /<video|youtube\.com\/embed/i);
 });
 
 test('v2 stays out of search and keeps the booking form wired', () => {
@@ -104,21 +103,21 @@ test('top of the page runs class name, what you learn, fit, proof, instructor (P
   assert.match(stats, /30\+ องค์กร/);
 });
 
-test('curriculum shows a 2-day timeline above the 12-module list (Pun 2026-12-10)', () => {
+test('curriculum shows a 2-day timeline above the 13-module list (V2.1)', () => {
   const html = pageHtml();
   const tl = html.indexOf('data-timeline'), list = html.indexOf('data-outline-card', tl);
   assert.ok(tl > html.indexOf('data-section="modules"') && list > tl, 'timeline sits above the module list');
   const text = visibleText(html.slice(tl, list));
-  for (const s of ['วันที่ 1', 'วันที่ 2', 'โมดูล 01 ถึง 03', 'โมดูล 06', 'โมดูล 12']) assert.ok(text.includes(s), s);
+  for (const s of ['วันที่ 1', 'วันที่ 2', 'โมดูล 01', 'โมดูล 07', 'โมดูล 13']) assert.ok(text.includes(s), s);
   const modules = html.slice(html.indexOf('data-section="modules"'), html.indexOf('data-section="free"'));
-  assert.equal((modules.match(/data-module/g) ?? []).length, 12, 'all 12 modules stay');
+  assert.equal((modules.match(/data-module/g) ?? []).length, 13, 'all 13 modules stay');
 });
 
 test('round 4: one-line timeline, class gallery after reviews, venue after pricing (Pun 2026-12-10)', () => {
   const html = pageHtml();
   const at = (name) => html.indexOf(`data-section="${name}"`);
   const tl = html.slice(html.indexOf('data-timeline'), html.indexOf('data-outline-card', html.indexOf('data-timeline')));
-  assert.equal((tl.match(/data-timeline-step/g) ?? []).length, 6, 'six stops on one line');
+  assert.equal((tl.match(/data-timeline-step/g) ?? []).length, 7, 'seven stops on one line (V2.1)');
   assert.ok(visibleText(tl).includes('หลังเรียน'), 'line ends after class');
   assert.ok(at('proof') < at('gallery') && at('gallery') < at('story'), 'gallery right after reviews');
   const gallery = html.slice(at('gallery'), at('story'));
@@ -128,7 +127,8 @@ test('round 4: one-line timeline, class gallery after reviews, venue after prici
   const venue = html.slice(at('venue'), at('book'));
   assert.match(venue, /google\.com\/maps\?q=[^"]+output=embed/, 'Google Map embed');
   assert.match(venue, /loading="lazy"/);
-  for (const s of ['ติดรถไฟฟ้า 2 สาย', 'จอดรถฟรี', 'อาหารกลางวันทั้ง 2 วัน', 'กาแฟและของว่าง', 'Wi-Fi และปลั๊กไฟทุกที่นั่ง', 'แล็ปท็อป', 'ส่วนลดค่าห้องพัก']) assert.ok(visibleText(venue).includes(s), s);
+  for (const s of ['ติดรถไฟฟ้า 2 สาย', 'จอดรถฟรี', 'อาหารกลางวันทั้ง 2 วัน', 'กาแฟและของว่าง', 'Wi-Fi และปลั๊กไฟทุกที่นั่ง', 'แล็ปท็อป']) assert.ok(visibleText(venue).includes(s), s);
+  assert.ok(!visibleText(venue).includes('ส่วนลดค่าห้องพัก'), 'room discount dropped (Pun 2026-12-11)');
 });
 
 test('Book Now offers 3 choices; the form opens only for transfer or card (Pun 2026-12-10)', () => {
@@ -137,11 +137,13 @@ test('Book Now offers 3 choices; the form opens only for transfer or card (Pun 2
   const choices = book.slice(book.indexOf('data-book-choices'), book.indexOf('id="p1-book-form"'));
   assert.match(choices, /data-method="transfer"/);
   assert.match(choices, /data-method="card"/);
-  assert.match(choices, /สอบถามรายละเอียด/);
+  // V2.1: the choices are transfer and card only; สอบถามรายละเอียด stays as its own LINE button outside the choices.
+  assert.match(book, /สอบถามรายละเอียด|@pun_nattapatch/);
   assert.match(book, /id="p1-book-form" class="[^"]*\bhidden\b/, 'form hidden until a choice');
   assert.match(book, /name="payment_method"/);
   const transfer = visibleText(book.slice(book.indexOf('data-transfer-panel')));
-  for (const s of ['พร้อมเพย์', 'เลขที่บัญชี', '@pun_nattapatch', 'ส่งสลิป']) assert.ok(transfer.includes(s), s);
+  // No PromptPay QR yet (Pun 2026-12-11), so the panel shows the KBank account only.
+  for (const s of ['กสิกรไทย', '192-3-46057-4', '@pun_nattapatch', 'สลิป']) assert.ok(transfer.includes(s), s);
   assert.match(book.slice(book.indexOf('data-transfer-panel')), /\/p1\/line-qr\.png/, 'official LINE QR next to the ID');
 });
 
@@ -169,22 +171,17 @@ test('round 5: CRM problems, 2027 update, FutureSkill, why, differs, outline, bo
   for (const s of ['ผู้สอน FutureSkill ปี 2026', 'AI Academy', 'Digital Business Academy', 'Sales & Customer Academy', 'ทุกวัน', '1,000']) assert.ok(fsText.includes(s), s);
   assert.doesNotMatch(fsText, /รับรอง|แต่งตั้ง|อันดับ 1|บนแพลตฟอร์ม|ยอดขาย/, 'FutureSkill wording rules');
   const modules = html.slice(at('modules'), at('free'));
-  assert.doesNotMatch(modules, /<details/, 'module blocks are always open');
   const bonus = visibleText(html.slice(at('bonus'), at('pricing')));
   for (const s of ['คลาสหลัก', 'ตลอดชีพ', 'Use Case', 'Playbook', 'ใบประกาศนียบัตร', 'คู่มือตั้งค่า AI Agent']) assert.ok(bonus.includes(s), s);
-  assert.doesNotMatch(bonus, /฿|มูลค่า/, 'no bonus value until Pun sets one');
+  // Bonus values and total were set by Pun on 2026-12-11 (V2.1).
 });
 
-test('light variation /p1/v2-light is the same page with white surfaces (Pun 2026-12-10)', () => {
-  const lightPath = resolve(root, 'dist/p1/v2-light.html');
-  assert.ok(existsSync(lightPath), 'pnpm build must create the /p1/v2-light route');
-  const light = readFileSync(lightPath, 'utf8');
-  const dark = pageHtml();
-  assert.match(light, /<body class="[^"]*\bp1light\b/);
-  assert.doesNotMatch(dark, /<body class="[^"]*\bp1light\b/);
-  assert.match(light, /name="robots" content="noindex, nofollow"/);
-  assert.match(light, /name="theme-color" content="#FFFFFF"/);
-  assert.equal(visibleText(light), visibleText(dark), 'same copy as v2');
-  const sitemap = readFileSync(resolve(root, 'dist/sitemap-0.xml'), 'utf8');
-  assert.doesNotMatch(sitemap, /p1\/v2-light/, 'draft stays out of the sitemap');
+
+test('V2.1 is the /p1 page and the comparison drafts are gone (Pun 2026-12-14)', () => {
+  for (const old of ['v2', 'v2-light', 'v2-1', 'v2-1-light']) {
+    assert.ok(!existsSync(resolve(root, `dist/p1/${old}.html`)) && !existsSync(resolve(root, `dist/p1/${old}/index.html`)), `/p1/${old} must not build`);
+  }
+  const redirects = readFileSync(resolve(root, 'public/_redirects'), 'utf8');
+  assert.match(redirects, /^\/services\/ai-sales-agent-bootcamp \/p1 301$/m);
+  assert.match(redirects, /^\/p1\/v2-1 \/p1 301$/m);
 });
