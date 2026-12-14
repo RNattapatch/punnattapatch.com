@@ -7,8 +7,8 @@ import { CLASS_NAME_EN, VENUE, VENUE_EN, VENUE_PHRASES } from '../../data/p1';
 import '../../styles/global.css';
 
 // OpenChat of the cohort: Pun gives the link and join code. Empty = the page tells the buyer the team sends both in LINE.
-const OPENCHAT_URL = '';
-const OPENCHAT_CODE = '';
+const OPENCHAT_URL = 'https://line.me/ti/g2/JGaz3DkdoI2keCMU8w3VnBs_zYmCBzIniqwUxg';
+const OPENCHAT_CODE = '30312027';
 
 const LINE_ID = '@pun_nattapatch';
 const lineBase = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/`;
@@ -56,6 +56,10 @@ const card = 'rounded-2xl bg-[#1C1C1E] p-5 sm:p-6';
                 <Fragment>
                   <p class="mt-1 text-[0.95rem] leading-[1.65]"><Phrases text="กลุ่มนี้เป็น OpenChat ที่ต้องใส่รหัส / คนนอกจึงเข้ามาไม่ได้ / คุณกดปุ่มด้านล่าง แล้วกด เข้าร่วม / ตั้งชื่อในกลุ่มเป็นชื่อจริงกับชื่อบริษัท / แล้วใส่รหัสนี้ครับ" /></p>
                   <p class="mt-3 inline-block rounded-xl bg-black px-4 py-2 text-[1.4rem] font-bold tracking-[0.2em] text-white tabular-nums" data-openchat-code>{OPENCHAT_CODE}</p>
+                  <div class="mt-4 flex items-center gap-4">
+                    <img src="/p1/openchat-qr.png" alt="QR code เข้ากลุ่ม OpenChat ของรุ่น" width="592" height="592" class="size-24 flex-none rounded-lg bg-white p-1" />
+                    <p class="text-[0.95rem] leading-[1.6]"><Phrases text="ถ้าเปิดหน้านี้บนคอม / คุณสแกน QR ด้วยมือถือได้เลย" /></p>
+                  </div>
                   <span class="mt-4 flex *:w-full sm:*:w-auto"><CTAButton href={OPENCHAT_URL} label="เข้ากลุ่ม OpenChat ของรุ่น" size="lg" variant="line" external data-cta-location="paid-openchat" data-product-code="public-p1-bootcamp" /></span>
                 </Fragment>
               ) : (

@@ -218,7 +218,7 @@ test('/p1 shows a card and a transfer how-to with real screenshots (Pun 2026-12-
 
 test('/p1/paid leads to the class LINE group, the LINE OA, prep, time and place', () => {
   const html = readFileSync(resolve(root, 'dist', 'p1', 'paid.html'), 'utf8');
-  for (const s of ['เข้ากลุ่ม LINE ของรุ่น', '@pun_nattapatch', 'ลงทะเบียน 08:00', '2 ซอยสุขุมวิท 19', 'calendar.google.com', 'href="/terms"', 'ชำระค่าคลาส P1 ด้วยบัตรแล้ว'])
+  for (const s of ['เข้ากลุ่ม LINE ของรุ่น', '@pun_nattapatch', 'ลงทะเบียน 08:00', '2 ซอยสุขุมวิท 19', 'calendar.google.com', 'href="/terms"', 'ชำระค่าคลาส P1 ด้วยบัตรแล้ว', 'https://line.me/ti/g2/', '30312027', '/p1/openchat-qr.png'])
     assert.ok(html.includes(s) || decodeURIComponent(html).includes(s), `paid page missing: ${s}`);
   assert.doesNotMatch(html, /คลาสปรับพื้นฐาน|คลิป/, 'no promise of videos that are not recorded yet');
 });
