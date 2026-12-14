@@ -21,6 +21,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-method]').forEach((choice) =
     if (title) title.textContent = METHOD_TITLE[method] || '';
     submit.dataset.submitLabel = (method === 'transfer' ? submit.dataset.labelTransfer : submit.dataset.labelCard) || 'Book Now';
     if (!submit.disabled) submit.textContent = submit.dataset.submitLabel;
+    form.querySelectorAll<HTMLElement>('[data-howto]').forEach((el) => el.classList.toggle('hidden', el.dataset.howto !== method));
     transferPanel?.classList.add('hidden');
     form.classList.remove('hidden');
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -100,7 +101,7 @@ form?.addEventListener('submit', async (event) => {
     // Prefill the LINE chat so the slip arrives with the reference and company the team matches against.
     transferPanel.querySelectorAll<HTMLAnchorElement>('[data-cta-location="book-transfer"]').forEach((link) => {
       const base = link.href.split('?')[0];
-      link.href = `${base}?${encodeURIComponent(`ส่งสลิปค่าคลาส P1\nเลขอ้างอิง ${reference}\nบริษัท ${text('company')}\nผู้ติดต่อ ${text('name')}`)}`;
+      link.href = `${base}?${encodeURIComponent(`ส่งสลิปค่าคลาส P1\nเลขอ้างอิง ${reference}\nบริษัท ${text('company')}\nชื่อผู้เรียน ${text('name')}`)}`;
     });
     form.classList.add('hidden');
     transferPanel.classList.remove('hidden');
@@ -111,6 +112,8 @@ form?.addEventListener('submit', async (event) => {
   }
 
   if (paymentLink) {
+    // /p1/paid reads this back so a card payer can quote the same reference in LINE.
+    try { sessionStorage.setItem('p1-booking', JSON.stringify({ reference, company: text('company'), name: text('name') })); } catch {}
     const checkout = new URL(paymentLink);
     if (email) checkout.searchParams.set('prefilled_email', email);
     checkout.searchParams.set('client_reference_id', reference);

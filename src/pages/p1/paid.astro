@@ -1,14 +1,32 @@
 ---
-// After-payment page for P1 (Pun 2026-12-10): Stripe Payment Link redirects here, so a learner who just paid by card knows the next step.
-// The LINE group QR is sent in the LINE OA chat, never shown here, so the group stays private.
+// After-payment page for P1. Stripe Payment Link redirects here (Pun 2026-12-14: lead the buyer into the class LINE group first, then everything else that is ready; no pre-class videos yet).
 import CTAButton from '../../components/CTAButton.astro';
 import Phrases from '../../components/p1/Phrases.astro';
 import { SITE } from '../../data/site';
-import { CLASS_NAME_EN } from '../../data/p1';
+import { CLASS_NAME_EN, VENUE, VENUE_EN, VENUE_PHRASES } from '../../data/p1';
 import '../../styles/global.css';
 
+// OpenChat of the cohort: Pun gives the link and join code. Empty = the page tells the buyer the team sends both in LINE.
+const OPENCHAT_URL = '';
+const OPENCHAT_CODE = '';
+
 const LINE_ID = '@pun_nattapatch';
-const lineUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeURIComponent('ชำระค่าคลาส P1 ด้วยบัตรแล้ว\nบริษัท\nผู้ติดต่อ')}`;
+const lineBase = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/`;
+// core-p1pay in the LINE relay matches this exact first line, then reads เลขอ้างอิง / บริษัท / ผู้ติดต่อ.
+const lineText = (ref = '', company = '', name = '') => `ชำระค่าคลาส P1 ด้วยบัตรแล้ว\nเลขอ้างอิง ${ref}\nบริษัท ${company}\nผู้ติดต่อ ${name}`;
+const lineUrl = `${lineBase}?${encodeURIComponent(lineText())}`;
+const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${VENUE_EN} Bangkok`)}`;
+const calQuery = (day: string, date: string) => new URLSearchParams({
+  action: 'TEMPLATE',
+  text: CLASS_NAME_EN + ' ' + day,
+  dates: date + 'T020000Z/' + date + 'T100000Z',
+  location: VENUE_EN + ', 2 Sukhumvit 19, Bangkok',
+  details: 'คลาสสด 09:00 ถึง 17:00 วันแรกลงทะเบียน 08:00 เตรียมแล็ปท็อปกับบัญชี AI แบบเสียเงินมาด้วยครับ',
+}).toString();
+const cal = (day: string, date: string) => 'https://calendar.google.com/calendar/render?' + calQuery(day, date);
+const step = 'flex gap-4';
+const num = 'grid size-8 flex-none place-items-center rounded-full bg-[#DD4155] text-[0.95rem] font-bold text-white';
+const card = 'rounded-2xl bg-[#1C1C1E] p-5 sm:p-6';
 ---
 <html lang="th" data-theme="punpaper">
   <head>
@@ -22,24 +40,89 @@ const lineUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeUR
     <title>{`ชำระเรียบร้อย | ${CLASS_NAME_EN}`}</title>
   </head>
   <body class="min-h-screen text-[#E5E5EA] antialiased" style="background:#000; font-family: 'IBM Plex Sans Thai', sans-serif">
-    <main class="mx-auto grid w-full max-w-[1040px] gap-10 px-5 py-12 md:grid-cols-[1fr_0.9fr] md:items-center md:py-20" data-section="paid">
-      <div>
-        <p class="text-sm font-semibold text-[#8E8E93]">{CLASS_NAME_EN}</p>
-        <h1 class="mt-3 text-[2rem] font-bold leading-tight text-white md:text-[2.6rem]">ชำระเรียบร้อยแล้ว<br />ขอบคุณที่จองที่นั่งครับ</h1>
-        <p class="mt-5 text-[1.05rem] leading-[1.75]"><Phrases text={`คุณแอด LINE ${LINE_ID} / แล้วพิมพ์ชื่อบริษัทกับชื่อผู้ติดต่อ / เข้ามาในแชท / จากนั้นทีมงานจะส่ง QR / เข้ากลุ่ม LINE ของรุ่น / กับขั้นตอนเตรียมตัวให้ครับ`} /></p>
-        <div class="mt-7 flex items-center gap-5 rounded-2xl bg-[#1C1C1E] p-5" data-line-qr>
-          <img src="/p1/line-qr.png" alt={`QR code LINE ${LINE_ID}`} width="540" height="540" class="size-28 flex-none rounded-lg bg-white p-1.5" />
-          <div>
-            <p class="text-[1.2rem] font-bold text-white">{LINE_ID}</p>
-            <p class="mt-1 text-[0.95rem] leading-[1.6]"><span class="inline-block">สแกน QR&nbsp;</span><span class="inline-block">หรือกดปุ่มด้านล่าง</span></p>
+    <main class="mx-auto w-full max-w-[680px] px-5 py-12 md:py-16" data-section="paid">
+      <p class="text-sm font-semibold text-[#8E8E93]">{CLASS_NAME_EN}</p>
+      <h1 class="mt-3 text-[2rem] font-bold leading-tight text-white md:text-[2.5rem]">ชำระเรียบร้อยแล้ว<br />ขอบคุณที่จองที่นั่งครับ</h1>
+      <p class="mt-4 text-[1.05rem] leading-[1.75]"><Phrases text="ผมขอให้คุณทำ 2 ขั้นตอนแรกตอนนี้เลย / เพราะทีมงานจะแจ้งเรื่องห้องเรียน / และการเตรียมตัวทั้งหมดในกลุ่ม LINE ของรุ่นครับ" /></p>
+      <p class="mt-3 hidden text-[0.95rem] text-[#AEAEB2]" data-paid-ref>เลขอ้างอิงการจองของคุณ <span class="font-semibold text-white tabular-nums"></span></p>
+
+      <ol class="mt-8 space-y-4">
+        <li class={card}>
+          <div class={step}>
+            <span class={num}>1</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[1.15rem] font-bold text-white">เข้ากลุ่ม LINE ของรุ่น</p>
+              {OPENCHAT_URL ? (
+                <Fragment>
+                  <p class="mt-1 text-[0.95rem] leading-[1.65]"><Phrases text="กลุ่มนี้เป็น OpenChat ที่ต้องใส่รหัส / คนนอกจึงเข้ามาไม่ได้ / คุณกดปุ่มด้านล่าง แล้วกด เข้าร่วม / ตั้งชื่อในกลุ่มเป็นชื่อจริงกับชื่อบริษัท / แล้วใส่รหัสนี้ครับ" /></p>
+                  <p class="mt-3 inline-block rounded-xl bg-black px-4 py-2 text-[1.4rem] font-bold tracking-[0.2em] text-white tabular-nums" data-openchat-code>{OPENCHAT_CODE}</p>
+                  <span class="mt-4 flex *:w-full sm:*:w-auto"><CTAButton href={OPENCHAT_URL} label="เข้ากลุ่ม OpenChat ของรุ่น" size="lg" variant="line" external data-cta-location="paid-openchat" data-product-code="public-p1-bootcamp" /></span>
+                </Fragment>
+              ) : (
+                <p class="mt-1 text-[0.95rem] leading-[1.65]"><Phrases text="พอคุณทำขั้นที่ 2 แล้ว / ทีมงานจะส่งลิงก์กลุ่ม OpenChat / กับรหัสเข้ากลุ่มให้ในแชท LINE ครับ" /></p>
+              )}
+            </div>
           </div>
+        </li>
+
+        <li class={card}>
+          <div class={step}>
+            <span class={num}>2</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[1.15rem] font-bold text-white">แอด LINE {LINE_ID} แล้วกดส่งข้อความแจ้งชื่อ</p>
+              <p class="mt-1 text-[0.95rem] leading-[1.65]"><Phrases text="ปุ่มด้านล่างเติมเลขอ้างอิง / ชื่อบริษัท และชื่อผู้เรียนไว้ให้แล้ว / ทีมงานใช้ข้อความนี้ยืนยันที่นั่ง / และออกใบเสร็จให้คุณครับ" /></p>
+              <div class="mt-4 flex items-center gap-4">
+                <img src="/p1/line-qr.png" alt={`QR code LINE ${LINE_ID}`} width="540" height="540" class="size-24 flex-none rounded-lg bg-white p-1.5" />
+                <p class="text-[0.95rem] leading-[1.6]"><Phrases text="คุณสแกน QR / หรือกดปุ่มด้านล่างได้เลย" /></p>
+              </div>
+              <span class="mt-4 flex *:w-full sm:*:w-auto"><CTAButton href={lineUrl} label="เปิด LINE แจ้งชื่อผู้เรียน" size="lg" variant="line" external data-contact-cta="" data-cta-location="paid" data-product-code="public-p1-bootcamp" data-paid-line /></span>
+            </div>
+          </div>
+        </li>
+
+        <li class={card}>
+          <div class={step}>
+            <span class={num}>3</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-[1.15rem] font-bold text-white">เตรียมของ 2 อย่างก่อนวันเรียน</p>
+              <p class="mt-1 text-[0.95rem] leading-[1.65]"><Phrases text="คุณเอาแล็ปท็อปกับสายชาร์จมาเอง / และสมัครบัญชี Claude หรือ ChatGPT / แบบเสียเงิน 20 USD ต่อเดือนขึ้นไปไว้ก่อน / เพราะคลาสนี้ลงมือทำกับ AI ทั้ง 2 วันครับ" /></p>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <section class:list={[card, 'mt-8']} aria-labelledby="when-where">
+        <h2 id="when-where" class="text-[1.15rem] font-bold text-white">วันเวลาและสถานที่</h2>
+        <dl class="mt-4 space-y-3 text-[0.97rem] leading-[1.65]">
+          <div><dt class="text-[#AEAEB2]">วันที่ 1</dt><dd class="font-semibold text-white"><Phrases text="เสาร์ 30 ม.ค. 2570 / ลงทะเบียน 08:00 / เรียน 09:00 ถึง 17:00" /></dd></div>
+          <div><dt class="text-[#AEAEB2]">วันที่ 2</dt><dd class="font-semibold text-white"><Phrases text="อาทิตย์ 31 ม.ค. 2570 / เรียน 09:00 ถึง 17:00" /></dd></div>
+          <div><dt class="text-[#AEAEB2]">สถานที่</dt><dd class="font-semibold text-white">{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="inline-block">2 ซอยสุขุมวิท 19</span></dd></div>
+          <div><dt class="text-[#AEAEB2]">การเดินทาง</dt><dd><Phrases text="คุณเดินเชื่อมจาก BTS อโศก / และ MRT สุขุมวิท ผ่านเทอร์มินอล 21 ได้เลย / ถ้าขับรถมา ก็จอดที่โรงแรมได้ฟรีครับ" /></dd></div>
+          <div><dt class="text-[#AEAEB2]">ห้องเรียน</dt><dd><Phrases text="ทีมงานจะแจ้งชื่อห้องในกลุ่ม LINE / ก่อนวันเรียนครับ" /></dd></div>
+          <div><dt class="text-[#AEAEB2]">รวมในค่าเรียน</dt><dd><Phrases text="อาหารกลางวัน กาแฟ และของว่าง / ทั้ง 2 วัน" /></dd></div>
+        </dl>
+        <div class="mt-5 flex flex-wrap gap-3 text-[0.95rem] font-semibold">
+          <a href={MAP_URL} target="_blank" rel="noopener" class="rounded-full border border-white/25 px-4 py-2 text-white hover:bg-white/10">เปิดแผนที่</a>
+          <a href={cal('Day 1', '20270130')} target="_blank" rel="noopener" class="rounded-full border border-white/25 px-4 py-2 text-white hover:bg-white/10">บันทึกวันที่ 1 ลงปฏิทิน</a>
+          <a href={cal('Day 2', '20270131')} target="_blank" rel="noopener" class="rounded-full border border-white/25 px-4 py-2 text-white hover:bg-white/10">บันทึกวันที่ 2 ลงปฏิทิน</a>
         </div>
-        <span class="mt-5 flex *:w-full sm:*:w-auto">
-          <CTAButton href={lineUrl} label="เปิด LINE แจ้งชื่อบริษัท" size="lg" variant="line" external data-contact-cta="" data-cta-location="paid" data-product-code="public-p1-bootcamp" />
-        </span>
-        <p class="mt-5 text-[0.95rem] text-[#8E8E93]">สอบถามเพิ่มเติม โทร <a href="tel:0629544455" class="font-semibold text-white">062-954-4455</a></p>
-      </div>
-      <img src="/line/next-step/next-step-7-p1-confirmed.png" alt="ขั้นตอนเตรียมตัวก่อนวันเรียน เข้ากลุ่ม LINE ของรุ่น เรียนคลาสปรับพื้นฐาน เตรียมแล็ปท็อปกับบัญชี AI แบบเสียเงิน แล้วพบกันวันเสาร์ 30 ม.ค. 2570 ลงทะเบียน 08:00 น. ที่โรงแรมแกรนด์ เซ็นเตอร์ พอยต์ เทอร์มินอล 21 ห้องสุขุมวิท 3" width="1080" height="1440" class="w-full rounded-2xl" />
+      </section>
+
+      <p class="mt-8 text-[0.95rem] leading-[1.7] text-[#AEAEB2]"><Phrases text={`ถ้าวันนั้นติดธุระ คุณส่งคนอื่นมาเรียนแทนได้ / โดยแจ้งทีมงานทาง LINE ${LINE_ID} / ดูรายละเอียดได้ที่`} /> <a href="/terms" class="font-semibold text-white underline underline-offset-4">เงื่อนไขการซื้อคลาส</a></p>
+      <p class="mt-3 text-[0.95rem] text-[#AEAEB2]">สอบถามเพิ่มเติม โทร <a href="tel:0629544455" class="font-semibold text-white">062-954-4455</a></p>
     </main>
+    <script is:inline define:vars={{ lineBase }}>
+      // The /p1 form stores the booking just before Stripe; show it here and put it in the LINE message so the bot can match the payment.
+      try {
+        const b = JSON.parse(sessionStorage.getItem('p1-booking') || 'null');
+        if (b && b.reference) {
+          const box = document.querySelector('[data-paid-ref]');
+          box.querySelector('span').textContent = b.reference;
+          box.classList.remove('hidden');
+          const text = `ชำระค่าคลาส P1 ด้วยบัตรแล้ว\nเลขอ้างอิง ${b.reference}\nบริษัท ${b.company || ''}\nผู้ติดต่อ ${b.name || ''}`;
+          document.querySelectorAll('[data-paid-line]').forEach((a) => { a.href = `${lineBase}?${encodeURIComponent(text)}`; });
+        }
+      } catch {}
+    </script>
   </body>
 </html>

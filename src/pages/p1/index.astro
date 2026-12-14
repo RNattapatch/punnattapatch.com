@@ -1209,6 +1209,33 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
 
             <form id="p1-book-form" class="mt-6 hidden scroll-mt-20 md:scroll-mt-36 border-t border-white/10 pt-6" novalidate data-payment-link={STRIPE_PAYMENT_LINK}>
               <p class="text-[1.05rem] font-bold text-white" data-method-title></p>
+              <!-- Pun 2026-12-14: show how each payment works, with real screenshots, before the visitor leaves for Stripe or the bank app. -->
+              <div class="mt-4 hidden rounded-xl bg-black p-4" data-howto="card">
+                <p class="text-[0.95rem] font-semibold text-white">ขั้นตอนจ่ายด้วยบัตร</p>
+                <ol class="mt-3 space-y-2 text-[0.92rem] leading-[1.6] text-[#E5E5EA]">
+                  <li class="flex gap-2.5"><span class="w-4 flex-none font-semibold text-white">1</span> <span class="min-w-0"><Phrases text="คุณกรอกข้อมูลด้านล่าง / แล้วกด Book Now / ระบบจะพาไปหน้าชำระเงินของ Stripe" /></span></li>
+                  <li class="flex gap-2.5"><span class="w-4 flex-none font-semibold text-white">2</span> <span class="min-w-0"><Phrases text="หน้า Stripe ให้คุณกรอกเบอร์ / ชื่อ ชื่อบริษัท และชื่อ LINE / ชื่อบริษัทใส่เมื่ออยากได้ใบเสร็จในนามบริษัท" /></span></li>
+                  <li class="flex gap-2.5"><span class="w-4 flex-none font-semibold text-white">3</span> <span class="min-w-0"><Phrases text="คุณกรอกข้อมูลบัตร / ติ๊กยอมรับเงื่อนไข / แล้วกดปุ่มชำระเงิน" /></span></li>
+                  <li class="flex gap-2.5"><span class="w-4 flex-none font-semibold text-white">4</span> <span class="min-w-0"><Phrases text="พอจ่ายเสร็จ / ระบบจะพากลับมาหน้าขั้นตอนต่อไป / เพื่อเข้ากลุ่ม LINE ของรุ่น" /></span></li>
+                </ol>
+                <div class="mt-4 grid grid-cols-2 items-start gap-3">
+                  <a href="/p1/howto/card-1-contact.webp" target="_blank" rel="noopener" class="block"><img src="/p1/howto/card-1-contact.webp" alt="หน้าชำระเงิน Stripe ช่องอีเมล เบอร์โทร ชื่อ ชื่อธุรกิจ และชื่อ LINE" width="780" height="605" loading="lazy" class="w-full rounded-lg" /><span class="mt-1 block text-center text-[0.8rem] text-[#AEAEB2]">ขั้นที่ 2</span></a>
+                  <a href="/p1/howto/card-2-pay.webp" target="_blank" rel="noopener" class="block"><img src="/p1/howto/card-2-pay.webp" alt="หน้าชำระเงิน Stripe ช่องข้อมูลบัตร ช่องติ๊กยอมรับเงื่อนไข และปุ่มชำระเงิน" width="780" height="1280" loading="lazy" class="w-full rounded-lg" /><span class="mt-1 block text-center text-[0.8rem] text-[#AEAEB2]">ขั้นที่ 3</span></a>
+                </div>
+                <p class="mt-3 text-[0.85rem] text-[#AEAEB2]">ภาพจากหน้าชำระเงินจริง กดที่ภาพเพื่อดูขนาดเต็มได้ครับ</p>
+              </div>
+              <div class="mt-4 hidden rounded-xl bg-black p-4" data-howto="transfer">
+                <p class="text-[0.95rem] font-semibold text-white">ขั้นตอนโอนชำระ</p>
+                <div class="mt-3 grid items-start gap-4 sm:grid-cols-[1fr_9rem]">
+                  <ol class="space-y-2 text-[0.92rem] leading-[1.6] text-[#E5E5EA]">
+                    <li class="flex gap-2.5"><span class="w-4 flex-none font-semibold text-white">1</span> <span class="min-w-0"><Phrases text="คุณกรอกข้อมูลด้านล่าง / แล้วกด Book Now / หน้าเว็บจะแสดงเลขบัญชีกับเลขอ้างอิงของคุณ" /></span></li>
+                    <li class="flex gap-2.5"><span class="w-4 flex-none font-semibold text-white">2</span> <span class="min-w-0"><Phrases text={`คุณโอน ${priceLabel} / เข้าบัญชีกสิกรไทย / ที่แสดงบนหน้าเว็บ`} /></span></li>
+                    <li class="flex gap-2.5"><span class="w-4 flex-none font-semibold text-white">3</span> <span class="min-w-0"><Phrases text={`คุณแอด LINE ${LINE_ID} / แล้วส่งสลิปพร้อมชื่อผู้เรียน / และเลขอ้างอิงเข้ามาในแชท`} /></span></li>
+                    <li class="flex gap-2.5"><span class="w-4 flex-none font-semibold text-white">4</span> <span class="min-w-0"><Phrases text="พอทีมงานเช็กยอดตรงแล้ว / จะยืนยันที่นั่ง / และส่งลิงก์เข้ากลุ่ม LINE ของรุ่นให้ครับ" /></span></li>
+                  </ol>
+                  <a href="/p1/howto/transfer-steps.webp" target="_blank" rel="noopener" class="block w-44 justify-self-center sm:w-auto"><img src="/p1/howto/transfer-steps.webp" alt="หน้าเว็บหลังกด Book Now แสดงเลขอ้างอิง บัญชีกสิกรไทย QR LINE และปุ่มส่งสลิป" width="636" height="1110" loading="lazy" class="w-full rounded-lg" /></a>
+                </div>
+              </div>
               <input type="hidden" name="payment_method" value="" />
               <input name="honeypot-name" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
               <div class="mt-4 space-y-4">
@@ -1254,8 +1281,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                 <li class="flex gap-4">
                   <span class="p1-choice-num">3</span>
                   <div class="min-w-0 flex-1">
-                    <p class="font-bold text-white">ส่งสลิปเข้ามาในแชทได้เลย</p>
-                    <p class="mt-1 text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><Phrases text="พอทีมงานเช็กยอด / ตรงกับข้อมูลที่คุณกรอก / ก็จะส่ง QR เข้ากลุ่ม LINE ของรุ่น / กับขั้นตอนเตรียมตัวให้ครับ" /></p>
+                    <p class="font-bold text-white">ส่งสลิปพร้อมชื่อผู้เรียนเข้ามาในแชท</p>
+                    <p class="mt-1 text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><Phrases text="ปุ่มด้านล่างใส่เลขอ้างอิง / ชื่อบริษัท และชื่อผู้เรียนไว้ให้แล้ว / คุณแค่แนบรูปสลิปแล้วกดส่ง / พอทีมงานเช็กยอดตรง / ก็จะยืนยันที่นั่งและส่งลิงก์เข้ากลุ่ม LINE ของรุ่นให้ครับ" /></p>
                   </div>
                 </li>
               </ol>

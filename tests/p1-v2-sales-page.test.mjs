@@ -151,7 +151,8 @@ test('Book Now offers 3 choices; the form opens only for transfer or card (Pun 2
 test('after-payment page shows next steps and stays out of search', () => {
   const html = readFileSync(resolve(root, 'dist/p1/paid.html'), 'utf8');
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
-  assert.match(html, /next-step-7-p1-confirmed\.png/);
+  // 2026-12-14: the poster image promised a pre-class video that is not recorded yet, so the page is HTML steps now.
+  assert.doesNotMatch(html, /next-step-7-p1-confirmed\.png/);
   assert.match(html, /@pun_nattapatch/);
   assert.match(html, /\/p1\/line-qr\.png/);
 });
@@ -204,4 +205,20 @@ test('/terms holds Pun\'s purchase rules (2026-12-14) and /p1 links it from the 
     assert.ok(terms.includes(rule), `terms missing: ${rule}`);
   const p1 = readFileSync(resolve(root, 'dist', 'p1.html'), 'utf8');
   assert.ok((p1.match(/href="\/terms"/g) || []).length >= 2, '/p1 links /terms in the consent line and the footer');
+});
+
+test('/p1 shows a card and a transfer how-to with real screenshots (Pun 2026-12-14)', () => {
+  const html = readFileSync(resolve(root, 'dist', 'p1.html'), 'utf8');
+  for (const m of ['card', 'transfer']) assert.match(html, new RegExp(`data-howto="${m}"`), `how-to ${m}`);
+  for (const img of ['card-1-contact', 'card-2-pay', 'transfer-steps']) {
+    assert.ok(html.includes(`/p1/howto/${img}.webp`), `${img} in page`);
+    assert.ok(existsSync(resolve(root, 'public', 'p1', 'howto', `${img}.webp`)), `${img} file`);
+  }
+});
+
+test('/p1/paid leads to the class LINE group, the LINE OA, prep, time and place', () => {
+  const html = readFileSync(resolve(root, 'dist', 'p1', 'paid.html'), 'utf8');
+  for (const s of ['เข้ากลุ่ม LINE ของรุ่น', '@pun_nattapatch', 'ลงทะเบียน 08:00', '2 ซอยสุขุมวิท 19', 'calendar.google.com', 'href="/terms"', 'ชำระค่าคลาส P1 ด้วยบัตรแล้ว'])
+    assert.ok(html.includes(s) || decodeURIComponent(html).includes(s), `paid page missing: ${s}`);
+  assert.doesNotMatch(html, /คลาสปรับพื้นฐาน|คลิป/, 'no promise of videos that are not recorded yet');
 });
