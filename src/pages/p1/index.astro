@@ -27,7 +27,7 @@ const priceLabel = fmtPrice('public-p1-bootcamp');
 const baht = (value: number) => value.toLocaleString('en-US');
 // Pun's own Stripe Payment Link for this cohort (one link, adjustable quantity).
 // shortcut: empty until Pun opens his Stripe account; the Book Now form then saves the booking and Pun sends payment steps himself.
-const STRIPE_PAYMENT_LINK = '';
+const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/cNi8wQc2P9mJ2asfMrbEA00';
 // Transfer details (Pun 2026-12-11): the same KBank account Doc Bot prints on quotations (clients/_internal/doc-bot/config/seller.json).
 // Cash goes to this account only, never through Stripe (fees). No PromptPay QR yet, so the QR tile is left out until one is added.
 const TRANSFER = { promptpayQr: '', bank: 'กสิกรไทย สาขาเอสพลานาด รัชดาภิเษก', accountNo: '192-3-46057-4', accountName: 'นาย ณัฐพัชร์ รุขพันธ์เมธี' };

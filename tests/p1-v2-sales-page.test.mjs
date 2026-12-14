@@ -81,7 +81,8 @@ test('free clips stay off until they are filmed (V2.1, Pun 2026-12-11)', () => {
 test('v2 stays out of search and keeps the booking form wired', () => {
   const html = pageHtml();
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
-  assert.match(html, /id="p1-book-form"[^>]*data-payment-link(="")?[ >]/);
+  // card checkout = Pun's own Stripe Payment Link (2026-12-14: 1 seat per payment, 13 payments, redirect /p1/paid)
+  assert.match(html, /id="p1-book-form"[^>]*data-payment-link="https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+"/);
   for (const name of ['honeypot-name', 'name', 'company', 'phone', 'email', 'consent']) {
     assert.match(html, new RegExp(`name="${name}"`), `form field ${name}`);
   }
