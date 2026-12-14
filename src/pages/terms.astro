@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+// 2026-12-14: purchase terms Pun decided for public classes (P1 first) · Stripe checks this page when it approves the account
+const title = 'เงื่อนไขการซื้อคลาส';
+const description = 'เงื่อนไขการชำระเงิน การโอนที่นั่ง การยกเลิก และการคืนเงิน สำหรับคลาสสดของปัน ณัฐพัชร์';
+---
+
+<!-- noindex like /privacy: a legal page, linked from /p1 and the Stripe checkout, not something to rank -->
+<BaseLayout title={title} description={description} noindex schema={{ types: ['WebPage'], title, description }}>
+  <section class="px-6 py-16 md:py-24">
+    <article class="mx-auto max-w-3xl text-[1.05rem] leading-8 text-warm-ink/80">
+      <p class="text-sm font-semibold text-cyan">Class Purchase Terms, updated 14 December 2026</p>
+      <h1 class="mt-2 font-display text-3xl font-bold leading-tight text-navy md:text-4xl">เงื่อนไขการซื้อคลาส</h1>
+      <p class="mt-3">เงื่อนไขนี้ใช้กับการซื้อที่นั่งคลาสสดของปัน ณัฐพัชร์ ซึ่งต่อไปเรียกว่า "ผู้ให้บริการ" ผ่านหน้าเว็บไซต์ punnattapatch.com ช่องทาง LINE @pun_nattapatch หรือการโอนชำระ เมื่อผู้ซื้อชำระเงินแล้ว จึงถือว่าผู้ซื้อยอมรับเงื่อนไขทุกข้อในหน้านี้</p>
+
+      <h2 class="mt-10 font-display text-xl font-semibold text-navy">1. การชำระเงิน</h2>
+      <p class="mt-3">ผู้ซื้อชำระค่าเรียนเต็มจำนวนก่อนวันเรียนเท่านั้น โดยชำระด้วยบัตรเครดิตหรือบัตรเดบิตผ่านหน้าชำระเงินของ Stripe หรือโอนเข้าบัญชีของผู้ให้บริการตามที่ระบุในหน้าคลาส ผู้ให้บริการจะยืนยันที่นั่งเมื่อได้รับชำระครบแล้ว และออกใบเสร็จรับเงินตามชื่อและเลขประจำตัวผู้เสียภาษีที่ผู้ซื้อแจ้ง</p>
+
+      <h2 class="mt-10 font-display text-xl font-semibold text-navy">2. การเลื่อนวันเรียน</h2>
+      <p class="mt-3">ผู้ซื้อเลื่อนไปเรียนวันอื่นหรือรุ่นอื่นไม่ได้</p>
+
+      <h2 class="mt-10 font-display text-xl font-semibold text-navy">3. การโอนที่นั่ง</h2>
+      <p class="mt-3">ผู้ซื้อโอนที่นั่งให้ผู้อื่นเข้าเรียนแทนได้ โดยแจ้งเจ้าหน้าที่ทาง LINE @pun_nattapatch พร้อมชื่อและช่องทางติดต่อของผู้ที่จะเข้าเรียนแทน</p>
+
+      <h2 class="mt-10 font-display text-xl font-semibold text-navy">4. การยกเลิกและการคืนเงิน</h2>
+      <p class="mt-3">ผู้ให้บริการไม่คืนเงินค่าเรียน เว้นแต่ผู้ซื้อแจ้งยกเลิกทาง LINE @pun_nattapatch ล่วงหน้าอย่างน้อย 7 วันก่อนวันเรียนวันแรก ผู้ให้บริการจึงจะคืนเงินค่าเรียนเต็มจำนวนผ่านช่องทางเดิมที่ผู้ซื้อชำระ ตัวอย่างเช่น คลาสที่เริ่มเรียนวันที่ 30 มกราคม ผู้ซื้อต้องแจ้งภายในวันที่ 23 มกราคม</p>
+
+      <h2 class="mt-10 font-display text-xl font-semibold text-navy">5. การไม่มาเรียน (No Show)</h2>
+      <p class="mt-3">เมื่อผู้ซื้อไม่ได้แจ้งยกเลิกตามข้อ 4 หรือแจ้งน้อยกว่า 7 วันก่อนวันเรียนวันแรก แล้วไม่ได้มาเรียน ผู้ให้บริการจะถือว่าผู้ซื้อไม่มาเรียน (No Show) และไม่คืนเงินค่าเรียน</p>
+
+      <h2 class="mt-10 font-display text-xl font-semibold text-navy">6. ช่องทางติดต่อ</h2>
+      <p class="mt-3">ผู้ซื้อแจ้งเรื่องโอนที่นั่ง ยกเลิก หรือสอบถามเรื่องการชำระเงินได้ทาง LINE <a class="font-semibold text-navy underline underline-offset-4" href={SITE.social.line} target="_blank" rel="noopener">@pun_nattapatch</a> หรืออีเมล <a class="font-semibold text-navy underline underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <img src="/p1/line-qr.png" alt="QR code สำหรับเพิ่มเพื่อน LINE @pun_nattapatch" width="200" height="200" class="mt-5 rounded-xl border border-navy/10" loading="lazy" />
+    </article>
+  </section>
+</BaseLayout>

@@ -1216,7 +1216,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                 <label class="block text-[0.95rem] font-semibold text-white">ชื่อบริษัท<input name="company" required autocomplete="organization" enterkeyhint="next" placeholder="เช่น บจก. สยามเครื่องจักรกล" class="p1-input" /></label>
                 <label class="block text-[0.95rem] font-semibold text-white">เบอร์โทร<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" pattern={"(\\+66|0)[0-9\\s\\-]{8,12}"} title="กรอกเบอร์โทร เช่น 0812345678" enterkeyhint="next" placeholder="เช่น 0812345678" class="p1-input" /></label>
                 <label class="block text-[0.95rem] font-semibold text-white">อีเมลสำหรับรับใบเสร็จ<input name="email" required type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="name@company.com" class="p1-input" /></label>
-                <label class="flex cursor-pointer items-start gap-3 pt-1"><input name="consent" type="checkbox" required class="mt-1 size-[18px] flex-none accent-[#DD4155]" /><span class="text-sm leading-6 text-[#E5E5EA]">ยินยอมให้ติดต่อกลับตาม <a href="/privacy" class="font-semibold text-white underline">นโยบายความเป็นส่วนตัว</a></span></label>
+                <label class="flex cursor-pointer items-start gap-3 pt-1"><input name="consent" type="checkbox" required class="mt-1 size-[18px] flex-none accent-[#DD4155]" /><span class="text-sm leading-6 text-[#E5E5EA]">ยอมรับ <a href="/terms" class="font-semibold text-white underline">เงื่อนไขการซื้อคลาส</a> และยินยอมให้ติดต่อกลับตาม <a href="/privacy" class="font-semibold text-white underline">นโยบายความเป็นส่วนตัว</a></span></label>
               </div>
               <p id="p1-book-error" role="alert" class="mt-5 hidden rounded-xl border border-[#DD4155]/60 bg-[#DD4155]/10 p-4 text-sm leading-6 text-white"></p>
               <button type="submit" class="mt-6 flex w-full items-center justify-center rounded-[var(--pun-radius-btn)] bg-[#DD4155] px-6 py-3.5 text-[1.05rem] font-semibold text-white transition hover:opacity-90 active:scale-[0.97] disabled:opacity-60 motion-reduce:transition-none" data-label-transfer="Book Now ดูช่องทางโอน" data-label-card={STRIPE_PAYMENT_LINK ? 'Book Now ไปหน้าชำระด้วยบัตร' : 'Book Now ส่งข้อมูลจอง'}>Book Now</button>
@@ -1316,7 +1316,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
     </main>
 
     <footer class="border-t border-white/10 py-8 pb-28 text-center text-sm text-[#AEAEB2] md:pb-8">
-      <p>ปัน ณัฐพัชร์ <a href="/privacy" class="underline underline-offset-4">นโยบายความเป็นส่วนตัว</a></p>
+      <p>ปัน ณัฐพัชร์ <a href="/terms" class="underline underline-offset-4">เงื่อนไขการซื้อคลาส</a> <a href="/privacy" class="ml-3 underline underline-offset-4">นโยบายความเป็นส่วนตัว</a></p>
     </footer>
 
     <div class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-white/10 bg-black/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 opacity-0 transition duration-200 pointer-events-none motion-reduce:transition-none md:hidden" data-sticky-booking aria-hidden="true">

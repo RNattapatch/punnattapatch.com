@@ -196,3 +196,11 @@ test('/p1 follows the device theme: white on Light, black on Dark (Pun 2026-12-1
   const cssFiles = [...html.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((m) => readFileSync(resolve(root, 'dist' + m[1]), 'utf8')).join('');
   assert.match(cssFiles, /body\.p1v2\.p1light\{background:#fff/, 'light styles ship with the page');
 });
+
+test('/terms holds Pun\'s purchase rules (2026-12-14) and /p1 links it from the booking form and footer', () => {
+  const terms = readFileSync(resolve(root, 'dist', 'terms.html'), 'utf8');
+  for (const rule of ['ชำระค่าเรียนเต็มจำนวนก่อนวันเรียนเท่านั้น', 'เลื่อนไปเรียนวันอื่นหรือรุ่นอื่นไม่ได้', 'โอนที่นั่งให้ผู้อื่น', 'ล่วงหน้าอย่างน้อย 7 วัน', 'No Show', '@pun_nattapatch', '/p1/line-qr.png'])
+    assert.ok(terms.includes(rule), `terms missing: ${rule}`);
+  const p1 = readFileSync(resolve(root, 'dist', 'p1.html'), 'utf8');
+  assert.ok((p1.match(/href="\/terms"/g) || []).length >= 2, '/p1 links /terms in the consent line and the footer');
+});
