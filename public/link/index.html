@@ -142,6 +142,36 @@
         <p class="mt-2 text-[15px] font-semibold leading-snug text-[#36322d] sm:text-[16px]">ที่ปรึกษาการปั้นทีมขาย × AI Agent</p>
       </header>
 
+      <!-- P1 class CTA (Pun 2026-12-14): sits above everything else. Seats + countdown come from /p1/status.json (src/data/p1.ts),
+           so the booked count is never typed twice; if the fetch fails, the countdown and seat bar stay hidden and the button still works. -->
+      <section data-p1-cta aria-labelledby="p1-cta-title" class="mt-5 rounded-[17px] border border-[#001f3d] bg-navy px-4 pb-4 pt-4 text-paper shadow-[4px_5px_0_rgba(221,65,85,0.28)] sm:mt-6 sm:px-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-[7px] bg-coral px-2 py-1 text-[11px] font-bold leading-none text-white">คลาสสด รุ่นแรก</span>
+          <span class="text-[12px] font-semibold text-paper/75">เสาร์ 30 ถึง อาทิตย์ 31 ม.ค. 2570</span>
+        </div>
+        <h2 id="p1-cta-title" class="mt-2.5 font-display text-[22px] font-bold leading-[1.25] tracking-[-0.01em] text-white sm:text-[25px]">Sales System Design<br class="sm:hidden" /> with AI Agents</h2>
+        <p class="mt-1.5 text-[13px] leading-[1.5] text-paper/80"><span class="whitespace-nowrap">คลาสสด 2 วัน</span> <span class="whitespace-nowrap">ที่โรงแรมแกรนด์</span> <span class="whitespace-nowrap">เซ็นเตอร์ พอยต์</span> <span class="whitespace-nowrap">เทอร์มินอล 21</span></p>
+
+        <div data-p1-live hidden>
+          <p class="mt-4 text-[11.5px] font-semibold text-paper/70">นับถอยหลังถึงวันเรียน</p>
+          <ol class="mt-1.5 grid list-none grid-cols-4 gap-1.5 p-0" aria-live="off">
+            <li class="rounded-[10px] bg-white/[0.08] py-2 text-center"><span data-p1-cd="d" class="block text-[22px] font-bold leading-none tabular-nums text-white">0</span><span class="mt-1 block text-[10.5px] text-paper/70">วัน</span></li>
+            <li class="rounded-[10px] bg-white/[0.08] py-2 text-center"><span data-p1-cd="h" class="block text-[22px] font-bold leading-none tabular-nums text-white">00</span><span class="mt-1 block text-[10.5px] text-paper/70">ชั่วโมง</span></li>
+            <li class="rounded-[10px] bg-white/[0.08] py-2 text-center"><span data-p1-cd="m" class="block text-[22px] font-bold leading-none tabular-nums text-white">00</span><span class="mt-1 block text-[10.5px] text-paper/70">นาที</span></li>
+            <li class="rounded-[10px] bg-white/[0.08] py-2 text-center"><span data-p1-cd="s" class="block text-[22px] font-bold leading-none tabular-nums text-white">00</span><span class="mt-1 block text-[10.5px] text-paper/70">วินาที</span></li>
+          </ol>
+          <div class="mt-3.5">
+            <div class="flex items-baseline justify-between gap-3 text-[12.5px]">
+              <span class="text-paper/85">จองแล้ว <b data-p1-booked class="text-[15px] font-bold tabular-nums text-white">0/0</b> ที่นั่ง</span>
+              <span data-p1-left class="font-bold text-[#ff8a97]"></span>
+            </div>
+            <div data-p1-bar role="img" class="mt-1.5 h-2 overflow-hidden rounded-full bg-white/20"><div data-p1-fill class="h-full w-0 rounded-full bg-coral"></div></div>
+          </div>
+        </div>
+
+        <a href="https://punnattapatch.com/p1?utm_source=link&amp;utm_medium=bio&amp;utm_campaign=p1_class" data-link-event="p1-class" data-link-target="p1" data-link-platform="p1" class="mt-4 flex min-h-[52px] touch-manipulation items-center justify-center gap-2 rounded-[12px] bg-coral px-4 text-[16px] font-bold text-white no-underline shadow-[2px_3px_0_rgba(0,0,0,0.25)] transition-[transform,background-color] duration-150 ease-out hover:bg-coral-dark active:translate-y-0.5 active:scale-[0.988] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">ดูรายละเอียดและจองที่นั่ง<svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </section>
+
       <!-- FutureSkill Instructor 2026 — หลักฐานจากคนนอก ห้ามยืนเดี่ยว: บรรทัดคู่วง 1 (ใช้ AI Agent ทำงานจริงทุกวัน) ต้องอยู่ในกล่องเดียวกันเสมอ
            · โลโก้ FutureSkill วางบนพื้นขาวเท่านั้น · wiki/pages/moat-futureskill-instructor-third-party-teaching-proof.md -->
       <section data-fs-banner aria-label="FutureSkill Instructor 2026" class="fs-banner mt-4 sm:mt-5">
@@ -349,6 +379,33 @@
     </dialog>
 
     <script>
+      // P1 card: seats + countdown from the same constants as /p1. Stops the timer when the class starts and never shows negatives.
+      (function p1Card() {
+        const box = document.querySelector('[data-p1-live]');
+        if (!box) return;
+        fetch('/p1/status.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+          const start = d && Date.parse(d.start);
+          if (!d || Number.isNaN(start) || !(d.seats > 0) || !(d.booked >= 0 && d.booked <= d.seats)) return;
+          const left = d.seats - d.booked;
+          box.querySelector('[data-p1-booked]').textContent = d.booked + '/' + d.seats;
+          box.querySelector('[data-p1-left]').textContent = left > 0 ? 'เหลือ ' + left + ' ที่นั่ง' : 'ที่นั่งเต็มแล้ว';
+          box.querySelector('[data-p1-fill]').style.width = Math.round((d.booked / d.seats) * 100) + '%';
+          box.querySelector('[data-p1-bar]').setAttribute('aria-label', 'จองแล้ว ' + d.booked + ' จาก ' + d.seats + ' ที่นั่ง');
+          const slots = [...box.querySelectorAll('[data-p1-cd]')];
+          const pad = (n) => String(n).padStart(2, '0');
+          const tick = () => {
+            const sec = Math.floor((start - Date.now()) / 1000);
+            if (sec <= 0) { box.querySelector('ol').hidden = true; box.querySelector('p').textContent = 'ถึงวันเรียนแล้ว'; clearInterval(timer); return; }
+            const v = { d: String(Math.floor(sec / 86400)), h: pad(Math.floor((sec % 86400) / 3600)), m: pad(Math.floor((sec % 3600) / 60)), s: pad(sec % 60) };
+            for (const el of slots) if (el.textContent !== v[el.dataset.p1Cd]) el.textContent = v[el.dataset.p1Cd];
+          };
+          const timer = setInterval(tick, 1000);
+          tick();
+          box.hidden = false;
+        }).catch(() => {});
+      })();
+    </script>
+    <script>
       (function captureAttribution() {
         const ATTR_KEY = 'pn_attribution';
         const TTL_DAYS = 14;
@@ -388,7 +445,7 @@
       })();
 
       (function trackRouteClicks() {
-        const eventNames = { line: 'link_line_click', services: 'link_services_click', sponsor: 'link_sponsor_click', 'intro-video': 'link_intro_video_play', tiktok: 'link_social_click', instagram: 'link_social_click', facebook: 'link_social_click', whatsapp: 'link_whatsapp_click' };
+        const eventNames = { 'p1-class': 'link_p1_click', line: 'link_line_click', services: 'link_services_click', sponsor: 'link_sponsor_click', 'intro-video': 'link_intro_video_play', tiktok: 'link_social_click', instagram: 'link_social_click', facebook: 'link_social_click', whatsapp: 'link_whatsapp_click' };
         function sourceName() {
           const current = new URLSearchParams(window.location.search).get('utm_source');
           if (current) return current;

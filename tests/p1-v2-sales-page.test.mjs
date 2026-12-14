@@ -230,3 +230,18 @@ test('/p1/paid leads to the class LINE group, the LINE OA, prep, time and place'
     assert.ok(html.includes(s) || decodeURIComponent(html).includes(s), `paid page missing: ${s}`);
   assert.doesNotMatch(html, /คลาสปรับพื้นฐาน|คลิป/, 'no promise of videos that are not recorded yet');
 });
+
+test('/link P1 card reads seats and countdown from /p1/status.json, the same numbers as /p1', () => {
+  const status = JSON.parse(readFileSync(resolve(root, 'dist/p1/status.json'), 'utf8'));
+  assert.equal(status.left, status.seats - status.booked);
+  assert.equal(status.date, 'เสาร์ 30 ถึง อาทิตย์ 31 ม.ค. 2570');
+  const html = pageHtml();
+  assert.match(html, new RegExp(`data-seats-booked="${status.booked}"`), '/p1 shows the same booked count');
+  const link = readFileSync(resolve(root, 'public/link/index.html'), 'utf8');
+  const card = link.indexOf('data-p1-cta'), fs = link.indexOf('data-fs-banner');
+  assert.ok(card > 0 && card < fs, 'P1 card sits above the FutureSkill banner');
+  assert.ok(link.includes(status.date), '/link date text matches p1.ts DATE');
+  assert.match(link, /fetch\('\/p1\/status\.json'/);
+  assert.match(link, /href="https:\/\/punnattapatch\.com\/p1\?utm_source=link/);
+  assert.doesNotMatch(link.slice(card, fs), /data-primary-route/, 'link hub keeps its four primary routes');
+});
