@@ -157,6 +157,14 @@ test('after-payment page shows next steps and stays out of search', () => {
   assert.match(html, /\/p1\/line-qr\.png/);
 });
 
+test('evergreen band: principles over model version, before the 2027 update (Pun 2026-12-14)', () => {
+  const html = pageHtml();
+  const ev = html.indexOf('data-section="evergreen"');
+  assert.ok(ev > 0 && ev < html.indexOf('data-section="update2027"'), 'evergreen band sits right before the 2027 update');
+  const band = visibleText(html.slice(ev, html.indexOf('data-section="update2027"')));
+  for (const s of ['หลักคิดในการสร้างระบบ', 'สำคัญกว่ารุ่น AI', 'ใช้ได้กับทุกยุค', 'Evergreen ใช้ได้ระยะยาว']) assert.ok(band.replace(/\s+/g, '').includes(s.replace(/\s+/g, '')), s);
+});
+
 test('round 5: CRM problems, 2027 update, FutureSkill, why, differs, outline, bonus (Pun 2026-12-10)', () => {
   const html = pageHtml();
   const at = (name) => html.indexOf(`data-section="${name}"`);
@@ -165,7 +173,7 @@ test('round 5: CRM problems, 2027 update, FutureSkill, why, differs, outline, bo
   const problems = html.slice(at('problems'), at('outcomes'));
   assert.ok((problems.match(/<li/g) ?? []).length >= 9, 'problem boxes');
   const update = visibleText(html.slice(at('update2027'), at('gallery')));
-  for (const s of ['2027', 'ChatGPT Dots', 'Claude Opus 5.5', 'GPT 6.2', 'Gemini 4', '30 องค์กร']) assert.ok(update.includes(s), s);
+  for (const s of ['2027', 'ChatGPT Dots', 'Claude Opus 5.5', 'GPT 6.3 Astra', 'Gemini 4', '30 องค์กร']) assert.ok(update.includes(s), s);
   const fs = html.slice(html.indexOf('data-futureskill'), at('why'));
   assert.match(fs, /futureskill-logo\.png/);
   assert.match(fs, /futureskill-instructor\.webp/);
