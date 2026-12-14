@@ -144,7 +144,7 @@ const agentWays = [
 const updates2027: { title: string; detail: string; tags: Tag[]; icon?: string }[] = [
   { title: 'AI Agent สำเร็จรูปของ ChatGPT Claude และ Gemini', detail: 'คลาสนี้ปรับเนื้อหาให้ใช้กับ AI Agent สำเร็จรูปของทั้ง 3 ค่ายแล้ว โดยคุณได้ลองให้ ChatGPT Dots หรือ Claude Duet ช่วยทำเอกสารฝ่ายขาย แล้วเห็นว่า Gemini agent เหมาะกับงานแบบไหน ก่อนเลือกใช้กับทีม', tags: agentTags },
   { icon: 'sparkle', title: 'AI Frontier Model รุ่นล่าสุด', detail: 'คลาสนี้ปรับคำสั่งงานและตัวอย่างในห้อง ให้ใช้กับ AI รุ่นใหม่ล่าสุดของแต่ละค่ายได้', tags: [
-    { label: 'Claude Opus 5.5', brand: 'claude' }, { label: 'Claude Fable 5.2', brand: 'claude' }, { label: 'GPT 6.2', brand: 'openai' }, { label: 'Gemini 4', brand: 'gemini' },
+    { label: 'Claude Opus 5.5', brand: 'claude' }, { label: 'Claude Fable 5.2', brand: 'claude' }, { label: 'GPT 6.3 Astra', brand: 'openai' }, { label: 'Gemini 4', brand: 'gemini' },
   ] },
   { icon: 'briefcase', title: 'เนื้อหาฝ่ายขาย จากงานจริง', detail: 'คลาสนี้พัฒนาเนื้อหาฝ่ายขาย จากประสบการณ์ ปั้นทีมขายจริง มากกว่า 30 องค์กร', tags: [] },
   { icon: 'lock', title: 'กติกาให้ AI ทำงานแทนอย่างปลอดภัย', detail: 'พอ AI Agent ทำงานเองได้มากขึ้น คุณก็ต้องตั้งกติกาว่าข้อมูลไหนส่งให้ AI ได้ แล้วให้คนอนุมัติก่อน AI ส่งงานออกทุกครั้ง', tags: [] },
@@ -615,6 +615,17 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      <!-- 5b Evergreen band (Pun 2026-12-14, his words): principles outlast the model, right before the 2027 model update list. Same big-type style as the statement band. -->
+      <section data-section="evergreen" class="p1-stage border-t border-white/10 py-16 text-center md:py-24" aria-labelledby="evergreen-title">
+        <div class={wrap}>
+          <p class="inline-flex items-center gap-2 rounded-full bg-white/[0.08] px-4 py-2 text-[0.95rem] font-semibold text-[#F5E6C8] ring-1 ring-white/20 sm:text-[1.05rem]"><P1Icon name="sparkle" class="size-5 text-[#FF8A97]" stroke={1.8} />Evergreen</p>
+          <h2 id="evergreen-title" class="mx-auto mt-8 max-w-[52rem] text-balance text-[1.9rem] font-bold leading-[1.35] text-white min-[390px]:text-[2.1rem] sm:text-[2.6rem] md:text-[3.3rem] md:leading-[1.25]"><Phrases text="หลักคิดในการสร้างระบบ / ==สำคัญกว่ารุ่น AI==" /></h2>
+          <span class="mx-auto mt-10 block h-px w-24 bg-white/30" aria-hidden="true"></span>
+          <p class="mx-auto mt-10 max-w-[30rem] text-[1.2rem] font-semibold leading-[1.6] text-white sm:text-[1.45rem] md:text-[1.7rem]"><Phrases text="โมเดล AI เปลี่ยนและอัปเดตตลอดเวลา / แต่หลักคิดจากคลาสนี้ / ==ใช้ได้กับทุกยุค==" /></p>
+          <p class="mx-auto mt-6 max-w-[40rem] text-[1rem] leading-[1.7] text-[#F5E6C8] sm:text-[1.15rem]"><Phrases text="ผมออกแบบหลักคิดการสอนในคลาสนี้ / ให้ Evergreen ใช้ได้ระยะยาวครับ" /></p>
         </div>
       </section>
 
