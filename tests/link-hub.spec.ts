@@ -310,12 +310,11 @@ test('responsive glance, tap targets, and keyboard order remain usable from 320 
     }
 
     if (viewport.width === 390) {
+      // Pun 2026-12-14: the P1 class card (countdown, seats, CTA) owns the first screen; the route menu starts on the next scroll.
       for (const locator of [
         page.getByText('ปัน ณัฐพัชร์', { exact: true }),
-        page.getByRole('heading', { name: 'วันนี้คุณมาหาผมเรื่องไหนครับ?' }),
-        page.locator('[data-fs-banner]'),
-        // ถอด P1 แล้ว (2026-10-10) — ทางหลัก LINE · FutureSkill · บริการทั้งหมด ต้องยังเห็นในจอแรก
-        ...routes.slice(0, 3).map(([label]) => page.getByRole('link', { name: new RegExp(label) })),
+        page.locator('[data-p1-cta]'),
+        page.getByRole('link', { name: 'ดูรายละเอียดและจองที่นั่ง' }),
       ]) {
         const box = await locator.boundingBox();
         assert.ok(box && box.y < viewport.height && box.y + box.height > 0, `${await locator.textContent()} must intersect the first viewport`);
@@ -464,7 +463,7 @@ declare global {
   }
 }
 
-test('FutureSkill Instructor banner sits under the tagline, paired with daily-use proof, logo on white', async ({ browser }) => {
+test('FutureSkill Instructor banner sits under the P1 class card, paired with daily-use proof, logo on white', async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await preparePage(page);
   const banner = page.locator('[data-fs-banner]');
@@ -476,9 +475,10 @@ test('FutureSkill Instructor banner sits under the tagline, paired with daily-us
   await expect(banner).toContainText('Digital Business');
   await expect(banner).toContainText('Sales & Customer');
   for (const banned of ['รับรอง', 'แต่งตั้ง', 'สอบสอน', 'บนแพลตฟอร์ม', 'คอร์ส']) await expect(banner).not.toContainText(banned);
+  // Pun 2026-12-14: header → P1 class card → FutureSkill banner.
   assert.equal(await page.locator('header').evaluate((header) => {
     const next = header.nextElementSibling;
-    return next?.hasAttribute('data-fs-banner') ?? false;
+    return (next?.hasAttribute('data-p1-cta') && next.nextElementSibling?.hasAttribute('data-fs-banner')) ?? false;
   }), true);
   const logo = banner.getByRole('img', { name: 'FutureSkill' });
   assert.equal(await logo.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0), true);

@@ -17,7 +17,7 @@ import { CATALOG, fmtPrice } from '../../data/pricing.mjs';
 import { SITE } from '../../data/site';
 import { CLIENT_LOGOS } from '../../data/product-details/client-logos';
 import {
-  CLASS_NAME_EN, CLASS_NAME_TH, DATE, DATE_PHRASES, VENUE, VENUE_PHRASES, VENUE_EN, SEATS,
+  CLASS_NAME_EN, CLASS_NAME_TH, DATE, DATE_PHRASES, VENUE, VENUE_PHRASES, VENUE_EN, SEATS, SEATS_BOOKED, CLASS_START,
   ADMIN_YEAR, AI_YEAR, COST_GAP, COST_RATIO, DAY_ONE, DAY_TWO, modules, testimonials, groupPhotos,
 } from '../../data/p1';
 import '../../styles/global.css';
@@ -33,10 +33,7 @@ const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/cNi8wQc2P9mJ2asfMrbEA00';
 const TRANSFER = { promptpayQr: '', bank: 'กสิกรไทย สาขาเอสพลานาด รัชดาภิเษก', accountNo: '192-3-46057-4', accountName: 'นาย ณัฐพัชร์ รุขพันธ์เมธี' };
 
 const LINE_ID = '@pun_nattapatch';
-// Countdown + seats (Pun 2026-12-11). SEATS_BOOKED is the one place to change the booked count: it must always equal real paid bookings.
-// Pun said 7 of 20 on 2026-12-11; the parent session is confirming that 7 is the real count today.
-const SEATS_BOOKED = 7;
-const CLASS_START = '2027-01-30T09:00:00+07:00';
+// Countdown + seats: SEATS_BOOKED and CLASS_START live in src/data/p1.ts (shared with /link through /p1/status.json).
 const START_LABEL = 'เสาร์ 30 ม.ค. 2570 เวลา 09:00';
 const START_SHORT = '30 ม.ค. 2570 09:00';
 
