@@ -47,7 +47,7 @@ const products = [
     keyword: 'SALES PSYCHOLOGY',
     bonusTotal: '฿17,500',
     coreCount: 4,
-    bonusCount: 7,
+    bonusCount: 6,
     whyMeCount: 6,
   },
   {
@@ -58,7 +58,7 @@ const products = [
     keyword: 'ONLINE SALES',
     bonusTotal: '฿26,100',
     coreCount: 5,
-    bonusCount: 8,
+    bonusCount: 7,
     whyMeCount: 4,
   },
   {
@@ -69,7 +69,7 @@ const products = [
     keyword: 'SALES REPORT',
     bonusTotal: '฿17,500',
     coreCount: 4,
-    bonusCount: 7,
+    bonusCount: 6,
     whyMeCount: 6,
   },
 ] as const;

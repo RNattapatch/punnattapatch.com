@@ -127,9 +127,9 @@ test('T2 detail page uses Catalog identity, real LINE conversion, and proof that
   assert.match(await page.locator('[data-journey-section="fit"]').innerText(), /ไม่เหมาะ.*รับยิง Ads/s, 'T2 must clearly reject an agency engagement');
   assert.match(await page.locator('[data-detail-block="fit"]').innerText(), /ราคาเห็นก่อนทัก/, 'T2 decision section must state that pricing is visible before contact');
   assert.equal(await page.getByText('ทัก LINE แล้วพิมพ์คำว่า “ONLINE SALES” พร้อมจำนวนทีม', { exact: true }).count(), 1, 'T2 must state the live LINE keyword and team-size instruction');
-  // WEB-T2-SYSTEM-01: Bonus 08 ขึ้นพร้อม system chapter เท่านั้น — สองก้อนต้องเปิด/ปิดพร้อมกันเสมอ
+  // WEB-T2-SYSTEM-01: Bonus 07 ขึ้นพร้อม system chapter เท่านั้น — สองก้อนต้องเปิด/ปิดพร้อมกันเสมอ
   const hasSystemChapter = (await page.locator('[data-detail-block="system"]').count()) === 1;
-  assert.equal(await page.locator('[data-bonus-value-card]').count(), hasSystemChapter ? 8 : 7, 'T2 must publish Bonus 6 + Certificate (+ Bonus 08 only with the system chapter)');
+  assert.equal(await page.locator('[data-bonus-value-card]').count(), hasSystemChapter ? 7 : 6, 'T2 must publish Bonus 5 + Certificate (+ Bonus 07 only with the system chapter)');
   // 2026-10-12: คุณปันสั่งเปลี่ยน T2 จากปิดผ่าน LINE เป็นฟอร์ม 2 ขั้นในหน้า (framework-lp-cta-form-first-consult-2026-10)
   assert.equal(await page.locator('form').count(), 1, 'T2 detail page must include exactly one lead form');
   assert.equal(await page.locator('form[data-lead-form][data-steps="3"]').count(), 1, 'T2 lead form must be the two-step form (up to 3 topics)');
@@ -330,7 +330,7 @@ test('T4 renders the approved 16-section sales journey with real proof, visible 
     'T4 must preserve the approved decision journey in order',
   );
   assert.equal(await page.locator('[data-offer-core]').count(), 4, 'T4 Offer must expose four core deliverables');
-  assert.equal(await page.locator('[data-offer-bonus]').count(), 7, 'T4 Offer must expose Bonus 6 + Certificate');
+  assert.equal(await page.locator('[data-offer-bonus]').count(), 6, 'T4 Offer must expose Bonus 5 + Certificate');
   assert.equal(await page.locator('[data-offer-bonus] a').count(), 0, 'pending bonus materials must not expose broken download links');
   assert.equal(await page.locator('[data-client-logo]').count(), 27, 'T4 must show every approved client logo except Singha Park');
   assert.equal(await page.locator('[data-client-logo] img').first().evaluate((image) => getComputedStyle(image).filter), 'none', 'T4 client logos must retain full colour');
@@ -385,7 +385,7 @@ test('T4 makes the adoption boundary, curriculum, decision CTAs, FAQ, and LINE p
   assert.equal(await page.locator('[data-spotlight-module]').count(), 2, 'T4 must present the two approved Spotlight modules');
   assert.deepEqual(await page.locator('[data-spotlight-module] h3').allTextContents(), ['AI Agent Mindset for Business Use', 'AI Data Engineering for Business Use'], 'Spotlight modules must use the approved titles');
   assert.equal(await page.locator('[data-whats-new-column]').count(), 2, 'T4 must contrast what is new against the evergreen core');
-  assert.equal(await page.locator('[data-bonus-value-card]').count(), 7, 'T4 must show Bonus 6 + Certificate');
+  assert.equal(await page.locator('[data-bonus-value-card]').count(), 6, 'T4 must show Bonus 5 + Certificate');
   assert.equal(await page.locator('[data-bonus-total]').innerText(), '฿19,700', 'T4 bonus total must equal the approved sum');
   assert.equal(await page.locator('[data-why-me-item]').count(), 6, 'T4 must answer why-learn-with-Pun with six points');
   assert.equal(await page.locator('[data-instructor-angle]').count(), 4, 'T4 instructor profile must show four perspectives');
@@ -483,7 +483,7 @@ test('T1 and T3 align their 5A offer copy, metadata, and visible practical bonus
     assert.equal(response?.status(), 200, `${item.route} must render`);
     assert.match(await page.locator('[data-journey-section="offer"]').innerText(), new RegExp(item.coreOffer), `${item.route} must show the approved Core Offer`);
     assert.match(await page.locator('[data-detail-block="take-home"]').innerText(), new RegExp(item.offerBlock), `${item.route} must show the approved Offer block`);
-    assert.equal(await page.locator('[data-bonus-value-card]').count(), 7, `${item.route} must show Bonus 6 + Certificate`);
+    assert.equal(await page.locator('[data-bonus-value-card]').count(), 6, `${item.route} must show Bonus 5 + Certificate`);
     assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), item.description, `${item.route} metadata must match its approved customer job`);
     assert.equal(await page.locator('meta[property="og:description"]').getAttribute('content'), item.description, `${item.route} OG description must match its metadata`);
     await page.close();
