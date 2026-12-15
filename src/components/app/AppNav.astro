@@ -13,7 +13,7 @@
 //   app            id ของแอปที่กำลังอยู่ (ทำแท็บนั้นเป็น active)
 //   menuToggleFor  id ของ checkbox drawer — ถ้ามี จะโชว์ปุ่ม hamburger บนจอเล็ก (CRM ใช้)
 // slot (default)   ปุ่มเฉพาะหน้า เช่น ⟳ · + Add Lead · Board/List
-type AppId = 'crm' | 'content' | 'news-desk' | 'intel' | 'audience' | 'chat' | 'docs' | 'messenger' | 'funnel-lab' | 'gateway' | 'tickets' | 'office';
+type AppId = 'crm' | 'content' | 'news-desk' | 'intel' | 'audience' | 'chat' | 'docs' | 'messenger' | 'funnel-lab' | 'gateway' | 'tickets' | 'office' | 'web-stats';
 
 interface Props {
   app: AppId;
@@ -44,6 +44,7 @@ const APPS: { id: AppId; href: string; icon: string; label: string }[] = [
   // 2026-11-01 Ticket Center — เคสลูกค้าจากบอท LINE ในกลุ่ม/อีเมล ที่เครื่องบนมินิคัดแยก แก้ รีวิวเอง + งานที่ส่งต่อให้ agent
   { id: 'tickets', href: '/app/tickets', icon: '🎫', label: 'Tickets' },
   { id: 'office', href: '/app/office', icon: '🏢', label: 'Office' },
+  { id: 'web-stats', href: '/app/web-stats', icon: '📈', label: 'Web Stats' },
 ];
 ---
 <header class="app-nav sticky top-0 z-30 border-b border-base-300 bg-base-200">

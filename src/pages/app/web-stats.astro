@@ -1,0 +1,69 @@
+---
+// Web Stats (2026-12-15): first-party page views from public.web_hits_daily (Worker web-hits). Owner-only via RLS.
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import WarRoomGate from '../../components/war-room/WarRoomGate.astro';
+import AppNav from '../../components/app/AppNav.astro';
+---
+<DashboardLayout title="Web Stats | Pun">
+  <script is:inline async src="https://accounts.google.com/gsi/client"></script>
+  <WarRoomGate appId="ws-app" title="Web Stats" icon="📈" event="ws:authed" />
+
+  <div id="ws-app" class="hidden min-h-dvh bg-base-200/50">
+    <AppNav app="web-stats">
+      <button id="ws-refresh" class="btn btn-ghost btn-sm my-auto min-h-11 min-w-11" type="button" aria-label="รีเฟรช" title="รีเฟรช">⟳</button>
+    </AppNav>
+
+    <main class="mx-auto w-full max-w-6xl space-y-4 p-3 md:p-6">
+      <header class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[.16em] opacity-55">punnattapatch.com</p>
+          <h1 class="font-display text-2xl font-bold">คนเข้าเว็บ</h1>
+          <p class="text-sm opacity-60">นับเองบนเว็บเรา ไม่ใช้คุกกี้ · คนไม่ซ้ำนับรายวัน · ตัดบอทที่บอกตัวเองออกแล้ว</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <label class="form-control">
+            <span class="label-text text-xs">ช่วงเวลา</span>
+            <select id="ws-days" class="select select-bordered select-sm min-h-11">
+              <option value="1">วันนี้</option>
+              <option value="7" selected>7 วัน</option>
+              <option value="30">30 วัน</option>
+              <option value="90">90 วัน</option>
+            </select>
+          </label>
+          <label class="form-control">
+            <span class="label-text text-xs">หน้า</span>
+            <select id="ws-path" class="select select-bordered select-sm min-h-11"><option value="">ทุกหน้า</option></select>
+          </label>
+        </div>
+      </header>
+
+      <p id="ws-status" class="text-sm opacity-60" role="status">กำลังโหลด…</p>
+
+      <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="สรุป">
+        <div class="rounded-2xl border border-base-300 bg-base-100 p-4"><p class="text-xs opacity-60">เปิดหน้า</p><p id="ws-views" class="text-3xl font-bold">0</p></div>
+        <div class="rounded-2xl border border-base-300 bg-base-100 p-4"><p class="text-xs opacity-60">คนไม่ซ้ำ (รวมรายวัน)</p><p id="ws-visitors" class="text-3xl font-bold">0</p></div>
+        <div class="rounded-2xl border border-base-300 bg-base-100 p-4"><p class="text-xs opacity-60">มาจาก LINE</p><p id="ws-line" class="text-3xl font-bold">0</p></div>
+        <div class="rounded-2xl border border-base-300 bg-base-100 p-4"><p class="text-xs opacity-60">เปิดบนมือถือ</p><p id="ws-mobile" class="text-3xl font-bold">–</p></div>
+      </section>
+
+      <div class="grid gap-4 lg:grid-cols-2">
+        <section class="rounded-2xl border border-base-300 bg-base-100 p-4" aria-labelledby="ws-pages-h">
+          <h2 id="ws-pages-h" class="mb-2 font-bold">หน้าที่คนเข้า</h2>
+          <div class="overflow-x-auto"><table class="table table-sm"><thead><tr><th>หน้า</th><th class="text-right">เปิด</th><th class="text-right">คน</th></tr></thead><tbody id="ws-pages"></tbody></table></div>
+        </section>
+        <section class="rounded-2xl border border-base-300 bg-base-100 p-4" aria-labelledby="ws-src-h">
+          <h2 id="ws-src-h" class="mb-2 font-bold">มาจากไหน</h2>
+          <p class="mb-2 text-xs opacity-60">utm ก่อน (เช่น line · s01) ถ้าไม่มี utm ใช้เว็บที่ส่งมา ถ้าไม่มีทั้งคู่ = เข้าตรง</p>
+          <div class="overflow-x-auto"><table class="table table-sm"><thead><tr><th>ที่มา</th><th class="text-right">เปิด</th><th class="text-right">คน</th></tr></thead><tbody id="ws-sources"></tbody></table></div>
+        </section>
+      </div>
+
+      <section class="rounded-2xl border border-base-300 bg-base-100 p-4" aria-labelledby="ws-days-h">
+        <h2 id="ws-days-h" class="mb-2 font-bold">รายวัน</h2>
+        <div class="overflow-x-auto"><table class="table table-sm"><thead><tr><th>วัน</th><th class="text-right">เปิด</th><th class="text-right">คน</th></tr></thead><tbody id="ws-daily"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../scripts/web-stats/app.ts"></script>
+</DashboardLayout>

@@ -12,6 +12,7 @@ import P1BrandCapsule from '../../components/p1/P1BrandCapsule.astro';
 import P1Countdown from '../../components/p1/P1Countdown.astro';
 import P1Icon from '../../components/p1/P1Icon.astro';
 import MetaPixel from '../../components/MetaPixel.astro';
+import WebHit from '../../components/WebHit.astro';
 import ContactTracking from '../../components/ContactTracking.astro';
 import { CATALOG, fmtPrice } from '../../data/pricing.mjs';
 import { SITE } from '../../data/site';
@@ -422,6 +423,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
     <title>{`${CLASS_NAME_EN} | คลาส Public On-site`}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <MetaPixel />
+    <WebHit />
   </head>
   <body class:list={['p1v2 min-h-screen overflow-x-hidden bg-black text-[#E5E5EA] antialiased', light && 'p1light']}>
     <script is:inline data-theme-sync>

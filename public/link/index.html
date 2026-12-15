@@ -125,6 +125,16 @@
         [data-logo-toggle] { display: none; }
       }
     </style>
+    <!-- first-party page view, same as src/components/WebHit.astro (2026-12-15) -->
+    <script>
+      (function () {
+        try {
+          if (!/^(www\.)?punnattapatch\.com$/.test(location.hostname) || navigator.webdriver) return;
+          var d = JSON.stringify({ u: location.href, r: document.referrer });
+          if (!(navigator.sendBeacon && navigator.sendBeacon('/_hit', d))) fetch('/_hit', { method: 'POST', body: d, keepalive: true });
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
   <body class="min-h-dvh overflow-x-hidden font-body text-ink antialiased">

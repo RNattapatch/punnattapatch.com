@@ -1,0 +1,14 @@
+---
+// First-party page view (2026-12-15): beacon → punnattapatch.com/_hit (Worker web-hits in the knowledge repo,
+// mac-mini-ops/web-hits) → Supabase public.web_hits → app.punnattapatch.com/web-stats.
+// Same origin (CSP 'self'), no cookie. Skips previews/localhost and automated browsers; the Worker re-checks the host.
+---
+<script is:inline>
+  (function () {
+    try {
+      if (!/^(www\.)?punnattapatch\.com$/.test(location.hostname) || navigator.webdriver) return;
+      var d = JSON.stringify({ u: location.href, r: document.referrer });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/_hit', d))) fetch('/_hit', { method: 'POST', body: d, keepalive: true });
+    } catch (e) {}
+  })();
+</script>

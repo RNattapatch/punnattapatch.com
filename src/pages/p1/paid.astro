@@ -1,6 +1,7 @@
 ---
 // After-payment page for P1. Stripe Payment Link redirects here (Pun 2026-12-14: lead the buyer into the class LINE group first, then everything else that is ready; no pre-class videos yet).
 import CTAButton from '../../components/CTAButton.astro';
+import WebHit from '../../components/WebHit.astro';
 import Phrases from '../../components/p1/Phrases.astro';
 import { SITE } from '../../data/site';
 import { CLASS_NAME_EN, VENUE, VENUE_EN, VENUE_PHRASES } from '../../data/p1';
@@ -38,6 +39,7 @@ const card = 'rounded-2xl bg-[#1C1C1E] p-5 sm:p-6';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>{`ชำระเรียบร้อย | ${CLASS_NAME_EN}`}</title>
+    <WebHit />
   </head>
   <body class="min-h-screen text-[#E5E5EA] antialiased" style="background:#000; font-family: 'IBM Plex Sans Thai', sans-serif">
     <main class="mx-auto w-full max-w-[680px] px-5 py-12 md:py-16" data-section="paid">
