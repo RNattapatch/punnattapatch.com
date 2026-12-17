@@ -38,7 +38,8 @@ const LINE_ID = '@pun_nattapatch';
 const START_LABEL = 'เสาร์ 30 ม.ค. 2570 เวลา 09:00';
 const START_SHORT = '30 ม.ค. 2570 09:00';
 
-const linePrompt = `รุ่นแรก\nมากี่ท่าน\nธุรกิจชื่ออะไร ทำเกี่ยวกับด้านไหน`;
+// Pun 2026-12-17: keyword only, so learners know what to send; "คลาสสด" triggers the bot's P1 script (oa-service-scripts.json), whose last bubble asks headcount + business.
+const linePrompt = 'สนใจคลาสสดรุ่นแรก';
 const lineUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeURIComponent(linePrompt)}`;
 // The free kit is sent by the LINE bot when someone types this keyword (live since 2026-11, 3 requests 25 Nov to 5 Dec).
 const KIT_KEYWORD = 'ชุดตั้งทีมขาย';
