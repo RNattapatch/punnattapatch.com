@@ -19,8 +19,9 @@ import { SITE } from '../../data/site';
 import { CLIENT_LOGOS } from '../../data/product-details/client-logos';
 import {
   CLASS_NAME_EN, CLASS_NAME_TH, DATE, DATE_PHRASES, VENUE, VENUE_PHRASES, VENUE_EN, SEATS, SEATS_BOOKED, CLASS_START,
-  ADMIN_YEAR, AI_YEAR, COST_GAP, COST_RATIO, DAY_ONE, DAY_TWO, modules, testimonials, groupPhotos,
+  ADMIN_YEAR, AI_YEAR, COST_GAP, COST_GAP_TOTAL, COST_YEARS, COST_RATIO, DAY_ONE, DAY_TWO, modules, testimonials, groupPhotos,
 } from '../../data/p1';
+import { CHECKED, EQUIVALENTS, howMany } from '../../data/money-equivalents';
 import '../../styles/global.css';
 
 const product = CATALOG['public-p1-bootcamp'];
@@ -402,6 +403,12 @@ const schema = {
 };
 if (schema.startDate !== CLASS_START.slice(0, 10)) throw new Error('P1 countdown start drifted from the event date');
 
+// What the multi-year gap buys (Pun 2026-12-18): real Thai prices, whole items only, plus seats in this class.
+const costBuys = [
+  ...EQUIVALENTS.map((e) => ({ count: howMany(COST_GAP_TOTAL, e.price), unit: e.unit, name: e.name, each: `${e.unit}ละ ${baht(e.price)} บาท` })),
+  { count: howMany(COST_GAP_TOTAL, product.amount), unit: 'คน', name: 'ค่าเรียนคลาสนี้', each: `คนละ ${baht(product.amount)} บาท` },
+];
+if (costBuys.some((b) => b.count < 1)) throw new Error('P1 cost gap no longer buys one of every item');
 const costTitle = `งานบันทึก เอกสาร และรายงาน / ใช้ AI ถูกกว่าจ้างคนเพิ่ม==ราว ${COST_RATIO} เท่า==`;
 // Theme follows the device (Pun 2026-12-14): the inline script at the top of <body> adds p1light when the device is set to Light.
 // light = true still forces white for a build-time preview.
@@ -1090,7 +1097,21 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               </div>
             </div>
             <p class="mt-6 text-[1.05rem] text-white">ส่วนต่างราว <span class="font-bold tabular-nums">{baht(COST_GAP)}</span> บาทต่อปี</p>
-            <figcaption class="mt-4 text-sm leading-6 text-[#AEAEB2]">ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท บวกประกันสังคมฝั่งนายจ้าง 875 บาทต่อเดือน เทียบกับบัญชี AI 20 USD ปัดเป็น 700 บาทต่อเดือน ทั้งสองแถวเป็นบาทต่อปี โดย AI ช่วยเฉพาะงานบันทึก เอกสาร และรายงาน และคนยังต้องอนุมัติก่อนใช้ทุกครั้ง</figcaption>
+            <div class="mt-10 rounded-2xl bg-[#1C1C1E] p-5 md:p-7" data-cost-buys>
+              <p class="text-[1.05rem] text-white"><Phrases text={`ถ้าแอดมินคนนี้ทำงานกับคุณ ${COST_YEARS} ปี / ส่วนต่างจะรวมเป็น`} /></p>
+              <p class="mt-1 text-[2.6rem] font-bold leading-tight text-[#DD4155] tabular-nums md:text-[3.4rem]">{baht(COST_GAP_TOTAL)} บาท</p>
+              <p class="mt-6 font-semibold text-white">คุณเลือกเอาเงินก้อนนี้ไปซื้อได้ 1 อย่าง เช่น</p>
+              <ul class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+                {costBuys.map((b) => (
+                  <li class="rounded-xl bg-black p-4">
+                    <p class="text-[2rem] font-bold leading-none text-white tabular-nums">{b.count} <span class="text-base font-semibold">{b.unit}</span></p>
+                    <p class="mt-3 text-[0.95rem] leading-snug text-white">{b.name}</p>
+                    <p class="mt-1 text-xs leading-5 text-[#AEAEB2] tabular-nums">{b.each}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figcaption class="mt-4 text-sm leading-6 text-[#AEAEB2]">ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท บวกประกันสังคมฝั่งนายจ้าง 875 บาทต่อเดือน เทียบกับบัญชี AI 20 USD ปัดเป็น 700 บาทต่อเดือน ทั้งสองแถวเป็นบาทต่อปี โดย AI ช่วยเฉพาะงานบันทึก เอกสาร และรายงาน และคนยังต้องอนุมัติก่อนใช้ทุกครั้ง ผมยังไม่ได้นับโบนัส การขึ้นเงินเดือน ค่าประกาศหาคน คอมพิวเตอร์ และเวลาที่หัวหน้าต้องสอนงานคนใหม่ เลยตัวเลขจริงของบริษัทคุณน่าจะสูงกว่านี้ครับ ส่วนราคาของ ผมใช้ราคาขายในไทยเดือน {CHECKED} และนับเฉพาะชิ้นเต็ม</figcaption>
           </figure>
           <P1BookActions lineUrl={lineUrl} class="mt-10" location="cost" />
         </div>

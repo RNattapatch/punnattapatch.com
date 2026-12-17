@@ -20,6 +20,10 @@ export const AI_YEAR = 700 * 12;
 export const COST_GAP = ADMIN_YEAR - AI_YEAR;
 export const COST_RATIO = Math.round(ADMIN_YEAR / AI_YEAR);
 if (ADMIN_YEAR !== 250500 || AI_YEAR !== 8400 || COST_GAP !== 242100 || COST_RATIO !== 30) throw new Error('P1 cost example no longer matches the locked poster numbers');
+// Pun 2026-12-18: show the gap over the years an admin usually stays, same salary every year (no raise counted, so the number stays conservative).
+export const COST_YEARS = 3;
+export const COST_GAP_TOTAL = COST_GAP * COST_YEARS;
+if (COST_GAP_TOTAL !== 726300) throw new Error('P1 multi-year cost gap drifted');
 export const DAY_ONE = 'วันที่ 1 ปูพื้นฐานฝ่ายขาย และออกแบบงานขายจากปัญหาของทีม';
 export const DAY_TWO = 'วันที่ 2 ออกแบบระบบก่อน แล้วค่อยให้ AI ลงมือสร้าง';
 export const modules = [
