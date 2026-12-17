@@ -34,6 +34,8 @@
         // 2026-09-12 (แบบ อ.เบิร์ด): ปุ่มที่ประกาศ data-cta-event ยิง event ชื่อตามปุ่มเพิ่ม
         // เพื่อให้ปันตั้ง Custom Conversion แยก "จองที่นั่ง" ออกจาก "ถามก่อน" ได้ใน Events Manager
         if (cta.dataset.ctaEvent) window.fbq?.('trackCustom', cta.dataset.ctaEvent, { content_ids: [props.product_code], cta_location: props.cta_location });
+        // 2026-12-17 (ปันสั่ง): P1-warm = คนที่กดปุ่มจองหรือปุ่ม LINE ของคลาส P1 ปุ่มไหนก็ได้ · ใช้วัดผลแอดและสร้างกลุ่มตามหลอนคนที่ยังไม่จ่าย
+        if (props.product_code === 'public-p1-bootcamp') window.fbq?.('trackCustom', 'P1-warm', { content_ids: [props.product_code], cta_location: props.cta_location, cta_dest: props.cta_dest });
       } catch {}
       try {
         window.ttq?.track?.(isForm ? 'ClickButton' : 'Contact', props);
