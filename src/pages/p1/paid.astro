@@ -2,6 +2,8 @@
 // After-payment page for P1. Stripe Payment Link redirects here (Pun 2026-12-14: lead the buyer into the class LINE group first, then everything else that is ready; no pre-class videos yet).
 import CTAButton from '../../components/CTAButton.astro';
 import WebHit from '../../components/WebHit.astro';
+import MetaPixel from '../../components/MetaPixel.astro';
+import { CATALOG } from '../../data/pricing.mjs';
 import Phrases from '../../components/p1/Phrases.astro';
 import { SITE } from '../../data/site';
 import { CLASS_NAME_EN, VENUE, VENUE_EN, VENUE_PHRASES } from '../../data/p1';
@@ -12,6 +14,8 @@ const OPENCHAT_URL = 'https://line.me/ti/g2/JGaz3DkdoI2keCMU8w3VnBs_zYmCBzIniqwU
 const OPENCHAT_CODE = '30312027';
 
 const LINE_ID = '@pun_nattapatch';
+// Purchase value = one seat at catalog price: the Stripe link lets the buyer change quantity, and this page never learns it.
+const SEAT_PRICE = CATALOG['public-p1-bootcamp'].amount;
 const lineBase = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/`;
 // core-p1pay in the LINE relay matches this exact first line, then reads เลขอ้างอิง / บริษัท / ผู้ติดต่อ.
 const lineText = (ref = '', company = '', name = '') => `ชำระค่าคลาส P1 ด้วยบัตรแล้ว\nเลขอ้างอิง ${ref}\nบริษัท ${company}\nผู้ติดต่อ ${name}`;
@@ -39,6 +43,7 @@ const card = 'rounded-2xl bg-[#1C1C1E] p-5 sm:p-6';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>{`ชำระเรียบร้อย | ${CLASS_NAME_EN}`}</title>
+    <MetaPixel />
     <WebHit />
   </head>
   <body class="min-h-screen text-[#E5E5EA] antialiased" style="background:#000; font-family: 'IBM Plex Sans Thai', sans-serif">
@@ -117,7 +122,7 @@ const card = 'rounded-2xl bg-[#1C1C1E] p-5 sm:p-6';
       <p class="mt-8 text-[0.95rem] leading-[1.7] text-[#AEAEB2]"><Phrases text={`ถ้าวันนั้นติดธุระ คุณส่งคนอื่นมาเรียนแทนได้ / โดยแจ้งทีมงานทาง LINE ${LINE_ID} / ดูรายละเอียดได้ที่`} /> <a href="/terms" class="font-semibold text-white underline underline-offset-4">เงื่อนไขการซื้อคลาส</a></p>
       <p class="mt-3 text-[0.95rem] text-[#AEAEB2]">สอบถามเพิ่มเติม โทร <a href="tel:0629544455" class="font-semibold text-white">062-954-4455</a></p>
     </main>
-    <script is:inline define:vars={{ lineBase }}>
+    <script is:inline define:vars={{ lineBase, SEAT_PRICE }}>
       // The /p1 form stores the booking just before Stripe; show it here and put it in the LINE message so the bot can match the payment.
       try {
         const b = JSON.parse(sessionStorage.getItem('p1-booking') || 'null');
@@ -127,6 +132,15 @@ const card = 'rounded-2xl bg-[#1C1C1E] p-5 sm:p-6';
           box.classList.remove('hidden');
           const text = `ชำระค่าคลาส P1 ด้วยบัตรแล้ว\nเลขอ้างอิง ${b.reference}\nบริษัท ${b.company || ''}\nผู้ติดต่อ ${b.name || ''}`;
           document.querySelectorAll('[data-paid-line]').forEach((a) => { a.href = `${lineBase}?${encodeURIComponent(text)}`; });
+        }
+      } catch {}
+      // Meta Purchase, once per booking reference (or once per browser for transfer payers the bot sends here), so a refresh or a reopened link never counts twice.
+      try {
+        const b = JSON.parse(sessionStorage.getItem('p1-booking') || 'null');
+        const id = (b && b.reference) || 'transfer';
+        if (typeof window.fbq === 'function' && localStorage.getItem('p1-purchase-sent') !== id) {
+          window.fbq('track', 'Purchase', { value: SEAT_PRICE, currency: 'THB', content_ids: ['public-p1-bootcamp'], content_type: 'product', num_items: 1 }, { eventID: 'p1-' + id });
+          localStorage.setItem('p1-purchase-sent', id);
         }
       } catch {}
     </script>
