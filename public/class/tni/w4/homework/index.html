@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>ส่งลิงก์ CRM สัปดาห์ 4</title>
+  <meta name="description" content="การบ้านสัปดาห์ที่ 4 ส่งลิงก์เว็บแอป CRM ที่ลงท้าย /exec รายการเดียว และ My Learning Action Plan" />
+  <meta name="theme-color" content="#072B4E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/class/tni/kit.css?v=ac4ffc0a" />
+  <!--
+    W4 homework, AI Pro Office (TNI × FutureSkill 2569), deck v2 S118 / S119 / S120 / S121, outline v0.7 §4.
+    One item: the learner's Apps Script web app link (/exec). Saved per learner through /class/tni/cloud.js
+    (class template row tni-w4, knowledge repo w4-deck/web/class-homework-template.json); our checker reads it with
+    tools/homework.py export and may add one TEST-TNI customer (learners are told on S119).
+  -->
+  <style>
+    .due { background: #fff; color: var(--navy); border-radius: 12px; padding: 8px 12px; display: inline-block; font-weight: 700; margin: 12px 0 0; font-size: 17px; }
+    .sh { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+    .sh .num { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font-family: "Prompt", sans-serif; font-weight: 800; flex: none; }
+    .pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 700; background: #FDECEC; color: #9E0007; margin-left: 6px; vertical-align: middle; }
+    .pill.soft { background: var(--soft); color: var(--navy); }
+    #link { font-size: 17px; }
+    .lk-ok { color: var(--ok); font-weight: 700; }
+    .lk-bad { color: var(--bad); font-weight: 700; }
+    .lk-warn { color: var(--warn); font-weight: 700; }
+    .checks { list-style: none; margin: 10px 0 12px; padding: 0; }
+    .checks li { margin: 0 0 8px; }
+    .checks label { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--field); border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+    .checks input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--navy); }
+    .checks label:has(input:checked) { border-color: var(--ok); background: var(--okbg); }
+    .actions { display: grid; gap: 10px; margin: 6px 0 0; }
+    @media (min-width: 600px) { .actions { grid-template-columns: 1fr 1.4fr; } }
+    .actions .btn { width: 100%; }
+    .sent { display: none; background: var(--okbg); color: var(--ok); border-radius: 14px; padding: 12px 14px; font-weight: 700; margin: 12px 0 0; }
+    .sent.on { display: block; }
+    .levels { list-style: none; margin: 8px 0 0; padding: 0; }
+    .levels li { display: flex; gap: 10px; padding: 8px 12px; border-radius: 12px; background: #F0F2F5; margin: 0 0 6px; font-size: 17px; }
+    .levels b { color: var(--navy); font-family: "Prompt", sans-serif; flex: none; min-width: 60px; }
+    .ap { display: grid; gap: 12px; }
+    .ap .field { margin: 0; }
+    .ap textarea, .commit textarea { width: 100%; box-sizing: border-box; min-height: 64px; resize: vertical; background: #fff; border: 1.5px solid var(--field); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 18px; }
+    .ap .sub { font-size: 16px; color: var(--muted); margin: 0 0 4px; }
+    .commit { background: #FDECEC; border: 1.5px solid #F5C6C8; border-radius: 16px; padding: 14px; margin: 12px 0 0; }
+    .commit label.lb { color: #9E0007; }
+    .line-card { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .line-card img { width: 132px; height: 132px; border: 1px solid var(--line); border-radius: 10px; flex: none; }
+    .line-card .tx { flex: 1; min-width: 200px; }
+    .line-card .tx p { margin: 0 0 8px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="/class/tni/w4/">← กลับเมนูสัปดาห์ 4</a>
+      <p class="brand">สัปดาห์ที่ 4  ปิดคลาส</p>
+      <h1>การบ้านสัปดาห์ 4<br />ส่งลิงก์ CRM รายการเดียว</h1>
+      <p class="lead">คุณส่งลิงก์เว็บแอป CRM ของคุณที่ลงท้าย /exec ในห้องตอนท้ายวัน ถ้ายังไม่เสร็จ คุณกลับมาส่งที่หน้านี้ได้</p>
+      <p class="due">ส่งได้ถึงศุกร์ 25 ธ.ค. 2569 เวลา 20:00 น.</p>
+    </div>
+  </header>
+  <main class="wrap" id="mount">
+    <section class="card" aria-labelledby="h-what">
+      <h2 id="h-what">ตัวตรวจทำอะไรกับลิงก์ของคุณ</h2>
+      <p class="muted">เอเจนต์ตรวจงานจะเปิดลิงก์ของคุณ แล้วเพิ่มลูกค้าทดสอบชื่อ TEST-TNI หนึ่งราย เพื่อดูว่าข้อมูลขึ้นในชีตจริง ระบบนี้ใครมีลิงก์ก็เปิดได้ คุณจึงใช้ข้อมูลสมมุติเท่านั้น</p>
+      <p class="hint">ลิงก์ที่ถูกต้องคือลิงก์ใต้คำว่า Web app หลังคุณกด Deploy หน้าตาแบบนี้ https://script.google.com/macros/s/รหัสยาว/exec</p>
+    </section>
+
+    <section class="card cc-hide" id="sendCard" aria-labelledby="h-send">
+      <div class="sh"><span class="num" aria-hidden="true">1</span><h2 id="h-send">วางลิงก์ CRM ของคุณ <span class="pill">ต้องทำ</span></h2></div>
+      <div class="field">
+        <label class="lb" for="link">ลิงก์เว็บแอปที่ลงท้าย /exec</label>
+        <input type="text" id="link" data-k="link" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="https://script.google.com/macros/s/.../exec" />
+        <p class="hint" id="linkMsg" role="status" aria-live="polite" style="margin-top:6px"></p>
+      </div>
+      <p class="lb" style="margin:0">เช็คก่อนกดส่ง</p>
+      <p class="hint" style="margin:0">ข้อ 1 กับข้อ 3 ต้องติ๊ก ส่วนข้อ 2 ถ้ายังทำไม่ได้ คุณก็ส่งลิงก์ได้ เพราะระดับ 1 คือเปิดลิงก์ได้</p>
+      <ul class="checks">
+        <li><label><input type="checkbox" data-k="chk1" /><span>ฉันเปิดลิงก์นี้ในแท็บใหม่แล้ว หน้า CRM ขึ้นจริง</span></label></li>
+        <li><label><input type="checkbox" data-k="chk2" /><span>หน้าเว็บเพิ่มลูกค้าและเพิ่มสินค้าได้ แล้วแถวใหม่ขึ้นในชีต</span></label></li>
+        <li><label><input type="checkbox" data-k="chk3" /><span>ในระบบมีแต่ข้อมูลสมมุติ ไม่มีข้อมูลลูกค้าจริง รหัสผ่าน หรือกุญแจ</span></label></li>
+      </ul>
+      <div class="actions">
+        <a class="btn" id="openLink" href="#" target="_blank" rel="noopener" aria-disabled="true">เปิดลิงก์ทดสอบ</a>
+        <button type="button" class="btn btn-primary" id="send">ส่งลิงก์</button>
+      </div>
+      <p class="msg" id="sendMsg" role="status" aria-live="polite"></p>
+      <p class="sent" id="sentBox" role="status"></p>
+      <p class="hint" style="margin-top:10px">ถ้าคุณแก้โค้ดแล้วกด Deploy แบบสร้างรายการใหม่ ลิงก์จะเปลี่ยน คุณวางลิงก์ใหม่แล้วกดส่งอีกครั้งได้ ส่วนการแก้ผ่าน Manage deployments แล้วเลือกเวอร์ชันใหม่ ลิงก์จะเหมือนเดิม</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-lv">
+      <h2 id="h-lv">ตัวตรวจไล่ดู 5 ระดับ</h2>
+      <p class="muted">ระดับ 1 คือเป้าหมายขั้นต่ำของสัปดาห์นี้ ถ้าลิงก์เปิดได้แล้ว คุณค่อยไล่แก้ขึ้นทีละระดับ</p>
+      <ul class="levels">
+        <li><b>ระดับ 1</b><span>เปิดลิงก์ได้</span></li>
+        <li><b>ระดับ 2</b><span>หน้าบ้านครบ มีรายชื่อลูกค้า ช่องค้นหา ตัวกรองหมวด ฟอร์มเพิ่มลูกค้า รายการสินค้า และฟอร์มเพิ่มสินค้า</span></li>
+        <li><b>ระดับ 3</b><span>เปิดบนจอมือถือแล้วไม่มีส่วนไหนล้นจอ</span></li>
+        <li><b>ระดับ 4</b><span>ลูกค้าทดสอบที่เพิ่มพร้อมสินค้าที่สนใจ รีเฟรชแล้วยังค้นเจอ และการ์ดแสดงชื่อสินค้าถูกตัว</span></li>
+        <li><b>ระดับ 5</b><span>ผ่านระดับ 4 และไม่มีข้อมูลจริงหรือกุญแจในโค้ดหน้าบ้าน</span></li>
+      </ul>
+    </section>
+
+    <section class="card cc-hide" id="apCard" aria-labelledby="h-ap">
+      <div class="sh"><span class="num" aria-hidden="true">2</span><h2 id="h-ap">My Learning Action Plan <span class="pill soft">ทำในห้องตอนปิดคลาส</span></h2></div>
+      <p class="muted">คุณกรอกช่องละหนึ่งประโยคก็พอ เลือกสิ่งที่เริ่มได้จริงในวันจันทร์ ระบบบันทึกให้ทุกครั้งที่พิมพ์ ไม่ต้องกดส่งแยก</p>
+      <div class="ap">
+        <div class="field"><label class="lb" for="ap1">01 สิ่งที่ได้เรียนรู้</label><p class="sub">3 ข้อที่ได้จากวันนี้</p><textarea id="ap1" data-k="ap1" rows="2" placeholder="เช่น Coding Agent ทำงานกับไฟล์ในเครื่องเรา ฉันต้องอ่านก่อนกดอนุญาต"></textarea></div>
+        <div class="field"><label class="lb" for="ap2">02 สิ่งที่จะนำไปใช้</label><p class="sub">3 ข้อที่จะเอาไปใช้กับงานของฉัน</p><textarea id="ap2" data-k="ap2" rows="2"></textarea></div>
+        <div class="field"><label class="lb" for="ap3">03 7 วันแรก</label><p class="sub">จะทำอะไร ใช้ที่ไหน และใช้อย่างไร</p><textarea id="ap3" data-k="ap3" rows="2"></textarea></div>
+        <div class="field"><label class="lb" for="ap4">04 แผน 30 วัน</label><p class="sub">เป้าหมาย สิ่งที่จะทำ และวิธีดูผล</p><textarea id="ap4" data-k="ap4" rows="2"></textarea></div>
+        <div class="field"><label class="lb" for="ap5">05 สิ่งที่จะเปลี่ยน</label><p class="sub">ในตัวฉันและในงานของฉัน</p><textarea id="ap5" data-k="ap5" rows="2"></textarea></div>
+      </div>
+      <div class="commit">
+        <label class="lb" for="commit">คำมั่นของฉัน 1 อย่างที่จะเริ่มวันจันทร์</label>
+        <textarea id="commit" data-k="commit" rows="2" placeholder="เช่น วันจันทร์ฉันจะให้ทีมลองเพิ่มลูกค้าสมมุติผ่านลิงก์ CRM แล้วถามว่าติดตรงไหน"></textarea>
+      </div>
+      <p class="msg" id="apMsg" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="card line-card">
+      <img src="/class/tni/img/line-oa-qr.png" alt="QR Code LINE @pun_nattapatch" width="132" height="132" loading="lazy" />
+      <div class="tx">
+        <p><b>ถ้าลิงก์เปิดไม่ขึ้นหรือคุณส่งไม่ได้ ทัก LINE @pun_nattapatch ได้เลยครับ</b></p>
+        <p class="hint">คุณสแกน QR หรือเซฟรูปนี้ไว้สแกนทีหลังก็ได้</p>
+        <a class="btn" href="https://line.me/R/ti/p/@pun_nattapatch" target="_blank" rel="noopener">เปิด LINE @pun_nattapatch</a>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <div class="rules">
+      <p><b>กติกาข้อมูลวันนี้</b> CRM ของคลาสใช้ข้อมูลสมมุติเท่านั้น ห้ามใส่ชื่อลูกค้าจริง เบอร์โทรจริง และรหัสผ่านหรือกุญแจ ลงในชีต โค้ด หรือแชท AI</p>
+      <p>ถ้าติด ยกมือแจ้ง TA ในคลาสได้เลย</p>
+    </div>
+    <p class="foot-brand">AI Pro Office  TNI × FutureSkill</p>
+  </footer>
+  <script src="/class/tni/cloud.js?v=2"></script>
+  <script>
+  (function () {
+    "use strict";
+    var CLS = "tni-w4", STORE = "w4hw:v1";
+    function $(id) { return document.getElementById(id); }
+    function load() { try { return JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { return {}; } }
+    var S = load(), CLOUD = null;
+    function persist() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+
+    // Apps Script web app link: script.google.com/macros/s/<id>/exec (Gmail) or /a/macros/<domain>/s/<id>/exec (company Workspace)
+    var EXEC = /^https:\/\/script\.google\.com\/(?:a\/macros\/([^\/?#]+)|macros)\/s\/[A-Za-z0-9_-]{20,}\/exec\/?$/;
+    function checkLink(raw) {
+      var u = String(raw || "").trim();
+      if (!u) return { ok: false, cls: "", t: "" };
+      if (/\/dev\/?$/.test(u)) return { ok: false, cls: "lk-bad", t: "ลิงก์นี้ลงท้าย /dev คือลิงก์ทดสอบที่เปิดได้แค่คุณ คุณกด Copy ลิงก์ใต้คำว่า Web app ที่ลงท้าย /exec แทนครับ" };
+      if (/docs\.google\.com\/spreadsheets/.test(u)) return { ok: false, cls: "lk-bad", t: "ลิงก์นี้คือลิงก์ Google Sheet คุณต้องส่งลิงก์เว็บแอปจาก Apps Script ที่ลงท้าย /exec ครับ" };
+      if (/script\.google\.com\/(home|d\/)/.test(u) || /\/edit/.test(u)) return { ok: false, cls: "lk-bad", t: "ลิงก์นี้คือหน้าแก้โค้ด เพื่อนจะเปิดไม่ได้ คุณกด Deploy แล้วกด Copy ลิงก์ใต้คำว่า Web app ครับ" };
+      if (/^AKfyc[A-Za-z0-9_-]+$/.test(u)) return { ok: false, cls: "lk-bad", t: "ข้อความนี้คือ Deployment ID ไม่ใช่ลิงก์ คุณกด Copy อันล่างใต้คำว่า Web app ครับ" };
+      var m = u.match(EXEC);
+      if (!m) return { ok: false, cls: "lk-bad", t: "ลิงก์ต้องขึ้นต้นด้วย https://script.google.com/ และลงท้าย /exec คุณคัดลอกใหม่จากหน้า Deploy อีกครั้งครับ" };
+      if (m[1]) return { ok: true, cls: "lk-warn", t: "ลิงก์นี้มาจากบัญชี Google ของบริษัท " + m[1] + " คนนอกบริษัทอาจเปิดไม่ได้ คุณลองเปิดจากมือถือที่ไม่ได้ล็อกอินบัญชีบริษัทก่อนส่งครับ" };
+      return { ok: true, cls: "lk-ok", t: "ลิงก์ถูกรูปแบบแล้ว คุณกดเปิดลิงก์ทดสอบอีกครั้งก่อนส่งครับ" };
+    }
+    console.assert(checkLink("https://script.google.com/macros/s/AKfycbx1234567890abcdefghijklmnop/exec").ok, "exec ok");
+    console.assert(checkLink("https://script.google.com/a/macros/tni.ac.th/s/AKfycbx1234567890abcdefghijklmnop/exec").cls === "lk-warn", "workspace warn");
+    console.assert(!checkLink("https://script.google.com/macros/s/AKfycbx1234567890abcdefghijklmnop/dev").ok, "dev bad");
+    console.assert(!checkLink("https://script.google.com/home/projects/1abc/edit").ok, "editor bad");
+    console.assert(!checkLink("https://docs.google.com/spreadsheets/d/1abc/edit").ok, "sheet bad");
+    console.assert(!checkLink("javascript:alert(1)").ok && !checkLink("https://evil.example/macros/s/AKfycbx1234567890abcdefghijklmnop/exec").ok, "other hosts bad");
+
+    function when(iso) { try { return new Date(iso).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return iso; } }
+    function render() {
+      var c = checkLink($("link").value), msg = $("linkMsg"), open = $("openLink");
+      msg.className = "hint " + c.cls; msg.textContent = c.t;
+      if (c.ok) { open.href = $("link").value.trim(); open.removeAttribute("aria-disabled"); }
+      else { open.href = "#"; open.setAttribute("aria-disabled", "true"); }
+      var box = $("sentBox");
+      if (S.sent && S.sentLink) {
+        box.className = "sent on";
+        box.textContent = "ส่งลิงก์แล้วเมื่อ " + when(S.sent) + " น." + (S.sentLink === $("link").value.trim() ? "" : " แต่ลิงก์ในช่องตอนนี้ต่างจากที่ส่ง ถ้าจะใช้ลิงก์ใหม่ ให้กดส่งอีกครั้งครับ");
+        $("send").textContent = "ส่งลิงก์อีกครั้ง";
+      }
+    }
+    $("openLink").addEventListener("click", function (e) { if (this.getAttribute("aria-disabled")) { e.preventDefault(); $("link").focus(); } });
+
+    function bind() {
+      document.querySelectorAll("[data-k]").forEach(function (el) {
+        var k = el.getAttribute("data-k");
+        if (el.type === "checkbox") el.checked = !!S[k]; else el.value = S[k] == null ? "" : S[k];
+        var on = function () {
+          S[k] = el.type === "checkbox" ? (el.checked ? 1 : 0) : el.value;
+          persist(); render();
+          if (CLOUD) { var o = {}; o[k] = S[k]; CLOUD.save(o); }
+          if (/^ap|commit/.test(k)) $("apMsg").textContent = CLOUD ? "" : "บันทึกไว้ในเครื่องนี้แล้ว";
+        };
+        el.addEventListener("input", on); el.addEventListener("change", on);
+      });
+      render();
+    }
+
+    $("send").addEventListener("click", function () {
+      var msg = $("sendMsg"), btn = this, link = $("link").value.trim(), c = checkLink(link);
+      msg.className = "msg bad";
+      if (!c.ok) { msg.textContent = c.t || "คุณวางลิงก์ที่ลงท้าย /exec ก่อนกดส่งครับ"; $("link").focus(); return; }
+      var miss = ["chk1", "chk3"].filter(function (k) { return !S[k]; });   // chk2 optional: level 1 (link opens) already meets the W4 goal
+      if (miss.length) { msg.textContent = "คุณติ๊กข้อ 1 กับข้อ 3 ก่อนกดส่งครับ"; return; }
+      if (!CLOUD) { msg.textContent = "ระบบส่งยังไม่พร้อมในเครื่องนี้ คุณรีเฟรชหน้าแล้วกรอกชื่ออีกครั้ง หรือถ่ายภาพหน้าจอลิงก์นี้ส่ง LINE @pun_nattapatch ครับ"; return; }
+      btn.disabled = true; msg.className = "msg"; msg.textContent = "กำลังส่ง...";
+      CLOUD.save({ link: link, chk1: S.chk1, chk2: S.chk2, chk3: S.chk3 });
+      CLOUD.submit().then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.error) || "submit");
+        S.sent = new Date().toISOString(); S.sentLink = link; persist();
+        CLOUD.save({ sentAt: S.sent, sentLink: link });   // sentLink = what was submitted; "link" keeps autosaving drafts
+        msg.textContent = ""; render();
+        $("sentBox").scrollIntoView({ block: "center" });
+      }).catch(function () {
+        msg.className = "msg bad"; msg.textContent = "ยังส่งไม่สำเร็จ เน็ตอาจหลุด ลองกดอีกครั้ง หรือถ่ายภาพหน้าจอนี้ให้ TA ครับ";
+      }).then(function () { btn.disabled = false; });
+    });
+
+    if (window.ClassCloud) {
+      ClassCloud.start({ cls: CLS, mount: $("mount") }).then(function (sess) {
+        if (!sess) { bind(); return; }
+        CLOUD = sess;
+        // a link typed on this device by someone else (shared laptop) is not this learner's
+        if (S.who && S.who !== sess.slug) S = {};
+        S.who = sess.slug;
+        return sess.load().then(function (r) {
+          var v = r.values || {};
+          ["link", "chk1", "chk2", "chk3", "ap1", "ap2", "ap3", "ap4", "ap5", "commit", "sentLink"].forEach(function (k) {
+            if (v[k] != null && v[k] !== "") S[k] = v[k];
+          });
+          if (v.sentAt) S.sent = v.sentAt;
+          persist(); bind();
+          sess.watchOtherDevices();
+        }).catch(function () { bind(); });
+      });
+    } else bind();
+  })();
+  </script>
+</body>
+</html>
