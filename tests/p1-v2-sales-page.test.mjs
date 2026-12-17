@@ -129,7 +129,7 @@ test('round 4: one-line timeline, class gallery after reviews, venue after prici
   assert.match(venue, /google\.com\/maps\?q=[^"]+output=embed/, 'Google Map embed');
   assert.match(venue, /loading="lazy"/);
   for (const s of ['ติดรถไฟฟ้า 2 สาย', 'จอดรถฟรี', 'อาหารกลางวันทั้ง 2 วัน', 'กาแฟและของว่าง', 'Wi-Fi และปลั๊กไฟทุกที่นั่ง', 'แล็ปท็อป']) assert.ok(visibleText(venue).includes(s), s);
-  assert.ok(!visibleText(venue).includes('ส่วนลดค่าห้องพัก'), 'room discount dropped (Pun 2026-12-11)');
+  assert.ok(visibleText(venue).includes('ส่วนลดราคาพิเศษ สำหรับการจองห้องพัก'), 'room discount back (hotel confirmed, Pun 2026-12-17)');
 });
 
 test('Book Now offers 3 choices; the form opens only for transfer or card (Pun 2026-12-10)', () => {

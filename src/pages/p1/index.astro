@@ -324,10 +324,11 @@ const venuePerks = [
   { icon: 'lunch', title: 'รวมอาหารกลางวันทั้ง 2 วัน', detail: 'ค่าสมัครรวมอาหารกลางวัน / ของทั้ง 2 วันไว้แล้ว' },
   { icon: 'coffee', title: 'กาแฟและของว่างเช้าบ่าย', detail: 'ทีมงานเตรียมกาแฟกับของว่าง / ให้ทั้งรอบเช้าและรอบบ่าย / ทั้ง 2 วัน' },
   { icon: 'wifi', title: 'Wi-Fi และปลั๊กไฟทุกที่นั่ง', detail: 'คุณแค่เอาแล็ปท็อปมา / ก็พร้อมเรียนได้เลย' },
+  { icon: 'hotel', title: 'ส่วนลดราคาพิเศษ สำหรับการจองห้องพัก', detail: 'ผู้เรียนที่อยากพักที่โรงแรม / แจ้งทีมงานตอนจองคลาส / แล้วรับส่วนลดได้เลย' },
 ];
-// 5 perks: 2 columns up to lg (the 5th spans both), then 3 + 2 like the bonus cards; at md three per row is too narrow for the Thai detail lines.
-const perkSpan = ['lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'sm:col-span-2 lg:col-span-3'];
-// Pun 2026-12-11: the room-stay discount and any meeting-room name stay off the page until he confirms with the hotel's sales; the hotel name may stay.
+// 6 perks: 2 columns up to lg, then 3 + 3 (at md three per row is too narrow for the Thai detail lines).
+const perkSpan = venuePerks.map(() => 'lg:col-span-2');
+// Pun 2026-12-17: hotel confirmed the room-stay discount for learners. A meeting-room name still stays off the page.
 const venuePhotos = [
   { src: '/p1/venue/exterior.webp', alt: `ตึก${VENUE} ตอนกลางคืน ติดศูนย์การค้าเทอร์มินอล 21 และรถไฟฟ้า BTS`, caption: 'ตัวโรงแรมติดศูนย์การค้าเทอร์มินอล 21', big: true },
   { src: '/p1/venue/meeting-2.webp', alt: 'ห้องประชุมของโรงแรมจัดโต๊ะแบบห้องเรียน มีจอใหญ่หน้าห้องและหน้าต่างวิวเมือง', caption: 'ห้องประชุมของโรงแรม' },
@@ -1216,6 +1217,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                   {perk.icon === 'lunch' && <><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10" /><path d="M16 3c-1.7 1.4-2.5 3.6-2.5 6.5V13H17V3zM17 13v8" /></>}
                   {perk.icon === 'coffee' && <><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" /><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3" /></>}
                   {perk.icon === 'wifi' && <><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0" /><circle cx="12" cy="19" r="1" /></>}
+                  {perk.icon === 'hotel' && <><path d="M4 21V4h11v17M15 9h5v12M2.5 21h19" /><path d="M7.5 8h1M10.5 8h1M7.5 12h1M10.5 12h1M7.5 16h1M10.5 16h1" /></>}
                 </svg>
                 <div>
                   <p class="font-bold text-white"><Phrases words text={perk.title} /></p>
