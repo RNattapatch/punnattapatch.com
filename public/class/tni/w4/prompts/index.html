@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/class/tni/kit.css?v=ac4ffc0a" />
-  <!-- TNI × FutureSkill AI Pro Office 2569 W4 prompts = knowledge repo w4-deck/assets/crm-apps-script/PROMPTS.md (deck v2 S067 / S072a / S081 / S091a / S093e / S101a / S114).
+  <!-- TNI × FutureSkill AI Pro Office 2569 W4 prompts = knowledge repo w4-deck/assets/crm-apps-script/PROMPTS.md (deck QR on each prompt slide opens #p1 to #p12, same numbers as PROMPTS.md).
        Files in /class/tni/w4/files/: index.html is stored as index-html.txt so Pages does not serve it as a page; the download attribute names it index.html. -->
   <style>
     .dlrow { display: grid; gap: 10px; margin: 10px 0 6px; }
@@ -19,6 +19,12 @@
     .dlrow .btn small { font-size: 15px; font-weight: 500; opacity: .85; }
     .stepno { display: inline-block; background: var(--navy); color: #fff; border-radius: 999px; padding: 2px 12px; font-size: 15px; font-weight: 700; margin: 0 0 6px; }
     .prompt p { white-space: normal; }
+    .jump { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0 4px; }
+    .jump a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; background: #fff; color: var(--navy); font: 700 20px "Prompt", sans-serif; text-decoration: none; }
+    .cmd { font-size: 19px; color: var(--navy); margin: 22px 0 4px; font-family: "Prompt", sans-serif; }
+    .cmdno { display: inline-block; background: var(--soft); color: var(--navy); border-radius: 8px; padding: 0 8px; margin-right: 4px; }
+    .prompt { scroll-margin-top: 120px; }
+    .prompt:target { border-color: var(--coral); box-shadow: 0 0 0 3px var(--coral); }
     .sub { font-size: 18px; color: var(--navy); margin: 16px 0 2px; font-family: "Prompt", sans-serif; }
   </style>
 </head>
@@ -28,6 +34,8 @@
       <a class="back" href="/class/tni/w4/">← กลับเมนูสัปดาห์ 4</a>
       <p class="brand">สัปดาห์ที่ 4  ใช้ระหว่างเวิร์กช็อป</p>
       <h1>Prompt และไฟล์ตั้งต้น</h1>
+      <p class="lead">คำสั่งมีทั้งหมด 12 ตัว เลขเดียวกับบนสไลด์ เห็นสไลด์บอกคำสั่ง 6 ก็กดเลข 6 ด้านล่างแล้วคัดลอกได้เลยครับ</p>
+      <nav class="jump" aria-label="ไปที่คำสั่ง"><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#p10">10</a><a href="#p11">11</a><a href="#p12">12</a></nav>
       <p class="lead">ทุกขั้นคุณเปิดแชทใหม่ในโฟลเดอร์ crm-ของฉัน แล้ววางคำสั่งของขั้นนั้น คำสั่งสั้นได้เพราะรายละเอียดอยู่ใน SPEC.md และกติกาอยู่ใน AGENTS.md ถ้าข้อมูลของคุณไม่ครบ AI จะใช้ข้อมูลสมมุติแทนแล้วทำต่อ</p>
     </div>
   </header>
@@ -55,78 +63,89 @@
     <section class="card" aria-labelledby="h-s1">
       <span class="stepno">ขั้น 1</span>
       <h2 id="h-s1">เตรียมโต๊ะ</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 1</span> วางแผน</h3>
       <div class="prompt" id="p1"><p>อ่าน AGENTS.md กับ SPEC.md แล้วเขียนแผนสั้นๆ ว่าจะสร้างไฟล์อะไร และจะทดสอบยังไง<br>ยังไม่ต้องสร้างอะไร ถ้าข้อมูลส่วนไหนไม่ครบ ให้ใช้ข้อมูลสมมุติแทน</p></div>
-      <button type="button" class="btn btn-primary" data-copy="p1">คัดลอกคำสั่งขั้น 1</button>
+      <button type="button" class="btn btn-primary" data-copy="p1">คัดลอกคำสั่ง 1</button>
       <p class="msg" aria-live="polite"></p>
     </section>
 
     <section class="card" aria-labelledby="h-s2">
       <span class="stepno">ขั้น 2</span>
       <h2 id="h-s2">หน้าบ้าน</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 2</span> สร้างหน้าบ้าน</h3>
       <div class="prompt" id="p2"><p>สร้างหน้าบ้านตาม SPEC.md เป็นไฟล์ index.html ไฟล์เดียว ใช้ข้อมูลสมมุติในไฟล์ก่อน<br>เสร็จแล้วตอบสั้นๆ ว่าให้ลองกดอะไรบ้าง</p></div>
-      <button type="button" class="btn btn-primary" data-copy="p2">คัดลอกคำสั่งขั้น 2</button>
+      <button type="button" class="btn btn-primary" data-copy="p2">คัดลอกคำสั่ง 2</button>
       <p class="msg" aria-live="polite"></p>
-      <p class="sub">สั่งแก้หน้าจอ</p>
-      <p class="hint">คุณบอก 3 ส่วน คือหน้าไหน ส่วนไหน และอยากเห็นอะไร แล้วเปลี่ยนข้อความในตัวอย่างนี้เป็นของคุณ</p>
-      <div class="prompt" id="p2b"><p>ในหน้ารายชื่อลูกค้า ให้ป้ายลูกค้าซื้อซ้ำเป็นสีเขียว</p></div>
-      <button type="button" class="btn" data-copy="p2b">คัดลอกตัวอย่างคำสั่งแก้</button>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 3</span> แก้หน้าจอ</h3>
+      <p class="hint">บอก 3 ส่วน หน้าไหน ส่วนไหน และอยากเห็นอะไร เช่น</p>
+      <div class="prompt" id="p3"><p>ในหน้ารายชื่อลูกค้า ให้ป้ายลูกค้าซื้อซ้ำเป็นสีเขียว</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p3">คัดลอกคำสั่ง 3</button>
       <p class="msg" aria-live="polite"></p>
-      <p class="sub">หน้าบ้านผ่านด่านแล้ว ทำจุดเซฟก่อนไปขั้นต่อไป</p>
-      <div class="prompt" id="p2c"><p>ทำจุดเซฟ Git ของงานตอนนี้ ใช้ข้อความว่า หน้าบ้านใช้ได้ แล้วบอกสั้นๆ ว่าเซฟไฟล์อะไรบ้าง</p></div>
-      <button type="button" class="btn" data-copy="p2c">คัดลอกคำสั่งจุดเซฟ</button>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 4</span> เซฟหน้าบ้าน</h3>
+      <p class="hint">หน้าบ้านผ่านด่านแล้ว ทำจุดเซฟก่อนไปขั้นต่อไป</p>
+      <div class="prompt" id="p4"><p>ทำจุดเซฟ Git ของงานตอนนี้ ใช้ข้อความว่า หน้าบ้านใช้ได้ แล้วบอกสั้นๆ ว่าเซฟไฟล์อะไรบ้าง</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p4">คัดลอกคำสั่ง 4</button>
       <p class="msg" aria-live="polite"></p>
     </section>
 
     <section class="card" aria-labelledby="h-s3">
       <span class="stepno">ขั้น 3</span>
       <h2 id="h-s3">หลังบ้าน (ทำเองใน Google Sheet)</h2>
-      <p class="muted">คุณนำเข้า customers.csv กับ products.csv ตามขั้นตอนในหน้าเมนูสัปดาห์ 4 แล้วถ้าอยากให้ AI ช่วยเช็ค ใช้คำสั่งนี้</p>
-      <a class="btn" href="/class/tni/w4/#csv" style="margin:0 0 10px">ดูวิธีนำเข้าไฟล์ CSV</a>
-      <div class="prompt" id="p3"><p>เทียบหัวคอลัมน์ใน customers.csv กับ products.csv กับฟอร์มใน index.html แล้วตอบสั้นๆ ว่าตรงกันไหม ห้ามแก้ไฟล์</p></div>
-      <button type="button" class="btn btn-primary" data-copy="p3">คัดลอกคำสั่งขั้น 3</button>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 5</span> เช็คหัวคอลัมน์</h3>
+      <p class="hint">นำเข้า customers.csv กับ products.csv แล้วอยากให้ AI ช่วยเช็ค ใช้คำสั่งนี้</p>
+      <a class="btn" href="/class/tni/w4/#csv" style="margin:4px 0 0">ดูวิธีนำเข้าไฟล์ CSV</a>
+      <div class="prompt" id="p5"><p>เทียบหัวคอลัมน์ใน customers.csv กับ products.csv กับฟอร์มใน index.html แล้วตอบสั้นๆ ว่าตรงกันไหม ห้ามแก้ไฟล์</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p5">คัดลอกคำสั่ง 5</button>
       <p class="msg" aria-live="polite"></p>
     </section>
 
     <section class="card" aria-labelledby="h-s4">
       <span class="stepno">ขั้น 4</span>
       <h2 id="h-s4">กลางบ้าน</h2>
-      <div class="prompt" id="p4"><p>เขียน Code.gs สำหรับ Google Apps Script ให้หน้าเว็บอ่านและเพิ่มข้อมูลในแท็บ customers กับ products ตาม SPEC.md<br>แล้วแก้ index.html ให้ดึงข้อมูลผ่าน google.script.run แทนข้อมูลสมมุติ ตอบสั้นๆ ว่าแก้ไฟล์ไหน</p></div>
-      <button type="button" class="btn btn-primary" data-copy="p4">คัดลอกคำสั่งขั้น 4</button>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 6</span> เขียนกลางบ้าน</h3>
+      <div class="prompt" id="p6"><p>เขียน Code.gs สำหรับ Google Apps Script ให้หน้าเว็บอ่านและเพิ่มข้อมูลในแท็บ customers กับ products ตาม SPEC.md<br>แล้วแก้ index.html ให้ดึงข้อมูลผ่าน google.script.run แทนข้อมูลสมมุติ ตอบสั้นๆ ว่าแก้ไฟล์ไหน</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p6">คัดลอกคำสั่ง 6</button>
       <p class="msg" aria-live="polite"></p>
-      <p class="sub">ย้ายโค้ดไป Apps Script ทีละไฟล์</p>
-      <p class="hint">คุณสั่งให้ AI คัดลอก Code.gs ก่อน ไปกดวางใน Apps Script แล้วค่อยกลับมาสั่งคัดลอก index.html</p>
-      <div class="prompt" id="p4b"><p>คัดลอก Code.gs ลงคลิปบอร์ด</p></div>
-      <button type="button" class="btn" data-copy="p4b">คัดลอกคำสั่งนี้</button>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 7</span> คัดลอก Code.gs</h3>
+      <p class="hint">ย้ายโค้ดไป Apps Script ทีละไฟล์ เริ่มจาก Code.gs</p>
+      <div class="prompt" id="p7"><p>คัดลอก Code.gs ลงคลิปบอร์ด</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p7">คัดลอกคำสั่ง 7</button>
       <p class="msg" aria-live="polite"></p>
-      <div class="prompt" id="p4c"><p>คัดลอก index.html ลงคลิปบอร์ด</p></div>
-      <button type="button" class="btn" data-copy="p4c">คัดลอกคำสั่งนี้</button>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 8</span> คัดลอก index.html</h3>
+      <div class="prompt" id="p8"><p>คัดลอก index.html ลงคลิปบอร์ด</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p8">คัดลอกคำสั่ง 8</button>
       <p class="msg" aria-live="polite"></p>
-      <p class="sub">เจอ error ใน Apps Script</p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 9</span> แก้ error</h3>
+      <p class="hint">เจอ error ใน Apps Script</p>
       <p class="hint">คุณแก้ข้อความในวงเล็บเหลี่ยมเป็นของจริง แล้ววางข้อความ error ทั้งก้อนต่อท้าย</p>
-      <div class="prompt" id="p4d"><p>Apps Script ขึ้น error นี้ตอนกด [ปุ่มที่กด] ช่วยแก้ไฟล์ แล้วบอกว่าต้องคัดลอกไฟล์ไหนไปวางใหม่<br>[วางข้อความ error ทั้งก้อน]</p></div>
-      <button type="button" class="btn" data-copy="p4d">คัดลอกคำสั่งแก้ error</button>
+      <div class="prompt" id="p9"><p>Apps Script ขึ้น error นี้ตอนกด [ปุ่มที่กด] ช่วยแก้ไฟล์ แล้วบอกว่าต้องคัดลอกไฟล์ไหนไปวางใหม่<br>[วางข้อความ error ทั้งก้อน]</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p9">คัดลอกคำสั่ง 9</button>
       <p class="msg" aria-live="polite"></p>
     </section>
 
     <section class="card" aria-labelledby="h-s5">
       <span class="stepno">ขั้น 5</span>
       <h2 id="h-s5">เปิดร้าน (ทำเองใน Apps Script)</h2>
-      <p class="muted">ถ้าคุณเปิดลิงก์ /exec แล้วหน้าเว็บไม่ขึ้น ใช้คำสั่งนี้</p>
-      <div class="prompt" id="p5"><p>เปิดลิงก์ /exec แล้วเจอแบบนี้ [เล่าหรือแนบภาพ] ช่วยบอกวิธีแก้ทีละขั้นแบบสั้นๆ</p></div>
-      <button type="button" class="btn btn-primary" data-copy="p5">คัดลอกคำสั่งขั้น 5</button>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 10</span> ลิงก์เปิดไม่ขึ้น</h3>
+      <p class="hint">ถ้าเปิดลิงก์ /exec แล้วไม่ขึ้น ใช้คำสั่งนี้</p>
+      <p class="hint">คุณแก้ข้อความในวงเล็บเหลี่ยมเป็นของจริงก่อนส่ง</p>
+      <div class="prompt" id="p10"><p>เปิดลิงก์ /exec แล้วเจอแบบนี้ [เล่าหรือแนบภาพ] ช่วยบอกวิธีแก้ทีละขั้นแบบสั้นๆ</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p10">คัดลอกคำสั่ง 10</button>
       <p class="msg" aria-live="polite"></p>
-      <p class="sub">เพื่อนเปิดลิงก์ได้แล้ว ทำจุดเซฟเวอร์ชันนี้</p>
-      <div class="prompt" id="p5b"><p>ทำจุดเซฟ Git ใช้ข้อความว่า เวอร์ชันที่ Deploy แล้ว ตามด้วยวันที่วันนี้ แล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
-      <button type="button" class="btn" data-copy="p5b">คัดลอกคำสั่งจุดเซฟ</button>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 11</span> เซฟเวอร์ชันที่ Deploy</h3>
+      <p class="hint">เพื่อนเปิดลิงก์ได้แล้ว ทำจุดเซฟเวอร์ชันนี้</p>
+      <div class="prompt" id="p11"><p>ทำจุดเซฟ Git ใช้ข้อความว่า เวอร์ชันที่ Deploy แล้ว ตามด้วยวันที่วันนี้ แล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p11">คัดลอกคำสั่ง 11</button>
       <p class="msg" aria-live="polite"></p>
-      <a class="btn btn-primary" href="/class/tni/w4/homework/" style="width:100%;margin-top:6px">ไปหน้าส่งลิงก์ CRM</a>
+      <a class="btn" href="/class/tni/w4/homework/" style="width:100%;margin-top:14px">ไปหน้าการบ้าน</a>
     </section>
 
-    <section class="card" aria-labelledby="h-q">
-      <h2 id="h-q">โควตาหมดกลางทาง</h2>
-      <p class="muted">คุณเปิดโฟลเดอร์เดิมใน Coding Agent ตัวสำรอง เช่น Antigravity แล้ววางคำสั่งนี้ AI จะอ่านไฟล์แล้วทำต่อจากงานเดิม</p>
-      <div class="prompt" id="pq"><p>อ่าน AGENTS.md กับ SPEC.md แล้วดูไฟล์ในโฟลเดอร์ว่าทำถึงขั้นไหนแล้ว<br>จากนั้นทำขั้นต่อไปต่อจากงานเดิม ตอบสั้นๆ ว่าจะทำอะไร</p></div>
-      <button type="button" class="btn btn-primary" data-copy="pq">คัดลอกคำสั่งทำงานต่อ</button>
+    <section class="card" aria-labelledby="h-more">
+      <h2 id="h-more">ทำต่อในแอปอื่น</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 12</span> ทำต่อจากงานเดิม</h3>
+      <p class="hint">ถ้าโควตาหมดกลางทาง เปิดโฟลเดอร์เดิมใน Coding Agent ตัวอื่นที่คุณมี Antigravity ก็ใช้ได้เหมือนกัน แล้ววาง</p>
+      <div class="prompt" id="p12"><p>อ่าน AGENTS.md กับ SPEC.md แล้วดูไฟล์ในโฟลเดอร์ว่าทำถึงขั้นไหนแล้ว<br>จากนั้นทำขั้นต่อไปต่อจากงานเดิม ตอบสั้นๆ ว่าจะทำอะไร</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p12">คัดลอกคำสั่ง 12</button>
       <p class="msg" aria-live="polite"></p>
     </section>
   </main>
