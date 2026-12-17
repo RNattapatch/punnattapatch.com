@@ -1102,7 +1102,20 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             </div>
             <p class="mt-6 text-[1.05rem] text-white">ส่วนต่างราว <span class="font-bold tabular-nums">{baht(COST_GAP)}</span> บาทต่อปี</p>
             <div class="mt-10 rounded-2xl bg-[#1C1C1E] p-5 md:p-7" data-cost-buys>
-              <p class="text-[1.05rem] text-white"><Phrases text={`ถ้าแอดมินคนนี้ทำงานกับคุณ ${COST_YEARS} ปี / ส่วนต่างจะรวมเป็น`} /></p>
+              <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2 md:gap-4" data-cost-versus>
+                <div class="rounded-xl bg-black px-2 py-4 text-center">
+                  <P1Icon name="person" class="mx-auto size-11 text-white md:size-14" stroke={1.4} />
+                  <p class="mt-2 whitespace-nowrap text-[0.95rem] leading-snug text-white">พนักงาน 1 คน<br />{COST_YEARS} ปี</p>
+                  <p class="mt-1 whitespace-nowrap text-[1.05rem] font-bold text-white tabular-nums md:text-[1.4rem]">{baht(ADMIN_YEAR * COST_YEARS)} บาท</p>
+                </div>
+                <p class="self-center text-[0.95rem] font-bold text-[#AEAEB2]">ปะทะ</p>
+                <div class="rounded-xl bg-black px-2 py-4 text-center">
+                  <P1Icon name="bot" class="mx-auto size-11 text-[#DD4155] md:size-14" stroke={1.4} />
+                  <p class="mt-2 whitespace-nowrap text-[0.95rem] leading-snug text-white">AI 1 บัญชี<br />{COST_YEARS} ปี</p>
+                  <p class="mt-1 whitespace-nowrap text-[1.05rem] font-bold text-[#DD4155] tabular-nums md:text-[1.4rem]">{baht(AI_YEAR * COST_YEARS)} บาท</p>
+                </div>
+              </div>
+              <p class="mt-6 text-[1.05rem] text-white"><Phrases text={`ถ้าแอดมินคนนี้ทำงานกับคุณ ${COST_YEARS} ปี / คุณจะเซฟเงินไปได้`} /></p>
               <p class="mt-1 text-[2.6rem] font-bold leading-tight text-[#DD4155] tabular-nums md:text-[3.4rem]">{baht(COST_GAP_TOTAL)} บาท</p>
               <p class="mt-6 font-semibold text-white">คุณเลือกเอาเงินก้อนนี้ไปซื้อได้ 1 อย่าง เช่น</p>
               <ul class="mt-4 grid gap-3 md:grid-cols-4">
