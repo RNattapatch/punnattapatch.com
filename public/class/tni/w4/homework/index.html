@@ -4,237 +4,979 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex" />
-  <title>ส่งลิงก์ CRM สัปดาห์ 4</title>
-  <meta name="description" content="การบ้านสัปดาห์ที่ 4 ส่งลิงก์เว็บแอป CRM ที่ลงท้าย /exec รายการเดียว และ My Learning Action Plan" />
+  <title>การบ้านสัปดาห์ที่ 4 AI Pro Office</title>
+  <meta name="description" content="การบ้านสัปดาห์ที่ 4 CRM ของฉันเปิดผ่านลิงก์ได้ 4 ช่อง สำหรับคลาส AI Pro Office ส่งเป็นไฟล์ Word ในระบบ FutureSkill" />
   <meta name="theme-color" content="#072B4E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/class/tni/kit.css?v=ac4ffc0a" />
   <!--
-    W4 homework, AI Pro Office (TNI × FutureSkill 2569), deck v2 S118 / S119 / S120 / S121, outline v0.7 §4.
-    One item: the learner's Apps Script web app link (/exec). Saved per learner through /class/tni/cloud.js
-    (class template row tni-w4, knowledge repo w4-deck/web/class-homework-template.json); our checker reads it with
-    tools/homework.py export and may add one TEST-TNI customer (learners are told on S119).
+    W4 homework, AI Pro Office (TNI × FutureSkill 2569), deck v2 S004a / S118 / S119 / S120 (Pun 18 Dec night: same flow as W3).
+    4 slots: /exec link + check, CRM screenshot, post-test, My Learning Action Plan. Name login via /class/tni/cloud.js (class row tni-w4,
+    same row as /pre-quiz and /post-quiz). "ตรวจลิงก์" = POST /api/homework/<slug>/exec-peek (offer-api Worker) fetches the learner's
+    Apps Script page server side; its index.html goes into the Word file as code text, never stored. Word built in the browser with
+    docx@9.5.1, print-to-PDF fallback. Learner uploads the Word file to FutureSkill (CONFIG.fsModule).
+    Field ids must exist in the class template (knowledge repo w4-deck/web/class-homework-template.json): "_" in a page key travels as "."
   -->
   <style>
-    .due { background: #fff; color: var(--navy); border-radius: 12px; padding: 8px 12px; display: inline-block; font-weight: 700; margin: 12px 0 0; font-size: 17px; }
-    .sh { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
-    .sh .num { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font-family: "Prompt", sans-serif; font-weight: 800; flex: none; }
-    .pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 700; background: #FDECEC; color: #9E0007; margin-left: 6px; vertical-align: middle; }
-    .pill.soft { background: var(--soft); color: var(--navy); }
-    #link { font-size: 17px; }
-    .lk-ok { color: var(--ok); font-weight: 700; }
-    .lk-bad { color: var(--bad); font-weight: 700; }
-    .lk-warn { color: var(--warn); font-weight: 700; }
-    .checks { list-style: none; margin: 10px 0 12px; padding: 0; }
-    .checks li { margin: 0 0 8px; }
-    .checks label { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--field); border-radius: 14px; padding: 12px 14px; cursor: pointer; }
-    .checks input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--navy); }
-    .checks label:has(input:checked) { border-color: var(--ok); background: var(--okbg); }
-    .actions { display: grid; gap: 10px; margin: 6px 0 0; }
-    @media (min-width: 600px) { .actions { grid-template-columns: 1fr 1.4fr; } }
-    .actions .btn { width: 100%; }
-    .sent { display: none; background: var(--okbg); color: var(--ok); border-radius: 14px; padding: 12px 14px; font-weight: 700; margin: 12px 0 0; }
-    .sent.on { display: block; }
-    .levels { list-style: none; margin: 8px 0 0; padding: 0; }
-    .levels li { display: flex; gap: 10px; padding: 8px 12px; border-radius: 12px; background: #F0F2F5; margin: 0 0 6px; font-size: 17px; }
-    .levels b { color: var(--navy); font-family: "Prompt", sans-serif; flex: none; min-width: 60px; }
-    .ap { display: grid; gap: 12px; }
-    .ap .field { margin: 0; }
-    .ap textarea, .commit textarea { width: 100%; box-sizing: border-box; min-height: 64px; resize: vertical; background: #fff; border: 1.5px solid var(--field); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 18px; }
-    .ap .sub { font-size: 16px; color: var(--muted); margin: 0 0 4px; }
-    .commit { background: #FDECEC; border: 1.5px solid #F5C6C8; border-radius: 16px; padding: 14px; margin: 12px 0 0; }
-    .commit label.lb { color: #9E0007; }
-    .line-card { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .line-card img { width: 132px; height: 132px; border: 1px solid var(--line); border-radius: 10px; flex: none; }
-    .line-card .tx { flex: 1; min-width: 200px; }
-    .line-card .tx p { margin: 0 0 8px; }
+    :root {
+      --navy: #072B4E; --coral: #DD4155; --bg: #F7F5F0; --ink: #1B2430; --muted: #5B6573;
+      --line: #DDD8CC; --field: #BAC3CF; --ok: #1E7A4C; --okbg: #E4F3EA;
+      --warn: #6B4500; --warnbg: #FFF1CC; --bad: #A3122A;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Sukhumvit Set", "Noto Sans Thai", sans-serif; font-size: 18px; line-height: 1.6; min-height: 100vh; }
+    h1, h2, h3 { font-family: "Prompt", "Sukhumvit Set", "Noto Sans Thai", sans-serif; color: var(--navy); line-height: 1.3; margin: 0; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; opacity: 0; pointer-events: none; }
+    :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+    .hero { background: var(--navy); color: #fff; padding: 26px 0 24px; }
+    .hero .kicker { margin: 0 0 6px; font-weight: 600; color: #C9D8E8; font-size: 16px; }
+    .hero h1 { color: #fff; font-size: 26px; }
+    .hero .due { margin: 10px 0 0; color: #E9F0F7; font-size: 17px; }
+    .hero .due b { color: #fff; }
+    @media (min-width: 600px) { .hero h1 { font-size: 32px; } }
+    main { padding: 18px 0 40px; }
+
+    .card { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 16px; margin: 0 0 16px; position: relative; }
+    .sh { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; margin: 0 0 10px; }
+    .num { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font-family: "Prompt", sans-serif; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .sh h2 { font-size: 22px; flex: 1 1 200px; }
+    .tick { background: var(--okbg); color: var(--ok); border-radius: 999px; padding: 4px 12px; font-size: 15px; font-weight: 700; }
+    .tag { background: #ECEFF4; color: var(--navy); border-radius: 999px; padding: 4px 12px; font-size: 15px; font-weight: 700; }
+    .intro h2 { font-size: 21px; margin: 0 0 8px; }
+    .intro h3 { font-size: 19px; margin: 14px 0 4px; }
+    .how { margin: 6px 0 10px; padding-left: 24px; }
+    .how li { margin: 4px 0; }
+    .muted { color: var(--muted); margin: 0; }
+    .pTxt { font-weight: 700; color: var(--navy); margin: 16px 0 6px; }
+    .bar { height: 14px; background: #E8E4DA; border-radius: 999px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--coral); border-radius: 999px; transition: width .2s ease-out; }
+    .bar.full i { background: var(--ok); }
+    main > section, main > details { scroll-margin-top: 110px; }   /* keeps headings clear of the sticky name bar */
+
+    .hint { font-size: 16px; color: var(--muted); margin: 0 0 8px; }
+    .field { margin: 0 0 14px; }
+    label { display: block; font-weight: 600; color: var(--navy); margin: 0 0 4px; font-size: 18px; }
+    input[type="text"], input[type="date"], textarea { width: 100%; min-width: 0; background: #fff; border: 1.5px solid var(--field); border-radius: 12px; padding: 12px 14px; min-height: 52px; font-size: 18px; line-height: 1.5; color: var(--ink); }
+    input[type="date"] { -webkit-appearance: none; appearance: none; }
+    textarea { display: block; resize: none; overflow: hidden; }
+    input::placeholder, textarea::placeholder { color: #6B7485; opacity: 1; }
+    input:focus, textarea:focus { outline: 3px solid #A9C4DE; outline-offset: 1px; border-color: var(--navy); }
+
+    .seg { display: flex; gap: 6px; background: #EFECE4; padding: 4px; border-radius: 14px; margin: 0 0 14px; }
+    .seg button { flex: 1; min-height: 48px; border: 0; background: transparent; border-radius: 11px; font-size: 17px; font-weight: 700; color: var(--muted); }
+    .seg button[aria-pressed="true"] { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(7, 43, 78, .2); }
+    .box { border-left: 5px solid var(--navy); padding: 2px 0 2px 14px; margin: 0 0 20px; }
+    .box label { font-size: 19px; }
+    .bc { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; margin: 6px 0 0; font-size: 16px; color: var(--muted); }
+    .pill { display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: 15px; font-weight: 700; background: #ECEFF4; color: var(--navy); }
+    .pill.good { background: var(--okbg); color: var(--ok); }
+    .cnt { font-size: 16px; color: var(--muted); margin: 8px 0 6px; font-weight: 600; }
+    .cnt.over { color: var(--bad); }
+    .warn { background: var(--warnbg); color: var(--warn); border: 1.5px solid #E7C15C; border-radius: 14px; padding: 12px 14px; font-size: 17px; margin: 10px 0; }
+    .msg { min-height: 24px; margin: 10px 0 0; font-weight: 700; color: var(--ok); font-size: 17px; }
+    .msg.bad { color: var(--bad); }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 0; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 10px 18px; border-radius: 14px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font-size: 18px; font-weight: 700; flex: 1 1 200px; margin: 0; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-danger { border-color: var(--bad); color: var(--bad); }
+    .btn-big { min-height: 60px; font-size: 20px; flex: 1 1 100%; }
+    .btn:disabled { opacity: .6; cursor: wait; }
+
+    .shot { position: relative; border: 1.5px dashed #AEB9C8; border-radius: 16px; padding: 14px; margin: 0 0 16px; background: #FCFCFA; }
+    .shh { font-size: 18px; margin: 0 0 8px; }
+    .shotprev { background: #EEF2F7; border-radius: 12px; min-height: 110px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0 0 12px; }
+    .shotprev img { display: block; max-width: 100%; height: auto; max-height: 420px; }
+    .shotprev.multi { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; padding: 10px; align-items: start; }
+    .thumb { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+    .shotprev.multi .thumb img { max-height: 220px; }
+    .thumbRm { padding: 6px 12px; font-size: 15px; min-height: 40px; flex: 0 0 auto; }   /* .btn flex-basis 200px made it 200px tall inside the column */
+    .fileBtn.off { opacity: .55; pointer-events: none; }
+    .empty { color: var(--muted); margin: 0; }
+    .sr:focus-visible ~ .btns .fileBtn { outline: 3px solid var(--navy); outline-offset: 2px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; margin: 12px 0 0; cursor: pointer; font-weight: 500; color: var(--ink); }
+    .check input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--navy); }
+
+    .col { border-radius: 18px; padding: 14px 12px 6px; margin: 0 0 14px; border: 1.5px solid transparent; }
+    .colHd { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+    .colHd h3 { font-size: 20px; }
+    .colHd svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .nb { width: 44px; height: 44px; border-radius: 50%; color: #fff; font-family: "Prompt", sans-serif; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .en { font-family: "Prompt", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .6px; }
+    .sub { font-size: 16px; margin: 0 0 10px; }
+    .slot { margin: 0 0 12px; }
+    /* was .slot.num: collided with the 40px .num section badge and squeezed each row to 40px */
+    .slot.nrow { display: flex; gap: 8px; align-items: flex-start; }
+    .slot.nrow .sn { width: 28px; height: 28px; margin-top: 12px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .slot.nrow > div { flex: 1; min-width: 0; }
+    .pl { display: inline-block; border-radius: 8px; padding: 3px 10px; font-weight: 700; font-size: 15px; margin: 0 0 6px; }
+    .timebox { display: inline-block; background: #fff; border-radius: 999px; padding: 3px 12px; font-size: 15px; font-weight: 700; color: var(--navy); margin: 0 0 10px; }
+    .commit { background: #FDECEC; border: 1.5px solid #F5C6C8; border-radius: 18px; padding: 16px 14px; margin: 4px 0 6px; }
+    .commit h3 { color: #9E0007; font-size: 20px; }
+    .commit .sub { color: #5A2A2C; margin: 0 0 8px; }
+    .commit textarea { border-color: #F0B3B6; background: #fff; }
+    .rk { width: 52px; height: 52px; border-radius: 50%; background: #C80008; color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+    .rk svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .rub { list-style: none; margin: 0; padding: 0; }
+    .rrow { display: flex; gap: 10px 12px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid #ECE8DF; }
+    .rrow:last-child { border-bottom: 0; }
+    .rtxt { flex: 1 1 220px; min-width: 0; }
+    .rtxt b { color: var(--navy); }
+    .rd { display: block; font-size: 16px; color: var(--muted); }
+    .ladder { list-style: none; margin: 0; padding: 0; }
+    .ladder li { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 12px; margin: 0 0 6px; background: #F3F5F8; font-size: 17px; }
+    .ladder li b { min-width: 24px; font-family: "Prompt", sans-serif; }
+    .ladder li.on { background: var(--navy); color: #fff; }
+    .lvl { background: #FBFAF7; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; margin: 14px 0 0; }
+    .lvlNow { font-size: 19px; color: var(--navy); margin: 0 0 10px; font-weight: 600; }
+    .lvlNow b { font-family: "Prompt", sans-serif; font-size: 26px; margin-right: 6px; }
+    .note { font-size: 16px; color: var(--muted); margin: 10px 0 0; }
+    .danger { border-top: 1.5px dashed var(--line); margin-top: 18px; padding-top: 14px; }
+    .nextbox { background: #F3F5F8; border-radius: 14px; padding: 14px; margin: 14px 0 0; }
+    .nextbox p { margin: 0 0 8px; }
+    .nextbox a { color: var(--navy); font-weight: 700; word-break: break-all; }
+    .back { display: inline-flex; align-items: center; min-height: 48px; padding: 6px 2px; color: #fff; font-weight: 700; font-size: 18px; text-decoration: underline; text-underline-offset: 4px; margin: 0 0 6px; }
+    footer { text-align: center; color: var(--muted); font-size: 15px; padding: 0 16px 40px; }
+
+    .lk-ok { color: var(--ok); } .lk-warn { color: var(--warn); } .lk-bad { color: var(--bad); }
+    .peek { margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; }
+    .peek:empty { display: none; }
+    .peek.ok { border-color: var(--ok); background: var(--okbg); }
+    .peek.bad { border-color: var(--bad); background: #FDECEC; }
+    .peek.warn { border-color: #E0B44C; background: var(--warnbg); }
+    .peek p { margin: 0 0 4px; } .peek p:last-child { margin: 0; }
+    .btn[aria-disabled="true"] { opacity: .5; }
+    pre.code { white-space: pre-wrap; word-break: break-word; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; max-height: 320px; overflow: auto; }
+    #print { display: none; }
+    @media print {
+      @page { size: A4; margin: 16mm; }
+      body > :not(#print) { display: none !important; }   /* display, not visibility: hidden content still made 13 blank pages */
+      #print { display: block !important; position: static; width: 100%; color: #000; background: #fff; font-size: 12pt; line-height: 1.5; }
+      #print h1 { font-size: 18pt; color: #072B4E; margin: 0 0 4px; }
+      #print h2 { font-size: 14pt; color: #072B4E; margin: 14px 0 6px; break-after: avoid; }
+      #print p { margin: 0 0 4px; }
+      #print .pe { color: #666; }
+      #print pre { white-space: pre-wrap; word-break: break-word; margin: 0 0 8px; padding: 8px; border: 1px solid #bbb; font: inherit; font-size: 11pt; }
+      #print .fig { break-inside: avoid; margin: 6px 0 4px; }
+      #print img { display: block; width: 100%; height: auto; }
+      #print .cap { font-size: 11pt; color: #333; }
+      #print table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+      #print td, #print th { border: 1px solid #bbb; padding: 4px 6px; vertical-align: top; font-size: 11pt; }
+    }
+
+    /* W3 additions */
+    .sum dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+    .sum dt { font-weight: 700; color: var(--navy); }
+    .sum dd { margin: 0; }
+    .sum ol { margin: 0; padding-left: 22px; }
+    .sub3 { font-size: 19px; margin: 18px 0 6px; }
+    .sub4 { font-size: 17px; margin: 14px 0 6px; color: var(--navy); }
+    .savebar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 14px 0 4px; }
+    .savebar .msg { margin: 0; }
+    select { width: 100%; min-height: 52px; border: 1.5px solid var(--field); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 18px; background: #fff; color: var(--ink); }
+    select:focus { outline: 3px solid #A9C4DE; outline-offset: 1px; border-color: var(--navy); }
+    fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+    legend { font-weight: 700; color: var(--navy); font-size: 18px; margin: 0 0 4px; padding: 0; }
+    .check .why { display: block; color: var(--muted); font-size: 15px; }
+    .radio { display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; margin: 0 0 8px; cursor: pointer; font-weight: 500; color: var(--ink); font-size: 17px; }
+    .radio input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--navy); }
+    .radio:has(input:checked) { border-color: var(--navy); background: #F1F5FA; }
+    .radio small { display: block; color: var(--muted); font-size: 15px; }
+    .formula { font-size: 16px; background: #F3F5F8; border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; }
+    details.ex { border: 1.5px solid var(--line); border-radius: 14px; margin: 16px 0 0; background: #FBFAF7; }
+    details.ex > summary, details.exall > summary { cursor: pointer; min-height: 48px; padding: 12px 14px; font-weight: 700; color: var(--navy); list-style-position: inside; }
+    details.ex > div { padding: 0 14px 12px; }
+    details.exall { padding: 0; }
+    details.exall > summary { font-size: 19px; }
+    details.exall > div { padding: 0 16px 16px; }
+    .exb p { margin: 0 0 8px; }
+    .exb h3 { font-size: 19px; margin: 18px 0 8px; padding-top: 12px; border-top: 1.5px solid var(--line); }
+    .exb h3:first-child { border-top: 0; padding-top: 0; margin-top: 4px; }
+    .exb .pe { color: var(--muted); }
+    .tw { overflow-x: auto; margin: 4px 0 10px; }
+    .tw table { border-collapse: collapse; width: 100%; font-size: 16px; }
+    .tw th, .tw td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+    .tw th { background: #F1F3F6; color: var(--navy); }
+    .exnote { font-size: 15px; color: var(--muted); margin: 0 0 8px; }
+    .wf { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; background: #fff; margin: 4px 0 10px; }
+    .wfb { flex: 1 1 140px; border: 1.5px solid var(--navy); border-radius: 10px; padding: 8px 10px; font-size: 15px; position: relative; }
+    .wfb .g { font-style: normal; display: inline-block; background: var(--navy); color: #fff; border-radius: 999px; padding: 0 8px; font-size: 13px; font-weight: 700; margin-left: 4px; }
+    .wfb.p { border-color: var(--coral); border-width: 2.5px; }
+    .wfb.n { border-color: #1E8A5A; border-width: 2.5px; background: #EEF8F2; }
+    .wfb b { display: block; font-weight: 700; color: var(--navy); }
+    .wfb .who { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .wfa { text-align: center; color: var(--muted); line-height: 1; margin: 3px 0; }
+    .wf .cap { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+    .voc { margin: 0; padding: 0 14px 12px; }
+    .voc dt { font-weight: 700; color: var(--navy); margin: 8px 0 0; }
+    .voc dd { margin: 0; }
+    .qz { list-style: none; margin: 0; padding: 0; }
+    .qz li { display: flex; gap: 10px 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid #ECE8DF; }
+    .qz li:last-child { border-bottom: 0; }
+    .qz a { color: var(--navy); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+    .steps { padding-left: 24px; margin: 8px 0; }
+    .steps li { margin: 0 0 8px; }
+    .shotsteps figure { margin: 0 0 14px; }
+    .shotsteps img { display: block; width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 12px; }
+    .shotsteps figcaption { font-size: 15px; color: var(--muted); margin: 4px 0 0; }
+    @media (max-width: 420px) { .sum dl { grid-template-columns: 1fr; } .sum dt { margin-top: 6px; } }
   </style>
 </head>
 <body>
-  <header class="top">
+  <header class="hero">
     <div class="wrap">
       <a class="back" href="/class/tni/w4/">← กลับเมนูสัปดาห์ 4</a>
-      <p class="brand">สัปดาห์ที่ 4  ปิดคลาส</p>
-      <h1>การบ้านสัปดาห์ 4<br />ส่งลิงก์ CRM รายการเดียว</h1>
-      <p class="lead">คุณส่งลิงก์เว็บแอป CRM ของคุณที่ลงท้าย /exec ในห้องตอนท้ายวัน ถ้ายังไม่เสร็จ คุณกลับมาส่งที่หน้านี้ได้</p>
-      <p class="due">ส่งได้ถึงศุกร์ 25 ธ.ค. 2569 เวลา 20:00 น.</p>
+      <p class="kicker">AI Pro Office สัปดาห์ที่ 4</p>
+      <h1>การบ้านสัปดาห์ที่ 4 : CRM ของฉันเปิดผ่านลิงก์ได้</h1>
+      <p class="due">ส่ง 1 ไฟล์ Word ในระบบ FutureSkill <span data-mod></span> ภายใน <b id="due"></b></p>
     </div>
   </header>
-  <main class="wrap" id="mount">
-    <section class="card" aria-labelledby="h-what">
-      <h2 id="h-what">ตัวตรวจทำอะไรกับลิงก์ของคุณ</h2>
-      <p class="muted">เอเจนต์ตรวจงานจะเปิดลิงก์ของคุณ แล้วเพิ่มลูกค้าทดสอบชื่อ TEST-TNI หนึ่งราย เพื่อดูว่าข้อมูลขึ้นในชีตจริง ระบบนี้ใครมีลิงก์ก็เปิดได้ คุณจึงใช้ข้อมูลสมมุติเท่านั้น</p>
-      <p class="hint">ลิงก์ที่ถูกต้องคือลิงก์ใต้คำว่า Web app หลังคุณกด Deploy หน้าตาแบบนี้ https://script.google.com/macros/s/รหัสยาว/exec</p>
+
+  <main class="wrap">
+    <div id="storeNote" class="warn" role="status" hidden>เบราว์เซอร์นี้ไม่ให้เก็บข้อมูลในเครื่อง ถ้ายังไม่ได้กรอกชื่อด้านบน ข้อมูลจะหายเมื่อปิดหน้านี้ ดาวน์โหลดไฟล์ Word ไว้ก่อนปิดนะครับ</div>
+
+    <section class="card intro sum" aria-labelledby="intro-h">
+      <h2 id="intro-h">การบ้านนี้ในหนึ่งหน้าจอ</h2>
+      <dl>
+        <dt>ทำอะไร</dt>
+        <dd>การบ้านสัปดาห์นี้มี 4 ช่อง ช่อง 1 กับ 2 คุณทำเสร็จในห้องตอนจบขั้น 5 เปิดร้าน ส่วนช่อง 3 กับ 4 คุณทำตอนปิดคลาสหรือทำต่อที่บ้านก็ได้
+          <ol>
+            <li>คุณวางลิงก์ CRM ที่ลงท้าย /exec ในช่อง 1 แล้วกดตรวจลิงก์จนขึ้นว่าผ่าน</li>
+            <li>คุณแนบภาพหน้าจอ CRM ที่มีลูกค้าอย่างน้อย 1 รายในช่อง 2</li>
+            <li>คุณทำแบบทดสอบหลังเรียน 10 ข้อ แล้วผลจะขึ้นในช่อง 3 เอง</li>
+            <li>คุณเขียน My Learning Action Plan ในช่อง 4 แล้วดาวน์โหลดไฟล์ Word ไปส่งในระบบ FutureSkill</li>
+          </ol>
+        </dd>
+        <dt>ส่งอะไร</dt>
+        <dd>ไฟล์ Word ไฟล์เดียวจากปุ่มท้ายหน้า ในไฟล์มีลิงก์ ผลตรวจลิงก์ ภาพหน้าจอ ผลแบบทดสอบ และแผนของคุณ ส่วนโค้ดหน้าบ้าน ระบบดึงจากลิงก์ของคุณมาใส่ท้ายไฟล์ให้เอง คุณไม่ต้องส่งอะไรแยก</dd>
+        <dt>ส่งที่ไหน</dt>
+        <dd><b>ระบบ FutureSkill</b> <span data-mod></span></dd>
+        <dt>ส่งภายใน</dt>
+        <dd><b id="due2"></b></dd>
+      </dl>
+      <p class="hint" style="margin:12px 0 0">ระบบบันทึกให้ทุกครั้งที่พิมพ์ กรอกบนมือถือในห้องแล้วไปทำต่อบนคอมที่บ้านได้ ขอแค่กรอกชื่อเดิม</p>
+      <div class="btns"><a class="btn" href="#exAll" id="bEx">ดูตัวอย่างการบ้านที่เติมครบ 4 ช่อง</a></div>
+      <details class="ex">
+        <summary>ศัพท์ 9 คำของสัปดาห์นี้</summary>
+        <dl class="voc" id="voc"></dl>
+      </details>
+      <p class="pTxt" id="pTxt" aria-live="polite"></p>
+      <p class="hint">ตัวนับนี้นับการบ้าน 4 ช่อง ช่องที่เสร็จแล้วจะมีป้าย เสร็จแล้ว ถ้าช่องที่ทำในห้องยังไม่ครบ คุณเติมต่อที่บ้านได้</p>
+      <div class="bar" id="pBar" role="progressbar" aria-label="ความคืบหน้าการบ้าน" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i id="pFill"></i></div>
     </section>
 
-    <section class="card cc-hide" id="sendCard" aria-labelledby="h-send">
-      <div class="sh"><span class="num" aria-hidden="true">1</span><h2 id="h-send">วางลิงก์ CRM ของคุณ <span class="pill">ต้องทำ</span></h2></div>
-      <div class="field">
-        <label class="lb" for="link">ลิงก์เว็บแอปที่ลงท้าย /exec</label>
-        <input type="text" id="link" data-k="link" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="https://script.google.com/macros/s/.../exec" />
-        <p class="hint" id="linkMsg" role="status" aria-live="polite" style="margin-top:6px"></p>
-      </div>
-      <p class="lb" style="margin:0">เช็คก่อนกดส่ง</p>
-      <p class="hint" style="margin:0">ข้อ 1 กับข้อ 3 ต้องติ๊ก ส่วนข้อ 2 ถ้ายังทำไม่ได้ คุณก็ส่งลิงก์ได้ เพราะระดับ 1 คือเปิดลิงก์ได้</p>
-      <ul class="checks">
-        <li><label><input type="checkbox" data-k="chk1" /><span>ฉันเปิดลิงก์นี้ในแท็บใหม่แล้ว หน้า CRM ขึ้นจริง</span></label></li>
-        <li><label><input type="checkbox" data-k="chk2" /><span>หน้าเว็บเพิ่มลูกค้าและเพิ่มสินค้าได้ แล้วแถวใหม่ขึ้นในชีต</span></label></li>
-        <li><label><input type="checkbox" data-k="chk3" /><span>ในระบบมีแต่ข้อมูลสมมุติ ไม่มีข้อมูลลูกค้าจริง รหัสผ่าน หรือกุญแจ</span></label></li>
-      </ul>
-      <div class="actions">
-        <a class="btn" id="openLink" href="#" target="_blank" rel="noopener" aria-disabled="true">เปิดลิงก์ทดสอบ</a>
-        <button type="button" class="btn btn-primary" id="send">ส่งลิงก์</button>
-      </div>
-      <p class="msg" id="sendMsg" role="status" aria-live="polite"></p>
-      <p class="sent" id="sentBox" role="status"></p>
-      <p class="hint" style="margin-top:10px">ถ้าคุณแก้โค้ดแล้วกด Deploy แบบสร้างรายการใหม่ ลิงก์จะเปลี่ยน คุณวางลิงก์ใหม่แล้วกดส่งอีกครั้งได้ ส่วนการแก้ผ่าน Manage deployments แล้วเลือกเวอร์ชันใหม่ ลิงก์จะเหมือนเดิม</p>
+    <details class="card exall" id="exAll">
+      <summary>ตัวอย่างการบ้านที่เติมครบ 4 ช่อง (ข้อมูลสมมุติ)</summary>
+      <div class="exb" id="exBody"></div>
+    </details>
+
+    <section class="card" id="st0" aria-labelledby="h0">
+      <div class="sh"><h2 id="h0">ข้อมูลผู้เรียน</h2><span class="tag">ต้องกรอก</span><span class="tick" id="tick0" hidden>เสร็จแล้ว</span></div>
+      <p class="hint">ใส่ชื่อให้ตรงกับที่ลงทะเบียนคลาสไว้ ทีมงานใช้ชื่อนี้เช็คว่าใครส่งการบ้านแล้ว ไม่ต้องใส่ชื่อบริษัท</p>
+      <div class="field"><label for="f-fname">ชื่อจริง</label><input type="text" id="f-fname" data-k="fname" autocomplete="given-name" placeholder="เช่น สมชาย" /></div>
+      <div class="field"><label for="f-lname">นามสกุล</label><input type="text" id="f-lname" data-k="lname" autocomplete="family-name" placeholder="เช่น ใจดี" /></div>
+      <div class="field"><label for="f-nick">ชื่อเล่น</label><input type="text" id="f-nick" data-k="nick" autocomplete="nickname" placeholder="เช่น เอ" /></div>
+      <div class="field"><label for="f-dept">แผนกและตำแหน่ง</label><input type="text" id="f-dept" data-k="dept" autocomplete="off" placeholder="เช่น ธุรการฝ่ายขาย" /></div>
+      <h3 class="sub3">แบบทดสอบก่อนเรียน</h3>
+      <p class="hint">ผลแบบทดสอบก่อนเรียนจะไปอยู่ในไฟล์ Word ให้เอง</p>
+      <ul class="qz" id="qz"></ul>
     </section>
 
-    <section class="card" aria-labelledby="h-lv">
-      <h2 id="h-lv">ตัวตรวจไล่ดู 5 ระดับ</h2>
-      <p class="muted">ระดับ 1 คือเป้าหมายขั้นต่ำของสัปดาห์นี้ ถ้าลิงก์เปิดได้แล้ว คุณค่อยไล่แก้ขึ้นทีละระดับ</p>
-      <ul class="levels">
-        <li><b>ระดับ 1</b><span>เปิดลิงก์ได้</span></li>
-        <li><b>ระดับ 2</b><span>หน้าบ้านครบ มีรายชื่อลูกค้า ช่องค้นหา ตัวกรองหมวด ฟอร์มเพิ่มลูกค้า รายการสินค้า และฟอร์มเพิ่มสินค้า</span></li>
-        <li><b>ระดับ 3</b><span>เปิดบนจอมือถือแล้วไม่มีส่วนไหนล้นจอ</span></li>
-        <li><b>ระดับ 4</b><span>ลูกค้าทดสอบที่เพิ่มพร้อมสินค้าที่สนใจ รีเฟรชแล้วยังค้นเจอ และการ์ดแสดงชื่อสินค้าถูกตัว</span></li>
-        <li><b>ระดับ 5</b><span>ผ่านระดับ 4 และไม่มีข้อมูลจริงหรือกุญแจในโค้ดหน้าบ้าน</span></li>
-      </ul>
+    <!-- 1 -->
+    <section class="card" id="st1" aria-labelledby="h1">
+      <div class="sh"><span class="num" aria-hidden="true">1</span><h2 id="h1">ลิงก์ CRM ที่ลงท้าย /exec</h2><span class="tag">ในห้อง ขั้น 5</span><span class="tick" id="tick1" hidden>เสร็จแล้ว</span></div>
+      <p class="hint">คุณกด Deploy ใน Apps Script แล้วกด Copy ลิงก์ใต้คำว่า Web app มาวางในช่องนี้ จากนั้นกดตรวจลิงก์ ระบบจะเปิดลิงก์ของคุณแบบคนนอก เหมือนเพื่อนกดจาก LINE ถ้าผ่าน แปลว่าคนอื่นเปิดได้จริง</p>
+      <div class="field"><label for="f-link">ลิงก์เว็บแอปที่ลงท้าย /exec</label><input type="text" id="f-link" data-k="link" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+      <p class="msg" id="linkMsg" role="status" aria-live="polite"></p>
+      <div class="btns"><button type="button" class="btn btn-primary" id="bCheck">ตรวจลิงก์</button><a class="btn" id="openLink" href="#" target="_blank" rel="noopener" aria-disabled="true">เปิดลิงก์ในแท็บใหม่</a></div>
+      <div class="peek" id="peekBox" role="status" aria-live="polite"></div>
+      <p class="hint">ถ้าคุณแก้โค้ดแล้วกด Deploy แบบสร้างรายการใหม่ ลิงก์จะเปลี่ยน คุณวางลิงก์ใหม่แล้วกดตรวจอีกครั้ง ส่วนการแก้ผ่าน Manage deployments แล้วเลือกเวอร์ชันใหม่ ลิงก์จะเหมือนเดิม</p>
+      <p class="hint">ตัวตรวจของผู้สอนจะเปิดลิงก์นี้ และเพิ่มลูกค้าทดสอบ TEST-TNI หนึ่งรายในชีตของคุณตามที่แจ้งในห้อง</p>
+      <details class="ex" data-ex="1"><summary>ดูตัวอย่างช่องนี้</summary><div class="exb"></div></details>
     </section>
 
-    <section class="card cc-hide" id="apCard" aria-labelledby="h-ap">
-      <div class="sh"><span class="num" aria-hidden="true">2</span><h2 id="h-ap">My Learning Action Plan <span class="pill soft">ทำในห้องตอนปิดคลาส</span></h2></div>
-      <p class="muted">คุณกรอกช่องละหนึ่งประโยคก็พอ เลือกสิ่งที่เริ่มได้จริงในวันจันทร์ ระบบบันทึกให้ทุกครั้งที่พิมพ์ ไม่ต้องกดส่งแยก</p>
-      <div class="ap">
-        <div class="field"><label class="lb" for="ap1">01 สิ่งที่ได้เรียนรู้</label><p class="sub">3 ข้อที่ได้จากวันนี้</p><textarea id="ap1" data-k="ap1" rows="2" placeholder="เช่น Coding Agent ทำงานกับไฟล์ในเครื่องเรา ฉันต้องอ่านก่อนกดอนุญาต"></textarea></div>
-        <div class="field"><label class="lb" for="ap2">02 สิ่งที่จะนำไปใช้</label><p class="sub">3 ข้อที่จะเอาไปใช้กับงานของฉัน</p><textarea id="ap2" data-k="ap2" rows="2"></textarea></div>
-        <div class="field"><label class="lb" for="ap3">03 7 วันแรก</label><p class="sub">จะทำอะไร ใช้ที่ไหน และใช้อย่างไร</p><textarea id="ap3" data-k="ap3" rows="2"></textarea></div>
-        <div class="field"><label class="lb" for="ap4">04 แผน 30 วัน</label><p class="sub">เป้าหมาย สิ่งที่จะทำ และวิธีดูผล</p><textarea id="ap4" data-k="ap4" rows="2"></textarea></div>
-        <div class="field"><label class="lb" for="ap5">05 สิ่งที่จะเปลี่ยน</label><p class="sub">ในตัวฉันและในงานของฉัน</p><textarea id="ap5" data-k="ap5" rows="2"></textarea></div>
-      </div>
-      <div class="commit">
-        <label class="lb" for="commit">คำมั่นของฉัน 1 อย่างที่จะเริ่มวันจันทร์</label>
-        <textarea id="commit" data-k="commit" rows="2" placeholder="เช่น วันจันทร์ฉันจะให้ทีมลองเพิ่มลูกค้าสมมุติผ่านลิงก์ CRM แล้วถามว่าติดตรงไหน"></textarea>
-      </div>
-      <p class="msg" id="apMsg" role="status" aria-live="polite"></p>
+    <!-- 2 -->
+    <section class="card" id="st2" aria-labelledby="h2">
+      <div class="sh"><span class="num" aria-hidden="true">2</span><h2 id="h2">ภาพหน้าจอ CRM ที่มีลูกค้าอย่างน้อย 1 ราย</h2><span class="tag">ในห้อง ขั้น 5</span><span class="tick" id="tick2" hidden>เสร็จแล้ว</span></div>
+      <p class="hint">คุณเปิดลิงก์ /exec ของตัวเองให้เห็นรายชื่อลูกค้าอย่างน้อย 1 ราย แล้วถ่ายภาพหน้าจอ บนมือถือกดปุ่มถ่ายภาพหน้าจอได้เลย บนคอมใช้เครื่องมือตัดภาพของเครื่อง แล้วกดปุ่มใส่รูปด้านล่าง ช่องนี้ใส่ได้ 1 ถึง 2 รูป</p>
+      <p class="hint">ในภาพต้องมีแต่ข้อมูลสมมุติ ไม่มีชื่อลูกค้าจริง เบอร์โทรจริง หรือรหัสผ่าน</p>
+      <div id="shot-crmimg"></div>
+      <div class="savebar"><button type="button" class="btn btn-primary" data-save="2">บันทึกช่อง 2</button><p class="msg" id="sv2" role="status" aria-live="polite"></p></div>
+      <details class="ex" data-ex="2"><summary>ดูตัวอย่างช่องนี้</summary><div class="exb"></div></details>
     </section>
 
-    <div class="card line-card">
-      <img src="/class/tni/img/line-oa-qr.png" alt="QR Code LINE @pun_nattapatch" width="132" height="132" loading="lazy" />
-      <div class="tx">
-        <p><b>ถ้าลิงก์เปิดไม่ขึ้นหรือคุณส่งไม่ได้ ทัก LINE @pun_nattapatch ได้เลยครับ</b></p>
-        <p class="hint">คุณสแกน QR หรือเซฟรูปนี้ไว้สแกนทีหลังก็ได้</p>
-        <a class="btn" href="https://line.me/R/ti/p/@pun_nattapatch" target="_blank" rel="noopener">เปิด LINE @pun_nattapatch</a>
+    <!-- 3 -->
+    <section class="card" id="st3" aria-labelledby="h3">
+      <div class="sh"><span class="num" aria-hidden="true">3</span><h2 id="h3">แบบทดสอบหลังเรียน 10 ข้อ</h2><span class="tag">ปิดคลาส</span><span class="tag">ในห้องหรือที่บ้าน</span><span class="tick" id="tick3" hidden>เสร็จแล้ว</span></div>
+      <p class="hint">คุณทำให้ครบ 10 ข้อแล้วกดส่งด้วยชื่อเดิม แล้วผลจะขึ้นในช่องนี้และไปอยู่ในไฟล์ Word ให้เอง</p>
+      <ul class="qz" id="qzPost"></ul>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="st4" aria-labelledby="h4">
+      <div class="sh"><span class="num" aria-hidden="true">4</span><h2 id="h4">My Learning Action Plan</h2><span class="tag">ปิดคลาส</span><span class="tag">ทำที่บ้าน</span><span class="tick" id="tick4" hidden>เสร็จแล้ว</span></div>
+      <p class="hint">คุณเขียนช่องละ 1 ประโยคก็พอ แล้วปิดด้วยคำมั่น 1 อย่างที่จะเริ่มวันจันทร์</p>
+      <div id="planWrap"></div>
+      <details class="ex" data-ex="4"><summary>ดูตัวอย่างช่องนี้</summary><div class="exb"></div></details>
+    </section>
+
+    <!-- send -->
+    <section class="card" id="stS" aria-labelledby="hS">
+      <div class="sh"><h2 id="hS">ส่งงาน</h2><span class="tag">ไฟล์ Word ไฟล์เดียว</span></div>
+      <p>กดดาวน์โหลดไฟล์ Word ไฟล์นี้มีครบทั้ง 4 ช่อง ลิงก์ ผลตรวจลิงก์ ภาพหน้าจอ ผลแบบทดสอบ My Learning Action Plan และโค้ดหน้าบ้านจากลิงก์ของคุณ</p>
+      <div class="btns"><button type="button" class="btn btn-primary btn-big" id="bDocx">ดาวน์โหลดไฟล์ Word (.docx)</button></div>
+      <div class="btns"><button type="button" class="btn" id="bPdf">บันทึกเป็น PDF</button></div>
+      <p class="msg" id="msgS" role="status" aria-live="polite"></p>
+      <div class="nextbox">
+        <p><b>ดาวน์โหลดแล้วยังไม่นับว่าส่ง การบ้านนับว่าส่งแล้วเมื่อคุณส่งไฟล์ Word นี้ในระบบ FutureSkill <span data-mod></span></b></p>
+        <p><a id="fsLink" href="https://business.futureskill.co/login" target="_blank" rel="noopener">เปิดระบบ FutureSkill (ล็อกอิน)</a></p>
+        <ol class="steps">
+          <li>คุณล็อกอินแล้วกด <b>การมอบหมาย</b> ที่เมนูซ้าย แล้วกด <b>ไปที่การมอบหมาย</b></li>
+          <li>ครั้งแรกให้กด <b>เริ่มการมอบหมาย</b> ส่วนครั้งต่อไปให้กด <b>เรียนต่อ</b> ทางขวา</li>
+          <li>คุณกด <b>เรียนต่อ</b> อีกครั้งในหน้ารายละเอียดคลาส</li>
+          <li>ทางขวาคุณเลือก <b data-mod></b> แล้วกดลิงก์สีน้ำเงินข้างคำว่า <b>Link ส่งผลงาน</b></li>
+          <li>ลิงก์จะเปิด Google Form คุณล็อกอินบัญชี Google กรอกช่องที่ฟอร์มถาม แล้วกด <b>เพิ่มไฟล์</b> เลือกไฟล์ Word นี้ จากนั้นกด <b>ส่ง</b> ท้ายฟอร์ม</li>
+        </ol>
+        <p class="muted">ส่งสำเร็จเมื่อฟอร์มขึ้นหน้าว่าบันทึกคำตอบแล้ว ถ่ายภาพหน้าจอนั้นเก็บไว้ได้เลย ชื่อไฟล์ Word มีชื่อจริงของคุณอยู่แล้ว ถ้าแอป LINE อัปโหลดไม่ได้ ให้เปิดลิงก์ใน Chrome หรือ Safari ถ้าไม่เห็นปุ่มเพิ่มไฟล์หรือระบบขอสิทธิ์ ให้ล็อกอินบัญชี Google ก่อน ถ้ายังไม่ได้ ส่งภาพหน้าจอในกลุ่ม LINE ของคลาสได้เลยครับ</p>
+        <details class="ex">
+          <summary>ดูภาพทีละขั้น</summary>
+          <div class="shotsteps">
+            <figure><img src="/class/tni/w3/img/fs-step1.jpg" alt="เมนูการมอบหมายและปุ่มไปที่การมอบหมาย" loading="lazy" width="900" height="438" /><figcaption>ขั้นที่ 1 กด การมอบหมาย แล้วกด ไปที่การมอบหมาย</figcaption></figure>
+            <figure><img src="/class/tni/w3/img/fs-step2.jpg" alt="ปุ่มเริ่มการมอบหมายสำหรับครั้งแรก" loading="lazy" width="900" height="302" /><figcaption>ขั้นที่ 2 ครั้งแรกกด เริ่มการมอบหมาย</figcaption></figure>
+            <figure><img src="/class/tni/w3/img/fs-step3.jpg" alt="ปุ่มเรียนต่อสำหรับครั้งต่อไป" loading="lazy" width="900" height="438" /><figcaption>ขั้นที่ 2 ครั้งต่อไปกด เรียนต่อ ทางขวา</figcaption></figure>
+            <figure><img src="/class/tni/w3/img/fs-step4.jpg" alt="ปุ่มเรียนต่อในหน้ารายละเอียดคลาส" loading="lazy" width="900" height="346" /><figcaption>ขั้นที่ 3 กด เรียนต่อ อีกครั้ง ชื่อ Module บนจอของคุณอาจต่างจากภาพ</figcaption></figure>
+            <figure><img src="/class/tni/w3/img/fs-step5.jpg" alt="รายการ Module และลิงก์ส่งผลงาน" loading="lazy" width="900" height="438" /><figcaption>ขั้นที่ 4 เลือก <span data-mod></span> แล้วกดลิงก์ข้าง Link ส่งผลงาน ภาพนี้มาจากสัปดาห์ 3</figcaption></figure>
+          </div>
+        </details>
       </div>
-    </div>
+      <div class="danger">
+        <div class="btns"><button type="button" class="btn btn-danger" id="bClear">ล้างข้อมูลในเครื่องนี้</button></div>
+        <p class="note">ล้างเฉพาะที่เก็บในเครื่องนี้ งานที่บันทึกกับชื่อของคุณยังอยู่ กรอกชื่อเดิมก็เปิดต่อได้</p>
+      </div>
+    </section>
   </main>
-  <footer class="wrap">
-    <div class="rules">
-      <p><b>กติกาข้อมูลวันนี้</b> CRM ของคลาสใช้ข้อมูลสมมุติเท่านั้น ห้ามใส่ชื่อลูกค้าจริง เบอร์โทรจริง และรหัสผ่านหรือกุญแจ ลงในชีต โค้ด หรือแชท AI</p>
-      <p>ถ้าติด ยกมือแจ้ง TA ในคลาสได้เลย</p>
-    </div>
-    <p class="foot-brand">AI Pro Office  TNI × FutureSkill</p>
-  </footer>
+
+  <footer><p id="footer"></p></footer>
+  <div id="print" aria-hidden="true"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.iife.js"></script>
   <script src="/class/tni/cloud.js?v=2"></script>
+  <script src="/class/tni/w4/quiz-banks.js?v=1"></script>
   <script>
   (function () {
     "use strict";
-    var CLS = "tni-w4", STORE = "w4hw:v1";
-    function $(id) { return document.getElementById(id); }
-    function load() { try { return JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { return {}; } }
-    var S = load(), CLOUD = null;
-    function persist() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+
+    // ===== CONFIG =====
+    const CONFIG = {
+      cls: "tni-w4",
+      title: "การบ้านสัปดาห์ที่ 4 : CRM ของฉันเปิดผ่านลิงก์ได้",
+      course: "AI Pro Office สัปดาห์ที่ 4",
+      due: "ศุกร์ 25 ธ.ค. 2569 เวลา 20:00 น.",
+      // shortcut: FutureSkill has not confirmed the W4 module yet (W2 = Module 2, W3 = Module 4); change this one line when it does
+      fsModule: "Module 5",
+      maxImgPx: 1600,
+      jpegQuality: 0.8,
+      footer: "งานบันทึกไว้กับชื่อของคุณ เปิดจากเครื่องไหนก็ทำต่อได้ ผู้สอนและทีมงานเท่านั้นที่ดึงไปตรวจ",
+      docxPrefix: "TNI-W4-การบ้าน",
+    };
+    // ===== END CONFIG =====
+
+    const PAL = {
+      navy: "#072B4E",
+      plan: [
+        { m: "#0060B0", d: "#0A4A8A", t: "#E8F1FA", b: "#C7DCF0", p: "#D3E4F5" },
+        { m: "#1E8FD6", d: "#11679E", t: "#E8F5FC", b: "#C3E3F5", p: "#D1EAF8" },
+        { m: "#C80008", d: "#9E0007", t: "#FDECEC", b: "#F5C6C8", p: "#F9D6D7" },
+        { m: "#E08A00", d: "#9C5F00", t: "#FEF4E3", b: "#F6DCAE", p: "#FAE6C2" },
+        { m: "#1E8A5A", d: "#146140", t: "#E8F6EF", b: "#C2E5D3", p: "#D2ECDF" },
+      ],
+    };
+    const ICON = {
+      bulb: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M12 6v1M7.5 8.5l.7.7M16.5 8.5l-.7.7"/>',
+      target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M17 7l4-4M18 3h3v3"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+      chart: '<path d="M4 20V14M9 20V10M14 20V12M19 20V6"/><path d="M4 10l5-4 4 3 7-6M16 3h4v4"/>',
+      userstar: '<circle cx="10" cy="7" r="4"/><path d="M2.5 21v-1.5A6.5 6.5 0 0 1 12 14"/><path d="M18 13.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/>',
+      rocket: '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
+    };
+
+    // ===== content (W4 deck v2 S004a S118 S119 S120, vocab from the W4 class) =====
+    const VOCAB = [
+      ["Coding Agent", "AI ที่สร้างและแก้ไฟล์ในโฟลเดอร์บนเครื่องของเรา"],
+      ["AGENTS.md", "ไฟล์กติกาที่ AI อ่านก่อนเริ่มงานทุกครั้ง"],
+      ["SPEC.md", "ไฟล์บอกว่าระบบต้องมีอะไรบ้าง"],
+      ["หน้าบ้าน", "หน้าเว็บที่คนกดใช้ ในคลาสคือไฟล์ index.html"],
+      ["กลางบ้าน", "โค้ดที่รับคำขอจากหน้าเว็บไปอ่านและเขียนชีต ในคลาสคือ Code.gs ใน Apps Script"],
+      ["หลังบ้าน", "ที่เก็บข้อมูล ในคลาสคือ Google Sheet แท็บ customers กับ products"],
+      ["product_id", "รหัสสินค้าที่ใช้ผูกลูกค้ากับสินค้า แก้ราคาที่เดียวแล้วการ์ดเปลี่ยนตาม"],
+      ["Deploy", "การเปิดร้าน ทำให้เว็บแอปมีลิงก์ให้คนอื่นเปิดได้"],
+      ["Who has access", "ตั้งว่าใครเปิดลิงก์ได้ ต้องเลือก Anyone คนนอกจึงเปิดได้"],
+    ];
+    const PLAN = [
+      { t: "สิ่งที่ได้เรียนรู้", en: "MY KEY LEARNINGS", sub: "3 ข้อที่ได้จากวันนี้", icon: "bulb", slots: ["1", "2", "3"], ph: ["เช่น Coding Agent ทำงานกับไฟล์ในเครื่องเรา ฉันต้องอ่านก่อนกดอนุญาต"] },
+      { t: "สิ่งที่จะนำไปใช้", en: "MY APPLICATION", sub: "3 ข้อที่จะเอาไปใช้กับงานของฉัน", icon: "target", slots: ["1", "2", "3"], ph: ["เช่น ให้ AI ทำหน้าเว็บเก็บข้อมูลที่ทีมกรอกซ้ำทุกวัน"] },
+      { t: "7 วันแรก", en: "MY FIRST 7 DAYS", sub: "ลงมือเล็กๆ ให้เห็นผลภายใน 7 วันหลังคลาส", icon: "calendar", slots: ["จะทำอะไร", "ใช้ที่ไหน และใช้อย่างไร"], tf: "7 วันแรกหลังคลาส" },
+      { t: "แผน 30 วัน", en: "MY 30-DAY PLAN", sub: "ครบเดือน ชี้ให้หัวหน้าดูได้ว่าได้ผลอะไร", icon: "chart", slots: ["เป้าหมาย", "สิ่งที่จะทำ", "วิธีดูผล"] },
+      { t: "สิ่งที่จะเปลี่ยน", en: "MY EXPECTED CHANGE", sub: "ถ้าทำครบ งานของฉันจะต่างจากวันนี้ยังไง", icon: "userstar", slots: ["ในตัวฉัน", "ในงานของฉัน"] },
+    ];
+    const SHOTS = {
+      crmimg: { title: "ภาพหน้าจอ CRM ที่มีลูกค้าอย่างน้อย 1 ราย", max: 2 },
+    };
+    const SHOT_KEYS = Object.keys(SHOTS);
 
     // Apps Script web app link: script.google.com/macros/s/<id>/exec (Gmail) or /a/macros/<domain>/s/<id>/exec (company Workspace)
-    var EXEC = /^https:\/\/script\.google\.com\/(?:a\/macros\/([^\/?#]+)|macros)\/s\/[A-Za-z0-9_-]{20,}\/exec\/?$/;
+    const EXEC = /^https:\/\/script\.google\.com\/(?:a\/macros\/([A-Za-z0-9.-]{1,100})|macros)\/s\/[A-Za-z0-9_-]{20,200}\/exec$/;
+    const normLink = (raw) => str(raw).replace(/\/$/, "");
     function checkLink(raw) {
-      var u = String(raw || "").trim();
+      const u = normLink(raw);
       if (!u) return { ok: false, cls: "", t: "" };
-      if (/\/dev\/?$/.test(u)) return { ok: false, cls: "lk-bad", t: "ลิงก์นี้ลงท้าย /dev คือลิงก์ทดสอบที่เปิดได้แค่คุณ คุณกด Copy ลิงก์ใต้คำว่า Web app ที่ลงท้าย /exec แทนครับ" };
+      if (/\/dev$/.test(u)) return { ok: false, cls: "lk-bad", t: "ลิงก์นี้ลงท้าย /dev คือลิงก์ทดสอบที่เปิดได้แค่คุณ คุณกด Copy ลิงก์ใต้คำว่า Web app ที่ลงท้าย /exec แทนครับ" };
       if (/docs\.google\.com\/spreadsheets/.test(u)) return { ok: false, cls: "lk-bad", t: "ลิงก์นี้คือลิงก์ Google Sheet คุณต้องส่งลิงก์เว็บแอปจาก Apps Script ที่ลงท้าย /exec ครับ" };
       if (/script\.google\.com\/(home|d\/)/.test(u) || /\/edit/.test(u)) return { ok: false, cls: "lk-bad", t: "ลิงก์นี้คือหน้าแก้โค้ด เพื่อนจะเปิดไม่ได้ คุณกด Deploy แล้วกด Copy ลิงก์ใต้คำว่า Web app ครับ" };
       if (/^AKfyc[A-Za-z0-9_-]+$/.test(u)) return { ok: false, cls: "lk-bad", t: "ข้อความนี้คือ Deployment ID ไม่ใช่ลิงก์ คุณกด Copy อันล่างใต้คำว่า Web app ครับ" };
-      var m = u.match(EXEC);
+      const m = u.match(EXEC);
       if (!m) return { ok: false, cls: "lk-bad", t: "ลิงก์ต้องขึ้นต้นด้วย https://script.google.com/ และลงท้าย /exec คุณคัดลอกใหม่จากหน้า Deploy อีกครั้งครับ" };
-      if (m[1]) return { ok: true, cls: "lk-warn", t: "ลิงก์นี้มาจากบัญชี Google ของบริษัท " + m[1] + " คนนอกบริษัทอาจเปิดไม่ได้ คุณลองเปิดจากมือถือที่ไม่ได้ล็อกอินบัญชีบริษัทก่อนส่งครับ" };
-      return { ok: true, cls: "lk-ok", t: "ลิงก์ถูกรูปแบบแล้ว คุณกดเปิดลิงก์ทดสอบอีกครั้งก่อนส่งครับ" };
+      if (m[1]) return { ok: true, cls: "lk-warn", t: "ลิงก์นี้มาจากบัญชี Google ของบริษัท " + m[1] + " คนนอกบริษัทอาจเปิดไม่ได้ คุณกดตรวจลิงก์เพื่อดูผลจริงครับ" };
+      return { ok: true, cls: "lk-ok", t: "ลิงก์ถูกรูปแบบแล้ว คุณกดตรวจลิงก์ต่อได้เลยครับ" };
     }
-    console.assert(checkLink("https://script.google.com/macros/s/AKfycbx1234567890abcdefghijklmnop/exec").ok, "exec ok");
-    console.assert(checkLink("https://script.google.com/a/macros/tni.ac.th/s/AKfycbx1234567890abcdefghijklmnop/exec").cls === "lk-warn", "workspace warn");
-    console.assert(!checkLink("https://script.google.com/macros/s/AKfycbx1234567890abcdefghijklmnop/dev").ok, "dev bad");
-    console.assert(!checkLink("https://script.google.com/home/projects/1abc/edit").ok, "editor bad");
-    console.assert(!checkLink("https://docs.google.com/spreadsheets/d/1abc/edit").ok, "sheet bad");
-    console.assert(!checkLink("javascript:alert(1)").ok && !checkLink("https://evil.example/macros/s/AKfycbx1234567890abcdefghijklmnop/exec").ok, "other hosts bad");
+    // what the check found, in one sentence for the page and the Word file
+    function peekFor(D) { const p = D.peek; return p && p.url && p.url === normLink(D.link) ? p : null; }
+    function peekText(D) {
+      const p = peekFor(D);
+      if (!p) return str(D.link) ? "ยังไม่ได้กดตรวจลิงก์นี้" : "";
+      const at = p.at ? ` (ตรวจเมื่อ ${new Date(p.at).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" })} น.)` : "";
+      if (p.state === "ok") return `ผ่าน คนนอกเปิดลิงก์นี้ได้ หน้าเว็บชื่อ ${p.title || "ไม่มีชื่อ"} และกลางบ้านมีฟังก์ชัน ${(p.fn || []).length} ตัว${at}`;
+      return ({ login: "ยังไม่ผ่าน ลิงก์นี้ให้คนนอกล็อกอินก่อน", not_found: "ยังไม่ผ่าน ไม่พบเว็บแอปจากลิงก์นี้", no_app: "ยังไม่ผ่าน ลิงก์เปิดได้ แต่ไม่เจอหน้าเว็บแอป", redirect: "ยังไม่ผ่าน ลิงก์พาไปหน้าอื่น" }[p.state] || "ตรวจไม่สำเร็จ") + at;
+    }
+    const linkDone = (D, noCheck) => checkLink(D.link).ok && (noCheck || !!(peekFor(D) && peekFor(D).state === "ok"));
 
-    function when(iso) { try { return new Date(iso).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return iso; } }
-    function render() {
-      var c = checkLink($("link").value), msg = $("linkMsg"), open = $("openLink");
-      msg.className = "hint " + c.cls; msg.textContent = c.t;
-      if (c.ok) { open.href = $("link").value.trim(); open.removeAttribute("aria-disabled"); }
-      else { open.href = "#"; open.setAttribute("aria-disabled", "true"); }
-      var box = $("sentBox");
-      if (S.sent && S.sentLink) {
-        box.className = "sent on";
-        box.textContent = "ส่งลิงก์แล้วเมื่อ " + when(S.sent) + " น." + (S.sentLink === $("link").value.trim() ? "" : " แต่ลิงก์ในช่องตอนนี้ต่างจากที่ส่ง ถ้าจะใช้ลิงก์ใหม่ ให้กดส่งอีกครั้งครับ");
-        $("send").textContent = "ส่งลิงก์อีกครั้ง";
+    // Filled example (ข้อมูลสมมุติ, deck v2 S120 + the class demo CRM)
+    const EX_LINK = "https://script.google.com/macros/s/AKfycbxEXAMPLE0crm0tni0w4demo0link/exec";
+    const EX = {
+      link: EX_LINK,
+      peek: { state: "ok", url: EX_LINK, title: "CRM รายชื่อลูกค้า", fn: ["doGet", "getData", "addCustomer", "addProduct"], at: "2026-12-19T08:30:00Z" },
+      c0s0: "Coding Agent ทำงานกับไฟล์ในเครื่องเรา ต้องอ่านก่อนกดอนุญาต", c0s1: "แยกหน้าบ้าน กลางบ้าน และหลังบ้าน ทำทีละชั้น", c0s2: "ลูกค้าผูกกับสินค้าด้วย product_id แก้ราคาที่เดียว",
+      c1s0: "ทำหน้าเว็บให้ทีมขายกรอกลูกค้าใหม่ลงชีตเดียว", c1s1: "เขียน SPEC.md ก่อนสั่ง AI ทุกครั้ง", c1s2: "ทำจุดเซฟ Git ก่อนแก้ทุกครั้ง",
+      c2s0: "ให้ทีม 2 คนลองเพิ่มลูกค้าสมมุติผ่านลิงก์", c2s1: "ใช้ในประชุมเช้า เปิดจากมือถือ",
+      c3s0: "ทีมขายกรอกลูกค้าใหม่ผ่านลิงก์ครบทุกราย", c3s1: "เพิ่มช่องวันที่ติดต่อล่าสุด", c3s2: "นับลูกค้าที่หลุดจากชีตทุกศุกร์",
+      c4s0: "สั่งงาน AI เป็นขั้น แทนสั่งทีเดียว", c4s1: "ไม่ต้องรวมรายชื่อจากหลายไฟล์ด้วยมือ",
+      commit: "วันจันทร์จะให้ทีมลองเพิ่มลูกค้าสมมุติผ่านลิงก์ CRM แล้วถามว่าติดตรงไหน",
+      quizpost: (function () { const B = window.TNIW4_QUIZ && window.TNIW4_QUIZ.POST; return B ? { v: 2, picks: B.map((q, i) => (i === 3 ? (q.a + 1) % 3 : q.a)) } : null; })(),
+    };
+    const EX_P = {
+      crmimg: [{ d: "/class/tni/w4/img/ex-crm.jpg", w: 900, h: 475 }],
+    };
+
+    const KEY = "w4hw:v2";   // v2 = Word file flow (Pun 18 Dec night); quiz.js and the W4 menu read nick, dept and progress from it
+    const IMG_KEY = (k) => "w4hw:v2:img:" + k;
+    const OLD_KEYS = ["w4hw:v1"];   // link-submit page that was live for a few hours on 18 Dec
+    const WHO_KEY = "tni:who:" + CONFIG.cls;
+    const QUIZ_STORE = "tniw4quiz:v1";
+    let PEEK_HTML = { url: "", html: "", at: "" };   // learner's index.html from the last check: memory only, goes into the Word file
+
+    // ===== STATE =====
+    let S = {};
+    const MEM = {};
+    let storeOk = true;
+    let CLOUD = null;
+    const SENT = {};
+
+    // ===== helpers =====
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+    const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+    const str = (v) => String(v == null ? "" : v).trim();
+    const has = (D, k) => str(D[k]) !== "";
+    const say = (id, text, bad) => { const el = $(id); el.textContent = text; el.classList.toggle("bad", !!bad); };
+    const grow = (el) => { if (el.tagName === "TEXTAREA" && el.offsetParent !== null) { el.style.height = "auto"; el.style.height = el.scrollHeight + 2 + "px"; } };
+    const growAll = () => document.querySelectorAll("textarea").forEach(grow);
+    function safeName(s) { return String(s || "").trim().replace(/[\\/:*?"<>|\r\n\t]+/g, "").replace(/\s+/g, "-").slice(0, 60); }
+    const INAPP = /\bLine\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
+    const INAPP_MSG = "เบราว์เซอร์ในแอป LINE หรือ Facebook บันทึกไฟล์ไม่ได้ กดเมนู ⋯ แล้วเลือกเปิดใน Chrome หรือ Safari งานที่พิมพ์บันทึกไว้กับชื่อของคุณแล้ว เปิดใน Chrome หรือ Safari แล้วกรอกชื่อเดิมก็ทำต่อได้";
+    function download(blob, name) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }
+
+    // ===== derived numbers (one place, used by the page, the example, the Word file and the self-check) =====
+    function calc(D, P) {
+      const pics = (k) => (P && P[k]) || [];
+      return { shots: pics("crmimg") };
+    }
+
+    const STEPS = [
+      ["tick0", (D) => ["fname", "lname", "nick", "dept"].every((k) => has(D, k))],
+      ["tick1", (D) => linkDone(D, D === S && CLOUD === null && NOCLOUD)],
+      ["tick2", (D, c) => c.shots.length > 0],
+      ["tick3", (D) => !!quizOf("post", D)],
+      ["tick4", (D) => has(D, "commit")],
+    ];
+    let NOCLOUD = false;   // login server down: the check cannot run, so a well-formed link is enough for the tick
+    (function selfTest() {
+      const c = calc(EX, EX_P);
+      console.assert([1, 2, 4].every((i) => STEPS[i][1](EX, c)), "example fills slots 1 2 4");
+      console.assert(!STEPS[2][1](EX, calc(EX, { crmimg: [] })), "slot 2 needs the photo");
+      console.assert(!linkDone(Object.assign({}, EX, { peek: null })), "slot 1 needs a passed check");
+      console.assert(!linkDone(Object.assign({}, EX, { link: EX_LINK.replace("demo", "other") })), "check of another link does not count");
+      console.assert(linkDone(Object.assign({}, EX, { link: EX_LINK + "/" })), "trailing slash is the same link");
+      console.assert(linkDone(Object.assign({}, EX, { peek: null }), true), "no login server: format alone");
+      console.assert(!checkLink(EX_LINK.replace("/exec", "/dev")).ok && !checkLink("https://evil.example/macros/s/AKfycbx1234567890abcdefghijk/exec").ok, "bad links");
+      console.assert(checkLink("https://script.google.com/a/macros/tni.ac.th/s/AKfycbx1234567890abcdefghijk/exec").cls === "lk-warn", "workspace link warns");
+    })();
+
+    // ===== quiz results (written by /class/tni/w4/pre-quiz and /post-quiz into the same learner row) =====
+    function quizOf(k, D) {
+      const B = window.TNIW4_QUIZ && window.TNIW4_QUIZ[k === "pre" ? "PRE" : "POST"];
+      let v = (D || S)["quiz" + k];
+      if (!v && (!D || D === S)) { try { const l = JSON.parse(localStorage.getItem(QUIZ_STORE) || "{}")[k]; if (l && (!CLOUD || l.who === CLOUD.slug)) v = l; } catch (e) { /* blocked */ } }
+      if (!B || !v || v.v !== 2 || !Array.isArray(v.picks) || v.picks.length !== B.length) return null;   // v2 = what /class/tni/w4/quiz.js writes
+      if (!v.picks.every((p) => p === (p | 0) && p >= 0 && p <= 3)) return null;
+      return { score: v.picks.filter((p, i) => p === B[i].a).length, total: B.length, picks: v.picks, B };
+    }
+    function quizText(k, D) { const q = quizOf(k, D); return q ? `ได้ ${q.score} จาก ${q.total} ข้อ` : "ยังไม่ได้ทำ"; }
+
+    // ===== one document model, rendered to the page example, the print view and the Word file =====
+    const BOX_T = ["", "ลิงก์ CRM ที่ลงท้าย /exec", "ภาพหน้าจอ CRM ที่มีลูกค้าอย่างน้อย 1 ราย", "แบบทดสอบหลังเรียน 10 ข้อ", "My Learning Action Plan"];   // deck v2 S004a
+    function boxBlocks(n, D, c) {
+      const kv = (l, v) => ({ kv: [l, str(v)] });
+      const pics = (arr, k) => (arr.length ? arr.map((o) => ({ img: o, alt: SHOTS[k].title })) : [kv(SHOTS[k].title, "")]);
+      switch (n) {
+        case 1: {
+          const p = peekFor(D);
+          return [kv("ลิงก์", D.link), kv("ผลตรวจลิงก์", peekText(D)), ...(p && p.state === "ok" ? [kv("ฟังก์ชันใน Code.gs", (p.fn || []).join(" "))] : [])];
+        }
+        case 2: return pics(c.shots, "crmimg");
+        case 3: {
+          const q = quizOf("post", D);
+          // the answer table goes in the learner's own file only, the example shows the score line
+          return [kv("ผล", quizText("post", D)), ...(q && D === S ? [{ table: { head: ["ข้อ", "คำตอบของคุณ", "ผล"], w: [12, 58, 30], rows: q.picks.map((p, i) => [String(i + 1), `${"กขคง"[p]} ${q.B[i].o[p]}`, p === q.B[i].a ? "ถูก" : `ผิด คำตอบที่ถูกคือ ${"กขคง"[q.B[i].a]}`]) } }] : [])];
+        }
+        case 4: return [
+          ...PLAN.flatMap((p, i) => [{ sub: `${String(i + 1).padStart(2, "0")} ${p.t}` }, ...p.slots.map((sl, j) => kv(/^\d+$/.test(sl) ? `ข้อ ${sl}` : sl, D[`c${i}s${j}`]))]),
+          kv("คำมั่นของฉัน 1 อย่างที่จะเริ่มวันจันทร์", D.commit),
+        ];
       }
+      return [];
     }
-    $("openLink").addEventListener("click", function (e) { if (this.getAttribute("aria-disabled")) { e.preventDefault(); $("link").focus(); } });
+    function docBlocks(D, c) {
+      const out = [];
+      out.push({ h: "ข้อมูลผู้เรียน" },
+        { kv: ["ชื่อ นามสกุล", [D.fname, D.lname].map(str).filter(Boolean).join(" ")] }, { kv: ["ชื่อเล่น", str(D.nick)] }, { kv: ["แผนกและตำแหน่ง", str(D.dept)] },
+        { kv: ["แบบทดสอบก่อนเรียน", quizText("pre", D)] });
+      for (let n = 1; n <= 4; n++) out.push({ h: `ช่อง ${n} ${BOX_T[n]}` }, ...boxBlocks(n, D, c));
+      // learner's own index.html, fetched from the link at download time; shown as code text, never rendered
+      if (D === S && PEEK_HTML.html && PEEK_HTML.url === normLink(D.link)) {
+        out.push({ h: "ภาคผนวก โค้ดหน้าบ้าน index.html จากลิงก์ของคุณ" },
+          { p: `ระบบดึงจากลิงก์ ${PEEK_HTML.url} เมื่อ ${new Date(PEEK_HTML.at).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" })} น. ข้อความนี้คือโค้ด ไม่ได้แสดงเป็นหน้าเว็บ` },
+          { code: PEEK_HTML.html });
+      }
+      return out;
+    }
+    function toHTML(blocks, hTag) {
+      const val = (v) => (str(v) ? esc(v).replace(/\r?\n/g, "<br>") : '<span class="pe">ยังไม่ได้กรอก</span>');
+      return blocks.map((b) => {
+        if (b.h) return `<${hTag}>${esc(b.h)}</${hTag}>`;
+        if (b.sub) return `<p><b>${esc(b.sub)}</b></p>`;
+        if (b.p) return `<p class="pe">${esc(b.p)}</p>`;
+        if (b.kv) return `<p><b>${esc(b.kv[0])}</b> ${val(b.kv[1])}</p>`;
+        if (b.img) return `<div class="fig"><img src="${b.img.d}" alt="${esc(b.alt || "")}" loading="lazy" /></div>`;
+        if (b.code) return `<pre class="code">${esc(b.code)}</pre>`;
+        if (b.table) {
+          const hd = b.table.head ? `<thead><tr>${b.table.head.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead>` : "";
+          return `<div class="tw"><table>${hd}<tbody>${b.table.rows.map((r) => `<tr>${r.map((x, j) => (j === 0 && !b.table.head ? `<th>${esc(x)}</th>` : `<td>${val(x)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+        }
+        return "";
+      }).join("");
+    }
 
-    function bind() {
-      document.querySelectorAll("[data-k]").forEach(function (el) {
-        var k = el.getAttribute("data-k");
-        if (el.type === "checkbox") el.checked = !!S[k]; else el.value = S[k] == null ? "" : S[k];
-        var on = function () {
+    // ===== storage =====
+    function storageWorks() { try { localStorage.setItem("w4hw:probe", "1"); localStorage.removeItem("w4hw:probe"); return true; } catch (e) { return false; } }
+    function readStore() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+    function persist() {
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storeOk = false; }
+      if (!CLOUD) return;
+      const ch = {};
+      Object.keys(S).forEach((k) => { if (k[0] === "_" || k === "sent" || /^quiz/.test(k)) return; const v = JSON.stringify(S[k]); if (SENT[k] !== v) { ch[k] = S[k]; SENT[k] = v; } });
+      if (Object.keys(ch).length) CLOUD.save(ch);
+    }
+    function readShotRaw(k) { try { const raw = localStorage.getItem(IMG_KEY(k)); if (!raw) return null; const v = JSON.parse(raw); return Array.isArray(v) ? v : [v]; } catch (e) { return null; } }
+    function getShots(k) { return MEM[k] || []; }
+    function saveShots(k) {
+      if (!getShots(k).length) { delete MEM[k]; try { localStorage.removeItem(IMG_KEY(k)); } catch (e) { /* blocked */ } return true; }
+      try { localStorage.setItem(IMG_KEY(k), JSON.stringify(MEM[k])); return true; } catch (e) { try { localStorage.removeItem(IMG_KEY(k)); } catch (e2) { /* blocked */ } return false; }
+    }
+    function uploadShot(k, o) {
+      if (!CLOUD || o.id) return Promise.resolve(true);
+      return CLOUD.upload(k, ClassCloud.dataUrlToBlob(o.d), k + ".jpg").then((f) => { o.id = f.id; saveShots(k); return true; })
+        .catch(() => { say("msg-" + k, "รูปนี้ยังไม่ขึ้นระบบ เน็ตหลุด ระบบจะลองส่งใหม่ตอนเปิดหน้านี้ครั้งหน้า", true); return false; });
+    }
+    function dropShot(k, i) {
+      if (CLOUD) getShots(k).forEach((o, j) => { if ((i == null || j === i) && o.id) CLOUD.remove(o.id); });
+      MEM[k] = i == null ? [] : getShots(k).filter((_, j) => j !== i);
+      saveShots(k);
+    }
+
+    // ===== DOM builders =====
+    function buildForm() {
+      $("voc").innerHTML = VOCAB.map((v) => `<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("");
+      SHOT_KEYS.forEach((k) => { $("shot-" + k).innerHTML = shotHTML(k); });
+      $("planWrap").innerHTML = planHTML();
+      // examples: one per slot, plus the whole homework at the top
+      const ec = calc(EX, EX_P);
+      document.querySelectorAll("details[data-ex]").forEach((d) => { d.querySelector(".exb").innerHTML = '<p class="exnote">ตัวอย่าง CRM ของคลาส ข้อมูลสมมุติ</p>' + toHTML(boxBlocks(Number(d.dataset.ex), EX, ec), "h3"); });
+      const all = [];
+      for (let n = 1; n <= 4; n++) all.push({ h: `ช่อง ${n} ${BOX_T[n]}` }, ...boxBlocks(n, EX, ec));
+      $("exBody").innerHTML = '<p class="exnote">ตัวอย่างนี้ใช้ CRM ของคลาสที่มีลูกค้าสมมุติ 4 ราย ลิงก์และข้อมูลทั้งหมดเป็นข้อมูลสมมุติ เปิดดูเทียบกับของคุณได้ทุกช่อง</p>' + toHTML(all, "h3");
+    }
+    function shotHTML(k) {
+      const c = SHOTS[k];
+      return `<div class="shot">
+        <h3 class="shh">${esc(c.title)}</h3>
+        <div class="shotprev" id="sp-${k}"></div>
+        <input class="sr" type="file" accept="image/*" multiple id="file-${k}" data-shot="${k}" aria-label="${esc(c.title)}" />
+        <div class="btns"><label class="btn fileBtn" for="file-${k}" id="pick-${k}">ถ่ายรูปหรือเลือกรูป</label><button type="button" class="btn" id="rm-${k}" hidden>เอารูปทั้งหมดออก</button></div>
+        <p class="msg" id="msg-${k}" role="status" aria-live="polite"></p>
+      </div>`;
+    }
+    function planHTML() {
+      const cols = PLAN.map((c, i) => {
+        const p = PAL.plan[i];
+        const slots = c.slots.map((s, j) => {
+          const k = `c${i}s${j}`, id = `f-${k}`, ph = c.ph && c.ph[j] ? ` placeholder="${esc(c.ph[j])}"` : "";
+          return /^\d+$/.test(s)
+            ? `<div class="slot nrow"><span class="sn" style="background:${p.m}" aria-hidden="true">${s}</span><div><label class="sr" for="${id}">${esc(c.t)} ข้อที่ ${s}</label><textarea id="${id}" data-k="${k}" rows="1" style="border-color:${p.b}"${ph}></textarea></div></div>`
+            : `<div class="slot"><label for="${id}" class="pl" style="background:${p.p};color:${p.d}">${esc(s)}</label><textarea id="${id}" data-k="${k}" rows="2" style="border-color:${p.b}"></textarea></div>`;
+        }).join("");
+        return `<section class="col" style="background:${p.t};border-color:${p.b}" aria-label="${esc(c.t)}">
+          <div class="colHd"><span class="nb" style="background:${p.m}" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span style="color:${p.m}">${svg(c.icon)}</span><div><div class="en" style="color:${p.d}">${esc(c.en)}</div><h3 style="color:${p.d}">${esc(c.t)}</h3></div></div>
+          <p class="sub">${esc(c.sub)}</p>${c.tf ? `<span class="timebox">กรอบเวลา ${esc(c.tf)}</span>` : ""}${slots}
+        </section>`;
+      }).join("");
+      return cols + `<section class="commit" aria-labelledby="h-commit">
+        <div class="colHd"><span class="rk" aria-hidden="true">${svg("rocket")}</span><div><h3 id="h-commit">คำมั่นของฉัน</h3><p class="sub">1 อย่างที่จะเริ่มวันจันทร์</p></div></div>
+        <label class="sr" for="f-commit">คำมั่นของฉัน 1 อย่างที่จะเริ่มวันจันทร์</label>
+        <textarea id="f-commit" data-k="commit" rows="2" placeholder="เช่น วันจันทร์จะให้ทีมลองเพิ่มลูกค้าสมมุติผ่านลิงก์ CRM แล้วถามว่าติดตรงไหน"></textarea>
+      </section>`;
+    }
+
+    // ===== binding and render =====
+    function bindFields() {
+      document.querySelectorAll("[data-k]").forEach((el) => {
+        const k = el.dataset.k;
+        if (el.type === "checkbox") el.checked = !!Number(S[k]);
+        else if (el.type === "radio") el.checked = S[k] === el.value;
+        else el.value = S[k] == null ? "" : S[k];
+        const onChange = () => {
+          if (el.type === "radio" && !el.checked) return;
           S[k] = el.type === "checkbox" ? (el.checked ? 1 : 0) : el.value;
-          persist(); render();
-          if (CLOUD) { var o = {}; o[k] = S[k]; CLOUD.save(o); }
-          if (/^ap|commit/.test(k)) $("apMsg").textContent = CLOUD ? "" : "บันทึกไว้ในเครื่องนี้แล้ว";
+          persist(); grow(el); refresh();
         };
-        el.addEventListener("input", on); el.addEventListener("change", on);
+        el.addEventListener("input", onChange);
+        el.addEventListener("change", onChange);
       });
-      render();
+    }
+    function renderShot(k) {
+      const arr = getShots(k), box = $("sp-" + k);
+      box.innerHTML = "";
+      box.classList.toggle("multi", arr.length > 1);
+      if (arr.length) {
+        arr.forEach((o, i) => {
+          const fig = document.createElement("div"); fig.className = "thumb";
+          const im = document.createElement("img"); im.src = o.d; im.alt = `${SHOTS[k].title} รูปที่ ${i + 1}`;
+          const rm = document.createElement("button"); rm.type = "button"; rm.className = "btn thumbRm"; rm.textContent = "ลบรูปนี้";
+          rm.setAttribute("aria-label", `ลบรูปที่ ${i + 1}`);
+          rm.addEventListener("click", () => { dropShot(k, i); renderShot(k); refresh(); say("msg-" + k, "เอารูปออกแล้ว"); });
+          fig.append(im, rm); box.appendChild(fig);
+        });
+      } else {
+        const p = document.createElement("p"); p.className = "empty"; p.textContent = "ยังไม่มีรูป"; box.appendChild(p);
+      }
+      $("rm-" + k).hidden = arr.length < 2;
+      const max = SHOTS[k].max, full = arr.length >= max;
+      $("pick-" + k).textContent = full ? `ครบ ${max} รูปแล้ว` : arr.length ? "เพิ่มรูป" : "ถ่ายรูปหรือเลือกรูป";
+      $("pick-" + k).classList.toggle("off", full);
+      $("file-" + k).disabled = full;
+    }
+    function onPick(k, file) {
+      return new Promise((done) => {
+        say("msg-" + k, "กำลังย่อรูป รอสักครู่นะครับ");
+        const url = URL.createObjectURL(file), img = new Image();
+        img.onload = () => {
+          const sc = Math.min(1, CONFIG.maxImgPx / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * sc)), h = Math.max(1, Math.round(img.naturalHeight * sc));
+          const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+          const x = cv.getContext("2d"); x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+          const o = { d: cv.toDataURL("image/jpeg", CONFIG.jpegQuality), w, h };
+          URL.revokeObjectURL(url);
+          MEM[k] = getShots(k).concat([o]);
+          const ok = saveShots(k) || !!CLOUD;
+          uploadShot(k, o);
+          renderShot(k); refresh();
+          say("msg-" + k, ok ? `เก็บรูปแล้ว ${getShots(k).length} รูป` : "เก็บรูปไว้ในเครื่องไม่ได้ รูปนี้จะอยู่จนกว่าจะรีเฟรชหน้า ดาวน์โหลดไฟล์ Word ก่อนรีเฟรช", !ok);
+          done(true);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); say("msg-" + k, "ใช้รูปนี้ไม่ได้ ลองเลือกรูป JPG หรือ PNG อีกครั้ง", true); done(false); };
+        img.src = url;
+      });
+    }
+    function bindShots() {
+      document.querySelectorAll("input[data-shot]").forEach((inp) => {
+        inp.addEventListener("change", async () => {
+          const k = inp.dataset.shot, room = SHOTS[k].max - getShots(k).length, files = Array.from(inp.files || []);
+          inp.value = "";
+          for (const f of files.slice(0, Math.max(0, room))) await onPick(k, f);
+          if (files.length > room) say("msg-" + k, `ช่องนี้ใส่ได้ ${SHOTS[k].max} รูป ระบบเก็บไว้ ${getShots(k).length} รูปแรก`, true);
+        });
+      });
+      SHOT_KEYS.forEach((k) => $("rm-" + k).addEventListener("click", () => { dropShot(k); renderShot(k); refresh(); say("msg-" + k, "เอารูปออกแล้ว"); }));
+    }
+    const picsNow = () => Object.fromEntries(SHOT_KEYS.map((k) => [k, getShots(k)]));
+    function fullName() { return [S.fname, S.lname].map(str).filter(Boolean).join(" "); }
+
+    // ===== the one refresh =====
+    function refresh() {
+      const c = calc(S, picsNow());
+      // quiz: pre in the learner card, post in slot 5
+      const qzRow = (k, t, u) => { const q = quizOf(k); return `<li><span>${t}</span>${q ? `<span class="pill good">ได้ ${q.score} จาก ${q.total} ข้อ</span>` : `<a href="${u}">ยังไม่ได้ทำ กดเพื่อทำ</a>`}</li>`; };
+      $("qz").innerHTML = qzRow("pre", "แบบทดสอบก่อนเรียน", "/class/tni/w4/pre-quiz/");
+      $("qzPost").innerHTML = qzRow("post", "แบบทดสอบหลังเรียน 10 ข้อ", "/class/tni/w4/post-quiz/");
+      renderLink();
+      // progress
+      // the counter shows the 4 slots of deck S004a; the learner card keeps its own tick and still shows in "ยังเหลือ"
+      let done = 0;
+      const left = [], N = STEPS.length - 1;
+      STEPS.forEach(([id, f], i) => { const ok = !!f(S, c); $(id).hidden = !ok; if (ok && i) done++; if (!ok) left.push(i ? `ช่อง ${i}` : "ข้อมูลผู้เรียน"); });
+      $("pTxt").textContent = `ทำแล้ว ${done} จาก ${N} ช่อง` + (left.length ? ` ยังเหลือ ${left.join(" ")}` : " ครบแล้ว ดาวน์โหลดไฟล์ Word ไปส่งได้เลย");
+      $("pFill").style.width = (done / N * 100) + "%";
+      $("pBar").setAttribute("aria-valuenow", String(done));
+      $("pBar").classList.toggle("full", done === N);
     }
 
-    $("send").addEventListener("click", function () {
-      var msg = $("sendMsg"), btn = this, link = $("link").value.trim(), c = checkLink(link);
-      msg.className = "msg bad";
-      if (!c.ok) { msg.textContent = c.t || "คุณวางลิงก์ที่ลงท้าย /exec ก่อนกดส่งครับ"; $("link").focus(); return; }
-      var miss = ["chk1", "chk3"].filter(function (k) { return !S[k]; });   // chk2 optional: level 1 (link opens) already meets the W4 goal
-      if (miss.length) { msg.textContent = "คุณติ๊กข้อ 1 กับข้อ 3 ก่อนกดส่งครับ"; return; }
-      if (!CLOUD) { msg.textContent = "ระบบส่งยังไม่พร้อมในเครื่องนี้ คุณรีเฟรชหน้าแล้วกรอกชื่ออีกครั้ง หรือถ่ายภาพหน้าจอลิงก์นี้ส่ง LINE @pun_nattapatch ครับ"; return; }
-      btn.disabled = true; msg.className = "msg"; msg.textContent = "กำลังส่ง...";
-      CLOUD.save({ link: link, chk1: S.chk1, chk2: S.chk2, chk3: S.chk3 });
-      CLOUD.submit().then(function (j) {
-        if (!j || !j.ok) throw new Error((j && j.error) || "submit");
-        S.sent = new Date().toISOString(); S.sentLink = link; persist();
-        CLOUD.save({ sentAt: S.sent, sentLink: link });   // sentLink = what was submitted; "link" keeps autosaving drafts
-        msg.textContent = ""; render();
-        $("sentBox").scrollIntoView({ block: "center" });
-      }).catch(function () {
-        msg.className = "msg bad"; msg.textContent = "ยังส่งไม่สำเร็จ เน็ตอาจหลุด ลองกดอีกครั้ง หรือถ่ายภาพหน้าจอนี้ให้ TA ครับ";
-      }).then(function () { btn.disabled = false; });
-    });
-
-    if (window.ClassCloud) {
-      ClassCloud.start({ cls: CLS, mount: $("mount") }).then(function (sess) {
-        if (!sess) { bind(); return; }
-        CLOUD = sess;
-        // a link typed on this device by someone else (shared laptop) is not this learner's
-        if (S.who && S.who !== sess.slug) S = {};
-        S.who = sess.slug;
-        return sess.load().then(function (r) {
-          var v = r.values || {};
-          ["link", "chk1", "chk2", "chk3", "ap1", "ap2", "ap3", "ap4", "ap5", "commit", "sentLink"].forEach(function (k) {
-            if (v[k] != null && v[k] !== "") S[k] = v[k];
-          });
-          if (v.sentAt) S.sent = v.sentAt;
-          persist(); bind();
-          sess.watchOtherDevices();
-        }).catch(function () { bind(); });
+    // ===== slot 1: link check through our Worker (POST /api/homework/<slug>/exec-peek) =====
+    function renderLink() {
+      const c = checkLink(S.link), msg = $("linkMsg"), open = $("openLink");
+      msg.className = "msg " + c.cls; msg.textContent = c.t;
+      if (c.ok) { open.href = normLink(S.link); open.removeAttribute("aria-disabled"); }
+      else { open.href = "#"; open.setAttribute("aria-disabled", "true"); }
+      const box = $("peekBox"), p = peekFor(S);
+      if (!p) { box.className = "peek"; box.innerHTML = str(S.link) && c.ok && !NOCLOUD ? "<p>ยังไม่ได้ตรวจลิงก์นี้ กดปุ่มตรวจลิงก์ได้เลย</p>" : ""; return; }
+      const good = p.state === "ok";
+      box.className = "peek " + (good ? "ok" : "bad");
+      box.innerHTML = `<p><b>${esc(peekText(S))}</b></p>` + (good ? "<p>ระบบจะใส่โค้ดหน้าบ้านจากลิงก์นี้ไว้ท้ายไฟล์ Word ให้เอง</p>" : `<p>${esc(PEEK_FIX[p.state] || PEEK_FIX.error)}</p>`);
+    }
+    const PEEK_FIX = {
+      login: "คุณตั้ง Who has access เป็น Anyone แล้ว Deploy ใหม่ จากนั้นวางลิงก์ใหม่แล้วกดตรวจอีกครั้ง",
+      not_found: "ลิงก์อาจคัดลอกมาไม่ครบ คุณกลับไปที่ Deploy แล้วกด Copy ลิงก์ใต้คำว่า Web app อีกครั้ง",
+      no_app: "คุณเปิดลิงก์ในแท็บใหม่ดูว่าขึ้นอะไร ถ้าขึ้น error ให้ใช้คำสั่ง 10 ในหน้า Prompt แล้ว Deploy ใหม่",
+      redirect: "คุณเปิดลิงก์ในแท็บใหม่ดูว่าขึ้นอะไร ถ้าหน้า CRM ไม่ขึ้น ให้ใช้คำสั่ง 10 ในหน้า Prompt",
+      timeout: "Google ตอบช้า คุณรอสักครู่แล้วกดตรวจอีกครั้ง",
+      error: "ตอนนี้ตรวจไม่สำเร็จ คุณกดตรวจอีกครั้งในอีกสักครู่ ถ้ายังไม่ได้ ให้เปิดลิงก์ในมือถือที่ไม่ได้ล็อกอินบัญชี Google ดูเอง",
+    };
+    async function peekNow() {
+      const url = normLink(S.link);
+      const r = await fetch("/api/homework/" + CLOUD.slug + "/exec-peek", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 429) throw new Error("rate");
+      if (!j.ok) throw new Error(j.error || "peek");
+      const at = new Date().toISOString();
+      if (j.state === "ok") PEEK_HTML = { url, html: String(j.html || ""), at };
+      return { state: j.state, url, title: str(j.title).slice(0, 200), fn: Array.isArray(j.functionNames) ? j.functionNames.slice(0, 60) : [], at };
+    }
+    function bindCheck() {
+      $("openLink").addEventListener("click", function (e) { if (this.getAttribute("aria-disabled")) { e.preventDefault(); $("f-link").focus(); } });
+      $("bCheck").addEventListener("click", async () => {
+        const c = checkLink(S.link), box = $("peekBox"), b = $("bCheck");
+        if (!c.ok) { say("linkMsg", c.t || "คุณวางลิงก์ที่ลงท้าย /exec ก่อนกดตรวจครับ", true); $("f-link").focus(); return; }
+        if (!CLOUD) { box.className = "peek warn"; box.innerHTML = "<p>ปุ่มตรวจลิงก์ใช้ได้เมื่อกรอกชื่อด้านบนแล้ว ถ้าระบบชื่อยังต่อไม่ได้ คุณเปิดลิงก์ในมือถือที่ไม่ได้ล็อกอินบัญชี Google ดูเอง ถ้าหน้า CRM ขึ้นก็ใช้ได้ ส่วนช่องนี้นับว่าเสร็จเมื่อลิงก์ถูกรูปแบบ</p>"; return; }
+        b.disabled = true; box.className = "peek"; box.innerHTML = "<p>กำลังเปิดลิงก์ของคุณแบบคนนอก รอสักครู่นะครับ</p>";
+        try { S.peek = await peekNow(); persist(); refresh(); }
+        catch (e) { box.className = "peek warn"; box.innerHTML = `<p>${e.message === "rate" ? "คุณกดตรวจถี่เกินไป รอ 10 นาทีแล้วกดใหม่ครับ" : esc(PEEK_FIX.error)}</p>`; }
+        b.disabled = false;
       });
-    } else bind();
+    }
+    // Word and PDF carry the learner's index.html: fetch it again if this device has not checked this link yet
+    async function ensureHtml() {
+      if (!CLOUD || !checkLink(S.link).ok || PEEK_HTML.url === normLink(S.link)) return;
+      try { const p = await peekNow(); S.peek = p; persist(); refresh(); } catch (e) { /* Word goes out without the appendix */ }
+    }
+
+    // ===== Word file and print =====
+    function imgRun(D, o, maxW) {
+      const bytes = Uint8Array.from(atob(o.d.split(",")[1]), (ch) => ch.charCodeAt(0));
+      const r = Math.min(1, maxW / o.w);
+      return new D.ImageRun({ type: "jpg", data: bytes, transformation: { width: Math.round(o.w * r), height: Math.round(o.h * r) } });
+    }
+    async function makeDocx() {
+      const D = window.docx;
+      if (!D) throw new Error("nolib");
+      const F = "Sukhumvit Set", INK = "1B2430", NAVY = "072B4E", MUTED = "5B6573", FAINT = "8A93A1";
+      const clean = (t) => String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, " ");
+      const run = (text, o = {}) => new D.TextRun({ text: clean(text), font: F, size: o.size || 24, bold: !!o.bold, color: o.color || INK });
+      const para = (kids, o = {}) => new D.Paragraph({
+        heading: o.heading, spacing: { before: o.before || 0, after: o.after == null ? 80 : o.after, line: 320 },
+        children: Array.isArray(kids) ? kids : [run(kids, o)],
+      });
+      const lines = (v, o = {}) => {
+        const arr = String(v || "").split(/\r?\n/).filter((x) => x.trim());
+        return arr.length ? arr.map((x) => para(x, o)) : [para("ยังไม่ได้กรอก", { ...o, color: FAINT })];
+      };
+      const cell = (children, w, fill) => new D.TableCell({
+        width: { size: w, type: D.WidthType.PERCENTAGE },
+        shading: fill ? { type: D.ShadingType.CLEAR, color: "auto", fill } : undefined,
+        margins: { top: 60, bottom: 60, left: 100, right: 100 }, children,
+      });
+      const c = calc(S, picsNow());
+      const ch = [
+        para(CONFIG.title, { heading: D.HeadingLevel.TITLE, size: 34, bold: true, color: NAVY, after: 100 }),
+        para(`${CONFIG.course} ส่งในระบบ FutureSkill ${CONFIG.fsModule} ภายใน ${CONFIG.due}`, { size: 22, color: MUTED, after: 200 }),
+      ];
+      docBlocks(S, c).forEach((b) => {
+        if (b.h) ch.push(para(b.h, { heading: D.HeadingLevel.HEADING_2, size: 30, bold: true, color: NAVY, before: 240, after: 100 }));
+        else if (b.sub) ch.push(para(b.sub, { bold: true, color: NAVY, before: 120 }));
+        else if (b.p) ch.push(para(b.p, { color: MUTED }));
+        else if (b.kv) {
+          const v = String(b.kv[1] || "").split(/\r?\n/).filter((x) => x.trim());
+          ch.push(para([run(b.kv[0] + " ", { bold: true }), run(v[0] || "ยังไม่ได้กรอก", { color: v[0] ? INK : FAINT })]));
+          v.slice(1).forEach((x) => ch.push(para(x)));
+        } else if (b.img) ch.push(new D.Paragraph({ spacing: { after: 80 }, children: [imgRun(D, b.img, 560)] }));
+        else if (b.code) String(b.code).split(/\r?\n/).forEach((x) => ch.push(new D.Paragraph({ spacing: { after: 0, line: 240 }, children: [new D.TextRun({ text: clean(x) || " ", font: "Courier New", size: 16, color: INK })] })));
+        else if (b.table) {
+          const t = b.table, rows = [];
+          if (t.head) rows.push(new D.TableRow({ tableHeader: true, children: t.head.map((x, j) => cell([para(x, { bold: true, color: "FFFFFF", size: 22 })], t.w[j], NAVY)) }));
+          t.rows.forEach((r) => rows.push(new D.TableRow({ children: r.map((x, j) => cell(j === 0 && !t.head ? [para(x, { bold: true, size: 22 })] : lines(x, { size: 22 }), t.w[j], j === 0 && !t.head ? "F1F3F6" : undefined)) })));
+          // grid in twips (A4 9638 wide inside 1134 margins): LibreOffice and some Word builds ignore percentage cell widths without it
+          ch.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, columnWidths: t.w.map((x) => Math.round(9638 * x / 100)), rows }), para("", { after: 60 }));
+        }
+      });
+      const doc = new D.Document({
+        creator: "AI Pro Office", title: CONFIG.title,
+        styles: { default: { document: { run: { font: F, size: 24 } } } },
+        sections: [{ properties: { page: { margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } }, children: ch }],
+      });
+      return D.Packer.toBlob(doc);
+    }
+    function buildPrint() {
+      const c = calc(S, picsNow());
+      $("print").innerHTML = `<h1>${esc(CONFIG.title)}</h1><p>${esc(CONFIG.course)} ส่งในระบบ FutureSkill ${esc(CONFIG.fsModule)} ภายใน ${esc(CONFIG.due)}</p>` + toHTML(docBlocks(S, c), "h2");
+    }
+
+    function bindButtons() {
+      $("bEx").addEventListener("click", (e) => { e.preventDefault(); const d = $("exAll"); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      $("bDocx").addEventListener("click", async () => {
+        if (INAPP) return say("msgS", INAPP_MSG, true);
+        const b = $("bDocx"); b.disabled = true;
+        say("msgS", "กำลังทำไฟล์ Word รอสักครู่นะครับ");
+        try {
+          await ensureHtml();
+          const blob = await makeDocx();
+          download(blob, `${CONFIG.docxPrefix}-${safeName([fullName(), S.nick].filter((x) => str(x)).join(" ")) || "ผู้เรียน"}.docx`);
+          S.sent = 1; persist();
+          say("msgS", quizOf("post") ? `ดาวน์โหลดไฟล์ Word แล้ว ส่งไฟล์นี้ในระบบ FutureSkill ${CONFIG.fsModule} ตามขั้นข้างล่างได้เลย`
+            : "ดาวน์โหลดไฟล์ Word แล้ว แต่ยังไม่มีผลแบบทดสอบหลังเรียนในไฟล์ ทำแบบทดสอบหลังเรียนก่อน แล้วกดดาวน์โหลดใหม่อีกครั้งนะครับ");
+        } catch (e) {
+          say("msgS", e && e.message === "nolib" ? "ไฟล์ Word ต้องใช้อินเทอร์เน็ต ลองกดบันทึกเป็น PDF แทนนะครับ" : "ทำไฟล์ Word ไม่สำเร็จ ลองอีกครั้ง หรือกดบันทึกเป็น PDF แทนนะครับ", true);
+        }
+        b.disabled = false;
+      });
+      $("bPdf").addEventListener("click", async () => {
+        if (INAPP) return say("msgS", INAPP_MSG, true);
+        await ensureHtml();
+        buildPrint();
+        say("msgS", "เลือก บันทึกเป็น PDF ในหน้าพิมพ์ แล้วกดบันทึก");
+        setTimeout(() => window.print(), 80);
+      });
+      $("bClear").addEventListener("click", () => {
+        if (!confirm("ล้างข้อมูลในเครื่องนี้ใช่ไหม งานที่บันทึกกับชื่อของคุณยังอยู่ กรอกชื่อเดิมเมื่อไหร่ก็เปิดต่อได้")) return;
+        [WHO_KEY, KEY].concat(SHOT_KEYS.map(IMG_KEY)).forEach((k) => { try { localStorage.removeItem(k); } catch (e) { /* blocked */ } });
+        location.reload();
+      });
+    }
+
+    // ===== init =====
+    function init() {
+      if (INAPP) { const n = document.createElement("p"); n.className = "warn"; n.setAttribute("role", "alert"); n.textContent = "ตอนนี้เปิดอยู่ในแอป LINE หรือ Facebook คุณพิมพ์และใส่รูปได้ตามปกติ แต่ดาวน์โหลดไฟล์ Word และ PDF ไม่ได้ ตอนจะส่งงาน กดเมนู ⋯ แล้วเลือกเปิดใน Chrome หรือ Safari แล้วกรอกชื่อเดิม"; document.querySelector("main").prepend(n); }
+      $("due").textContent = CONFIG.due; $("due2").textContent = CONFIG.due;
+      document.querySelectorAll("[data-mod]").forEach((el) => { el.textContent = CONFIG.fsModule; });
+      $("footer").textContent = CONFIG.footer;
+      storeOk = storageWorks();
+      OLD_KEYS.forEach((k) => { try { localStorage.removeItem(k); } catch (e) { /* blocked */ } });
+      $("storeNote").hidden = storeOk;
+      const main = document.querySelector("main");
+      const sections = main.querySelectorAll(":scope > section, :scope > details");
+      const loadLocalShots = () => SHOT_KEYS.forEach((k) => { const o = readShotRaw(k); if (o) MEM[k] = o; });
+      if (!window.ClassCloud) { NOCLOUD = true; S = readStore(); loadLocalShots(); boot(); return; }
+      sections.forEach((sec) => sec.classList.add("cc-hide"));
+      ClassCloud.start({ cls: CONFIG.cls, mount: main }).then(async (sess) => {
+        sections.forEach((sec) => sec.classList.remove("cc-hide"));
+        if (!sess) { NOCLOUD = true; S = readStore(); loadLocalShots(); boot(); return; }   // login server down: work on this device only
+        CLOUD = sess;
+        const local = readStore();
+        loadLocalShots();
+        let remote = null;
+        try { remote = await sess.load(); } catch (e) { remote = null; }
+        // server wins per field; this device's earlier work fills the gaps, unless it belongs to someone else on a shared computer
+        const mine = !local._who || local._who === sess.slug;
+        S = Object.assign({}, mine ? local : {}, remote ? remote.values : {});
+        if (remote) Object.keys(remote.values).forEach((k) => { SENT[k] = JSON.stringify(remote.values[k]); });
+        if (!mine) SHOT_KEYS.forEach((k) => { MEM[k] = []; });
+        if (remote && remote.files.length) {
+          const got = await Promise.all(remote.files.filter((f) => SHOTS[f.key]).map((f) =>
+            ClassCloud.urlToDataUrl(sess.fileUrl(f.id)).then((o) => Object.assign(o, { id: f.id, k: f.key })).catch(() => null)));
+          SHOT_KEYS.forEach((k) => {
+            const r = got.filter((o) => o && o.k === k).map(({ d, w, h, id }) => ({ d, w, h, id }));
+            if (r.length) { MEM[k] = r; saveShots(k); }
+          });
+        }
+        if (remote) SHOT_KEYS.forEach((k) => getShots(k).forEach((o) => uploadShot(k, o)));
+        else say("msgS", "ตอนนี้ต่อระบบไม่ได้ งานที่พิมพ์จะเก็บในเครื่องนี้ก่อน แล้วส่งขึ้นระบบเมื่อเน็ตกลับมา", true);
+        S._who = sess.slug;
+        S.fname = sess.first; S.lname = sess.last;
+        if (sess.nick && !S.nick) S.nick = sess.nick;
+        boot();
+        ["f-fname", "f-lname"].forEach((id) => { const e = $(id); e.readOnly = true; e.title = "ชื่อนี้ใช้เปิดงานจากเครื่องอื่น ถ้าผิด กด ไม่ใช่ฉัน ด้านบนแล้วกรอกใหม่"; });
+        sess.watchOtherDevices();
+      });
+    }
+    // S22 / S167 say "กดบันทึก": typing already autosaves, this button sends it now and says so
+    function bindSave() {
+      document.querySelectorAll("[data-save]").forEach((btn) => btn.addEventListener("click", () => {
+        const n = btn.dataset.save, id = "sv" + n;
+        persist();
+        if (!CLOUD) return storeOk ? say(id, `ระบบบันทึกช่อง ${n} ไว้ในเครื่องนี้แล้ว แต่ตอนนี้ระบบชื่อยังต่อไม่ได้ ถ้าจะทำต่อ คุณกลับมาเปิดเครื่องนี้ได้เลย`) : say(id, "เบราว์เซอร์นี้เก็บข้อมูลไม่ได้ ดาวน์โหลดไฟล์ Word ไว้ก่อนปิดหน้านี้", true);
+        say(id, "กำลังบันทึก...");
+        const tryFlush = (left) => CLOUD.flush().then(() => {
+          if (!CLOUD.hasPending()) return say(id, `ระบบบันทึกช่อง ${n} แล้ว ${new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })} น. คุณกลับมาแก้ที่บ้านได้ด้วยชื่อเดิม`);
+          if (left) return setTimeout(() => tryFlush(left - 1), 1200);
+          say(id, "ตอนนี้ยังบันทึกไม่ได้ เพราะเน็ตหลุด ระบบจะลองใหม่เอง คุณไม่ต้องกดซ้ำ", true);
+        });
+        tryFlush(3);
+      }));
+    }
+    function boot() {
+      buildForm();
+      bindFields();
+      bindShots();
+      bindButtons();
+      bindSave();
+      bindCheck();
+      SHOT_KEYS.forEach(renderShot);
+      persist();
+      refresh();
+      growAll();
+      window.addEventListener("resize", growAll);
+      document.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", growAll));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(growAll);
+    }
+
+    init();
   })();
   </script>
 </body>

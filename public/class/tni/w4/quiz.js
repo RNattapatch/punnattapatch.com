@@ -32,11 +32,11 @@
   function load() { try { return JSON.parse(localStorage.getItem(CFG.store) || "{}") || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(CFG.store, JSON.stringify(S)); } catch (e) {} }
   // reuse nickname/department typed on the homework page (same origin), and share ours back if it is empty
-  function hwIdentity() { try { var h = JSON.parse(localStorage.getItem("w4hw:v1") || "{}") || {}; return { nick: h.nick || "", dept: h.dept || "" }; } catch (e) { return { nick: "", dept: "" }; } }
+  function hwIdentity() { try { var h = JSON.parse(localStorage.getItem("w4hw:v2") || "{}") || {}; return { nick: h.nick || "", dept: h.dept || "" }; } catch (e) { return { nick: "", dept: "" }; } }
   function shareIdentity(nick, dept) {
     try {
-      var h = JSON.parse(localStorage.getItem("w4hw:v1") || "{}") || {};
-      if (!h.nick && !h.dept) { h.nick = nick; h.dept = dept; localStorage.setItem("w4hw:v1", JSON.stringify(h)); }
+      var h = JSON.parse(localStorage.getItem("w4hw:v2") || "{}") || {};
+      if (!h.nick && !h.dept) { h.nick = nick; h.dept = dept; localStorage.setItem("w4hw:v2", JSON.stringify(h)); }
     } catch (e) {}
   }
 
