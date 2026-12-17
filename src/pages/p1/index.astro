@@ -407,8 +407,9 @@ if (schema.startDate !== CLASS_START.slice(0, 10)) throw new Error('P1 countdown
 const E = EQUIVALENTS;
 const aiPeople = howMany(COST_GAP_TOTAL, E.aiTop.price * 12);
 const costBuys = [
-  ...[E.car, E.japan, E.mac, E.iphone].map((e) => ({ ...e, qty: `${howMany(COST_GAP_TOTAL, e.price)} ${e.unit}`, each: `${e === E.japan ? 'ตี' : ''}${e.unit}ละ ${baht(e.price)} บาท` })),
+  ...[E.car, E.japan, E.mac, E.iphone].map((e) => ({ ...e, qty: `${baht(howMany(COST_GAP_TOTAL, e.price))} ${e.unit}`, each: `${e === E.japan ? 'ตี' : ''}${e.unit}ละ ${baht(e.price)} บาท` })),
   { ...E.aiTop, qty: `ให้พนักงาน / ${aiPeople} คน / ใช้ได้ 12 เดือน`, each: `คนละ 200 USD / หรือราว ${baht(E.aiTop.price)} บาทต่อเดือน` },
+  { ...E.suki, note: `กินทุกวันได้ / ${Math.floor(howMany(COST_GAP_TOTAL, E.suki.price) / 365)} ปี`, qty: `${baht(howMany(COST_GAP_TOTAL, E.suki.price))} มื้อ`, each: `หัวละ ${baht(E.suki.price)} บาท` },
   { name: 'ค่าเรียนคลาสนี้', note: '', img: '/p1/group/full-room.webp', alt: 'ผู้เรียนนั่งเต็มห้องอบรมของคุณปันพร้อมแล็ปท็อป', qty: `ให้คน ${howMany(COST_GAP_TOTAL, product.amount)} คน`, each: `คนละ ${baht(product.amount)} บาท` },
 ];
 if ([E.car, E.japan, E.mac, E.iphone].some((e) => howMany(COST_GAP_TOTAL, e.price) < 1) || aiPeople < 1) throw new Error('P1 cost gap no longer buys one of every item');
@@ -1104,21 +1105,21 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <p class="text-[1.05rem] text-white"><Phrases text={`ถ้าแอดมินคนนี้ทำงานกับคุณ ${COST_YEARS} ปี / ส่วนต่างจะรวมเป็น`} /></p>
               <p class="mt-1 text-[2.6rem] font-bold leading-tight text-[#DD4155] tabular-nums md:text-[3.4rem]">{baht(COST_GAP_TOTAL)} บาท</p>
               <p class="mt-6 font-semibold text-white">คุณเลือกเอาเงินก้อนนี้ไปซื้อได้ 1 อย่าง เช่น</p>
-              <ul class="mt-4 grid gap-3 md:grid-cols-3">
+              <ul class="mt-4 grid gap-3 md:grid-cols-4">
                 {costBuys.map((b) => (
                   <li class="flex overflow-hidden rounded-xl bg-black md:block">
-                    <img src={b.img} alt={b.alt} width="640" height="480" loading="lazy" decoding="async" class:list={['h-auto min-h-[7.5rem] w-[7.5rem] flex-none self-stretch md:aspect-[4/3] md:min-h-0 md:w-full', 'contain' in b && b.contain ? 'bg-white object-contain' : 'object-cover']} />
+                    <img src={b.img} alt={b.alt} width="640" height="480" loading="lazy" decoding="async" class:list={['h-auto min-h-[7.5rem] w-[7.5rem] flex-none self-stretch md:aspect-[4/3] md:min-h-0 md:w-full', 'contain' in b ? 'object-contain' : 'object-cover']} style={'contain' in b ? `background:${b.contain}` : undefined} />
                     <div class="min-w-0 p-3.5 md:p-4">
                       <p class="text-[0.95rem] font-semibold leading-snug text-white"><Phrases text={b.name} /></p>
                       {b.note && <p class="mt-0.5 text-[0.85rem] leading-snug text-[#AEAEB2]"><Phrases text={b.note} /></p>}
-                      <p class="mt-2 text-[1.35rem] font-bold leading-tight text-[#DD4155] tabular-nums md:text-[1.6rem]"><Phrases text={b.qty} /></p>
+                      <p class="mt-2 text-[1.35rem] font-bold leading-tight text-[#DD4155] tabular-nums md:text-[1.45rem]"><Phrases text={b.qty} /></p>
                       <p class="mt-1 text-xs leading-5 text-[#AEAEB2] tabular-nums"><Phrases text={b.each} /></p>
                     </div>
                   </li>
                 ))}
               </ul>
             </div>
-            <figcaption class="mt-4 text-sm leading-6 text-[#AEAEB2]">ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท บวกประกันสังคมฝั่งนายจ้าง 875 บาทต่อเดือน เทียบกับบัญชี AI 20 USD ปัดเป็น 700 บาทต่อเดือน ทั้งสองแถวเป็นบาทต่อปี โดย AI ช่วยเฉพาะงานบันทึก เอกสาร และรายงาน และคนยังต้องอนุมัติก่อนใช้ทุกครั้ง ผมยังไม่ได้นับโบนัส การขึ้นเงินเดือน ค่าประกาศหาคน คอมพิวเตอร์ และเวลาที่หัวหน้าต้องสอนงานคนใหม่ เลยตัวเลขจริงของบริษัทคุณน่าจะสูงกว่านี้ครับ ส่วนราคาของ ผมใช้ราคาขายในไทยเดือน {CHECKED} ค่าแพ็กเกจ AI ตัวท็อปคิดที่ 200 USD ต่อคนต่อเดือน ทริปญี่ปุ่นตีคนละ 50,000 บาท และนับเฉพาะชิ้นเต็ม</figcaption>
+            <figcaption class="mt-4 text-sm leading-6 text-[#AEAEB2]">ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท บวกประกันสังคมฝั่งนายจ้าง 875 บาทต่อเดือน เทียบกับบัญชี AI 20 USD ปัดเป็น 700 บาทต่อเดือน ทั้งสองแถวเป็นบาทต่อปี โดย AI ช่วยเฉพาะงานบันทึก เอกสาร และรายงาน และคนยังต้องอนุมัติก่อนใช้ทุกครั้ง ผมยังไม่ได้นับโบนัส การขึ้นเงินเดือน ค่าประกาศหาคน คอมพิวเตอร์ และเวลาที่หัวหน้าต้องสอนงานคนใหม่ เลยตัวเลขจริงของบริษัทคุณน่าจะสูงกว่านี้ครับ ส่วนราคาของ ผมใช้ราคาขายในไทยเดือน {CHECKED} ค่าแพ็กเกจ AI ตัวท็อปคิดที่ 200 USD ต่อคนต่อเดือน ทริปญี่ปุ่นตีคนละ 50,000 บาท สุกี้ตี๋น้อยใช้ราคาบุฟเฟต์สาขาทั่วไป และนับเฉพาะชิ้นเต็ม</figcaption>
           </figure>
           <P1BookActions lineUrl={lineUrl} class="mt-10" location="cost" />
         </div>
