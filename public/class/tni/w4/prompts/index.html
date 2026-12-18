@@ -37,7 +37,7 @@
       <h1>Prompt และไฟล์ตั้งต้น</h1>
       <p class="lead">คำสั่งมีทั้งหมด 12 ตัว เลขเดียวกับบนสไลด์ เห็นสไลด์บอกคำสั่ง 6 ก็กดเลข 6 ด้านล่างแล้วคัดลอกได้เลยครับ</p>
       <nav class="jump" aria-label="ไปที่คำสั่ง"><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#p10">10</a><a href="#p11">11</a><a href="#p12">12</a></nav>
-      <p class="lead">ทุกขั้นคุณเปิดแชทใหม่ในโฟลเดอร์ crm-ของฉัน แล้ววางคำสั่งของขั้นนั้น คำสั่งสั้นได้เพราะรายละเอียดอยู่ใน SPEC.md และกติกาอยู่ใน AGENTS.md ถ้าข้อมูลของคุณไม่ครบ AI จะใช้ข้อมูลสมมุติแทนแล้วทำต่อ</p>
+      <p class="lead">ขั้นใหม่ให้เปิดแชทใหม่ในโฟลเดอร์ crm-ของฉัน แล้ววางคำสั่งของขั้นนั้น ส่วนคำสั่งย่อยในขั้นเดียวกัน เช่น เซฟ Git เช็คหัวคอลัมน์ หรือแก้ error คุณพิมพ์ในแชทเดิมได้ คำสั่งสั้นได้เพราะรายละเอียดอยู่ใน SPEC.md และกติกาอยู่ใน AGENTS.md ถ้าข้อมูลของคุณไม่ครบ AI จะใช้ข้อมูลสมมุติแทนแล้วทำต่อ</p>
     </div>
   </header>
   <main class="wrap">
@@ -66,7 +66,7 @@
       <span class="stepno">ขั้น 1</span>
       <h2 id="h-s1">เตรียมโต๊ะ</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 1</span> วางแผน <span class="cmdof">ขั้น 1 เตรียมโต๊ะ</span></h3>
-      <div class="prompt" id="p1"><p>อ่าน AGENTS.md กับ SPEC.md แล้วเขียนแผนสั้นๆ ว่าจะสร้างไฟล์อะไร และจะทดสอบยังไง<br>ยังไม่ต้องสร้างอะไร ถ้าข้อมูลส่วนไหนไม่ครบ ให้ใช้ข้อมูลสมมุติแทน</p></div>
+      <div class="prompt" id="p1"><p>อ่าน AGENTS.md กับ SPEC.md แล้วเขียนแผนสั้นๆ ว่าจะสร้างไฟล์อะไร และเราจะกดลองในเบราว์เซอร์ยังไงว่าใช้ได้<br>ยังไม่ต้องสร้างอะไร และในแผนห้ามมีขั้นติดตั้งโปรแกรม ถ้าข้อมูลส่วนไหนไม่ครบ ให้ใช้ข้อมูลสมมุติแทน</p></div>
       <button type="button" class="btn btn-primary" data-copy="p1">คัดลอกคำสั่ง 1</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -75,17 +75,17 @@
       <span class="stepno">ขั้น 2</span>
       <h2 id="h-s2">หน้าบ้าน</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 2</span> สร้างหน้าบ้าน <span class="cmdof">ขั้น 2 หน้าบ้าน</span></h3>
-      <div class="prompt" id="p2"><p>สร้างหน้าบ้านตาม SPEC.md เป็นไฟล์ index.html ไฟล์เดียว ใช้ข้อมูลสมมุติในไฟล์ก่อน<br>เสร็จแล้วตอบสั้นๆ ว่าให้ลองกดอะไรบ้าง</p></div>
+      <div class="prompt" id="p2"><p>สร้างหน้าบ้านตามหัวข้อหน้าบ้านใน SPEC.md เป็นไฟล์ index.html ไฟล์เดียว ใช้ข้อมูลสมมุติในไฟล์ก่อน<br>ยังไม่ต้องทำ Code.gs และไม่ต้องเปิดเซิร์ฟเวอร์ทดสอบ เพราะเราจะดับเบิลคลิกเปิดเอง เสร็จแล้วตอบสั้นๆ ว่าให้ลองกดอะไรบ้าง</p></div>
       <button type="button" class="btn btn-primary" data-copy="p2">คัดลอกคำสั่ง 2</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 3</span> แก้หน้าจอ <span class="cmdof">ขั้น 2 หน้าบ้าน</span></h3>
       <p class="hint">บอก 3 ส่วน หน้าไหน ส่วนไหน และอยากเห็นอะไร เช่น</p>
-      <div class="prompt" id="p3"><p>ในหน้ารายชื่อลูกค้า ให้ป้ายลูกค้าซื้อซ้ำเป็นสีเขียว</p></div>
+      <div class="prompt" id="p3"><p>ในหน้ารายชื่อลูกค้า ให้ป้ายลูกค้าซื้อซ้ำเป็นสีเขียว แก้แค่จุดนี้ ส่วนอื่นไม่ต้องแตะ</p></div>
       <button type="button" class="btn btn-primary" data-copy="p3">คัดลอกคำสั่ง 3</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 4</span> เซฟหน้าบ้าน <span class="cmdof">ขั้น 2 หน้าบ้าน</span></h3>
       <p class="hint">หน้าบ้านผ่านด่านแล้ว ทำจุดเซฟก่อนไปขั้นต่อไป</p>
-      <div class="prompt" id="p4"><p>ทำจุดเซฟ Git ของงานตอนนี้ ใช้ข้อความว่า หน้าบ้านใช้ได้ แล้วบอกสั้นๆ ว่าเซฟไฟล์อะไรบ้าง</p></div>
+      <div class="prompt" id="p4"><p>ทำจุดเซฟ Git ของงานในโฟลเดอร์นี้ ใช้ข้อความว่า "หน้าบ้านใช้ได้" แล้วบอกสั้นๆ ว่าเซฟไฟล์อะไรบ้าง<br>ถ้าเครื่องยังไม่มี Git ให้หยุดแล้วบอกเราก่อน ห้ามติดตั้งเอง ถ้าต้องตั้งชื่อผู้ใช้ ให้ตั้งชื่อกับอีเมลสมมุติเฉพาะโฟลเดอร์นี้ ห้ามแก้ค่าของทั้งเครื่อง</p></div>
       <button type="button" class="btn btn-primary" data-copy="p4">คัดลอกคำสั่ง 4</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -96,7 +96,7 @@
       <h3 class="cmd"><span class="cmdno">คำสั่ง 5</span> เช็คหัวคอลัมน์ <span class="cmdof">ขั้น 3 หลังบ้าน</span></h3>
       <p class="hint">นำเข้า customers.csv กับ products.csv แล้วอยากให้ AI ช่วยเช็ค ใช้คำสั่งนี้</p>
       <a class="btn" href="/class/tni/w4/#csv" style="margin:4px 0 0">ดูวิธีนำเข้าไฟล์ CSV</a>
-      <div class="prompt" id="p5"><p>เทียบหัวคอลัมน์ใน customers.csv กับ products.csv กับฟอร์มใน index.html แล้วตอบสั้นๆ ว่าตรงกันไหม ห้ามแก้ไฟล์</p></div>
+      <div class="prompt" id="p5"><p>เทียบหัวคอลัมน์ใน customers.csv กับ products.csv กับฟอร์มใน index.html แล้วตอบสั้นๆ ว่าตรงกันไหม<br>รหัสลูกค้ากับรหัสสินค้าใหม่ที่กลางบ้านออกให้เองไม่ต้องมีช่องให้พิมพ์ในฟอร์ม ห้ามแก้ไฟล์</p></div>
       <button type="button" class="btn btn-primary" data-copy="p5">คัดลอกคำสั่ง 5</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -105,7 +105,7 @@
       <span class="stepno">ขั้น 4</span>
       <h2 id="h-s4">กลางบ้าน</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 6</span> เขียนกลางบ้าน <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
-      <div class="prompt" id="p6"><p>เขียน Code.gs สำหรับ Google Apps Script ให้หน้าเว็บอ่านและเพิ่มข้อมูลในแท็บ customers กับ products ตาม SPEC.md<br>แล้วแก้ index.html ให้ดึงข้อมูลผ่าน google.script.run แทนข้อมูลสมมุติ ตอบสั้นๆ ว่าแก้ไฟล์ไหน</p></div>
+      <div class="prompt" id="p6"><p>เขียน Code.gs ตามหัวข้อกลางบ้านใน SPEC.md ให้หน้าเว็บอ่านและเพิ่มข้อมูลในแท็บ customers กับ products แล้วใส่ฟังก์ชัน testAddProduct ไว้ให้เรากดทดสอบ 1 ตัว<br>จากนั้นแก้ index.html ให้ดึงข้อมูลผ่าน google.script.run แทนข้อมูลสมมุติ<br>ห้ามติดตั้งโปรแกรมและห้ามส่งโค้ดขึ้น Apps Script เอง เพราะเราจะคัดลอกไปวางเอง ตอบสั้นๆ ว่าแก้ไฟล์ไหน</p></div>
       <button type="button" class="btn btn-primary" data-copy="p6">คัดลอกคำสั่ง 6</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 7</span> คัดลอก Code.gs <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
@@ -120,23 +120,23 @@
       <h3 class="cmd"><span class="cmdno">คำสั่ง 9</span> แก้ error <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
       <p class="hint">เจอ error ใน Apps Script</p>
       <p class="hint">คุณแก้ข้อความในวงเล็บเหลี่ยมเป็นของจริง แล้ววางข้อความ error ทั้งก้อนต่อท้าย</p>
-      <div class="prompt" id="p9"><p>Apps Script ขึ้น error นี้ตอนกด [ปุ่มที่กด] ช่วยแก้ไฟล์ แล้วบอกว่าต้องคัดลอกไฟล์ไหนไปวางใหม่<br>[วางข้อความ error ทั้งก้อน]</p></div>
+      <div class="prompt" id="p9"><p>Apps Script ขึ้น error นี้ตอนกด [ปุ่มที่กด] ช่วยแก้เฉพาะจุดที่ทำให้เกิด error นี้<br>ถ้าต้นเหตุอยู่ที่การตั้งค่าใน Apps Script หรือในชีต ให้บอกวิธีกดทีละขั้นแทนการแก้โค้ด แล้วบอกว่าต้องคัดลอกไฟล์ไหนไปวางใหม่<br>[วางข้อความ error ทั้งก้อน]</p></div>
       <button type="button" class="btn btn-primary" data-copy="p9">คัดลอกคำสั่ง 9</button>
       <p class="msg" aria-live="polite"></p>
     </section>
 
     <section class="card" aria-labelledby="h-s5">
       <span class="stepno">ขั้น 5</span>
-      <h2 id="h-s5">เปิดร้าน (ทำเองใน Apps Script)</h2>
-      <h3 class="cmd"><span class="cmdno">คำสั่ง 10</span> ลิงก์เปิดไม่ขึ้น <span class="cmdof">ขั้น 5 เปิดร้าน</span></h3>
+      <h2 id="h-s5">เปิดใช้ (ทำเองใน Apps Script)</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 10</span> ลิงก์เปิดไม่ขึ้น <span class="cmdof">ขั้น 5 เปิดใช้</span></h3>
       <p class="hint">ถ้าเปิดลิงก์ /exec แล้วไม่ขึ้น ใช้คำสั่งนี้</p>
       <p class="hint">คุณแก้ข้อความในวงเล็บเหลี่ยมเป็นของจริงก่อนส่ง</p>
-      <div class="prompt" id="p10"><p>เปิดลิงก์ /exec แล้วเจอแบบนี้ [เล่าหรือแนบภาพ] ช่วยบอกวิธีแก้ทีละขั้นแบบสั้นๆ</p></div>
+      <div class="prompt" id="p10"><p>เปิดลิงก์ /exec แล้วเจอแบบนี้ [เล่าหรือแนบภาพ] ช่วยบอกวิธีแก้ทีละขั้นแบบสั้นๆ<br>ยังไม่ต้องแก้ไฟล์ ถ้าต้องแก้โค้ดจริงให้ถามเราก่อน</p></div>
       <button type="button" class="btn btn-primary" data-copy="p10">คัดลอกคำสั่ง 10</button>
       <p class="msg" aria-live="polite"></p>
-      <h3 class="cmd"><span class="cmdno">คำสั่ง 11</span> เซฟเวอร์ชันที่ Deploy <span class="cmdof">ขั้น 5 เปิดร้าน</span></h3>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 11</span> เซฟเวอร์ชันที่ Deploy <span class="cmdof">ขั้น 5 เปิดใช้</span></h3>
       <p class="hint">เพื่อนเปิดลิงก์ได้แล้ว ทำจุดเซฟเวอร์ชันนี้</p>
-      <div class="prompt" id="p11"><p>ทำจุดเซฟ Git ใช้ข้อความว่า เวอร์ชันที่ Deploy แล้ว ตามด้วยวันที่วันนี้ แล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
+      <div class="prompt" id="p11"><p>ทำจุดเซฟ Git ของงานในโฟลเดอร์นี้ ใช้ข้อความว่า "เวอร์ชันที่ Deploy แล้ว" ตามด้วยวันที่วันนี้<br>ไม่ต้อง deploy อะไรเพิ่ม เพราะเราทำใน Apps Script แล้ว ถ้าเครื่องยังไม่มี Git ให้หยุดแล้วบอกเราก่อน เสร็จแล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
       <button type="button" class="btn btn-primary" data-copy="p11">คัดลอกคำสั่ง 11</button>
       <p class="msg" aria-live="polite"></p>
       <a class="btn" href="/class/tni/w4/homework/" style="width:100%;margin-top:14px">ไปหน้าการบ้าน</a>
@@ -146,7 +146,8 @@
       <h2 id="h-more">ทำต่อในแอปอื่น</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 12</span> ทำต่อจากงานเดิม <span class="cmdof">ทำต่อในแอปอื่น</span></h3>
       <p class="hint">ถ้าโควตาหมดกลางทาง เปิดโฟลเดอร์เดิมใน Coding Agent ตัวอื่นที่คุณมี Antigravity ก็ใช้ได้เหมือนกัน แล้ววาง</p>
-      <div class="prompt" id="p12"><p>อ่าน AGENTS.md กับ SPEC.md แล้วดูไฟล์ในโฟลเดอร์ว่าทำถึงขั้นไหนแล้ว<br>จากนั้นทำขั้นต่อไปต่อจากงานเดิม ตอบสั้นๆ ว่าจะทำอะไร</p></div>
+      <div class="prompt" id="p12"><p>อ่าน AGENTS.md กับ SPEC.md แล้วดูไฟล์ในโฟลเดอร์ว่าทำถึงขั้นไหนแล้ว<br>ตอบสั้นๆ ว่าทำถึงขั้นไหน และขั้นต่อไปคืออะไร ยังไม่ต้องลงมือ รอเราวางคำสั่งของขั้นนั้นก่อน</p></div>
+      <p class="hint">พอ AI ตอบว่าทำถึงขั้นไหน คุณวางคำสั่งของขั้นนั้นต่อได้เลย</p>
       <button type="button" class="btn btn-primary" data-copy="p12">คัดลอกคำสั่ง 12</button>
       <p class="msg" aria-live="polite"></p>
     </section>
