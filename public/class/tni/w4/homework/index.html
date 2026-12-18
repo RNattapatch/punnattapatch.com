@@ -284,7 +284,7 @@
       <div class="field"><label for="f-nick">ชื่อเล่น</label><input type="text" id="f-nick" data-k="nick" autocomplete="nickname" placeholder="เช่น เอ" /></div>
       <div class="field"><label for="f-dept">แผนกและตำแหน่ง</label><input type="text" id="f-dept" data-k="dept" autocomplete="off" placeholder="เช่น ธุรการฝ่ายขาย" /></div>
       <h3 class="sub3">แบบทดสอบก่อนเรียน</h3>
-      <p class="hint">ผลแบบทดสอบก่อนเรียนจะไปอยู่ในไฟล์ Word ให้เอง</p>
+      <p class="hint">คุณต้องทำแบบทดสอบก่อนเรียน 5 ข้อให้เสร็จก่อน ถึงจะดาวน์โหลดไฟล์ Word ไปส่งได้ ผลจะไปอยู่ในไฟล์ Word ให้เอง</p>
       <ul class="qz" id="qz"></ul>
     </section>
 
@@ -297,7 +297,8 @@
       <div class="btns"><button type="button" class="btn btn-primary" id="bCheck">ตรวจลิงก์</button><a class="btn" id="openLink" href="#" target="_blank" rel="noopener" aria-disabled="true">เปิดลิงก์ในแท็บใหม่</a></div>
       <div class="peek" id="peekBox" role="status" aria-live="polite"></div>
       <p class="hint">ถ้าคุณแก้โค้ดแล้วกด Deploy แบบสร้างรายการใหม่ ลิงก์จะเปลี่ยน คุณวางลิงก์ใหม่แล้วกดตรวจอีกครั้ง ส่วนการแก้ผ่าน Manage deployments แล้วเลือกเวอร์ชันใหม่ ลิงก์จะเหมือนเดิม</p>
-      <p class="hint">ตัวตรวจของผู้สอนจะเปิดลิงก์นี้ และเพิ่มลูกค้าทดสอบ TEST-TNI หนึ่งรายในชีตของคุณตามที่แจ้งในห้อง</p>
+      <p class="hint">หลังคุณส่งการบ้าน ผู้สอนจะเปิดลิงก์ของคุณแล้วลองเพิ่มลูกค้าทดสอบชื่อ TEST-TNI 1 ราย เพื่อเช็คว่าเว็บบันทึกลงชีตได้จริง แถวนี้เป็นข้อมูลสมมุติ คุณไม่ต้องลบครับ</p>
+      <p class="hint">ถ้าบัญชี Google ของบริษัทเลือก Anyone ไม่ได้ คุณย้ายไปทำ CRM ในบัญชี Gmail ส่วนตัวแทน โดยนำเข้า CSV สร้าง Apps Script แล้ววางโค้ดเดิม จากนั้น Deploy ใหม่แล้ววางลิงก์ใหม่ในช่องนี้</p>
       <details class="ex" data-ex="1"><summary>ดูตัวอย่างช่องนี้</summary><div class="exb"></div></details>
     </section>
 
@@ -513,7 +514,7 @@
     }
 
     const STEPS = [
-      ["tick0", (D) => ["fname", "lname", "nick", "dept"].every((k) => has(D, k))],
+      ["tick0", (D) => ["fname", "lname", "nick", "dept"].every((k) => has(D, k)) && !!quizOf("pre", D)],   // Pun 19 Dec: no pre-test, no homework
       ["tick1", (D) => linkDone(D, D === S && CLOUD === null && NOCLOUD)],
       ["tick2", (D, c) => c.shots.length > 0],
       ["tick3", (D) => !!quizOf("post", D)],
@@ -753,7 +754,7 @@
       // the counter shows the 4 slots of deck S004a; the learner card keeps its own tick and still shows in "ยังเหลือ"
       let done = 0;
       const left = [], N = STEPS.length - 1;
-      STEPS.forEach(([id, f], i) => { const ok = !!f(S, c); $(id).hidden = !ok; if (ok && i) done++; if (!ok) left.push(i ? `ช่อง ${i}` : "ข้อมูลผู้เรียน"); });
+      STEPS.forEach(([id, f], i) => { const ok = !!f(S, c); $(id).hidden = !ok; if (ok && i) done++; if (!ok) left.push(i ? `ช่อง ${i}` : (quizOf("pre") ? "ข้อมูลผู้เรียน" : "แบบทดสอบก่อนเรียน")); });
       $("pTxt").textContent = `ทำแล้ว ${done} จาก ${N} ช่อง` + (left.length ? ` ยังเหลือ ${left.join(" ")}` : " ครบแล้ว ดาวน์โหลดไฟล์ Word ไปส่งได้เลย");
       $("pFill").style.width = (done / N * 100) + "%";
       $("pBar").setAttribute("aria-valuenow", String(done));
@@ -868,10 +869,19 @@
       $("print").innerHTML = `<h1>${esc(CONFIG.title)}</h1><p>${esc(CONFIG.course)} ส่งในระบบ FutureSkill ${esc(CONFIG.fsModule)} ภายใน ${esc(CONFIG.due)}</p>` + toHTML(docBlocks(S, c), "h2");
     }
 
+    // Pun 19 Dec: the Word file (and PDF) only after the pre-test is done
+    function needPre() {
+      if (quizOf("pre")) return false;
+      say("msgS", "คุณทำแบบทดสอบก่อนเรียน 5 ข้อให้เสร็จก่อน แล้วกลับมากดดาวน์โหลดอีกครั้งนะครับ ปุ่มทำแบบทดสอบอยู่ในกล่องข้อมูลผู้เรียนด้านบน", true);
+      $("st0").scrollIntoView({ behavior: "smooth", block: "start" });
+      return true;
+    }
+
     function bindButtons() {
       $("bEx").addEventListener("click", (e) => { e.preventDefault(); const d = $("exAll"); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
       $("bDocx").addEventListener("click", async () => {
         if (INAPP) return say("msgS", INAPP_MSG, true);
+        if (needPre()) return;
         const b = $("bDocx"); b.disabled = true;
         say("msgS", "กำลังทำไฟล์ Word รอสักครู่นะครับ");
         try {
@@ -888,6 +898,7 @@
       });
       $("bPdf").addEventListener("click", async () => {
         if (INAPP) return say("msgS", INAPP_MSG, true);
+        if (needPre()) return;
         await ensureHtml();
         buildPrint();
         say("msgS", "เลือก บันทึกเป็น PDF ในหน้าพิมพ์ แล้วกดบันทึก");
