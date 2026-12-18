@@ -291,7 +291,7 @@
     <!-- 1 -->
     <section class="card" id="st1" aria-labelledby="h1">
       <div class="sh"><span class="num" aria-hidden="true">1</span><h2 id="h1">ลิงก์ CRM ที่ลงท้าย /exec</h2><span class="tag">ในห้อง ขั้น 5</span><span class="tick" id="tick1" hidden>เสร็จแล้ว</span></div>
-      <p class="hint">คุณกด Deploy ใน Apps Script แล้วกด Copy ลิงก์ใต้คำว่า Web app มาวางในช่องนี้ จากนั้นกดตรวจลิงก์ ระบบจะเปิดลิงก์ของคุณแบบคนนอก เหมือนเพื่อนกดจาก LINE ถ้าผ่าน แปลว่าคนอื่นเปิดได้จริง</p>
+      <p class="hint">ตอน Deploy คุณเลือก Execute as เป็น Me และ Who has access เป็น Anyone ก่อน แล้วกด Copy ลิงก์ใต้คำว่า Web app มาวางในช่องนี้ จากนั้นกดตรวจลิงก์ ระบบจะเปิดลิงก์ของคุณแบบคนนอก เหมือนเพื่อนกดจาก LINE ถ้าผ่าน แปลว่าคนอื่นเปิดได้จริง</p>
       <div class="field"><label for="f-link">ลิงก์เว็บแอปที่ลงท้าย /exec</label><input type="text" id="f-link" data-k="link" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" /></div>
       <p class="msg" id="linkMsg" role="status" aria-live="polite"></p>
       <div class="btns"><button type="button" class="btn btn-primary" id="bCheck">ตรวจลิงก์</button><a class="btn" id="openLink" href="#" target="_blank" rel="noopener" aria-disabled="true">เปิดลิงก์ในแท็บใหม่</a></div>
@@ -304,7 +304,7 @@
     <!-- 2 -->
     <section class="card" id="st2" aria-labelledby="h2">
       <div class="sh"><span class="num" aria-hidden="true">2</span><h2 id="h2">ภาพหน้าจอ CRM ที่มีลูกค้าอย่างน้อย 1 ราย</h2><span class="tag">ในห้อง ขั้น 5</span><span class="tick" id="tick2" hidden>เสร็จแล้ว</span></div>
-      <p class="hint">คุณเปิดลิงก์ /exec ของตัวเองให้เห็นรายชื่อลูกค้าอย่างน้อย 1 ราย แล้วถ่ายภาพหน้าจอ บนมือถือกดปุ่มถ่ายภาพหน้าจอได้เลย บนคอมใช้เครื่องมือตัดภาพของเครื่อง แล้วกดปุ่มใส่รูปด้านล่าง ช่องนี้ใส่ได้ 1 ถึง 2 รูป</p>
+      <p class="hint">คุณเปิดลิงก์ /exec ของตัวเองให้เห็นรายชื่อลูกค้าอย่างน้อย 1 ราย แล้วถ่ายภาพหน้าจอ ลูกค้าสมมุติที่นำเข้าจากไฟล์ customers.csv ก็นับครับ บนมือถือกดปุ่มถ่ายภาพหน้าจอได้เลย บนคอมใช้เครื่องมือตัดภาพของเครื่อง แล้วกดปุ่มใส่รูปด้านล่าง ช่องนี้ใส่ได้ 1 ถึง 2 รูป</p>
       <p class="hint">ในภาพต้องมีแต่ข้อมูลสมมุติ ไม่มีชื่อลูกค้าจริง เบอร์โทรจริง หรือรหัสผ่าน</p>
       <div id="shot-crmimg"></div>
       <div class="savebar"><button type="button" class="btn btn-primary" data-save="2">บันทึกช่อง 2</button><p class="msg" id="sv2" role="status" aria-live="polite"></p></div>
@@ -314,7 +314,7 @@
     <!-- 3 -->
     <section class="card" id="st3" aria-labelledby="h3">
       <div class="sh"><span class="num" aria-hidden="true">3</span><h2 id="h3">แบบทดสอบหลังเรียน 10 ข้อ</h2><span class="tag">ปิดคลาส</span><span class="tag">ในห้องหรือที่บ้าน</span><span class="tick" id="tick3" hidden>เสร็จแล้ว</span></div>
-      <p class="hint">คุณทำให้ครบ 10 ข้อแล้วกดส่งด้วยชื่อเดิม แล้วผลจะขึ้นในช่องนี้และไปอยู่ในไฟล์ Word ให้เอง</p>
+      <p class="hint">คุณทำให้ครบ 10 ข้อแล้วกดส่งด้วยชื่อเดิม แบบทดสอบนี้ส่งได้ครั้งเดียว แล้วผลจะขึ้นในช่องนี้และไปอยู่ในไฟล์ Word ให้เอง</p>
       <ul class="qz" id="qzPost"></ul>
     </section>
 
@@ -367,7 +367,7 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.iife.js"></script>
   <script src="/class/tni/cloud.js?v=2"></script>
-  <script src="/class/tni/w4/quiz-banks.js?v=1"></script>
+  <script src="/class/tni/w4/quiz-banks.js?v=3"></script>
   <script>
   (function () {
     "use strict";
@@ -467,7 +467,7 @@
       c3s0: "ทีมขายกรอกลูกค้าใหม่ผ่านลิงก์ครบทุกราย", c3s1: "เพิ่มช่องวันที่ติดต่อล่าสุด", c3s2: "นับลูกค้าที่หลุดจากชีตทุกศุกร์",
       c4s0: "สั่งงาน AI เป็นขั้น แทนสั่งทีเดียว", c4s1: "ไม่ต้องรวมรายชื่อจากหลายไฟล์ด้วยมือ",
       commit: "วันจันทร์จะให้ทีมลองเพิ่มลูกค้าสมมุติผ่านลิงก์ CRM แล้วถามว่าติดตรงไหน",
-      quizpost: (function () { const B = window.TNIW4_QUIZ && window.TNIW4_QUIZ.POST; return B ? { v: 2, picks: B.map((q, i) => (i === 3 ? (q.a + 1) % 3 : q.a)) } : null; })(),
+      quizpost: (function () { const B = window.TNIW4_QUIZ && window.TNIW4_QUIZ.POST; return B ? { v: 3, picks: B.map((q, i) => (i === 3 ? (q.a + 1) % 3 : q.a)) } : null; })(),
     };
     const EX_P = {
       crmimg: [{ d: "/class/tni/w4/img/ex-crm.jpg", w: 900, h: 475 }],
@@ -477,7 +477,7 @@
     const IMG_KEY = (k) => "w4hw:v2:img:" + k;
     const OLD_KEYS = ["w4hw:v1"];   // link-submit page that was live for a few hours on 18 Dec
     const WHO_KEY = "tni:who:" + CONFIG.cls;
-    const QUIZ_STORE = "tniw4quiz:v1";
+    const QUIZ_STORE = "tniw4quiz:v2";
     let PEEK_HTML = { url: "", html: "", at: "" };   // learner's index.html from the last check: memory only, goes into the Word file
 
     // ===== STATE =====
@@ -537,7 +537,7 @@
       const B = window.TNIW4_QUIZ && window.TNIW4_QUIZ[k === "pre" ? "PRE" : "POST"];
       let v = (D || S)["quiz" + k];
       if (!v && (!D || D === S)) { try { const l = JSON.parse(localStorage.getItem(QUIZ_STORE) || "{}")[k]; if (l && (!CLOUD || l.who === CLOUD.slug)) v = l; } catch (e) { /* blocked */ } }
-      if (!B || !v || v.v !== 2 || !Array.isArray(v.picks) || v.picks.length !== B.length) return null;   // v2 = what /class/tni/w4/quiz.js writes
+      if (!B || !v || v.v !== 3 || !Array.isArray(v.picks) || v.picks.length !== B.length) return null;   // v3 = what /class/tni/w4/quiz.js writes (bank v3)
       if (!v.picks.every((p) => p === (p | 0) && p >= 0 && p <= 3)) return null;
       return { score: v.picks.filter((p, i) => p === B[i].a).length, total: B.length, picks: v.picks, B };
     }

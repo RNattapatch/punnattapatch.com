@@ -2,7 +2,7 @@
 // Results → Supabase RPC submit_class_quiz → table class_quiz_results (separate from leads/audience,
 // anon can insert through the RPC only, cannot read). Instructor reads in the SQL editor:
 //   select * from class_quiz_results where class_slug = 'tni-w4' order by quiz, created_at;
-// Local state key tniw4quiz:v1 is also read by the week menu (/class/tni/w4/) to show the done tick.
+// Local state key tniw4quiz:v2 is also read by the week menu (/class/tni/w4/) to show the done tick.
 (function () {
   "use strict";
   var CFG = {
@@ -10,17 +10,17 @@
     rpc: "https://yykocvhorgcgzaluuldn.supabase.co/rest/v1/rpc/submit_class_quiz",
     // anon key is public by design (same as src/scripts/lead-fallback.ts)
     anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5a29jdmhvcmdjZ3phbHV1bGRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAyMjYwNTYsImV4cCI6MjA5NTgwMjA1Nn0.04ya1crnMRK6SgLfwhhxIp14DQ1n_ZkY5Fj-urTsv1E",
-    store: "tniw4quiz:v1",   // bank v1 (deck v2, 18 Dec: pre 10, post 10); bump with the bank marker v below when an answer order changes
+    store: "tniw4quiz:v2",   // bank v3 (19 Dec: pre 5, post 10, every stem states its rule); bump with the bank marker v below when an answer order changes
     menu: "/class/tni/w4/"
   };
   var LT = ["ก", "ข", "ค", "ง"];
 
   // a = index of the correct option (positions mixed, same for everyone)
-  // W4 deck v2: pre and post = the same 10 principles with different people (deck S007 / S117), see quiz-banks.js
+  // pre 1-5 pair with post 1, 4, 6, 7, 9 (same idea, different people), see quiz-banks.js
   var PRE = window.TNIW4_QUIZ.PRE, POST = window.TNIW4_QUIZ.POST;   // banks live in quiz-banks.js (also read by the homework page)
   var Q = POST;   // swapped to the page's bank once the page key is known
   function bankOf(k) { return k === "pre" ? PRE : POST; }
-  var QUIZ = { pre: { n: 10, name: "แบบทดสอบก่อนเรียน" }, post: { n: 10, name: "แบบทดสอบหลังเรียน" } };
+  var QUIZ = { pre: { n: 5, name: "แบบทดสอบก่อนเรียน" }, post: { n: 10, name: "แบบทดสอบหลังเรียน" } };
 
   // K level for the 10-question post-test: 2 correct answers per level, floor 1 (deck v9 handoff)
   var LADDER = [[9, 10, 5, "9 ถึง 10 ข้อ ได้ระดับ 5"], [7, 8, 4, "7 ถึง 8 ข้อ ได้ระดับ 4"], [5, 6, 3, "5 ถึง 6 ข้อ ได้ระดับ 3"], [3, 4, 2, "3 ถึง 4 ข้อ ได้ระดับ 2"], [0, 2, 1, "0 ถึง 2 ข้อ ได้ระดับ 1"]];
@@ -46,20 +46,20 @@
     var B = bankOf(k || key);
     if (!v || typeof v !== "object" || !Array.isArray(v.picks) || v.picks.length !== n) return null;
     if (!v.picks.every(function (p) { return p === (p | 0) && p >= 0 && p <= 3; })) return null;
-    if (n !== B.length || v.v !== 2) return null;   // results from the old question bank are not re-marked
+    if (n !== B.length || v.v !== 3) return null;   // results from the old question bank are not re-marked
     var score = 0; for (var i = 0; i < n; i++) if (v.picks[i] === B[i].a) score++;
     var str = function (x, max) { return typeof x === "string" ? x.slice(0, max) : ""; };
     var at = str(v.at, 40); if (isNaN(Date.parse(at))) at = new Date().toISOString();
     return { nick: str(v.nick, 120), dept: str(v.dept, 80), picks: v.picks.slice(), score: score, total: n,
       level: (k || key) === "pre" ? null : levelOf(score), at: at,
-      attempt: str(v.attempt, 60) || "x-" + Date.now().toString(36), sent: v.sent === true, v: 2, who: str(v.who, 80) };
+      attempt: str(v.attempt, 60) || "x-" + Date.now().toString(36), sent: v.sent === true, v: 3, who: str(v.who, 80) };
   }
 
   (function () {
     var key0 = key; key = "post";
-    var good = clean({ picks: POST.map(function (q) { return q.a; }), score: "<img src=x onerror=alert(1)>", total: "<b>", level: "<i>", nick: "a", at: "2026-11-28T09:00:00Z", attempt: "post-1", v: 2 }, QUIZ.post.n, "post");
+    var good = clean({ picks: POST.map(function (q) { return q.a; }), score: "<img src=x onerror=alert(1)>", total: "<b>", level: "<i>", nick: "a", at: "2026-11-28T09:00:00Z", attempt: "post-1", v: 3 }, QUIZ.post.n, "post");
     console.assert(clean({ picks: POST.map(function (q) { return q.a; }), at: "2026-11-28T09:00:00Z" }, QUIZ.post.n, "post") === null, "clean: old-bank result (no v) dropped");
-    console.assert(clean({ picks: POST.map(function (q) { return q.a; }), at: "2026-11-28T09:00:00Z", v: 1 }, QUIZ.post.n, "post") === null, "clean: bank v2 result (v 1) dropped");
+    console.assert(clean({ picks: POST.map(function (q) { return q.a; }), at: "2026-11-28T09:00:00Z", v: 2 }, QUIZ.post.n, "post") === null, "clean: bank v2 result (v 2) dropped");
     console.assert(good && good.score === QUIZ.post.n && good.total === QUIZ.post.n && typeof good.level === "number", "clean: recompute, ignore stored score");
     console.assert(clean({ picks: ["<b>"] }, QUIZ.post.n, "post") === null && clean({ picks: POST.map(function () { return 7; }) }, QUIZ.post.n, "post") === null, "clean: bad picks dropped");
     console.assert(PRE.length === QUIZ.pre.n && POST.length === QUIZ.post.n && PRE.concat(POST).every(function (x) { return x.a >= 0 && x.a < x.o.length && x.why; }), "banks: sizes and answers");
@@ -138,7 +138,7 @@
       level: key === "post" ? levelOf(score) : null,
       at: new Date().toISOString(),
       attempt: key + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
-      sent: false, v: 2, who: CLOUD ? CLOUD.slug : ""
+      sent: false, v: 3, who: CLOUD ? CLOUD.slug : ""
     };
     S.id = { nick: nick, dept: dept }; S[key] = d; save(); if (!CLOUD) shareIdentity(nick, dept);
     if (CLOUD) { var up = { dept: dept }; up["quiz" + key] = d; CLOUD.save(up); CLOUD.flush(); }

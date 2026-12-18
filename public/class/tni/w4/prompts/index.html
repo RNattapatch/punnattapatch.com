@@ -35,16 +35,16 @@
       <a class="back" href="/class/tni/w4/">← กลับเมนูสัปดาห์ 4</a>
       <p class="brand">สัปดาห์ที่ 4  ใช้ระหว่างเวิร์กช็อป</p>
       <h1>Prompt และไฟล์ตั้งต้น</h1>
-      <p class="lead">คำสั่งมีทั้งหมด 12 ตัว เลขเดียวกับบนสไลด์ เห็นสไลด์บอกคำสั่ง 6 ก็กดเลข 6 ด้านล่างแล้วคัดลอกได้เลยครับ</p>
-      <nav class="jump" aria-label="ไปที่คำสั่ง"><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#p10">10</a><a href="#p11">11</a><a href="#p12">12</a></nav>
-      <p class="lead">ขั้นใหม่ให้เปิดแชทใหม่ในโฟลเดอร์ crm-ของฉัน แล้ววางคำสั่งของขั้นนั้น ส่วนคำสั่งย่อยในขั้นเดียวกัน เช่น เซฟ Git เช็คหัวคอลัมน์ หรือแก้ error คุณพิมพ์ในแชทเดิมได้ คำสั่งสั้นได้เพราะรายละเอียดอยู่ใน SPEC.md และกติกาอยู่ใน AGENTS.md ถ้าข้อมูลของคุณไม่ครบ AI จะใช้ข้อมูลสมมุติแทนแล้วทำต่อ</p>
+      <p class="lead">คำสั่งมีทั้งหมด 13 ตัว ตั้งแต่ 0 ถึง 12 เลขเดียวกับบนสไลด์ เห็นสไลด์บอกคำสั่ง 6 ก็กดเลข 6 ด้านล่างแล้วคัดลอกได้เลยครับ</p>
+      <nav class="jump" aria-label="ไปที่คำสั่ง"><a href="#p0">0</a><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#p10">10</a><a href="#p11">11</a><a href="#p12">12</a></nav>
+      <p class="lead">ขั้นใหม่ให้เปิดแชทใหม่ในโฟลเดอร์ CRM แล้ววางคำสั่งของขั้นนั้น ส่วนคำสั่งย่อยในขั้นเดียวกัน เช่น เซฟ Git เช็คหัวคอลัมน์ หรือแก้ error คุณพิมพ์ในแชทเดิมได้ คำสั่งสั้นได้เพราะรายละเอียดอยู่ใน SPEC.md และกติกาอยู่ใน AGENTS.md ถ้าข้อมูลของคุณไม่ครบ AI จะใช้ข้อมูลสมมุติแทนแล้วทำต่อ</p>
     </div>
   </header>
   <main class="wrap">
     <section class="card" aria-labelledby="h-files">
-      <h2 id="h-files">ไฟล์ตั้งต้นของโฟลเดอร์ crm-ของฉัน</h2>
-      <p class="muted">คุณโหลดไฟล์ zip แล้วดับเบิลคลิกแตกไฟล์ จะได้โฟลเดอร์ crm-ของฉัน ที่มี AGENTS.md CLAUDE.md SPEC.md customers.csv และ products.csv ครบ บน Windows ให้คลิกขวาที่ไฟล์แล้วเลือก Extract All</p>
-      <a class="btn btn-primary" id="dl-zip" href="/class/tni/w4/files/crm-starter.zip" download="crm-ของฉัน.zip" style="width:100%">ดาวน์โหลดโฟลเดอร์ตั้งต้น (zip)</a>
+      <h2 id="h-files">ไฟล์ตั้งต้นของโฟลเดอร์ CRM</h2>
+      <p class="muted">คุณโหลดไฟล์ zip แล้วดับเบิลคลิกแตกไฟล์ จะได้โฟลเดอร์ CRM ที่มี AGENTS.md CLAUDE.md SPEC.md customers.csv และ products.csv ครบ แล้วลากโฟลเดอร์ CRM ไปไว้ในโฟลเดอร์ Project AI ของคุณ บน Windows ให้คลิกขวาที่ไฟล์แล้วเลือก Extract All</p>
+      <a class="btn btn-primary" id="dl-zip" href="/class/tni/w4/files/crm-starter.zip" download="CRM.zip" style="width:100%">ดาวน์โหลดโฟลเดอร์ตั้งต้น (zip)</a>
       <p class="sub">หรือโหลดทีละไฟล์</p>
       <div class="dlrow">
         <a class="btn" href="/class/tni/w4/files/AGENTS.md" download="AGENTS.md">AGENTS.md<small>กติกาที่ AI ต้องทำตาม</small></a>
@@ -65,6 +65,11 @@
     <section class="card" aria-labelledby="h-s1">
       <span class="stepno">ขั้น 1</span>
       <h2 id="h-s1">เตรียมโต๊ะ</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 0</span> ติดตั้ง Git กับ Node.js <span class="cmdof">ขั้น 1 เตรียมโต๊ะ</span></h3>
+      <p class="hint">คุณส่งคำสั่งนี้ครั้งเดียวตอนเริ่มขั้น 1 ถ้าเครื่องบริษัทล็อกการติดตั้งไว้ คุณข้ามได้ งานวันนี้ยังเสร็จได้ รหัสผ่านเครื่อง คุณพิมพ์เองทุกครั้ง</p>
+      <div class="prompt" id="p0"><p>เช็คว่าเครื่องนี้มี Git กับ Node.js หรือยัง ถ้ายังไม่มี ให้ติดตั้งจากแหล่งทางการตามข้อ 4 ใน AGENTS.md<br>บอกคำสั่งก่อนรันทีละขั้น แล้วรอให้เรากดอนุญาตและพิมพ์รหัสผ่านเครื่องเอง เสร็จแล้วบอกเลขเวอร์ชันของทั้งสองตัว</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p0">คัดลอกคำสั่ง 0</button>
+      <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 1</span> วางแผน <span class="cmdof">ขั้น 1 เตรียมโต๊ะ</span></h3>
       <div class="prompt" id="p1"><p>อ่าน AGENTS.md กับ SPEC.md แล้วเขียนแผนสั้นๆ ว่าจะสร้างไฟล์อะไร และเราจะกดลองในเบราว์เซอร์ยังไงว่าใช้ได้<br>ยังไม่ต้องสร้างอะไร และในแผนห้ามมีขั้นติดตั้งโปรแกรม ถ้าข้อมูลส่วนไหนไม่ครบ ให้ใช้ข้อมูลสมมุติแทน</p></div>
       <button type="button" class="btn btn-primary" data-copy="p1">คัดลอกคำสั่ง 1</button>
@@ -85,7 +90,7 @@
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 4</span> เซฟหน้าบ้าน <span class="cmdof">ขั้น 2 หน้าบ้าน</span></h3>
       <p class="hint">หน้าบ้านผ่านด่านแล้ว ทำจุดเซฟก่อนไปขั้นต่อไป</p>
-      <div class="prompt" id="p4"><p>ทำจุดเซฟ Git ของงานในโฟลเดอร์นี้ ใช้ข้อความว่า "หน้าบ้านใช้ได้" แล้วบอกสั้นๆ ว่าเซฟไฟล์อะไรบ้าง<br>ถ้าเครื่องยังไม่มี Git ให้หยุด แล้วบอกวิธีติดตั้งจากเว็บทางการทีละขั้นให้เรากดเอง ถ้าต้องตั้งชื่อผู้ใช้ ให้ตั้งชื่อกับอีเมลสมมุติเฉพาะโฟลเดอร์นี้ ห้ามแก้ค่าของทั้งเครื่อง</p></div>
+      <div class="prompt" id="p4"><p>ทำจุดเซฟ Git ของงานในโฟลเดอร์นี้ ใช้ข้อความว่า "หน้าบ้านใช้ได้" แล้วบอกสั้นๆ ว่าเซฟไฟล์อะไรบ้าง<br>ถ้าเครื่องยังไม่มี Git ให้หยุด แล้วบอกให้เราส่งคำสั่ง 0 ก่อน ถ้าต้องตั้งชื่อผู้ใช้ ให้ตั้งชื่อกับอีเมลสมมุติเฉพาะโฟลเดอร์นี้ ห้ามแก้ค่าของทั้งเครื่อง</p></div>
       <button type="button" class="btn btn-primary" data-copy="p4">คัดลอกคำสั่ง 4</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -136,7 +141,7 @@
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 11</span> เซฟเวอร์ชันที่ Deploy <span class="cmdof">ขั้น 5 เปิดใช้</span></h3>
       <p class="hint">เพื่อนเปิดลิงก์ได้แล้ว ทำจุดเซฟเวอร์ชันนี้</p>
-      <div class="prompt" id="p11"><p>ทำจุดเซฟ Git ของงานในโฟลเดอร์นี้ ใช้ข้อความว่า "เวอร์ชันที่ Deploy แล้ว" ตามด้วยวันที่วันนี้<br>ไม่ต้อง deploy อะไรเพิ่ม เพราะเราทำใน Apps Script แล้ว ถ้าเครื่องยังไม่มี Git ให้หยุดแล้วบอกเราก่อน เสร็จแล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
+      <div class="prompt" id="p11"><p>ทำจุดเซฟ Git ของงานในโฟลเดอร์นี้ ใช้ข้อความว่า "เวอร์ชันที่ Deploy แล้ว" ตามด้วยวันที่วันนี้<br>ไม่ต้อง deploy อะไรเพิ่ม เพราะเราทำใน Apps Script แล้ว ถ้าเครื่องยังไม่มี Git ให้หยุดแล้วบอกให้เราส่งคำสั่ง 0 ก่อน เสร็จแล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
       <button type="button" class="btn btn-primary" data-copy="p11">คัดลอกคำสั่ง 11</button>
       <p class="msg" aria-live="polite"></p>
       <a class="btn" href="/class/tni/w4/homework/" style="width:100%;margin-top:14px">ไปหน้าการบ้าน</a>
