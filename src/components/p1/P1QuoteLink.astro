@@ -1,0 +1,16 @@
+---
+// Pun 2026-12-19: a way in for buyers who pay through company purchasing (quote first, company expense).
+// Opens LINE with a prefilled request; P1Quote lets Events Manager count it apart from Book Now and plain questions.
+interface Props {
+  href: string;
+  location: string;
+  class?: string;
+}
+const { href, location, class: extra = '' } = Astro.props;
+---
+
+<p class:list={['flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.95rem] leading-6 text-[#C9D6DF]', extra]} data-p1-quote>
+  <svg class="size-[18px] flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6" /></svg>
+  <a href={href} target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white" data-contact-cta="" data-cta-location={`${location}-quote`} data-product-code="public-p1-bootcamp" data-cta-event="P1Quote">ขอใบเสนอราคาในนามบริษัท</a>
+  <span>แล้วบริษัทลงเป็นค่าใช้จ่ายได้ครับ</span>
+</p>

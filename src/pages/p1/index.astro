@@ -11,6 +11,8 @@ import Phrases from '../../components/p1/Phrases.astro';
 import P1BrandCapsule from '../../components/p1/P1BrandCapsule.astro';
 import P1Countdown from '../../components/p1/P1Countdown.astro';
 import P1Icon from '../../components/p1/P1Icon.astro';
+import P1QuoteLink from '../../components/p1/P1QuoteLink.astro';
+import P1KitButton from '../../components/p1/P1KitButton.astro';
 import MetaPixel from '../../components/MetaPixel.astro';
 import WebHit from '../../components/WebHit.astro';
 import ContactTracking from '../../components/ContactTracking.astro';
@@ -45,6 +47,9 @@ const lineUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeUR
 // The free kit is sent by the LINE bot when someone types this keyword (live since 2026-11, 3 requests 25 Nov to 5 Dec).
 const KIT_KEYWORD = 'ชุดตั้งทีมขาย';
 const kitUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeURIComponent(KIT_KEYWORD)}`;
+// Pun 2026-12-19: purchasing path. The prompt keeps "คลาสสด" so the bot's P1 script still asks headcount + business, which the quote needs.
+const quotePrompt = 'ขอใบเสนอราคาคลาสสดรุ่นแรก ในนามบริษัท';
+const quoteUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeURIComponent(quotePrompt)}`;
 
 const takeaways = [
   {
@@ -256,7 +261,7 @@ const orgBars = [
 const frictionReducers = [
   { icon: 'card', title: 'จ่ายด้วยบัตรเครดิตได้', detail: 'คุณจ่ายด้วยบัตรเครดิตผ่าน Stripe บนหน้านี้ได้เลย' },
   { icon: 'bank', title: 'โอนชำระได้', detail: `คุณเลือกโอนชำระตอนจอง แล้วส่งสลิปให้ทีมงาน ทาง LINE ${LINE_ID}` },
-  { icon: 'receipt', title: 'บริษัทใช้เบิกได้', detail: 'ทีมงานออกใบเสร็จให้บริษัทใช้เบิกค่าอบรม' },
+  { icon: 'receipt', title: 'ขอใบเสนอราคาในนามบริษัทได้', detail: 'ทีมงานออกใบเสนอราคาและใบเสร็จในนามบริษัทให้ แล้วบริษัทลงเป็นค่าใช้จ่ายได้ครับ' },
   { icon: 'people', title: `ห้องเล็ก ${SEATS} ท่าน`, detail: 'คุณถามสดและลงมือทำระบบต้นแบบ ได้ตลอด 2 วัน' },
   { icon: 'code', title: 'เขียนโค้ดไม่เป็นก็เรียนได้', detail: 'คุณเริ่มจากชุดระบบตั้งต้น แล้วให้ AI ช่วยปรับทีละส่วน' },
   { icon: 'train', title: 'เดินทางด้วยรถไฟฟ้า', detail: 'โรงแรมอยู่ย่านอโศก เดินเชื่อมจาก BTS อโศกกับ MRT สุขุมวิท' },
@@ -281,7 +286,7 @@ const faqs = [
   { q: 'หลังเรียนมีค่าใช้จ่ายต่อเนื่องอะไรบ้าง', a: 'มีค่าบัญชี AI โควตาข้อความ LINE OA ฐานข้อมูล และที่วางระบบตามการใช้งานจริงครับ ทีมงานจะส่งตารางค่าใช้จ่ายให้ดูก่อนวันเรียน' },
   { q: 'หลังคลาสมีคนช่วยไหม', a: 'คุณถามเรื่องนำไปใช้ในกลุ่ม LINE ของรุ่นได้ตลอดชีพ และกลับมาดูวิดีโอแยกโมดูลได้ 1 ปีครับ แต่คลาสนี้ไม่รวมการพาเชื่อม API หรือสร้างระบบให้ทั้งบริษัท' },
   { q: 'เรียนที่ไหน เดินทางยังไง', a: `คลาสจัดที่${VENUE} (${VENUE_EN}) ย่านอโศก คุณเดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท ผ่านศูนย์การค้าเทอร์มินอล 21 ได้เลย ถ้าขับรถมา คุณก็จอดรถที่โรงแรมได้ฟรีครับ` },
-  { q: 'บริษัทจ่ายเงินและรับใบเสร็จได้ไหม', a: 'บริษัทเลือกโอนชำระเข้าบัญชีธนาคารกสิกรไทย หรือจ่ายด้วยบัตรเครดิตผ่าน Stripe ได้ครับ แล้วทีมงานออกใบเสร็จให้ใช้เบิกค่าอบรม โดยต้องชำระเต็มจำนวนก่อนยืนยันที่นั่ง' },
+  { q: 'บริษัทขอใบเสนอราคาและลงค่าใช้จ่ายได้ไหม', a: 'ได้ครับ ถ้าฝ่ายจัดซื้อต้องใช้ใบเสนอราคาก่อนอนุมัติ คุณทัก LINE แล้วแจ้งจำนวนผู้เรียนกับชื่อบริษัท ทีมงานก็ออกใบเสนอราคาในนามบริษัทให้ พอบริษัทโอนชำระหรือจ่ายด้วยบัตรเครดิตผ่าน Stripe แล้ว ทีมงานจะออกใบเสร็จให้บริษัทลงเป็นค่าใช้จ่าย โดยต้องชำระเต็มจำนวนก่อนยืนยันที่นั่งครับ' },
 ];
 
 // Class atmosphere gallery (Pun 2026-12-10: more photos, bigger). v1 photos Pun approved + footage-library picks where Pun teaches.
@@ -484,7 +489,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <div class="min-w-0 pt-8 sm:pt-12 md:pt-20">
             <p class="inline-block max-w-full rounded-lg bg-[#DD4155] px-2.5 py-1 text-sm font-bold leading-snug text-white" data-hero-badge><Phrases text="คลาส Public On-site / เปิดตามคำเรียกร้อง / ของทุกคน" /></p>
             <h1 id="hero-title" lang="en" class="p1-en-display mt-4 text-[1.7rem] font-bold leading-[1.04] text-white min-[390px]:text-[1.95rem] sm:text-[3rem] md:text-[3.1rem] lg:text-[4.5rem]"><span class="inline-block">Sales System</span> <span class="inline-block">Design with</span> <span class="inline-block text-[#FF8A97]">AI Agents</span></h1>
-            <p class="mt-4 text-[0.95rem] font-semibold leading-[1.5] text-[#F5E6C8] sm:text-[1.1rem] md:text-[1.35rem]"><Phrases text="สอนออกแบบและสร้างระบบ / บริหารฝ่ายขาย / ด้วย AI Agent" /></p>
+            <p class="mt-4 text-[0.95rem] font-semibold leading-[1.5] text-[#F5E6C8] sm:text-[1.1rem] md:text-[1.35rem]"><Phrases text="คุณได้ทั้งหลักคิดระบบงานขาย / และวิธีใช้ AI Agent ในองค์กร" /></p>
             <!-- Brand capsule (Pun 2026-12-11): under the subtitle on desktop; phones get a full-size one above the facts, since this column is too narrow there -->
             <P1BrandCapsule class="mt-5 hidden md:inline-flex" />
             <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} class="mt-5 hidden max-w-[30rem] md:block" />
@@ -496,16 +501,19 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <ul class="space-y-2.5 text-[1rem] leading-6 text-[#E5E5EA]" data-class-facts>
               <!-- Funnel Lab fix 1: the 5-second glance failed on all 3 screenshot sets because the hero never said who the class is for. Wording = fit[0]. -->
               <li class="flex gap-3" data-hero-fit><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" /></svg><span>คลาสนี้เหมาะกับ <span class="font-semibold text-white">เจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR และ Senior Sales</span> ที่ดูแลระบบของทีม</span></li>
+              <!-- Pun 2026-12-19: the first screen says how people learn (principles + hands-on, beginners welcome) and the proof behind it. -->
+              <li class="flex gap-3" data-hero-method><svg class="mt-0.5 size-5 flex-none text-[#64D2FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg><span><span class="font-semibold text-white">คุณได้ทั้งหลักคิดและลงมือทำจริง</span> ถึงเขียนโค้ดไม่เป็น หรือเป็นมือใหม่หัดใช้ AI ก็เรียนได้ครับ</span></li>
+              <li class="flex gap-3" data-hero-proof><svg class="mt-0.5 size-5 flex-none text-[#64D2FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg><span>ผมสอนด้วยวิธีที่พิสูจน์แล้วกับ<span class="font-semibold text-white">ผู้เรียนมากกว่า 1,000 คน</span> และ<span class="font-semibold text-white">องค์กรมากกว่า 30 แห่ง</span></span></li>
               <li class="flex gap-3"><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg><span>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="block text-sm text-[#C9D6DF]">เดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท</span></span></li>
               <li class="flex gap-3" data-seats><svg class="mt-0.5 size-5 flex-none text-[#FF8A97]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16 14.6c2.3.1 4 1.6 4.5 4.4" /></svg><span class="font-semibold text-white">คลาสสด 2 วัน รุ่นแรกรับแค่ {SEATS} ท่านเท่านั้น</span></li>
             </ul>
             <div class="mt-6">
-              <P1BookActions lineUrl={lineUrl} location="hero" />
+              <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} location="hero" />
               <p class="mt-3 flex items-center gap-2 text-sm text-[#C9D6DF]" data-card-line>
                 <svg class="size-[18px] flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" /><path d="M2.5 10h19M6 15h4" /></svg>
                 จ่ายด้วยบัตรเครดิตผ่าน Stripe บนหน้านี้ได้เลย
               </p>
-              <a href="#free" class="mt-4 inline-block text-[0.95rem] text-[#E5E5EA] underline decoration-white/30 underline-offset-4 hover:decoration-white"><Phrases text="ถ้ายังไม่แน่ใจ / คุณรับชุดตั้งทีมขาย 8 ชิ้นฟรีไปดูก่อนได้ครับ" /></a>
+              <P1QuoteLink href={quoteUrl} location="hero" class="mt-2" />
             </div>
           </div>
         </div>
@@ -778,7 +786,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             ))}
           </ol>
           <p class:list={[body, 'mt-8 max-w-[44rem]']} data-agent-core><Phrases words text="คุณใช้หลักเดียวกันกับทั้ง 2 แบบ คือเขียนแฟ้มประจำตัวให้ AI รู้จักฝ่ายขายของบริษัท ให้ AI อ่านราคาจากไฟล์ และให้คนอนุมัติก่อนส่งงานออกทุกครั้ง พอเครื่องมือเปลี่ยนในปีหน้า คุณก็ยังใช้หลักนี้ต่อได้ครับ" /></p>
-          <P1BookActions lineUrl={lineUrl} class="mt-10" location="agent-ways" />
+          <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-10" location="agent-ways" />
         </div>
       </section>
 
@@ -875,7 +883,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <div class="grid items-center gap-6 md:grid-cols-2 md:gap-10">
             <div>
               <h3 class="text-[1.3rem] font-bold leading-snug text-white md:text-[1.6rem]"><Phrases text={`ผมรับรุ่นนี้แค่ ${SEATS} ท่าน / เพราะอยากช่วยคุณแก้ / ตรงที่ติดได้ทันทีครับ`} /></h3>
-              <P1BookActions lineUrl={lineUrl} class="mt-6" location="instructor" />
+              <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-6" location="instructor" />
             </div>
             <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} />
           </div>
@@ -1134,7 +1142,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             </div>
             <figcaption class="mt-4 text-sm leading-6 text-[#AEAEB2]">ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท บวกประกันสังคมฝั่งนายจ้าง 875 บาทต่อเดือน เทียบกับบัญชี AI 20 USD ปัดเป็น 700 บาทต่อเดือน ทั้งสองแถวเป็นบาทต่อปี โดย AI ช่วยเฉพาะงานบันทึก เอกสาร และรายงาน และคนยังต้องอนุมัติก่อนใช้ทุกครั้ง ผมยังไม่ได้นับโบนัส การขึ้นเงินเดือน ค่าประกาศหาคน คอมพิวเตอร์ และเวลาที่หัวหน้าต้องสอนงานคนใหม่ เลยตัวเลขจริงของบริษัทคุณน่าจะสูงกว่านี้ครับ ส่วนราคาของ ผมใช้ราคาขายในไทยเดือน {CHECKED} ค่าแพ็กเกจ AI ตัวท็อปคิดที่ 200 USD ต่อคนต่อเดือน ทริปญี่ปุ่นตีคนละ 50,000 บาท สุกี้ตี๋น้อยใช้ราคาบุฟเฟต์สาขาทั่วไป และนับเฉพาะชิ้นเต็ม</figcaption>
           </figure>
-          <P1BookActions lineUrl={lineUrl} class="mt-10" location="cost" />
+          <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-10" location="cost" />
         </div>
       </section>
 
@@ -1224,7 +1232,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <ul class="mt-3 space-y-2.5">{prepare.map((x) => <li class="flex gap-3 text-[1rem] leading-[1.65] text-[#E5E5EA]"><span class="mt-[0.7em] size-1.5 flex-none rounded-full bg-[#AEAEB2]" aria-hidden="true"></span><span><Phrases words text={x} /></span></li>)}</ul>
             </div>
           </div>
-          <P1BookActions lineUrl={lineUrl} class="mt-10" location="pricing" />
+          <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-10" location="pricing" />
+          <P1QuoteLink href={quoteUrl} location="pricing" class="mt-5" />
         </div>
       </section>
 
@@ -1399,6 +1408,11 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <p class="text-[1rem] text-[#E5E5EA]"><Phrases text={`ยังมีคำถามก่อนจอง / ทัก LINE ${LINE_ID} ได้เลยครับ`} /></p>
               <a href={lineUrl} target="_blank" rel="noopener noreferrer" class:list={[lineQuiet, 'flex-none']} data-contact-cta="" data-cta-location="book-choices" data-product-code="public-p1-bootcamp" data-p1-booking><img src="/p1/line-logo-96.png" alt="" width="24" height="24" class="size-6 flex-none rounded-md" />สอบถามรายละเอียด</a>
             </div>
+            <!-- Pun 2026-12-19: people who leave at the payment step still get one smaller step (free kit) or a company quote. -->
+            <div class="mt-5 flex flex-col gap-4" data-book-more>
+              <P1KitButton href={kitUrl} location="book-choices" />
+              <P1QuoteLink href={quoteUrl} location="book-choices" />
+            </div>
           </div>
         </div>
       </section>
@@ -1431,7 +1445,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <li class="flex gap-3"><span class="font-bold text-[#DD4155]">1</span>มากี่ท่าน</li>
               <li class="flex gap-3"><span class="font-bold text-[#DD4155]">2</span>ธุรกิจชื่ออะไร ทำเกี่ยวกับด้านไหน</li>
             </ol>
-            <P1BookActions lineUrl={lineUrl} class="mt-8" location="closing" />
+            <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-8" location="closing" />
+            <P1QuoteLink href={quoteUrl} location="closing" class="mt-5" />
             <p class="mt-5 text-sm text-[#AEAEB2]">รุ่นแรกรับแค่ {SEATS} ท่าน ทีมงานยืนยันที่นั่งให้หลังได้รับชำระเงินครับ</p>
           </div>
           <div class="flex items-center gap-4 rounded-2xl bg-black p-5 sm:gap-5 sm:p-6 md:flex-col md:text-center" data-line-qr>

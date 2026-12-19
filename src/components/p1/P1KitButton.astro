@@ -1,0 +1,59 @@
+---
+// Pun 2026-12-19: sky-blue free-kit button that pulses, shown under each Book Now + LINE pair.
+// Kit clicks carry their own product code so they never count as P1-warm, plus P1FreeKit for a separate Custom Conversion.
+interface Props { href: string; location: string; }
+const { href, location } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" class="p1-kit-btn" data-p1-kit-btn data-contact-cta="" data-cta-location={`${location}-kit`} data-product-code="sales-team-kit" data-cta-event="P1FreeKit">
+  <svg class="size-6 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1" /><path d="M5 12v8h14v-8M12 8v12M12 8c-1.6-3.4-5.5-3.6-5.5-1.3C6.5 8 9 8 12 8Zm0 0c1.6-3.4 5.5-3.6 5.5-1.3C17.5 8 15 8 12 8Z" /></svg>
+  <span>รับชุดตั้งทีมขาย 8 ชิ้นฟรี ทาง LINE</span>
+</a>
+
+<style>
+  /* Sky blue reads apart from coral Book Now and LINE green on both the navy hero and black blocks; dark text keeps contrast high. */
+  .p1-kit-btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: var(--pun-radius-btn);
+    background: #64d2ff;
+    color: #00253f;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: transform 100ms ease-out, background 0.15s ease;
+  }
+  @media (min-width: 640px) { .p1-kit-btn { width: auto; } }
+  .p1-kit-btn:hover { background: #8adcff; transform: translateY(-1px); }
+  .p1-kit-btn:active { transform: scale(0.96); }
+  .p1-kit-btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+  /* Pulse = a soft blue ring that grows and fades; only ::after animates (transform + opacity). */
+  .p1-kit-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 rgb(100 210 255 / 0.75), 0 0 18px 4px rgb(100 210 255 / 0.45);
+    pointer-events: none;
+    animation: p1-kit-pulse 2s ease-out infinite;
+  }
+  @keyframes p1-kit-pulse {
+    0% { transform: scale(1); opacity: 0.9; }
+    70% { transform: scale(1.06, 1.25); opacity: 0; }
+    100% { transform: scale(1.06, 1.25); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .p1-kit-btn { transition: none; }
+    .p1-kit-btn::after { animation: none; transform: none; opacity: 0.5; }
+  }
+</style>
