@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex" />
   <title>การบ้านสัปดาห์ที่ 4 AI Pro Office</title>
-  <meta name="description" content="การบ้านสัปดาห์ที่ 4 CRM ของฉันเปิดผ่านลิงก์ได้ 4 ช่อง สำหรับคลาส AI Pro Office ส่งเป็นไฟล์ Word ในระบบ FutureSkill" />
+  <meta name="description" content="การบ้านสัปดาห์ที่ 4 CRM ของฉันเปิดผ่านลิงก์ได้ 3 ช่อง สำหรับคลาส AI Pro Office ส่งเป็นไฟล์ Word ในระบบ FutureSkill" />
   <meta name="theme-color" content="#072B4E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet" />
   <!--
     W4 homework, AI Pro Office (TNI × FutureSkill 2569), deck v2 S004a / S118 / S119 / S120 (Pun 18 Dec night: same flow as W3).
-    4 slots: /exec link + check, CRM screenshot, post-test, My Learning Action Plan. Name login via /class/tni/cloud.js (class row tni-w4,
+    3 slots: /exec link + check, post-test, My Learning Action Plan (Pun 19 Dec in class: CRM screenshot slot dropped, web only;
+    internal box numbers stay 1 3 4 so saved answers keep their keys, the page and the Word file show them as 1 2 3). Name login via /class/tni/cloud.js (class row tni-w4,
     same row as /pre-quiz and /post-quiz). "ตรวจลิงก์" = POST /api/homework/<slug>/exec-peek (offer-api Worker) fetches the learner's
     Apps Script page server side; its index.html goes into the Word file as code text, never stored. Word built in the browser with
     docx@9.5.1, print-to-PDF fallback. Learner uploads the Word file to FutureSkill (CONFIG.fsModule).
@@ -245,34 +246,33 @@
       <h2 id="intro-h">การบ้านนี้ในหนึ่งหน้าจอ</h2>
       <dl>
         <dt>ทำอะไร</dt>
-        <dd>การบ้านสัปดาห์นี้มี 4 ช่อง ช่อง 1 กับ 2 คุณทำเสร็จในห้องตอนจบขั้น 5 เปิดใช้ ส่วนช่อง 3 กับ 4 คุณทำตอนปิดคลาสหรือทำต่อที่บ้านก็ได้
+        <dd>การบ้านสัปดาห์นี้มี 3 ช่อง ช่อง 1 คุณทำเสร็จในห้องตอนจบขั้น 5 เปิดใช้ ส่วนช่อง 2 กับ 3 คุณทำตอนปิดคลาสหรือทำต่อที่บ้านก็ได้ ไม่ต้องแนบภาพหน้าจอ CRM
           <ol>
             <li>คุณวางลิงก์ CRM ที่ลงท้าย /exec ในช่อง 1 แล้วกดตรวจลิงก์จนขึ้นว่าผ่าน</li>
-            <li>คุณแนบภาพหน้าจอ CRM ที่มีลูกค้าอย่างน้อย 1 รายในช่อง 2</li>
-            <li>คุณทำแบบทดสอบหลังเรียน 10 ข้อ แล้วผลจะขึ้นในช่อง 3 เอง</li>
-            <li>คุณเขียน My Learning Action Plan ในช่อง 4 แล้วดาวน์โหลดไฟล์ Word ไปส่งในระบบ FutureSkill</li>
+            <li>คุณทำแบบทดสอบหลังเรียน 10 ข้อ แล้วผลจะขึ้นในช่อง 2 เอง</li>
+            <li>คุณเขียน My Learning Action Plan ในช่อง 3 แล้วดาวน์โหลดไฟล์ Word ไปส่งในระบบ FutureSkill</li>
           </ol>
         </dd>
         <dt>ส่งอะไร</dt>
-        <dd>ไฟล์ Word ไฟล์เดียวจากปุ่มท้ายหน้า ในไฟล์มีลิงก์ ผลตรวจลิงก์ ภาพหน้าจอ ผลแบบทดสอบ และแผนของคุณ ส่วนโค้ดหน้าบ้าน ระบบดึงจากลิงก์ของคุณมาใส่ท้ายไฟล์ให้เอง คุณไม่ต้องส่งอะไรแยก</dd>
+        <dd>ไฟล์ Word ไฟล์เดียวจากปุ่มท้ายหน้า ในไฟล์มีลิงก์ ผลตรวจลิงก์ ผลแบบทดสอบ และแผนของคุณ ส่วนโค้ดหน้าบ้าน ระบบดึงจากลิงก์ของคุณมาใส่ท้ายไฟล์ให้เอง คุณไม่ต้องส่งอะไรแยก</dd>
         <dt>ส่งที่ไหน</dt>
         <dd><b>ระบบ FutureSkill</b> <span data-mod></span></dd>
         <dt>ส่งภายใน</dt>
         <dd><b id="due2"></b></dd>
       </dl>
       <p class="hint" style="margin:12px 0 0">ระบบบันทึกให้ทุกครั้งที่พิมพ์ กรอกบนมือถือในห้องแล้วไปทำต่อบนคอมที่บ้านได้ ขอแค่กรอกชื่อเดิม</p>
-      <div class="btns"><a class="btn" href="#exAll" id="bEx">ดูตัวอย่างการบ้านที่เติมครบ 4 ช่อง</a></div>
+      <div class="btns"><a class="btn" href="#exAll" id="bEx">ดูตัวอย่างการบ้านที่เติมครบ 3 ช่อง</a></div>
       <details class="ex">
         <summary>ศัพท์ 9 คำของสัปดาห์นี้</summary>
         <dl class="voc" id="voc"></dl>
       </details>
       <p class="pTxt" id="pTxt" aria-live="polite"></p>
-      <p class="hint">ตัวนับนี้นับการบ้าน 4 ช่อง ช่องที่เสร็จแล้วจะมีป้าย เสร็จแล้ว ถ้าช่องที่ทำในห้องยังไม่ครบ คุณเติมต่อที่บ้านได้</p>
-      <div class="bar" id="pBar" role="progressbar" aria-label="ความคืบหน้าการบ้าน" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i id="pFill"></i></div>
+      <p class="hint">ตัวนับนี้นับการบ้าน 3 ช่อง ช่องที่เสร็จแล้วจะมีป้าย เสร็จแล้ว ถ้าช่องที่ทำในห้องยังไม่ครบ คุณเติมต่อที่บ้านได้</p>
+      <div class="bar" id="pBar" role="progressbar" aria-label="ความคืบหน้าการบ้าน" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i id="pFill"></i></div>
     </section>
 
     <details class="card exall" id="exAll">
-      <summary>ตัวอย่างการบ้านที่เติมครบ 4 ช่อง (ข้อมูลสมมุติ)</summary>
+      <summary>ตัวอย่างการบ้านที่เติมครบ 3 ช่อง (ข้อมูลสมมุติ)</summary>
       <div class="exb" id="exBody"></div>
     </details>
 
@@ -302,26 +302,16 @@
       <details class="ex" data-ex="1"><summary>ดูตัวอย่างช่องนี้</summary><div class="exb"></div></details>
     </section>
 
-    <!-- 2 -->
-    <section class="card" id="st2" aria-labelledby="h2">
-      <div class="sh"><span class="num" aria-hidden="true">2</span><h2 id="h2">ภาพหน้าจอ CRM ที่มีลูกค้าอย่างน้อย 1 ราย</h2><span class="tag">ในห้อง ขั้น 5</span><span class="tick" id="tick2" hidden>เสร็จแล้ว</span></div>
-      <p class="hint">คุณเปิดลิงก์ /exec ของตัวเองให้เห็นรายชื่อลูกค้าอย่างน้อย 1 ราย แล้วถ่ายภาพหน้าจอ ลูกค้าสมมุติที่นำเข้าจากไฟล์ customers.csv ก็นับครับ บนมือถือกดปุ่มถ่ายภาพหน้าจอได้เลย บนคอมใช้เครื่องมือตัดภาพของเครื่อง แล้วกดปุ่มใส่รูปด้านล่าง ช่องนี้ใส่ได้ 1 ถึง 2 รูป</p>
-      <p class="hint">ในภาพต้องมีแต่ข้อมูลสมมุติ ไม่มีชื่อลูกค้าจริง เบอร์โทรจริง หรือรหัสผ่าน</p>
-      <div id="shot-crmimg"></div>
-      <div class="savebar"><button type="button" class="btn btn-primary" data-save="2">บันทึกช่อง 2</button><p class="msg" id="sv2" role="status" aria-live="polite"></p></div>
-      <details class="ex" data-ex="2"><summary>ดูตัวอย่างช่องนี้</summary><div class="exb"></div></details>
-    </section>
-
     <!-- 3 -->
     <section class="card" id="st3" aria-labelledby="h3">
-      <div class="sh"><span class="num" aria-hidden="true">3</span><h2 id="h3">แบบทดสอบหลังเรียน 10 ข้อ</h2><span class="tag">ปิดคลาส</span><span class="tag">ในห้องหรือที่บ้าน</span><span class="tick" id="tick3" hidden>เสร็จแล้ว</span></div>
+      <div class="sh"><span class="num" aria-hidden="true">2</span><h2 id="h3">แบบทดสอบหลังเรียน 10 ข้อ</h2><span class="tag">ปิดคลาส</span><span class="tag">ในห้องหรือที่บ้าน</span><span class="tick" id="tick3" hidden>เสร็จแล้ว</span></div>
       <p class="hint">คุณทำให้ครบ 10 ข้อแล้วกดส่งด้วยชื่อเดิม แบบทดสอบนี้ส่งได้ครั้งเดียว แล้วผลจะขึ้นในช่องนี้และไปอยู่ในไฟล์ Word ให้เอง</p>
       <ul class="qz" id="qzPost"></ul>
     </section>
 
     <!-- 4 -->
     <section class="card" id="st4" aria-labelledby="h4">
-      <div class="sh"><span class="num" aria-hidden="true">4</span><h2 id="h4">My Learning Action Plan</h2><span class="tag">ปิดคลาส</span><span class="tag">ทำที่บ้าน</span><span class="tick" id="tick4" hidden>เสร็จแล้ว</span></div>
+      <div class="sh"><span class="num" aria-hidden="true">3</span><h2 id="h4">My Learning Action Plan</h2><span class="tag">ปิดคลาส</span><span class="tag">ทำที่บ้าน</span><span class="tick" id="tick4" hidden>เสร็จแล้ว</span></div>
       <p class="hint">คุณเขียนช่องละ 1 ประโยคก็พอ แล้วปิดด้วยคำมั่น 1 อย่างที่จะเริ่มวันจันทร์</p>
       <div id="planWrap"></div>
       <details class="ex" data-ex="4"><summary>ดูตัวอย่างช่องนี้</summary><div class="exb"></div></details>
@@ -330,7 +320,7 @@
     <!-- send -->
     <section class="card" id="stS" aria-labelledby="hS">
       <div class="sh"><h2 id="hS">ส่งงาน</h2><span class="tag">ไฟล์ Word ไฟล์เดียว</span></div>
-      <p>กดดาวน์โหลดไฟล์ Word ไฟล์นี้มีครบทั้ง 4 ช่อง ลิงก์ ผลตรวจลิงก์ ภาพหน้าจอ ผลแบบทดสอบ My Learning Action Plan และโค้ดหน้าบ้านจากลิงก์ของคุณ</p>
+      <p>กดดาวน์โหลดไฟล์ Word ไฟล์นี้มีครบทั้ง 3 ช่อง ลิงก์ ผลตรวจลิงก์ ผลแบบทดสอบ My Learning Action Plan และโค้ดหน้าบ้านจากลิงก์ของคุณ</p>
       <div class="btns"><button type="button" class="btn btn-primary btn-big" id="bDocx">ดาวน์โหลดไฟล์ Word (.docx)</button></div>
       <div class="btns"><button type="button" class="btn" id="bPdf">บันทึกเป็น PDF</button></div>
       <p class="msg" id="msgS" role="status" aria-live="polite"></p>
@@ -426,9 +416,7 @@
       { t: "แผน 30 วัน", en: "MY 30-DAY PLAN", sub: "ครบเดือน ชี้ให้หัวหน้าดูได้ว่าได้ผลอะไร", icon: "chart", slots: ["เป้าหมาย", "สิ่งที่จะทำ", "วิธีดูผล"] },
       { t: "สิ่งที่จะเปลี่ยน", en: "MY EXPECTED CHANGE", sub: "ถ้าทำครบ งานของฉันจะต่างจากวันนี้ยังไง", icon: "userstar", slots: ["ในตัวฉัน", "ในงานของฉัน"] },
     ];
-    const SHOTS = {
-      crmimg: { title: "ภาพหน้าจอ CRM ที่มีลูกค้าอย่างน้อย 1 ราย", max: 2 },
-    };
+    const SHOTS = {};   // Pun 19 Dec: no CRM screenshot this week; upload code kept idle for later weeks
     const SHOT_KEYS = Object.keys(SHOTS);
 
     // Apps Script web app link: script.google.com/macros/s/<id>/exec (Gmail) or /a/macros/<domain>/s/<id>/exec (company Workspace)
@@ -516,15 +504,13 @@
     const STEPS = [
       ["tick0", (D) => ["fname", "lname", "nick", "dept"].every((k) => has(D, k)) && !!quizOf("pre", D)],   // Pun 19 Dec: no pre-test, no homework
       ["tick1", (D) => linkDone(D, D === S && CLOUD === null && NOCLOUD)],
-      ["tick2", (D, c) => c.shots.length > 0],
       ["tick3", (D) => !!quizOf("post", D)],
       ["tick4", (D) => has(D, "commit")],
     ];
     let NOCLOUD = false;   // login server down: the check cannot run, so a well-formed link is enough for the tick
     (function selfTest() {
       const c = calc(EX, EX_P);
-      console.assert([1, 2, 4].every((i) => STEPS[i][1](EX, c)), "example fills slots 1 2 4");
-      console.assert(!STEPS[2][1](EX, calc(EX, { crmimg: [] })), "slot 2 needs the photo");
+      console.assert([1, 3].every((i) => STEPS[i][1](EX, c)) && STEPS.length === 4 && !$("st2"), "example fills slots 1 and 3, no photo slot");
       console.assert(!linkDone(Object.assign({}, EX, { peek: null })), "slot 1 needs a passed check");
       console.assert(!linkDone(Object.assign({}, EX, { link: EX_LINK.replace("demo", "other") })), "check of another link does not count");
       console.assert(linkDone(Object.assign({}, EX, { link: EX_LINK + "/" })), "trailing slash is the same link");
@@ -546,6 +532,7 @@
 
     // ===== one document model, rendered to the page example, the print view and the Word file =====
     const BOX_T = ["", "ลิงก์ CRM ที่ลงท้าย /exec", "ภาพหน้าจอ CRM ที่มีลูกค้าอย่างน้อย 1 ราย", "แบบทดสอบหลังเรียน 10 ข้อ", "My Learning Action Plan"];   // deck v2 S004a
+    const SLOTS = [1, 3, 4];   // internal box numbers shown as ช่อง 1 2 3 (box 2 = the dropped screenshot)
     function boxBlocks(n, D, c) {
       const kv = (l, v) => ({ kv: [l, str(v)] });
       const pics = (arr, k) => (arr.length ? arr.map((o) => ({ img: o, alt: SHOTS[k].title })) : [kv(SHOTS[k].title, "")]);
@@ -572,7 +559,7 @@
       out.push({ h: "ข้อมูลผู้เรียน" },
         { kv: ["ชื่อ นามสกุล", [D.fname, D.lname].map(str).filter(Boolean).join(" ")] }, { kv: ["ชื่อเล่น", str(D.nick)] }, { kv: ["แผนกและตำแหน่ง", str(D.dept)] },
         { kv: ["แบบทดสอบก่อนเรียน", quizText("pre", D)] });
-      for (let n = 1; n <= 4; n++) out.push({ h: `ช่อง ${n} ${BOX_T[n]}` }, ...boxBlocks(n, D, c));
+      SLOTS.forEach((n, i) => out.push({ h: `ช่อง ${i + 1} ${BOX_T[n]}` }, ...boxBlocks(n, D, c)));
       // learner's own index.html, fetched from the link at download time; shown as code text, never rendered
       if (D === S && PEEK_HTML.html && PEEK_HTML.url === normLink(D.link)) {
         out.push({ h: "ภาคผนวก โค้ดหน้าบ้าน index.html จากลิงก์ของคุณ" },
@@ -634,7 +621,7 @@
       const ec = calc(EX, EX_P);
       document.querySelectorAll("details[data-ex]").forEach((d) => { d.querySelector(".exb").innerHTML = '<p class="exnote">ตัวอย่าง CRM ของคลาส ข้อมูลสมมุติ</p>' + toHTML(boxBlocks(Number(d.dataset.ex), EX, ec), "h3"); });
       const all = [];
-      for (let n = 1; n <= 4; n++) all.push({ h: `ช่อง ${n} ${BOX_T[n]}` }, ...boxBlocks(n, EX, ec));
+      SLOTS.forEach((n, i) => all.push({ h: `ช่อง ${i + 1} ${BOX_T[n]}` }, ...boxBlocks(n, EX, ec)));
       $("exBody").innerHTML = '<p class="exnote">ตัวอย่างนี้ใช้ CRM ของคลาสที่มีลูกค้าสมมุติ 4 ราย ลิงก์และข้อมูลทั้งหมดเป็นข้อมูลสมมุติ เปิดดูเทียบกับของคุณได้ทุกช่อง</p>' + toHTML(all, "h3");
     }
     function shotHTML(k) {
@@ -751,7 +738,7 @@
       $("qzPost").innerHTML = qzRow("post", "แบบทดสอบหลังเรียน 10 ข้อ", "/class/tni/w4/post-quiz/");
       renderLink();
       // progress
-      // the counter shows the 4 slots of deck S004a; the learner card keeps its own tick and still shows in "ยังเหลือ"
+      // the counter shows the 3 slots (screenshot dropped 19 Dec); the learner card keeps its own tick and still shows in "ยังเหลือ"
       let done = 0;
       const left = [], N = STEPS.length - 1;
       STEPS.forEach(([id, f], i) => { const ok = !!f(S, c); $(id).hidden = !ok; if (ok && i) done++; if (!ok) left.push(i ? `ช่อง ${i}` : (quizOf("pre") ? "ข้อมูลผู้เรียน" : "แบบทดสอบก่อนเรียน")); });

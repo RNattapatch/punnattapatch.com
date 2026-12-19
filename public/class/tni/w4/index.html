@@ -82,7 +82,7 @@
 
     <ul class="tiles">
       <li><a class="tile must" id="t-4" href="/class/tni/w4/post-quiz/"><span class="n" aria-hidden="true">4</span><span class="tx"><span class="t">แบบทดสอบหลังเรียน</span><span class="s">ทำท้ายคลาส 10 ข้อ ส่งได้ครั้งเดียว</span><span class="chip need" data-chip>ต้องทำ</span></span><span class="go" aria-hidden="true">›</span></a></li>
-      <li><a class="tile must" id="t-5" href="/class/tni/w4/homework/"><span class="n" aria-hidden="true">5</span><span class="tx"><span class="t">การบ้าน ส่งไฟล์ Word ใน FutureSkill</span><span class="s">ลิงก์ /exec ภาพหน้าจอ CRM แบบทดสอบหลังเรียน และ Action Plan ส่งภายในศุกร์ 25 ธ.ค. 2569 เวลา 20:00 น.</span><span class="chip need" data-chip>ต้องทำ</span></span><span class="go" aria-hidden="true">›</span></a></li>
+      <li><a class="tile must" id="t-5" href="/class/tni/w4/homework/"><span class="n" aria-hidden="true">5</span><span class="tx"><span class="t">การบ้าน ส่งไฟล์ Word ใน FutureSkill</span><span class="s">ลิงก์ /exec แบบทดสอบหลังเรียน และ Action Plan ส่งภายในศุกร์ 25 ธ.ค. 2569 เวลา 20:00 น.</span><span class="chip need" data-chip>ต้องทำ</span></span><span class="go" aria-hidden="true">›</span></a></li>
     </ul>
     <h2 class="group">ทบทวน</h2>
     <ul class="tiles">
@@ -119,7 +119,7 @@
       1: quiz.pre && quiz.pre.picks ? "done" : "",
       2: seen.prompts ? "seen" : "",
       4: quiz.post && quiz.post.picks ? "done" : "",
-      5: hw.sent ? "done" : (hw.link || get("w4hw:v2:img:crmimg").length ? "wip" : ""),
+      5: hw.sent ? "done" : (hw.link ? "wip" : ""),
       6: seen.vocab ? "seen" : ""
     };
     var done = 0;
