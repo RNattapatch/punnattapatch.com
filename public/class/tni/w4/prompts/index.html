@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/class/tni/kit.css?v=ac4ffc0a" />
   <!-- TNI × FutureSkill AI Pro Office 2569 W4 prompts = knowledge repo w4-deck/assets/crm-apps-script/PROMPTS.md (deck QR on each prompt slide opens #p1 to #p12, same numbers as PROMPTS.md).
+       Pun 19 Dec: no AGENTS.md or CLAUDE.md this week (learners keep their own in Project AI); the agent opens the usual class folder and every prompt points into CRM/.
        Files in /class/tni/w4/files/: index.html is stored as index-html.txt so Pages does not serve it as a page; the download attribute names it index.html. -->
   <style>
     .dlrow { display: grid; gap: 10px; margin: 10px 0 6px; }
@@ -37,24 +38,23 @@
       <h1>Prompt และไฟล์ตั้งต้น</h1>
       <p class="lead">คำสั่งมีทั้งหมด 13 ตัว ตั้งแต่ 0 ถึง 12 เลขเดียวกับบนสไลด์ เห็นสไลด์บอกคำสั่ง 6 ก็กดเลข 6 ด้านล่างแล้วคัดลอกได้เลยครับ</p>
       <nav class="jump" aria-label="ไปที่คำสั่ง"><a href="#p0">0</a><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#p10">10</a><a href="#p11">11</a><a href="#p12">12</a></nav>
-      <p class="lead">ขั้นใหม่ให้เปิดแชทใหม่ในโฟลเดอร์ CRM แล้ววางคำสั่งของขั้นนั้น ส่วนคำสั่งย่อยในขั้นเดียวกัน เช่น เซฟ Git เช็คหัวคอลัมน์ หรือแก้ error คุณพิมพ์ในแชทเดิมได้ คำสั่งสั้นได้เพราะรายละเอียดอยู่ใน SPEC.md และกติกาอยู่ใน AGENTS.md ถ้าข้อมูลของคุณไม่ครบ AI จะใช้ข้อมูลสมมุติแทนแล้วทำต่อ</p>
+      <p class="lead">คุณเปิด Coding Agent ที่โฟลเดอร์ Project AI ที่ใช้เรียนทุกสัปดาห์เหมือนเดิม ไม่ต้องเปิดโฟลเดอร์ CRM แยก เพราะทุกคำสั่งบอก AI ให้ทำงานในโฟลเดอร์ CRM ให้เอง ขั้นใหม่ให้เปิดแชทใหม่แล้ววางคำสั่งของขั้นนั้น ส่วนคำสั่งย่อยในขั้นเดียวกัน เช่น เซฟ Git เช็คหัวคอลัมน์ หรือแก้ error คุณพิมพ์ในแชทเดิมได้ คำสั่งสั้นได้เพราะรายละเอียดกับกติกาของงานนี้อยู่ใน SPEC.md ในโฟลเดอร์ CRM ถ้าข้อมูลของคุณไม่ครบ AI จะใช้ข้อมูลสมมุติแทนแล้วทำต่อ</p>
     </div>
   </header>
   <main class="wrap">
     <section class="card" aria-labelledby="h-files">
       <h2 id="h-files">ไฟล์ตั้งต้นของโฟลเดอร์ CRM</h2>
-      <p class="muted">คุณโหลดไฟล์ zip แล้วดับเบิลคลิกแตกไฟล์ จะได้โฟลเดอร์ CRM ที่มี AGENTS.md CLAUDE.md SPEC.md customers.csv และ products.csv ครบ แล้วลากโฟลเดอร์ CRM ไปไว้ในโฟลเดอร์ Project AI ของคุณ บน Windows ให้คลิกขวาที่ไฟล์แล้วเลือก Extract All</p>
+      <p class="muted">คุณโหลดไฟล์ zip แล้วดับเบิลคลิกแตกไฟล์ จะได้โฟลเดอร์ CRM ที่มี SPEC.md customers.csv และ products.csv ครบ แล้วลากโฟลเดอร์ CRM ไปไว้ในโฟลเดอร์ Project AI ที่ใช้เรียนทุกสัปดาห์ บน Windows ให้คลิกขวาที่ไฟล์แล้วเลือก Extract All</p>
+      <p class="hint">สัปดาห์นี้ไม่มีไฟล์ AGENTS.md หรือ CLAUDE.md ให้โหลด เพราะคุณมีของตัวเองในโฟลเดอร์ Project AI อยู่แล้ว ไฟล์เดิมของคุณใช้ต่อได้เลย</p>
       <a class="btn btn-primary" id="dl-zip" href="/class/tni/w4/files/CRM.zip" download="CRM.zip" style="width:100%">ดาวน์โหลดโฟลเดอร์ตั้งต้น (zip)</a>
       <p class="sub">หรือโหลดทีละไฟล์</p>
       <div class="dlrow">
-        <a class="btn" href="/class/tni/w4/files/AGENTS.md" download="AGENTS.md">AGENTS.md<small>กติกาที่ AI ต้องทำตาม</small></a>
-        <a class="btn" href="/class/tni/w4/files/CLAUDE.md" download="CLAUDE.md">CLAUDE.md<small>บอก Claude Code ให้อ่าน AGENTS.md</small></a>
-        <a class="btn" href="/class/tni/w4/files/SPEC.md" download="SPEC.md">SPEC.md<small>สิ่งที่ CRM ต้องมี</small></a>
+        <a class="btn" href="/class/tni/w4/files/SPEC.md" download="SPEC.md">SPEC.md<small>สิ่งที่ CRM ต้องมี และกติกาของงานนี้</small></a>
         <a class="btn" href="/class/tni/w4/files/customers.csv" download="customers.csv">customers.csv<small>ลูกค้าสมมุติ 4 ราย</small></a>
         <a class="btn" href="/class/tni/w4/files/products.csv" download="products.csv">products.csv<small>สินค้าสมมุติ 3 รายการ</small></a>
       </div>
       <p class="sub">ไฟล์ที่เสร็จแล้ว ใช้เมื่อตามไม่ทัน</p>
-      <p class="hint">สองไฟล์นี้คือโค้ด CRM ที่เสร็จแล้ว ถ้าขั้น 2 หรือขั้น 4 ของคุณติดนานจนตามเพื่อนไม่ทัน คุณโหลดไปวางในโฟลเดอร์หรือใน Apps Script แล้วทำขั้นต่อไปได้เลย</p>
+      <p class="hint">สองไฟล์นี้คือโค้ด CRM ที่เสร็จแล้ว ถ้าขั้น 2 หรือขั้น 4 ของคุณติดนานจนตามเพื่อนไม่ทัน คุณโหลดไปวางในโฟลเดอร์ CRM หรือใน Apps Script แล้วทำขั้นต่อไปได้เลย</p>
       <div class="dlrow">
         <a class="btn" href="/class/tni/w4/files/index-html.txt" download="index.html">index.html<small>หน้าบ้านที่เสร็จแล้ว</small></a>
         <a class="btn" href="/class/tni/w4/files/Code.gs" download="Code.gs">Code.gs<small>กลางบ้านที่เสร็จแล้ว</small></a>
@@ -67,11 +67,11 @@
       <h2 id="h-s1">เตรียมโต๊ะ</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 0</span> ติดตั้ง Git กับ Node.js <span class="cmdof">ขั้น 1 เตรียมโต๊ะ</span></h3>
       <p class="hint">คุณส่งคำสั่งนี้ครั้งเดียวตอนเริ่มขั้น 1 ถ้าเครื่องบริษัทล็อกการติดตั้งไว้ คุณข้ามได้ งานวันนี้ยังเสร็จได้ รหัสผ่านเครื่อง คุณพิมพ์เองทุกครั้ง</p>
-      <div class="prompt" id="p0"><p>เช็คว่าเครื่องนี้มี Git กับ Node.js หรือยัง ถ้ายังไม่มี ให้ติดตั้งจากแหล่งทางการตามข้อ 4 ใน AGENTS.md<br>บอกคำสั่งก่อนรันทีละขั้น แล้วรอให้เรากดอนุญาตและพิมพ์รหัสผ่านเครื่องเอง เสร็จแล้วบอกเลขเวอร์ชันของทั้งสองตัว</p></div>
+      <div class="prompt" id="p0"><p>เช็คว่าเครื่องนี้มี Git กับ Node.js หรือยัง ถ้ายังไม่มี ให้ติดตั้งจากแหล่งทางการเท่านั้น<br>Windows ใช้ winget install --id Git.Git -e กับ winget install --id OpenJS.NodeJS.LTS -e ส่วน Mac ใช้ xcode-select --install สำหรับ Git แล้วโหลดตัวติดตั้ง Node.js รุ่น LTS จาก nodejs.org ให้เรากดติดตั้งเอง<br>บอกคำสั่งก่อนรันทีละขั้น แล้วรอให้เรากดอนุญาตและพิมพ์รหัสผ่านเครื่องเอง ห้ามขอหรือพิมพ์รหัสผ่านแทนเรา ถ้าติดตั้งไม่ได้ให้หยุด แล้วบอกลิงก์ git-scm.com กับ nodejs.org เสร็จแล้วบอกเลขเวอร์ชันของทั้งสองตัว</p></div>
       <button type="button" class="btn btn-primary" data-copy="p0">คัดลอกคำสั่ง 0</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 1</span> วางแผน <span class="cmdof">ขั้น 1 เตรียมโต๊ะ</span></h3>
-      <div class="prompt" id="p1"><p>อ่าน AGENTS.md กับ SPEC.md แล้วเขียนแผนสั้นๆ ว่าจะสร้างไฟล์อะไร และเราจะกดลองในเบราว์เซอร์ยังไงว่าใช้ได้<br>ยังไม่ต้องสร้างอะไร และในแผนห้ามมีขั้นติดตั้งโปรแกรม ถ้าข้อมูลส่วนไหนไม่ครบ ให้ใช้ข้อมูลสมมุติแทน</p></div>
+      <div class="prompt" id="p1"><p>อ่าน CRM/SPEC.md แล้วเขียนแผนสั้นๆ ว่าจะสร้างไฟล์อะไรในโฟลเดอร์ CRM และเราจะกดลองในเบราว์เซอร์ยังไงว่าใช้ได้<br>งานนี้ทำในโฟลเดอร์ CRM เท่านั้น ห้ามสร้างหรือแก้ไฟล์นอกโฟลเดอร์ CRM และห้ามสร้างหรือแก้ AGENTS.md กับ CLAUDE.md<br>ยังไม่ต้องสร้างอะไร และในแผนห้ามมีขั้นติดตั้งโปรแกรม ถ้าข้อมูลส่วนไหนไม่ครบ ให้ใช้ข้อมูลสมมุติแทน</p></div>
       <button type="button" class="btn btn-primary" data-copy="p1">คัดลอกคำสั่ง 1</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -80,17 +80,17 @@
       <span class="stepno">ขั้น 2</span>
       <h2 id="h-s2">หน้าบ้าน</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 2</span> สร้างหน้าบ้าน <span class="cmdof">ขั้น 2 หน้าบ้าน</span></h3>
-      <div class="prompt" id="p2"><p>สร้างหน้าบ้านตามหัวข้อหน้าบ้านใน SPEC.md เป็นไฟล์ index.html ไฟล์เดียว ใช้ข้อมูลสมมุติในไฟล์ก่อน<br>ยังไม่ต้องทำ Code.gs และไม่ต้องเปิดเซิร์ฟเวอร์ทดสอบ เพราะเราจะดับเบิลคลิกเปิดเอง เสร็จแล้วตอบสั้นๆ ว่าให้ลองกดอะไรบ้าง</p></div>
+      <div class="prompt" id="p2"><p>สร้างหน้าบ้านตามหัวข้อหน้าบ้านใน CRM/SPEC.md เป็นไฟล์ CRM/index.html ไฟล์เดียว ใช้ข้อมูลสมมุติในไฟล์ก่อน<br>ทำในโฟลเดอร์ CRM เท่านั้น ยังไม่ต้องทำ Code.gs และไม่ต้องเปิดเซิร์ฟเวอร์ทดสอบ เพราะเราจะดับเบิลคลิกเปิดเอง เสร็จแล้วตอบสั้นๆ ว่าให้ลองกดอะไรบ้าง</p></div>
       <button type="button" class="btn btn-primary" data-copy="p2">คัดลอกคำสั่ง 2</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 3</span> แก้หน้าจอ <span class="cmdof">ขั้น 2 หน้าบ้าน</span></h3>
       <p class="hint">บอก 3 ส่วน หน้าไหน ส่วนไหน และอยากเห็นอะไร เช่น</p>
-      <div class="prompt" id="p3"><p>ในหน้ารายชื่อลูกค้า ให้ป้ายลูกค้าซื้อซ้ำเป็นสีเขียว แก้แค่จุดนี้ ส่วนอื่นไม่ต้องแตะ</p></div>
+      <div class="prompt" id="p3"><p>ในหน้ารายชื่อลูกค้าของ CRM/index.html ให้ป้ายลูกค้าซื้อซ้ำเป็นสีเขียว แก้แค่จุดนี้ ส่วนอื่นไม่ต้องแตะ</p></div>
       <button type="button" class="btn btn-primary" data-copy="p3">คัดลอกคำสั่ง 3</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 4</span> เซฟหน้าบ้าน <span class="cmdof">ขั้น 2 หน้าบ้าน</span></h3>
       <p class="hint">หน้าบ้านผ่านด่านแล้ว ทำจุดเซฟก่อนไปขั้นต่อไป</p>
-      <div class="prompt" id="p4"><p>ทำจุดเซฟ Git ของงานในโฟลเดอร์นี้ ใช้ข้อความว่า "หน้าบ้านใช้ได้" แล้วบอกสั้นๆ ว่าเซฟไฟล์อะไรบ้าง<br>ถ้าเครื่องยังไม่มี Git ให้หยุด แล้วบอกให้เราส่งคำสั่ง 0 ก่อน ถ้าต้องตั้งชื่อผู้ใช้ ให้ตั้งชื่อกับอีเมลสมมุติเฉพาะโฟลเดอร์นี้ ห้ามแก้ค่าของทั้งเครื่อง</p></div>
+      <div class="prompt" id="p4"><p>ทำจุดเซฟ Git เฉพาะโฟลเดอร์ CRM ใช้ข้อความว่า "หน้าบ้านใช้ได้" แล้วบอกสั้นๆ ว่าเซฟไฟล์อะไรบ้าง<br>ถ้าโฟลเดอร์ CRM ยังไม่มี Git ให้เริ่ม Git ในโฟลเดอร์ CRM ห้ามเซฟไฟล์นอกโฟลเดอร์ CRM ถ้าเครื่องยังไม่มี Git ให้หยุด แล้วบอกให้เราส่งคำสั่ง 0 ก่อน ถ้าต้องตั้งชื่อผู้ใช้ ให้ตั้งชื่อกับอีเมลสมมุติเฉพาะโฟลเดอร์ CRM ห้ามแก้ค่าของทั้งเครื่อง</p></div>
       <button type="button" class="btn btn-primary" data-copy="p4">คัดลอกคำสั่ง 4</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -101,7 +101,7 @@
       <h3 class="cmd"><span class="cmdno">คำสั่ง 5</span> เช็คหัวคอลัมน์ <span class="cmdof">ขั้น 3 หลังบ้าน</span></h3>
       <p class="hint">นำเข้า customers.csv กับ products.csv แล้วอยากให้ AI ช่วยเช็ค ใช้คำสั่งนี้</p>
       <a class="btn" href="/class/tni/w4/#csv" style="margin:4px 0 0">ดูวิธีนำเข้าไฟล์ CSV</a>
-      <div class="prompt" id="p5"><p>เทียบหัวคอลัมน์ใน customers.csv กับ products.csv กับฟอร์มใน index.html แล้วตอบสั้นๆ ว่าตรงกันไหม<br>รหัสลูกค้ากับรหัสสินค้าใหม่ที่กลางบ้านออกให้เองไม่ต้องมีช่องให้พิมพ์ในฟอร์ม ห้ามแก้ไฟล์</p></div>
+      <div class="prompt" id="p5"><p>เทียบหัวคอลัมน์ใน CRM/customers.csv กับ CRM/products.csv กับฟอร์มใน CRM/index.html แล้วตอบสั้นๆ ว่าตรงกันไหม<br>รหัสลูกค้ากับรหัสสินค้าใหม่ที่กลางบ้านออกให้เองไม่ต้องมีช่องให้พิมพ์ในฟอร์ม ห้ามแก้ไฟล์</p></div>
       <button type="button" class="btn btn-primary" data-copy="p5">คัดลอกคำสั่ง 5</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -110,22 +110,22 @@
       <span class="stepno">ขั้น 4</span>
       <h2 id="h-s4">กลางบ้าน</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 6</span> เขียนกลางบ้าน <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
-      <div class="prompt" id="p6"><p>เขียน Code.gs ตามหัวข้อกลางบ้านใน SPEC.md ให้หน้าเว็บอ่านและเพิ่มข้อมูลในแท็บ customers กับ products แล้วใส่ฟังก์ชัน testAddProduct ไว้ให้เรากดทดสอบ 1 ตัว<br>จากนั้นแก้ index.html ให้ดึงข้อมูลผ่าน google.script.run แทนข้อมูลสมมุติ<br>ห้ามติดตั้งโปรแกรมและห้ามส่งโค้ดขึ้น Apps Script เอง เพราะเราจะคัดลอกไปวางเอง ตอบสั้นๆ ว่าแก้ไฟล์ไหน</p></div>
+      <div class="prompt" id="p6"><p>เขียน CRM/Code.gs ตามหัวข้อกลางบ้านใน CRM/SPEC.md ให้หน้าเว็บอ่านและเพิ่มข้อมูลในแท็บ customers กับ products แล้วใส่ฟังก์ชัน testAddProduct ไว้ให้เรากดทดสอบ 1 ตัว<br>จากนั้นแก้ CRM/index.html ให้ดึงข้อมูลผ่าน google.script.run แทนข้อมูลสมมุติ ห้ามเปลี่ยนหัวคอลัมน์<br>ทำในโฟลเดอร์ CRM เท่านั้น ห้ามติดตั้งโปรแกรมและห้ามส่งโค้ดขึ้น Apps Script เอง เพราะเราจะคัดลอกไปวางเอง ตอบสั้นๆ ว่าแก้ไฟล์ไหน</p></div>
       <button type="button" class="btn btn-primary" data-copy="p6">คัดลอกคำสั่ง 6</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 7</span> คัดลอก Code.gs <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
       <p class="hint">ย้ายโค้ดไป Apps Script ทีละไฟล์ เริ่มจาก Code.gs</p>
-      <div class="prompt" id="p7"><p>คัดลอก Code.gs ลงคลิปบอร์ด</p></div>
+      <div class="prompt" id="p7"><p>คัดลอกไฟล์ CRM/Code.gs ทั้งไฟล์ลงคลิปบอร์ดแบบ UTF-8 ให้ภาษาไทยไม่เพี้ยน<br>Mac ใช้ LANG=en_US.UTF-8 pbcopy &lt; CRM/Code.gs ส่วน Windows ใช้ Get-Content -Raw -Encoding UTF8 .\CRM\Code.gs | Set-Clipboard<br>ถ้าคัดลอกไม่ได้ ให้แสดงโค้ดครบทุกบรรทัดในกล่องโค้ดเดียว ห้ามย่อหรือข้ามบรรทัด</p></div>
       <button type="button" class="btn btn-primary" data-copy="p7">คัดลอกคำสั่ง 7</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 8</span> คัดลอก index.html <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
-      <div class="prompt" id="p8"><p>คัดลอก index.html ลงคลิปบอร์ด</p></div>
+      <div class="prompt" id="p8"><p>คัดลอกไฟล์ CRM/index.html ทั้งไฟล์ลงคลิปบอร์ดแบบ UTF-8 ให้ภาษาไทยไม่เพี้ยน<br>Mac ใช้ LANG=en_US.UTF-8 pbcopy &lt; CRM/index.html ส่วน Windows ใช้ Get-Content -Raw -Encoding UTF8 .\CRM\index.html | Set-Clipboard<br>ถ้าคัดลอกไม่ได้ ให้แสดงโค้ดครบทุกบรรทัดในกล่องโค้ดเดียว ห้ามย่อหรือข้ามบรรทัด</p></div>
       <button type="button" class="btn btn-primary" data-copy="p8">คัดลอกคำสั่ง 8</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 9</span> แก้ error <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
       <p class="hint">เจอ error ใน Apps Script</p>
       <p class="hint">คุณแก้ข้อความในวงเล็บเหลี่ยมเป็นของจริง แล้ววางข้อความ error ทั้งก้อนต่อท้าย</p>
-      <div class="prompt" id="p9"><p>Apps Script ขึ้น error นี้ตอนกด [ปุ่มที่กด] ช่วยแก้เฉพาะจุดที่ทำให้เกิด error นี้<br>ถ้าต้นเหตุอยู่ที่การตั้งค่าใน Apps Script หรือในชีต ให้บอกวิธีกดทีละขั้นแทนการแก้โค้ด แล้วบอกว่าต้องคัดลอกไฟล์ไหนไปวางใหม่<br>[วางข้อความ error ทั้งก้อน]</p></div>
+      <div class="prompt" id="p9"><p>Apps Script ขึ้น error นี้ตอนกด [ปุ่มที่กด] ช่วยแก้เฉพาะจุดที่ทำให้เกิด error นี้ในไฟล์ของโฟลเดอร์ CRM<br>ถ้าต้นเหตุอยู่ที่การตั้งค่าใน Apps Script หรือในชีต ให้บอกวิธีกดทีละขั้นแทนการแก้โค้ด แล้วบอกว่าต้องคัดลอกไฟล์ไหนไปวางใหม่<br>[วางข้อความ error ทั้งก้อน]</p></div>
       <button type="button" class="btn btn-primary" data-copy="p9">คัดลอกคำสั่ง 9</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -141,7 +141,7 @@
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 11</span> เซฟเวอร์ชันที่ Deploy <span class="cmdof">ขั้น 5 เปิดใช้</span></h3>
       <p class="hint">เพื่อนเปิดลิงก์ได้แล้ว ทำจุดเซฟเวอร์ชันนี้</p>
-      <div class="prompt" id="p11"><p>ทำจุดเซฟ Git ของงานในโฟลเดอร์นี้ ใช้ข้อความว่า "เวอร์ชันที่ Deploy แล้ว" ตามด้วยวันที่วันนี้<br>ไม่ต้อง deploy อะไรเพิ่ม เพราะเราทำใน Apps Script แล้ว ถ้าเครื่องยังไม่มี Git ให้หยุดแล้วบอกให้เราส่งคำสั่ง 0 ก่อน เสร็จแล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
+      <div class="prompt" id="p11"><p>ทำจุดเซฟ Git เฉพาะโฟลเดอร์ CRM ใช้ข้อความว่า "เวอร์ชันที่ Deploy แล้ว" ตามด้วยวันที่วันนี้<br>ไม่ต้อง deploy อะไรเพิ่ม เพราะเราทำใน Apps Script แล้ว ถ้าเครื่องยังไม่มี Git ให้หยุดแล้วบอกให้เราส่งคำสั่ง 0 ก่อน เสร็จแล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
       <button type="button" class="btn btn-primary" data-copy="p11">คัดลอกคำสั่ง 11</button>
       <p class="msg" aria-live="polite"></p>
       <a class="btn" href="/class/tni/w4/homework/" style="width:100%;margin-top:14px">ไปหน้าการบ้าน</a>
@@ -150,8 +150,8 @@
     <section class="card" aria-labelledby="h-more">
       <h2 id="h-more">ทำต่อในแอปอื่น</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 12</span> ทำต่อจากงานเดิม <span class="cmdof">ทำต่อในแอปอื่น</span></h3>
-      <p class="hint">ถ้าโควตาหมดกลางทาง เปิดโฟลเดอร์เดิมใน Coding Agent ตัวอื่นที่คุณมี Antigravity ก็ใช้ได้เหมือนกัน แล้ววาง</p>
-      <div class="prompt" id="p12"><p>อ่าน AGENTS.md กับ SPEC.md แล้วดูไฟล์ในโฟลเดอร์ว่าทำถึงขั้นไหนแล้ว<br>ตอบสั้นๆ ว่าทำถึงขั้นไหน และขั้นต่อไปคืออะไร ยังไม่ต้องลงมือ รอเราวางคำสั่งของขั้นนั้นก่อน</p></div>
+      <p class="hint">ถ้าโควตาหมดกลางทาง เปิดโฟลเดอร์ Project AI เดิมใน Coding Agent ตัวอื่นที่คุณมี Antigravity ก็ใช้ได้เหมือนกัน แล้ววาง</p>
+      <div class="prompt" id="p12"><p>อ่าน CRM/SPEC.md แล้วดูไฟล์ในโฟลเดอร์ CRM ว่าทำถึงขั้นไหนแล้ว<br>ตอบสั้นๆ ว่าทำถึงขั้นไหน และขั้นต่อไปคืออะไร ยังไม่ต้องลงมือ รอเราวางคำสั่งของขั้นนั้นก่อน</p></div>
       <p class="hint">พอ AI ตอบว่าทำถึงขั้นไหน คุณวางคำสั่งของขั้นนั้นต่อได้เลย</p>
       <button type="button" class="btn btn-primary" data-copy="p12">คัดลอกคำสั่ง 12</button>
       <p class="msg" aria-live="polite"></p>
