@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM รายชื่อลูกค้า</title>
+  <meta name="description" content="CRM ร้านค้าข้อมูลสมมุติ คลาส AI Agent วันที่ 1 KJ Trading">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --dark:#1d1d1f; --yellow:#ffd84a; --paper:#f5f5f7; --ink:#1d1d1f; --muted:#6e6e73; --line:#e0e0e4; --white:#fff; --green:#26734d; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Sarabun, sans-serif; }
+    button, input, select { font:inherit; }
+    .app { min-height:100vh; }
+    header { background:var(--dark); color:white; padding:20px clamp(18px,4vw,56px); display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand strong { display:block; font-size:24px; line-height:1.1; }
+    .brand span { color:#c7c7cc; font-size:14px; }
+    .badge { background:var(--yellow); color:var(--dark); border-radius:999px; padding:7px 12px; font-weight:700; white-space:nowrap; }
+    nav { padding:16px clamp(18px,4vw,56px) 0; display:flex; gap:10px; flex-wrap:wrap; }
+    .nav { border:1px solid var(--line); background:white; color:var(--dark); border-radius:12px; padding:10px 16px; font-weight:700; cursor:pointer; }
+    .nav.active { background:var(--yellow); color:var(--dark); border-color:var(--yellow); }
+    main { padding:18px clamp(18px,4vw,56px) 52px; max-width:1440px; margin:auto; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .hero { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:18px; }
+    h1 { margin:0; font-size:clamp(28px,4vw,46px); color:var(--dark); letter-spacing:-.02em; }
+    .hero p { margin:4px 0 0; color:var(--muted); }
+    .summary { display:flex; gap:10px; flex-wrap:wrap; }
+    .metric { background:white; border:1px solid var(--line); border-radius:14px; padding:10px 14px; min-width:118px; }
+    .metric b { display:block; color:var(--dark); font-size:25px; }
+    .metric span { color:var(--muted); font-size:13px; }
+    .toolbar { background:white; border:1px solid var(--line); border-radius:16px; padding:14px; display:grid; grid-template-columns:1fr 220px; gap:12px; margin-bottom:16px; }
+    .field { width:100%; border:1px solid #c7c7cc; border-radius:10px; padding:11px 12px; background:white; color:var(--ink); }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .card { background:white; border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:0 7px 22px rgba(0,0,0,.06); }
+    .card-top { display:flex; justify-content:space-between; gap:10px; align-items:start; }
+    .card h2 { font-size:19px; margin:0 0 4px; color:var(--dark); }
+    .code { font-size:12px; color:var(--muted); }
+    .category { display:inline-block; padding:5px 9px; border-radius:999px; font-size:12px; font-weight:700; background:#f0f0f2; color:var(--dark); white-space:nowrap; }
+    .category.repeat { background:var(--yellow); color:var(--dark); }
+    .contact { margin:12px 0; color:var(--muted); line-height:1.55; }
+    .interest { border-top:1px solid var(--line); padding-top:12px; }
+    .interest span { display:block; color:var(--muted); font-size:12px; }
+    .interest strong { color:var(--dark); font-size:17px; }
+    .product-row { display:grid; grid-template-columns:100px 1fr 150px 150px; gap:14px; align-items:center; background:white; border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+    .product-row strong { color:var(--dark); }
+    .price { color:var(--dark); font-weight:800; text-align:right; }
+    .count { color:var(--green); font-weight:700; text-align:right; }
+    .form-card { max-width:760px; background:white; border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 7px 22px rgba(0,0,0,.06); }
+    .form-card h2 { margin:0 0 4px; color:var(--dark); font-size:26px; }
+    .form-card p { margin:0 0 18px; color:var(--muted); }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    label { display:block; font-size:14px; color:var(--dark); font-weight:700; }
+    label .field { display:block; margin-top:6px; font-weight:400; }
+    .full { grid-column:1 / -1; }
+    .primary { border:0; background:var(--yellow); color:var(--dark); border-radius:12px; padding:12px 18px; font-weight:800; cursor:pointer; }
+    .notice { margin-top:14px; min-height:26px; color:var(--green); font-weight:700; }
+    .empty { background:white; border:1px dashed #aab2bb; border-radius:16px; padding:42px; text-align:center; color:var(--muted); }
+    @media (max-width:800px) {
+      header { align-items:flex-start; padding:15px 18px; }
+      .brand strong { font-size:20px; }
+      .badge { font-size:12px; }
+      nav { flex-wrap:nowrap; overflow-x:auto; padding:12px 14px 0; }
+      .nav { white-space:nowrap; padding:9px 12px; }
+      main { padding:15px 14px 40px; }
+      .hero { display:block; }
+      .summary { margin-top:12px; }
+      .metric { min-width:calc(50% - 5px); }
+      .toolbar { grid-template-columns:1fr; }
+      .grid { grid-template-columns:1fr; }
+      .product-row { grid-template-columns:70px 1fr; gap:6px 10px; }
+      .price,.count { text-align:left; }
+      .form-grid { grid-template-columns:1fr; }
+      .full { grid-column:auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><strong>CRM ร้านค้า KJ Trading</strong><span>รายชื่อลูกค้าและรายการสินค้า</span></div>
+      <div class="badge">ข้อมูลสมมุติ</div>
+    </header>
+    <nav aria-label="เมนูหลัก">
+      <button class="nav active" data-panel="customers">รายชื่อลูกค้า</button>
+      <button class="nav" data-panel="add-customer">เพิ่มลูกค้า</button>
+      <button class="nav" data-panel="products">รายการสินค้า</button>
+      <button class="nav" data-panel="add-product">เพิ่มสินค้า</button>
+    </nav>
+    <main>
+      <section class="panel active" id="customers">
+        <div class="hero">
+          <div><h1>รายชื่อลูกค้า</h1><p>ค้นหาจากชื่อหรือเบอร์ แล้วกรองตามหมวดได้</p></div>
+          <div class="summary"><div class="metric"><b id="customer-count">0</b><span>ลูกค้าทั้งหมด</span></div><div class="metric"><b id="repeat-count">0</b><span>ลูกค้าซื้อซ้ำ</span></div></div>
+        </div>
+        <div class="toolbar"><input class="field" id="search" data-testid="search" placeholder="ค้นหาชื่อบริษัท ผู้ติดต่อ หรือเบอร์โทร"><select class="field" id="filter-category" data-testid="filter-category"><option value="">ทุกหมวด</option><option>ลูกค้าใหม่</option><option>ลูกค้าซื้อซ้ำ</option></select></div>
+        <div class="grid" id="customer-grid"></div>
+      </section>
+      <section class="panel" id="add-customer">
+        <div class="form-card"><h2>เพิ่มลูกค้า</h2><p>ระบบจะบันทึก product_id แล้วดึงชื่อกับราคาจากรายการสินค้า</p><form id="customer-form" class="form-grid" data-testid="customer-form">
+          <label>ชื่อบริษัท<input class="field" name="company" value="บริษัท นทีดีไซน์ จำกัด" required></label>
+          <label>ชื่อผู้ติดต่อ<input class="field" name="contact" value="คุณนที" required></label>
+          <label>เบอร์โทร<input class="field" name="phone" value="089-555-0188" required></label>
+          <label>หมวดลูกค้า<select class="field" name="category"><option>ลูกค้าใหม่</option><option>ลูกค้าซื้อซ้ำ</option></select></label>
+          <label class="full">สินค้าที่สนใจ<select class="field" name="product_id" id="customer-product"></select></label>
+          <div class="full"><button class="primary" type="submit">บันทึกลูกค้า</button><div class="notice" id="customer-notice"></div></div>
+        </form></div>
+      </section>
+      <section class="panel" id="products">
+        <div class="hero"><div><h1>รายการสินค้า</h1><p>ราคาหนึ่งช่องถูกนำไปแสดงบนการ์ดลูกค้าทุกใบ</p></div><div class="summary"><div class="metric"><b id="product-count">0</b><span>สินค้าทั้งหมด</span></div></div></div>
+        <div id="product-list"></div>
+      </section>
+      <section class="panel" id="add-product">
+        <div class="form-card"><h2>เพิ่มสินค้า</h2><p>สินค้าที่เพิ่มจะขึ้นในตัวเลือกของฟอร์มลูกค้าทันที</p><form id="product-form" class="form-grid" data-testid="product-form">
+          <label>ชื่อสินค้า<input class="field" name="name" value="บริการอบรมหน้างาน" required></label>
+          <label>หน่วย<input class="field" name="unit" value="ครั้ง" required></label>
+          <label class="full">ราคา<input class="field" name="price" type="number" min="1" value="12000" required></label>
+          <div class="full"><button class="primary" type="submit">บันทึกสินค้า</button><div class="notice" id="product-notice"></div></div>
+        </form></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    let products = [];
+    let customers = [];
+    const money = new Intl.NumberFormat("th-TH");
+    const esc = (text) => String(text).replace(/[&<>\"]/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+    function product(id) { return products.find((item) => item.product_id === id); }
+    function renderCustomers() {
+      const q = document.querySelector("#search").value.trim().toLowerCase();
+      const category = document.querySelector("#filter-category").value;
+      const rows = customers.filter((item) => (!q || `${item.company} ${item.contact} ${item.phone}`.toLowerCase().includes(q)) && (!category || item.category === category));
+      document.querySelector("#customer-count").textContent = customers.length;
+      document.querySelector("#repeat-count").textContent = customers.filter((item) => item.category === "ลูกค้าซื้อซ้ำ").length;
+      document.querySelector("#customer-grid").innerHTML = rows.length ? rows.map((item) => { const p = product(item.product_id); return `<article class="card" data-testid="customer-row"><div class="card-top"><div><h2>${esc(item.company)}</h2><div class="code">${item.customer_id}</div></div><span class="category ${item.category === "ลูกค้าซื้อซ้ำ" ? "repeat" : ""}">${item.category}</span></div><div class="contact">${esc(item.contact)}<br>${esc(item.phone)}</div><div class="interest"><span>สินค้าที่สนใจ</span><strong>${esc(p.name)} ${money.format(p.price)} บาท</strong></div></article>`; }).join("") : `<div class="empty">ไม่พบลูกค้าที่ค้นหา</div>`;
+    }
+    function renderProducts() {
+      document.querySelector("#product-count").textContent = products.length;
+      document.querySelector("#product-list").innerHTML = products.map((item) => { const count = customers.filter((customer) => customer.product_id === item.product_id).length; return `<div class="product-row" data-testid="product-row"><span class="code">${item.product_id}</span><strong>${esc(item.name)}</strong><span class="price">${money.format(item.price)} บาท/${item.unit}</span><span class="count">ลูกค้าสนใจ ${count} ราย</span></div>`; }).join("");
+      document.querySelector("#customer-product").innerHTML = products.map((item) => `<option value="${item.product_id}">${item.product_id} ${esc(item.name)}</option>`).join("");
+    }
+    function show(id) { document.querySelectorAll(".panel").forEach((panel) => panel.classList.toggle("active", panel.id === id)); document.querySelectorAll(".nav").forEach((button) => button.classList.toggle("active", button.dataset.panel === id)); }
+    document.querySelectorAll(".nav").forEach((button) => button.addEventListener("click", () => show(button.dataset.panel)));
+    document.querySelector("#search").addEventListener("input", renderCustomers);
+    document.querySelector("#filter-category").addEventListener("change", renderCustomers);
+    // หน้าบ้านส่งคำขอไปกลางบ้าน (Code.gs) แล้ววาดหน้าใหม่จากข้อมูลที่ชีตส่งกลับ
+    function load(data) { products = data.products; customers = data.customers; renderProducts(); renderCustomers(); }
+    function fail(noticeId) { return (error) => { document.querySelector(noticeId).textContent = error.message; }; }
+    document.querySelector("#customer-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const body = Object.fromEntries(new FormData(form));
+      google.script.run.withSuccessHandler((data) => { load(data); form.reset(); document.querySelector("#customer-notice").textContent = `บันทึก ${body.company} แล้ว`; }).withFailureHandler(fail("#customer-notice")).addCustomer(body);
+    });
+    document.querySelector("#product-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const body = Object.fromEntries(new FormData(form));
+      google.script.run.withSuccessHandler((data) => { load(data); form.reset(); const item = data.products[data.products.length - 1]; document.querySelector("#product-notice").textContent = `บันทึก ${item.product_id} ${item.name} แล้ว`; }).withFailureHandler(fail("#product-notice")).addProduct(body);
+    });
+    google.script.run.withSuccessHandler(load).getData();
+  </script>
+</body>
+</html>
