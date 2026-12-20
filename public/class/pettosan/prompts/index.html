@@ -146,6 +146,70 @@
       <a class="btn" href="/class/pettosan/" style="width:100%;margin-top:14px">กลับหน้ารวมคลาส</a>
     </section>
 
+    <section class="card" aria-labelledby="h-p2">
+      <span class="stepno">เฟส 2</span>
+      <h2 id="h-p2">ย้าย CRM ขึ้น Supabase กับ Cloudflare</h2>
+      <p class="hint">เฟส 2 ใช้โฟลเดอร์ CRM เดิมจากเฟส 1 คุณสมัคร Supabase กับ Cloudflare ด้วยเมลของคุณเอง แล้ววางคำสั่ง 13 ถึง 19 ทีละข้อ ร้านเฟส 2 ยังไม่มีระบบล็อกอิน ใครได้ลิงก์ก็เปิดได้ จึงใช้ข้อมูลสมมุติเท่านั้น</p>
+      <div class="dlrow">
+        <a class="btn" href="/class/pettosan/files/SPEC-phase2.md" download="SPEC-phase2.md">SPEC-phase2.md<small>วางในโฟลเดอร์ CRM</small></a>
+        <a class="btn" href="/class/pettosan/files/crm-phase2-answer.zip" download="crm-phase2-answer.zip">crm-phase2-answer.zip<small>เฉลยเฟส 2 ใช้เมื่อตามไม่ทัน</small></a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-p2s1">
+      <span class="stepno">เฟส 2 ขั้น 1</span>
+      <h2 id="h-p2s1">ต่อหลังบ้าน</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 13</span> เช็คว่าต่อ Supabase แล้ว <span class="cmdof">เฟส 2 ขั้น 1 ต่อหลังบ้าน</span></h3>
+      <p class="hint">คุณต่อ Supabase MCP ตามสไลด์ก่อน แล้วค่อยวางคำสั่งนี้ คำสั่งนี้ AI แค่อ่าน ยังไม่สร้างอะไร</p>
+      <div class="prompt" id="p13"><p>เรียกดูรายชื่อโปรเจกต์ใน Supabase ผ่าน Supabase MCP แล้วตอบสั้นๆ ว่าเห็นโปรเจกต์ชื่ออะไรบ้าง<br>ยังไม่ต้องสร้างหรือแก้อะไร ถ้ายังต่อ Supabase MCP ไม่ได้ ให้บอกวิธีต่อทีละขั้นสำหรับแอปที่เราใช้อยู่</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p13">คัดลอกคำสั่ง 13</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 14</span> สร้างตารางและย้ายข้อมูล <span class="cmdof">เฟส 2 ขั้น 1 ต่อหลังบ้าน</span></h3>
+      <p class="hint">วางไฟล์ SPEC-phase2.md ไว้ในโฟลเดอร์ CRM ก่อน ได้ลูกค้า 4 ร้านกับสินค้า 3 รายการ แปลว่าผ่าน</p>
+      <div class="prompt" id="p14"><p>อ่าน CRM/SPEC-phase2.md หัวข้อหลังบ้าน แล้วใช้ Supabase MCP สร้างตาราง products กับ customers ในโปรเจกต์ kj-crm ตามสเปค เปิด RLS และไม่สร้าง policy<br>จากนั้นนำข้อมูลจาก CRM/products.csv แล้วตามด้วย CRM/customers.csv เข้าตาราง<br>ก่อนรัน SQL ทุกครั้งให้แสดงให้เราดูแล้วรอเรากดอนุญาต ห้ามแตะโปรเจกต์อื่น เสร็จแล้วนับให้ดูว่าแต่ละตารางมีกี่แถว</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p14">คัดลอกคำสั่ง 14</button>
+      <p class="msg" aria-live="polite"></p>
+    </section>
+    <section class="card" aria-labelledby="h-p2s2">
+      <span class="stepno">เฟส 2 ขั้น 2</span>
+      <h2 id="h-p2s2">ย้ายกลางบ้าน</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 15</span> สร้างไฟล์เฟส 2 <span class="cmdof">เฟส 2 ขั้น 2 ย้ายกลางบ้าน</span></h3>
+      <div class="prompt" id="p15"><p>อ่าน CRM/SPEC-phase2.md หัวข้อกลางบ้าน หน้าบ้าน และที่ฝากเว็บ แล้วสร้าง CRM/src/worker.js กับ CRM/wrangler.jsonc<br>แล้วคัดลอก CRM/index.html ไปเป็น CRM/public/index.html โดยเปลี่ยน google.script.run ทุกจุดเป็น fetch ไปที่ /api<br>ใช้ Supabase MCP ดู Project URL ของ kj-crm มาใส่ใน SUPABASE_URL ห้ามขอ อ่าน หรือเขียน secret key ลงไฟล์ ห้ามแก้ CRM/index.html กับ CRM/Code.gs เดิม ยังไม่ต้อง deploy ตอบสั้นๆ ว่าสร้างไฟล์อะไร</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p15">คัดลอกคำสั่ง 15</button>
+      <p class="msg" aria-live="polite"></p>
+    </section>
+    <section class="card" aria-labelledby="h-p2s3">
+      <span class="stepno">เฟส 2 ขั้น 3</span>
+      <h2 id="h-p2s3">ขึ้น Cloud</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 16</span> ส่ง CRM ขึ้น Cloudflare <span class="cmdof">เฟส 2 ขั้น 3 ขึ้น Cloud</span></h3>
+      <p class="hint">ครั้งแรกเบราว์เซอร์จะเด้งให้คุณล็อกอิน Cloudflare แล้วกด Allow เอง</p>
+      <div class="prompt" id="p16"><p>ส่ง CRM ขึ้น Cloudflare ด้วยคำสั่ง npx wrangler deploy ในโฟลเดอร์ CRM<br>ถ้ายังไม่ได้ล็อกอิน ให้รัน npx wrangler login ก่อน แล้วรอเรากดอนุญาตในเบราว์เซอร์ บอกคำสั่งก่อนรันทุกครั้ง<br>เสร็จแล้วบอกลิงก์ workers.dev กับรายชื่อไฟล์ที่อัปโหลด ถ้ามีไฟล์ csv หรือ md อยู่ในรายการ ให้หยุดแล้วบอกเรา</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p16">คัดลอกคำสั่ง 16</button>
+      <p class="msg" aria-live="polite"></p>
+    </section>
+    <section class="card" aria-labelledby="h-p2s4">
+      <span class="stepno">เฟส 2 ขั้น 4</span>
+      <h2 id="h-p2s4">ใส่กุญแจ</h2>
+      <p class="hint">ขั้นนี้ไม่มีคำสั่ง คุณคัดลอก secret key จากหน้า API Keys ของ Supabase ไปวางเองในหน้า Cloudflare ของ kj-crm ที่ Settings แล้ว Variables and Secrets ตั้งชื่อ SUPABASE_SECRET_KEY ชนิด Secret ห้ามวางกุญแจนี้ในแชท AI</p>
+    </section>
+    <section class="card" aria-labelledby="h-p2s5">
+      <span class="stepno">เฟส 2 ขั้น 5</span>
+      <h2 id="h-p2s5">เช็ค 3 ชั้น</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 17</span> เพิ่มช่องจังหวัด <span class="cmdof">เฟส 2 ขั้น 5 เช็ค 3 ชั้น</span></h3>
+      <div class="prompt" id="p17"><p>เราจะเพิ่มช่องจังหวัดให้ลูกค้า ก่อนแก้ ให้ไล่บอกสั้นๆ ว่าต้องแก้ที่ไหนบ้างในหน้าบ้าน กลางบ้าน และหลังบ้าน แล้วรอเราตอบตกลง<br>พอเราตกลง ให้ทำตามหัวข้อช่องจังหวัดใน CRM/SPEC-phase2.md โดยเพิ่มคอลัมน์ province ผ่าน Supabase MCP แล้วแก้ CRM/src/worker.js กับ CRM/public/index.html<br>แสดง SQL ก่อนรันแล้วรอเรากดอนุญาต เสร็จแล้ว deploy ใหม่ด้วย npx wrangler deploy</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p17">คัดลอกคำสั่ง 17</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 18</span> เมื่อเปิดลิงก์แล้วเจอปัญหา <span class="cmdof">เฟส 2 ขั้น 5 เช็ค 3 ชั้น</span></h3>
+      <p class="hint">แก้ข้อความในวงเล็บเหลี่ยมก่อนส่ง</p>
+      <div class="prompt" id="p18"><p>เปิดลิงก์ workers.dev แล้วเจอแบบนี้ [เล่าหรือแนบภาพ] ช่วยไล่หาสาเหตุทีละชั้น เริ่มจากหน้าบ้าน กลางบ้าน แล้วหลังบ้าน<br>ดูตารางผ่าน Supabase MCP ได้ ยังไม่ต้องแก้ไฟล์ ถ้าต้องแก้ให้ถามเราก่อน</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p18">คัดลอกคำสั่ง 18</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 19</span> เซฟเวอร์ชันเฟส 2 <span class="cmdof">เฟส 2 ขั้น 5 เช็ค 3 ชั้น</span></h3>
+      <p class="hint">เครื่องต้องมี Git จากคำสั่ง 0 ก่อน</p>
+      <div class="prompt" id="p19"><p>ทำจุดเซฟ Git เฉพาะโฟลเดอร์ CRM ใช้ข้อความว่า "เฟส 2 ขึ้น Cloudflare แล้ว" ตามด้วยวันที่วันนี้<br>ห้ามเซฟไฟล์ .dev.vars กับโฟลเดอร์ .wrangler ถ้ายังไม่มี .gitignore ให้สร้างกันไว้ก่อน เสร็จแล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p19">คัดลอกคำสั่ง 19</button>
+      <p class="msg" aria-live="polite"></p>
+    </section>
     <section class="card" aria-labelledby="h-more">
       <h2 id="h-more">ทำต่อในแอปอื่น</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 12</span> ทำต่อจากงานเดิม <span class="cmdof">ทำต่อในแอปอื่น</span></h3>
