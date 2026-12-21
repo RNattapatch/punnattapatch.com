@@ -10,8 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/class/pettosan/kit.css?v=1" />
-  <!-- KJ Trading class day 1 CRM prompts = copy of /class/tni/w4/prompts (same numbers 0 to 12 as PROMPTS.md in clients/petto-san/training/day1-crm-kit/reference-answer-kit).
-       index.html is stored as files/index-html.txt so Pages does not serve it as a page; the download attribute names it index.html. -->
+  
   <style>
     .dlrow { display: grid; gap: 10px; margin: 10px 0 6px; }
     @media (min-width: 600px) { .dlrow { grid-template-columns: 1fr 1fr; } }
@@ -19,7 +18,7 @@
     .dlrow .btn small { font-size: 15px; font-weight: 500; opacity: .85; }
     .stepno { display: inline-block; background: var(--navy); color: #fff; border-radius: 999px; padding: 2px 12px; font-size: 15px; font-weight: 700; margin: 0 0 6px; }
     .prompt p { white-space: normal; }
-    .jump { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0 4px; }
+    .jump { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0 4px; }
     .jump a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; background: #fff; color: var(--navy); font: 700 20px "Prompt", sans-serif; text-decoration: none; }
     .cmd { font-size: 19px; color: var(--navy); margin: 22px 0 4px; font-family: "Prompt", sans-serif; }
     .cmdno { display: inline-block; background: var(--soft); color: var(--navy); border-radius: 8px; padding: 0 8px; margin-right: 4px; }
@@ -27,20 +26,64 @@
     .prompt { scroll-margin-top: 210px; }
     .prompt:target { border-color: var(--coral); box-shadow: 0 0 0 3px var(--coral); }
     .sub { font-size: 18px; color: var(--navy); margin: 16px 0 2px; font-family: "Prompt", sans-serif; }
+  .jump[aria-label="ช่วงเรียน"] { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .jump[aria-label="ช่วงเรียน"] a {font-size:16px}
+    .prompt, .card, .hint {overflow-wrap:anywhere}
+    .card .btn {white-space:normal; height:auto; min-height:48px}
   </style>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
       <a class="back" href="/class/pettosan/">← กลับหน้ารวมคลาส</a>
-      <p class="brand">วันที่ 1 ช่วงสร้าง CRM  KJ Trading</p>
-      <h1>Prompt และไฟล์ตั้งต้น</h1>
-      <p class="lead">คำสั่งมีทั้งหมด 13 ตัว ตั้งแต่ 0 ถึง 12 เลขเดียวกับบนสไลด์ เห็นสไลด์บอกคำสั่ง 6 ก็กดเลข 6 ด้านล่างแล้วคัดลอกได้เลยครับ</p>
-      <nav class="jump" aria-label="ไปที่คำสั่ง"><a href="#p0">0</a><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#p10">10</a><a href="#p11">11</a><a href="#p12">12</a></nav>
-      <p class="lead">คุณเปิด Coding Agent ที่โฟลเดอร์ Project AI ที่ตั้งไว้ตอนเช้า ไม่ต้องเปิดโฟลเดอร์ CRM แยก เพราะทุกคำสั่งบอก AI ให้ทำงานในโฟลเดอร์ CRM ให้เอง ขั้นใหม่ให้เปิดแชทใหม่แล้ววางคำสั่งของขั้นนั้น ส่วนคำสั่งย่อยในขั้นเดียวกัน เช่น เซฟ Git เช็คหัวคอลัมน์ หรือแก้ error คุณพิมพ์ในแชทเดิมได้ คำสั่งสั้นได้เพราะรายละเอียดกับกติกาของงานนี้อยู่ใน SPEC.md ในโฟลเดอร์ CRM ถ้าข้อมูลของคุณไม่ครบ AI จะใช้ข้อมูลสมมุติแทนแล้วทำต่อ</p>
+      <p class="brand">KJ Trading (Pettosan) วันที่ 1</p>
+      <h1>คำสั่งและไฟล์ฝึก</h1>
+      <p class="lead">วันนี้เราใช้เฉพาะข้อมูลสมมุติที่แจก คุณเลือกช่วงที่กำลังทำ หรือกดเลขเดียวกับบนสไลด์เพื่อคัดลอกคำสั่ง</p>
+      <nav class="jump" aria-label="ช่วงเรียน"><a href="#brief">สองรอบ</a><a href="#rules">กติกาทีม</a><a href="#excel">Excel</a><a href="#h-files">CRM.zip</a><a href="#h-p2">เฟส 2</a><a href="../plan/">แผน</a></nav>
+      <nav class="jump" aria-label="ไปที่คำสั่ง"><a href="#p0">0</a><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#p10">10</a><a href="#p11">11</a><a href="#p12">12</a><a href="#p13">13</a><a href="#p14">14</a><a href="#p15">15</a><a href="#p16">16</a><a href="#p17">17</a><a href="#p18">18</a><a href="#p19">19</a></nav>
     </div>
   </header>
   <main class="wrap">
+    <section class="card" id="brief">
+      <h2>คุณลองสั่งสองรอบในแชทคนละห้อง</h2>
+      <p class="hint">คุณเทียบชื่อร้าน จำนวนถุง และวันส่งที่ยังรอคลังยืนยัน</p>
+      <div class="prompt" id="short"><p>ร้านสี่ขาเพ็ทช็อปขอทรายแมวเต้าหู้ 6 ลิตร จำนวน 20 ถุง แต่คลังยังไม่ยืนยันวันส่ง ส่วนร้านเพื่อนซี้สัตว์เลี้ยงถามเรื่องแผ่นรองซับ<br>คุณช่วยสรุปให้หน่อย</p></div>
+      <button type="button" class="btn btn-primary" data-copy="short">คัดลอกรอบแรก</button>
+      <p class="msg" aria-live="polite"></p><div class="prompt" id="detail"><p>ร้านสี่ขาเพ็ทช็อปขอทรายแมวเต้าหู้ 6 ลิตร จำนวน 20 ถุง แต่คลังยังไม่ยืนยันวันส่ง ส่วนร้านเพื่อนซี้สัตว์เลี้ยงถามเรื่องแผ่นรองซับ<br>พรุ่งนี้ 9 โมงผู้จัดการจะโทรหาร้านสี่ขาเพ็ทช็อป คุณสรุปเฉพาะร้านนี้เป็นสองข้อว่าเรารับเรื่องอะไรไว้ และต้องถามคลังเรื่องอะไร โดยไม่เดาวันส่ง</p></div>
+      <button type="button" class="btn btn-primary" data-copy="detail">คัดลอกรอบสอง</button>
+      <p class="msg" aria-live="polite"></p>
+    </section>
+    <section class="card" id="rules">
+      <h2>คุณให้ AI สัมภาษณ์เพื่อร่าง AGENTS.md</h2>
+      <p class="hint">คุณตอบในบททีมขายร้านสมมุติ แล้วบันทึกเฉพาะร่างใน Project AI</p>
+      <div class="prompt" id="interview"><p>คุณสัมภาษณ์เราทีละคำถามโดยใช้ร้านสมมุติเท่านั้น แล้วร่าง AGENTS.md ไม่เกิน 40 บรรทัดให้ครบ 6 หัวข้อ คือทีมของเรา งานประจำและเป้าหมาย กติกาที่ใช้ทุกงาน เกณฑ์ตรวจ รูปแบบคำตอบ และเรื่องที่ต้องถามก่อน ถ้าข้อมูลขาด คุณถามแทนการเดา</p></div>
+      <button type="button" class="btn btn-primary" data-copy="interview">คัดลอกคำสั่งสัมภาษณ์</button>
+      <p class="msg" aria-live="polite"></p>
+      <p class="hint">ถ้าคุณอยากเขียนเอง คุณโหลดแม่แบบไปกรอกทั้ง 6 หัวข้อ แล้วเก็บฉบับที่กรอกแล้วไว้ใน Project AI</p>
+      <a class="btn" download="AGENTS.md" href="data:text/plain;charset=utf-8;base64,IyDguIHguJXguLTguIHguLLguJfguLXguKHguILguLLguKLguKPguYnguLLguJnguKrguKHguKHguLjguJXguLQKCiMjIDEg4LiX4Li14Lih4LiC4Lit4LiH4LmA4Lij4LiyCgojIyAyIOC4h+C4suC4meC4m+C4o+C4sOC4iOC4s+C5geC4peC4sOC5gOC4m+C5ieC4suC4q+C4oeC4suC4ogoKIyMgMyDguIHguJXguLTguIHguLLguJfguLXguYjguYPguIrguYnguJfguLjguIHguIfguLLguJkKCiMjIDQg4LmA4LiB4LiT4LiR4LmM4LiV4Lij4Lin4LiICgojIyA1IOC4o+C4ueC4m+C5geC4muC4muC4hOC4s+C4leC4reC4mgoKIyMgNiDguYDguKPguLfguYjguK3guIfguJfguLXguYjguJXguYnguK3guIfguJbguLLguKHguIHguYjguK3guJkK">ดาวน์โหลดแม่แบบ AGENTS.md</a>
+      <h3 class="cmd">ตัวอย่างงานดี 3 ชิ้น</h3>
+      <p class="hint">คุณเก็บตัวอย่างใน Downloads แล้วแนบพร้อม AGENTS.md ใน Project ของแอปที่เลือก</p>
+      <div class="dlrow"><a class="btn" download="P-001.txt" href="data:text/plain;charset=utf-8;base64,UC0wMDEg4LiX4Lij4Liy4Lii4LmB4Lih4Lin4LmA4Lia4LiZ4LmC4LiX4LmE4LiZ4LiX4LmM4Lih4Li14LiC4LiZ4Liy4LiU4LiW4Li44LiH4Lil4LiwIDEwIOC4peC4tOC4leC4o+C4hOC4o+C4seC4mg==">P-001.txt</a><a class="btn" download="P-002.txt" href="data:text/plain;charset=utf-8;base64,UC0wMDIg4LiX4Lij4Liy4Lii4LmB4Lih4Lin4LmA4LiV4LmJ4Liy4Lir4Li54LmJ4Lih4Li14LiC4LiZ4Liy4LiU4LiW4Li44LiH4Lil4LiwIDYg4Lil4Li04LiV4Lij4LiE4Lij4Lix4Lia">P-002.txt</a><a class="btn" download="P-003.txt" href="data:text/plain;charset=utf-8;base64,UC0wMDMg4LmB4Lic4LmI4LiZ4Lij4Lit4LiH4LiL4Lix4Lia4Lih4Li14LmB4Lie4LmH4LiB4Lil4LiwIDUwIOC5geC4nOC5iOC4meC4hOC4o+C4seC4mg==">P-003.txt</a></div>
+      <div class="prompt" id="rule"><p>คุณอ่าน AGENTS.md ก่อนทุกงาน</p></div>
+      <button type="button" class="btn btn-primary" data-copy="rule">คัดลอกคำสั่งประจำ</button>
+      <p class="msg" aria-live="polite"></p><div class="prompt" id="trial"><p>คุณอ่าน AGENTS.md แล้วทวนกฎหนึ่งข้อ จากนั้นคุณร่างคำตอบสั้น ๆ ให้ร้านสี่ขาเพ็ทช็อปว่าทรายแมว P-002 ถุงนี้กี่ลิตร โดยใช้ฉลากสมมุติ “ทรายแมวเต้าหู้ 6 ลิตร”</p></div>
+      <button type="button" class="btn btn-primary" data-copy="trial">คัดลอกโจทย์ทดลอง</button>
+      <p class="msg" aria-live="polite"></p>
+    </section>
+    <section class="card" id="excel">
+      <h2>คุณฝึกแยกชื่อร้านออกก่อนส่งข้อมูลให้ AI</h2>
+      <a class="btn btn-primary" href="../files/kj-customer-list-template.xlsx" download="kj-customer-list-template.xlsx">ดาวน์โหลด Excel ฝึกแยกข้อมูล</a>
+      <p class="hint">คุณใช้ร้านสมมุติ 10 รายที่แจกเท่านั้น โดยเก็บไฟล์ Excel ไว้ในเครื่อง คุณบันทึกเฉพาะแท็บ AI เป็น CSV UTF-8 ชื่อ ส่งให้AI.csv แล้วเปิดตรวจรหัส ธุรกิจ และปัญหา ถ้ามีชื่อ เบอร์ หรือข้อความที่เดาร้านได้ คุณหยุดแก้ก่อนแนบ CSV ในแชทใหม่</p>
+      <div class="prompt" id="group"><p>คุณจัดกลุ่มตามปัญหาจาก CSV ที่เราแนบ แล้วตอบเป็นตาราง 3 ช่อง คือกลุ่ม รหัสลูกค้า และร่างข้อความติดตามกลุ่มละหนึ่งข้อความ คุณไม่เดาชื่อหรือแต่งข้อมูล ถ้าข้อมูลไม่พอ คุณเขียนว่า “ต้องยืนยัน”</p></div>
+      <button type="button" class="btn btn-primary" data-copy="group">คัดลอกคำสั่งจัดกลุ่ม</button>
+      <p class="msg" aria-live="polite"></p>
+      <p class="hint">คุณเทียบรหัสใน User แล้วหยุดที่ตรวจร่าง ส่วน CRM ใช้ไฟล์จาก CRM.zip เท่านั้น</p>
+    </section>
+    <section class="card"><h2>คุณเลือกคำสั่งตามงานที่กำลังทำ</h2>
+      <p>เฟส 1 คุณเปิด Project AI ที่มีแต่ของฝึก แล้วให้ AI แก้งานเฉพาะใน CRM คุณใช้ 0 เมื่อเครื่องอนุญาต แล้วทำ 1, 2, 4, 6 และ 11 หลังเพื่อนบันทึกได้ ถ้าไม่มี Git คุณข้าม 4 กับ 11 แล้วเก็บสำเนาเอง</p>
+      <p>คุณใช้ 3 เมื่ออยากแก้หน้าจอ ใช้ 5 เมื่อต้องตรวจช่อง และใช้ 7 หรือ 8 เมื่อคัดลอกเองไม่ได้ ถ้า Apps Script แจ้งปัญหา คุณใช้ 9 ถ้า /exec เปิดไม่ได้ คุณใช้ 10 ส่วน 12 ใช้เมื่อต้องกลับมาทำต่อ</p>
+      <p>เฟส 2 คุณใช้ 13, 14, 15, 16 แล้วใส่กุญแจเอง จากนั้นคุณใช้ 17 และเซฟด้วย 19 ถ้ามี Git คุณใช้ 18 เฉพาะเมื่อเว็บมีปัญหา</p>
+    </section>
     <section class="card" aria-labelledby="h-files">
       <h2 id="h-files">ไฟล์ตั้งต้นของโฟลเดอร์ CRM</h2>
       <p class="muted">คุณโหลดไฟล์ zip แล้วดับเบิลคลิกแตกไฟล์ จะได้โฟลเดอร์ CRM ที่มี SPEC.md customers.csv และ products.csv ครบ แล้วลากโฟลเดอร์ CRM ไปไว้ในโฟลเดอร์ Project AI ที่ตั้งไว้ตอนเช้า บน Windows ให้คลิกขวาที่ไฟล์แล้วเลือก Extract All</p>
@@ -63,14 +106,14 @@
 
     <section class="card" aria-labelledby="h-s1">
       <span class="stepno">ขั้น 1</span>
-      <h2 id="h-s1">เตรียมโต๊ะ</h2>
-      <h3 class="cmd"><span class="cmdno">คำสั่ง 0</span> ติดตั้ง Git กับ Node.js <span class="cmdof">ขั้น 1 เตรียมโต๊ะ</span></h3>
-      <p class="hint">คุณส่งคำสั่งนี้ครั้งเดียวตอนเริ่มขั้น 1 ถ้าเครื่องบริษัทล็อกการติดตั้งไว้ คุณข้ามได้ งานวันนี้ยังเสร็จได้ รหัสผ่านเครื่อง คุณพิมพ์เองทุกครั้ง</p>
-      <div class="prompt" id="p0"><p>เช็คว่าเครื่องนี้มี Git กับ Node.js หรือยัง ถ้ายังไม่มี ให้ติดตั้งจากแหล่งทางการเท่านั้น<br>Windows ใช้ winget install --id Git.Git -e กับ winget install --id OpenJS.NodeJS.LTS -e ส่วน Mac ใช้ xcode-select --install สำหรับ Git แล้วโหลดตัวติดตั้ง Node.js รุ่น LTS จาก nodejs.org ให้เรากดติดตั้งเอง<br>บอกคำสั่งก่อนรันทีละขั้น แล้วรอให้เรากดอนุญาตและพิมพ์รหัสผ่านเครื่องเอง ห้ามขอหรือพิมพ์รหัสผ่านแทนเรา ถ้าติดตั้งไม่ได้ให้หยุด แล้วบอกลิงก์ git-scm.com กับ nodejs.org เสร็จแล้วบอกเลขเวอร์ชันของทั้งสองตัว</p></div>
+      <h2 id="h-s1">เตรียมไฟล์และแผน</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 0</span> ติดตั้ง Git กับ Node.js <span class="cmdof">ขั้น 1 เตรียมไฟล์และแผน</span></h3>
+      <p class="hint">คุณใช้ Git เก็บรุ่น และใช้ Node.js ส่งเว็บเฟส 2 ถ้าเครื่องล็อก คุณข้ามไปข้อ 1 แล้วจับคู่กับเครื่องที่พร้อมก่อนส่งเว็บ</p>
+      <div class="prompt" id="p0"><p>คุณตรวจเวอร์ชัน Git กับ Node.js บนเครื่องก่อน ถ้าขาดตัวไหน คุณเสนอวิธีติดตั้งตัวนั้นจากแหล่งทางการ แล้วรอเราอนุญาตทีละคำสั่ง<br>เราพิมพ์รหัสผ่านในหน้าต่างเครื่องเอง คุณห้ามขอรหัสผ่าน ถ้าเครื่องล็อก คุณหยุดทันที แล้วแจ้งเวอร์ชันที่ใช้ได้</p></div>
       <button type="button" class="btn btn-primary" data-copy="p0">คัดลอกคำสั่ง 0</button>
       <p class="msg" aria-live="polite"></p>
-      <h3 class="cmd"><span class="cmdno">คำสั่ง 1</span> วางแผน <span class="cmdof">ขั้น 1 เตรียมโต๊ะ</span></h3>
-      <div class="prompt" id="p1"><p>อ่าน CRM/SPEC.md แล้วเขียนแผนสั้นๆ ว่าจะสร้างไฟล์อะไรในโฟลเดอร์ CRM และเราจะกดลองในเบราว์เซอร์ยังไงว่าใช้ได้<br>งานนี้ทำในโฟลเดอร์ CRM เท่านั้น ห้ามสร้างหรือแก้ไฟล์นอกโฟลเดอร์ CRM และห้ามสร้างหรือแก้ AGENTS.md กับ CLAUDE.md<br>ยังไม่ต้องสร้างอะไร และในแผนห้ามมีขั้นติดตั้งโปรแกรม ถ้าข้อมูลส่วนไหนไม่ครบ ให้ใช้ข้อมูลสมมุติแทน</p></div>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 1</span> วางแผน <span class="cmdof">ขั้น 1 เตรียมไฟล์และแผน</span></h3>
+      <div class="prompt" id="p1"><p>คุณอ่าน AGENTS.md แล้วทวนกฎหนึ่งข้อ จากนั้นคุณอ่าน CRM/SPEC.md แล้วเสนอแผนสร้างไฟล์ใน CRM พร้อมวิธีลองค้นหาและเพิ่มร้าน<br>ตอนนี้คุณยังไม่สร้างหรือแก้ไฟล์ ไม่ติดตั้งโปรแกรม และไม่ส่งข้อมูลออก ถ้าขาดข้อมูล คุณถามเราก่อน</p></div>
       <button type="button" class="btn btn-primary" data-copy="p1">คัดลอกคำสั่ง 1</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -79,17 +122,17 @@
       <span class="stepno">ขั้น 2</span>
       <h2 id="h-s2">หน้าบ้าน</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 2</span> สร้างหน้าบ้าน <span class="cmdof">ขั้น 2 หน้าบ้าน</span></h3>
-      <div class="prompt" id="p2"><p>สร้างหน้าบ้านตามหัวข้อหน้าบ้านใน CRM/SPEC.md เป็นไฟล์ CRM/index.html ไฟล์เดียว ใช้ข้อมูลสมมุติในไฟล์ก่อน<br>ทำในโฟลเดอร์ CRM เท่านั้น ยังไม่ต้องทำ Code.gs และไม่ต้องเปิดเซิร์ฟเวอร์ทดสอบ เพราะเราจะดับเบิลคลิกเปิดเอง เสร็จแล้วตอบสั้นๆ ว่าให้ลองกดอะไรบ้าง</p></div>
+      <div class="prompt" id="p2"><p>คุณทวนกฎจาก AGENTS.md และแผนที่เราตกลง แล้วสร้างเฉพาะ CRM/index.html ตาม CRM/SPEC.md<br>คุณใช้ข้อมูลสมมุติจาก CSV ทั้งสองไฟล์ใน CRM และเก็บรายการใหม่ในหน่วยความจำแค่ตอนเปิดหน้านี้<br>เราจะเปิดไฟล์เอง คุณยังไม่ทำ Code.gs ไม่เปิดเซิร์ฟเวอร์ และไม่ติดตั้งโปรแกรม</p></div>
       <button type="button" class="btn btn-primary" data-copy="p2">คัดลอกคำสั่ง 2</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 3</span> แก้หน้าจอ <span class="cmdof">ขั้น 2 หน้าบ้าน</span></h3>
-      <p class="hint">บอก 3 ส่วน หน้าไหน ส่วนไหน และอยากเห็นอะไร เช่น</p>
-      <div class="prompt" id="p3"><p>ในหน้ารายชื่อลูกค้าของ CRM/index.html ให้ป้ายลูกค้าซื้อซ้ำเป็นสีเขียว แก้แค่จุดนี้ ส่วนอื่นไม่ต้องแตะ</p></div>
+      <p class="hint">ตัวอย่างนี้คุณใช้เมื่ออยากแก้ป้ายบนหน้าเว็บเท่านั้น</p>
+      <div class="prompt" id="p3"><p>คุณแก้เฉพาะสีป้ายลูกค้าซื้อซ้ำในหน้ารายชื่อลูกค้าของ CRM/index.html ให้เป็นสีเขียว แล้วบอกเราว่าต้องเปิดดูตรงไหน</p></div>
       <button type="button" class="btn btn-primary" data-copy="p3">คัดลอกคำสั่ง 3</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 4</span> เซฟหน้าบ้าน <span class="cmdof">ขั้น 2 หน้าบ้าน</span></h3>
-      <p class="hint">หน้าบ้านผ่านด่านแล้ว ทำจุดเซฟก่อนไปขั้นต่อไป</p>
-      <div class="prompt" id="p4"><p>ทำจุดเซฟ Git เฉพาะโฟลเดอร์ CRM ใช้ข้อความว่า "หน้าบ้านใช้ได้" แล้วบอกสั้นๆ ว่าเซฟไฟล์อะไรบ้าง<br>ถ้าโฟลเดอร์ CRM ยังไม่มี Git ให้เริ่ม Git ในโฟลเดอร์ CRM ห้ามเซฟไฟล์นอกโฟลเดอร์ CRM ถ้าเครื่องยังไม่มี Git ให้หยุด แล้วบอกให้เราส่งคำสั่ง 0 ก่อน ถ้าต้องตั้งชื่อผู้ใช้ ให้ตั้งชื่อกับอีเมลสมมุติเฉพาะโฟลเดอร์ CRM ห้ามแก้ค่าของทั้งเครื่อง</p></div>
+      <p class="hint">คุณตรวจรายการก่อนให้ Git เซฟ ถ้าไม่มี Git คุณเก็บสำเนาในเครื่องแทน</p>
+      <div class="prompt" id="p4"><p>ถ้าไม่มี Git คุณหยุดให้เราเก็บสำเนาเอง ถ้า CRM ยังไม่มีคลัง Git คุณขออนุญาตเริ่มเฉพาะใน CRM<br>คุณแสดงรายชื่อไฟล์ที่จะเซฟเฉพาะใน CRM แล้วรอเราอนุญาต ถ้าพบไฟล์ลับ .dev.vars หรือ .wrangler/ คุณหยุดทันที<br>คุณเซฟในเครื่องด้วยข้อความ "หน้าบ้านใช้ได้" แล้วแจ้งชื่อรุ่นกับไฟล์ที่เซฟ คุณห้ามลบไฟล์ แก้ค่าทั้งเครื่อง หรือส่งขึ้นเว็บ</p></div>
       <button type="button" class="btn btn-primary" data-copy="p4">คัดลอกคำสั่ง 4</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -98,9 +141,9 @@
       <span class="stepno">ขั้น 3</span>
       <h2 id="h-s3">หลังบ้าน (ทำเองใน Google Sheet)</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 5</span> เช็คหัวคอลัมน์ <span class="cmdof">ขั้น 3 หลังบ้าน</span></h3>
-      <p class="hint">นำเข้า customers.csv กับ products.csv แล้วอยากให้ AI ช่วยเช็ค ใช้คำสั่งนี้</p>
+      <p class="hint">ถ้าคุณอยากตรวจฟอร์มกับไฟล์ต้นฉบับ คุณใช้ข้อนี้ ส่วนชื่อแท็บในชีตคุณตรวจเอง</p>
       <a class="btn" href="/class/pettosan/#csv" style="margin:4px 0 0">ดูวิธีนำเข้าไฟล์ CSV</a>
-      <div class="prompt" id="p5"><p>เทียบหัวคอลัมน์ใน CRM/customers.csv กับ CRM/products.csv กับฟอร์มใน CRM/index.html แล้วตอบสั้นๆ ว่าตรงกันไหม<br>รหัสลูกค้ากับรหัสสินค้าใหม่ที่กลางบ้านออกให้เองไม่ต้องมีช่องให้พิมพ์ในฟอร์ม ห้ามแก้ไฟล์</p></div>
+      <div class="prompt" id="p5"><p>คุณเทียบหัวคอลัมน์ใน CRM/customers.csv และ CRM/products.csv กับฟอร์มใน CRM/index.html แล้วบอกว่าช่องไหนไม่ตรง โดยยังไม่แก้ไฟล์<br>ระบบออกรหัสลูกค้าและสินค้าใหม่เอง ผู้ใช้เลยไม่ต้องกรอกรหัสใหม่</p></div>
       <button type="button" class="btn btn-primary" data-copy="p5">คัดลอกคำสั่ง 5</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -109,22 +152,22 @@
       <span class="stepno">ขั้น 4</span>
       <h2 id="h-s4">กลางบ้าน</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 6</span> เขียนกลางบ้าน <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
-      <div class="prompt" id="p6"><p>เขียน CRM/Code.gs ตามหัวข้อกลางบ้านใน CRM/SPEC.md ให้หน้าเว็บอ่านและเพิ่มข้อมูลในแท็บ customers กับ products แล้วใส่ฟังก์ชัน testAddProduct ไว้ให้เรากดทดสอบ 1 ตัว<br>จากนั้นแก้ CRM/index.html ให้ดึงข้อมูลผ่าน google.script.run แทนข้อมูลสมมุติ ห้ามเปลี่ยนหัวคอลัมน์<br>ทำในโฟลเดอร์ CRM เท่านั้น ห้ามติดตั้งโปรแกรมและห้ามส่งโค้ดขึ้น Apps Script เอง เพราะเราจะคัดลอกไปวางเอง ตอบสั้นๆ ว่าแก้ไฟล์ไหน</p></div>
+      <div class="prompt" id="p6"><p>คุณอ่าน AGENTS.md กับ CRM/SPEC.md แล้วสร้าง CRM/Code.gs ให้ตรวจและเพิ่มข้อมูลใน customers กับ products โดยให้ testAddProduct เพิ่มทรายแมวถ่านทดสอบ 10 ลิตร หน่วยถุง ราคา 179 บาท<br>คุณแก้ CRM/index.html ให้โหลดข้อมูลและส่งทั้งสองฟอร์มผ่าน google.script.run โดยคงหัวคอลัมน์เดิม<br>คุณแจ้งชื่อไฟล์ทั้งคู่โดยไม่ติดตั้งอะไรและไม่ส่งโค้ดขึ้นเว็บ เราจะวางโค้ดเอง</p></div>
       <button type="button" class="btn btn-primary" data-copy="p6">คัดลอกคำสั่ง 6</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 7</span> คัดลอก Code.gs <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
-      <p class="hint">ย้ายโค้ดไป Apps Script ทีละไฟล์ เริ่มจาก Code.gs</p>
-      <div class="prompt" id="p7"><p>คัดลอกไฟล์ CRM/Code.gs ทั้งไฟล์ลงคลิปบอร์ดแบบ UTF-8 ให้ภาษาไทยไม่เพี้ยน<br>Mac ใช้ LANG=en_US.UTF-8 pbcopy &lt; CRM/Code.gs ส่วน Windows ใช้ Get-Content -Raw -Encoding UTF8 .\CRM\Code.gs | Set-Clipboard<br>ถ้าคัดลอกไม่ได้ ให้แสดงโค้ดครบทุกบรรทัดในกล่องโค้ดเดียว ห้ามย่อหรือข้ามบรรทัด</p></div>
+      <p class="hint">ถ้าคุณคัดลอกเองไม่ได้ คุณใช้ 7 แล้ววางและบันทึก Code.gs ก่อนเริ่ม 8</p>
+      <div class="prompt" id="p7"><p>คุณคัดลอกข้อความทั้งหมดจาก CRM/Code.gs ลงคลิปบอร์ดในเครื่องแบบ UTF-8 โดยแสดงคำสั่งแล้วรอเราอนุญาตก่อน<br>ถ้าคุณคัดลอกไม่ได้ คุณแสดงโค้ดทั้งไฟล์ในกล่องเดียวให้เราคัดลอกเอง โดยไม่ย่อ ไม่แก้ไฟล์ และไม่ส่งขึ้นเว็บ</p></div>
       <button type="button" class="btn btn-primary" data-copy="p7">คัดลอกคำสั่ง 7</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 8</span> คัดลอก index.html <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
-      <div class="prompt" id="p8"><p>คัดลอกไฟล์ CRM/index.html ทั้งไฟล์ลงคลิปบอร์ดแบบ UTF-8 ให้ภาษาไทยไม่เพี้ยน<br>Mac ใช้ LANG=en_US.UTF-8 pbcopy &lt; CRM/index.html ส่วน Windows ใช้ Get-Content -Raw -Encoding UTF8 .\CRM\index.html | Set-Clipboard<br>ถ้าคัดลอกไม่ได้ ให้แสดงโค้ดครบทุกบรรทัดในกล่องโค้ดเดียว ห้ามย่อหรือข้ามบรรทัด</p></div>
+      <p class="hint">คุณสร้างไฟล์ HTML ชื่อ index ก่อน ถ้าคัดลอกเองไม่ได้ คุณใช้ 8 แล้ววางใน index.html</p>
+      <div class="prompt" id="p8"><p>คุณคัดลอกข้อความทั้งหมดจาก CRM/index.html ลงคลิปบอร์ดในเครื่องแบบ UTF-8 โดยแสดงคำสั่งแล้วรอเราอนุญาตก่อน<br>ถ้าคุณคัดลอกไม่ได้ คุณแสดงโค้ดทั้งไฟล์ในกล่องเดียวให้เราคัดลอกเอง โดยไม่ย่อ ไม่แก้ไฟล์ และไม่ส่งขึ้นเว็บ</p></div>
       <button type="button" class="btn btn-primary" data-copy="p8">คัดลอกคำสั่ง 8</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 9</span> แก้ error <span class="cmdof">ขั้น 4 กลางบ้าน</span></h3>
-      <p class="hint">เจอ error ใน Apps Script</p>
-      <p class="hint">คุณแก้ข้อความในวงเล็บเหลี่ยมเป็นของจริง แล้ววางข้อความ error ทั้งก้อนต่อท้าย</p>
-      <div class="prompt" id="p9"><p>Apps Script ขึ้น error นี้ตอนกด [ปุ่มที่กด] ช่วยแก้เฉพาะจุดที่ทำให้เกิด error นี้ในไฟล์ของโฟลเดอร์ CRM<br>ถ้าต้นเหตุอยู่ที่การตั้งค่าใน Apps Script หรือในชีต ให้บอกวิธีกดทีละขั้นแทนการแก้โค้ด แล้วบอกว่าต้องคัดลอกไฟล์ไหนไปวางใหม่<br>[วางข้อความ error ทั้งก้อน]</p></div>
+      <p class="hint">เมื่อ Apps Script แจ้งปัญหา คุณแทนข้อความในวงเล็บด้วยอาการที่ปิดข้อมูลแล้ว และตรวจแถวเดิมก่อนลองใหม่</p>
+      <div class="prompt" id="p9"><p>เรากด [ชื่อปุ่ม] แล้ว Apps Script แจ้ง [ข้อความที่ปิดข้อมูลส่วนตัว รหัส กุญแจ และลิงก์ภายในแล้ว]<br>คุณตรวจสาเหตุแล้วบอกวิธีแก้ทีละขั้น ถ้าต้องแก้โค้ด คุณระบุไฟล์ใน CRM และรอเราอนุญาตก่อน แล้วบอกว่าเราต้องคัดลอกไฟล์ไหนไปวางใหม่</p></div>
       <button type="button" class="btn btn-primary" data-copy="p9">คัดลอกคำสั่ง 9</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -133,14 +176,13 @@
       <span class="stepno">ขั้น 5</span>
       <h2 id="h-s5">เปิดใช้ (ทำเองใน Apps Script)</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 10</span> ลิงก์เปิดไม่ขึ้น <span class="cmdof">ขั้น 5 เปิดใช้</span></h3>
-      <p class="hint">ถ้าเปิดลิงก์ /exec แล้วไม่ขึ้น ใช้คำสั่งนี้</p>
-      <p class="hint">คุณแก้ข้อความในวงเล็บเหลี่ยมเป็นของจริงก่อนส่ง</p>
-      <div class="prompt" id="p10"><p>เปิดลิงก์ /exec แล้วเจอแบบนี้ [เล่าหรือแนบภาพ] ช่วยบอกวิธีแก้ทีละขั้นแบบสั้นๆ<br>ยังไม่ต้องแก้ไฟล์ ถ้าต้องแก้โค้ดจริงให้ถามเราก่อน</p></div>
+      <p class="hint">ถ้า /exec เปิดไม่ได้ คุณบอกเฉพาะอาการโดยไม่ส่งลิงก์หรือภาพที่มีข้อมูลส่วนตัว</p>
+      <div class="prompt" id="p10"><p>เราเปิดลิงก์ /exec แล้วเจอ [อาการที่ลบชื่อ รหัส กุญแจ และลิงก์แล้ว] คุณช่วยบอกวิธีตรวจทีละขั้นโดยยังไม่แก้ไฟล์ ถ้าต้องแก้โค้ด คุณถามเราก่อน</p></div>
       <button type="button" class="btn btn-primary" data-copy="p10">คัดลอกคำสั่ง 10</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 11</span> เซฟเวอร์ชันที่ Deploy <span class="cmdof">ขั้น 5 เปิดใช้</span></h3>
-      <p class="hint">เพื่อนเปิดลิงก์ได้แล้ว ทำจุดเซฟเวอร์ชันนี้</p>
-      <div class="prompt" id="p11"><p>ทำจุดเซฟ Git เฉพาะโฟลเดอร์ CRM ใช้ข้อความว่า "เวอร์ชันที่ Deploy แล้ว" ตามด้วยวันที่วันนี้<br>ไม่ต้อง deploy อะไรเพิ่ม เพราะเราทำใน Apps Script แล้ว ถ้าเครื่องยังไม่มี Git ให้หยุดแล้วบอกให้เราส่งคำสั่ง 0 ก่อน เสร็จแล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
+      <p class="hint">เมื่อเพื่อนบันทึกร้านได้ คุณตรวจชื่อไฟล์ก่อนเซฟ ถ้าไม่มี Git คุณเก็บสำเนาเอง</p>
+      <div class="prompt" id="p11"><p>ถ้าไม่มี Git คุณหยุดให้เราเก็บสำเนาเอง ถ้า CRM ยังไม่มีคลัง Git คุณขออนุญาตเริ่มเฉพาะใน CRM<br>คุณแสดงรายชื่อไฟล์ที่จะเซฟเฉพาะใน CRM แล้วรอเราอนุญาต ถ้าพบไฟล์ลับ .dev.vars หรือ .wrangler/ คุณหยุดทันที<br>คุณเซฟในเครื่องด้วยข้อความ "เวอร์ชันที่ Deploy แล้ว" ตามด้วยวันที่วันนี้ แล้วแจ้งชื่อรุ่นกับไฟล์ที่เซฟ คุณห้ามลบไฟล์ แก้ค่าทั้งเครื่อง หรือส่งขึ้นเว็บ</p></div>
       <button type="button" class="btn btn-primary" data-copy="p11">คัดลอกคำสั่ง 11</button>
       <p class="msg" aria-live="polite"></p>
       <a class="btn" href="/class/pettosan/" style="width:100%;margin-top:14px">กลับหน้ารวมคลาส</a>
@@ -149,7 +191,7 @@
     <section class="card" aria-labelledby="h-p2">
       <span class="stepno">เฟส 2</span>
       <h2 id="h-p2">ย้าย CRM ขึ้น Supabase กับ Cloudflare</h2>
-      <p class="hint">เฟส 2 ใช้โฟลเดอร์ CRM เดิมจากเฟส 1 คุณสมัคร Supabase กับ Cloudflare ด้วยเมลของคุณเอง แล้ววางคำสั่ง 13 ถึง 19 ทีละข้อ ร้านเฟส 2 ยังไม่มีระบบล็อกอิน ใครได้ลิงก์ก็เปิดได้ จึงใช้ข้อมูลสมมุติเท่านั้น</p>
+      <p class="hint">คุณเปิดแชทเดิมใน Project AI แล้วใช้บัญชีฝึกที่องค์กรอนุญาตเท่านั้น ใครมีลิงก์ก็เพิ่มข้อมูลได้ คุณเลยใช้เฉพาะข้อมูลสมมุติจากชุดตั้งต้น</p>
       <div class="dlrow">
         <a class="btn" href="/class/pettosan/files/SPEC-phase2.md" download="SPEC-phase2.md">SPEC-phase2.md<small>วางในโฟลเดอร์ CRM</small></a>
         <a class="btn" href="/class/pettosan/files/crm-phase2-answer.zip" download="crm-phase2-answer.zip">crm-phase2-answer.zip<small>เฉลยเฟส 2 ใช้เมื่อตามไม่ทัน</small></a>
@@ -160,13 +202,13 @@
       <span class="stepno">เฟส 2 ขั้น 1</span>
       <h2 id="h-p2s1">ต่อหลังบ้าน</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 13</span> เช็คว่าต่อ Supabase แล้ว <span class="cmdof">เฟส 2 ขั้น 1 ต่อหลังบ้าน</span></h3>
-      <p class="hint">คุณต่อ Supabase MCP ตามสไลด์ก่อน แล้วค่อยวางคำสั่งนี้ คำสั่งนี้ AI แค่อ่าน ยังไม่สร้างอะไร</p>
-      <div class="prompt" id="p13"><p>เรียกดูรายชื่อโปรเจกต์ใน Supabase ผ่าน Supabase MCP แล้วตอบสั้นๆ ว่าเห็นโปรเจกต์ชื่ออะไรบ้าง<br>ยังไม่ต้องสร้างหรือแก้อะไร ถ้ายังต่อ Supabase MCP ไม่ได้ ให้บอกวิธีต่อทีละขั้นสำหรับแอปที่เราใช้อยู่</p></div>
+      <p class="hint">ก่อนกด Authorize คุณตรวจว่าเป็นองค์กรฝึกที่ไม่มีงานจริง เพราะสิทธิ์อาจครอบคลุมทุกโปรเจกต์รวมถึงงานในอนาคต ถ้าไม่แน่ใจ คุณหยุดถามผู้ช่วยสอน</p>
+      <div class="prompt" id="p13"><p>คุณตรวจผ่าน Supabase MCP เฉพาะว่าในองค์กรฝึกเห็นโปรเจกต์ kj-crm ไหม คุณตอบแค่เห็นหรือไม่เห็น โดยไม่แสดงชื่องานอื่นและยังไม่สร้างหรือแก้ข้อมูล</p></div>
       <button type="button" class="btn btn-primary" data-copy="p13">คัดลอกคำสั่ง 13</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 14</span> สร้างตารางและย้ายข้อมูล <span class="cmdof">เฟส 2 ขั้น 1 ต่อหลังบ้าน</span></h3>
-      <p class="hint">วางไฟล์ SPEC-phase2.md ไว้ในโฟลเดอร์ CRM ก่อน ได้ลูกค้า 4 ร้านกับสินค้า 3 รายการ แปลว่าผ่าน</p>
-      <div class="prompt" id="p14"><p>อ่าน CRM/SPEC-phase2.md หัวข้อหลังบ้าน แล้วใช้ Supabase MCP สร้างตาราง products กับ customers ในโปรเจกต์ kj-crm ตามสเปค เปิด RLS และไม่สร้าง policy<br>จากนั้นนำข้อมูลจาก CRM/products.csv แล้วตามด้วย CRM/customers.csv เข้าตาราง<br>ก่อนรัน SQL ทุกครั้งให้แสดงให้เราดูแล้วรอเรากดอนุญาต ห้ามแตะโปรเจกต์อื่น เสร็จแล้วนับให้ดูว่าแต่ละตารางมีกี่แถว</p></div>
+      <p class="hint">คุณวาง SPEC-phase2.md ใน CRM แล้วตรวจ SQL ก่อนอนุญาตทุกครั้ง เราเริ่มจากสินค้า 3 รายการและร้าน 4 ร้านใน CSV เดิม</p>
+      <div class="prompt" id="p14"><p>คุณอ่าน CRM/SPEC-phase2.md แล้วใช้ Supabase MCP เฉพาะ kj-crm ในองค์กรฝึก คุณแสดง SQL และรอเราอนุญาตก่อนรันทุกครั้ง<br>คุณสร้าง products และ customers เปิด RLS ทั้งคู่โดยไม่สร้าง policy ถ้ามีตารางอยู่แล้ว คุณหยุดถามเรา<br>คุณนำเข้า CRM/products.csv ก่อน CRM/customers.csv แล้วรายงานจำนวนแถวทั้งสองตาราง</p></div>
       <button type="button" class="btn btn-primary" data-copy="p14">คัดลอกคำสั่ง 14</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -174,7 +216,7 @@
       <span class="stepno">เฟส 2 ขั้น 2</span>
       <h2 id="h-p2s2">ย้ายกลางบ้าน</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 15</span> สร้างไฟล์เฟส 2 <span class="cmdof">เฟส 2 ขั้น 2 ย้ายกลางบ้าน</span></h3>
-      <div class="prompt" id="p15"><p>อ่าน CRM/SPEC-phase2.md หัวข้อกลางบ้าน หน้าบ้าน และที่ฝากเว็บ แล้วสร้าง CRM/src/worker.js กับ CRM/wrangler.jsonc<br>แล้วคัดลอก CRM/index.html ไปเป็น CRM/public/index.html โดยเปลี่ยน google.script.run ทุกจุดเป็น fetch ไปที่ /api<br>ใช้ Supabase MCP ดู Project URL ของ kj-crm มาใส่ใน SUPABASE_URL ห้ามขอ อ่าน หรือเขียน secret key ลงไฟล์ ห้ามแก้ CRM/index.html กับ CRM/Code.gs เดิม ยังไม่ต้อง deploy ตอบสั้นๆ ว่าสร้างไฟล์อะไร</p></div>
+      <div class="prompt" id="p15"><p>คุณอ่าน CRM/SPEC-phase2.md แล้วสร้าง CRM/src/worker.js กับ CRM/wrangler.jsonc โดยใช้ Project URL ของ kj-crm จาก MCP เป็น SUPABASE_URL<br>คุณคัดลอก CRM/index.html ไปที่ CRM/public/index.html แล้วเปลี่ยนเฉพาะสำเนาให้ใช้ fetch ไปที่ /api แทน google.script.run<br>คุณยืนยันว่าไฟล์เดิมอยู่ครบ คุณไม่ขอ ไม่อ่าน ไม่เขียนค่ากุญแจ และยังไม่ส่งเว็บ</p></div>
       <button type="button" class="btn btn-primary" data-copy="p15">คัดลอกคำสั่ง 15</button>
       <p class="msg" aria-live="polite"></p>
     </section>
@@ -182,39 +224,40 @@
       <span class="stepno">เฟส 2 ขั้น 3</span>
       <h2 id="h-p2s3">ขึ้น Cloud</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 16</span> ส่ง CRM ขึ้น Cloudflare <span class="cmdof">เฟส 2 ขั้น 3 ขึ้น Cloud</span></h3>
-      <p class="hint">ครั้งแรกเบราว์เซอร์จะเด้งให้คุณล็อกอิน Cloudflare แล้วกด Allow เอง</p>
-      <div class="prompt" id="p16"><p>ส่ง CRM ขึ้น Cloudflare ด้วยคำสั่ง npx wrangler deploy ในโฟลเดอร์ CRM<br>ถ้ายังไม่ได้ล็อกอิน ให้รัน npx wrangler login ก่อน แล้วรอเรากดอนุญาตในเบราว์เซอร์ บอกคำสั่งก่อนรันทุกครั้ง<br>เสร็จแล้วบอกลิงก์ workers.dev กับรายชื่อไฟล์ที่อัปโหลด ถ้ามีไฟล์ csv หรือ md อยู่ในรายการ ให้หยุดแล้วบอกเรา</p></div>
+      <p class="hint">คุณตรวจบัญชีฝึกและสิทธิ์ก่อนกด Allow แล้วตรวจรายชื่อไฟล์อีกครั้งก่อนอนุญาตให้ส่งเว็บ</p>
+      <div class="prompt" id="p16"><p>คุณตรวจบัญชีฝึก Cloudflare และปลายทาง kj-crm ถ้าต้องเชื่อมบัญชี คุณแสดง npx wrangler login แล้วรอเราอนุญาตแยกก่อน<br>ก่อนส่ง คุณแสดงโฟลเดอร์สาธารณะและรายชื่อไฟล์ทั้งหมดที่จะส่ง ถ้าไม่ตรง CRM/public หรือพบ .csv .md กุญแจ หรือไฟล์เกิน คุณหยุด<br>คุณรอเราตรวจและตอบตกลงก่อนรัน npx wrangler deploy ใน CRM แล้วแจ้งลิงก์ workers.dev กับไฟล์ที่ส่งให้เราเทียบ</p></div>
       <button type="button" class="btn btn-primary" data-copy="p16">คัดลอกคำสั่ง 16</button>
       <p class="msg" aria-live="polite"></p>
     </section>
     <section class="card" aria-labelledby="h-p2s4">
       <span class="stepno">เฟส 2 ขั้น 4</span>
       <h2 id="h-p2s4">ใส่กุญแจ</h2>
-      <p class="hint">ขั้นนี้ไม่มีคำสั่ง คุณคัดลอก secret key จากหน้า API Keys ของ Supabase ไปวางเองในหน้า Cloudflare ของ kj-crm ที่ Settings แล้ว Variables and Secrets ตั้งชื่อ SUPABASE_SECRET_KEY ชนิด Secret ห้ามวางกุญแจนี้ในแชท AI</p>
+      <p class="hint">คุณหยุดแชร์จอแล้วคัดลอก secret key จากหน้า API Keys ของ Supabase ไปวางเองในหน้า Cloudflare ของ kj-crm ที่ Settings แล้ว Variables and Secrets ตั้งชื่อ SUPABASE_SECRET_KEY ชนิด Secret แล้วกด Add 1 variable and deploy คุณไม่ส่งกุญแจให้ AI</p>
     </section>
     <section class="card" aria-labelledby="h-p2s5">
       <span class="stepno">เฟส 2 ขั้น 5</span>
       <h2 id="h-p2s5">เช็ค 3 ชั้น</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 17</span> เพิ่มช่องจังหวัด <span class="cmdof">เฟส 2 ขั้น 5 เช็ค 3 ชั้น</span></h3>
-      <div class="prompt" id="p17"><p>เราจะเพิ่มช่องจังหวัดให้ลูกค้า ก่อนแก้ ให้ไล่บอกสั้นๆ ว่าต้องแก้ที่ไหนบ้างในหน้าบ้าน กลางบ้าน และหลังบ้าน แล้วรอเราตอบตกลง<br>พอเราตกลง ให้ทำตามหัวข้อช่องจังหวัดใน CRM/SPEC-phase2.md โดยเพิ่มคอลัมน์ province ผ่าน Supabase MCP แล้วแก้ CRM/src/worker.js กับ CRM/public/index.html<br>แสดง SQL ก่อนรันแล้วรอเรากดอนุญาต เสร็จแล้ว deploy ใหม่ด้วย npx wrangler deploy</p></div>
+      <p class="hint">คุณอนุมัติแผน คำสั่งแก้ตาราง และรายชื่อไฟล์ก่อนส่งเว็บแยกกัน</p>
+      <div class="prompt" id="p17"><p>คุณอ่าน CRM/SPEC-phase2.md แล้วเสนอแผนเพิ่มจังหวัดทั้งสามชั้นและรอเราตกลง<br>คุณแสดง SQL เพิ่ม province ใน customers ของ kj-crm แล้วรอเราอนุญาตก่อนรันผ่าน MCP คุณแก้ CRM/src/worker.js กับ CRM/public/index.html ตามแผน<br>ก่อนส่ง คุณแสดงโฟลเดอร์สาธารณะและรายชื่อไฟล์ทั้งหมด ถ้าไม่ตรง CRM/public หรือพบ .csv .md กุญแจ หรือไฟล์เกิน คุณหยุด<br>คุณรอเรายืนยันอีกครั้งก่อนรัน npx wrangler deploy ใน CRM แล้วแจ้งลิงก์กับไฟล์ที่ส่ง</p></div>
       <button type="button" class="btn btn-primary" data-copy="p17">คัดลอกคำสั่ง 17</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 18</span> เมื่อเปิดลิงก์แล้วเจอปัญหา <span class="cmdof">เฟส 2 ขั้น 5 เช็ค 3 ชั้น</span></h3>
-      <p class="hint">แก้ข้อความในวงเล็บเหลี่ยมก่อนส่ง</p>
-      <div class="prompt" id="p18"><p>เปิดลิงก์ workers.dev แล้วเจอแบบนี้ [เล่าหรือแนบภาพ] ช่วยไล่หาสาเหตุทีละชั้น เริ่มจากหน้าบ้าน กลางบ้าน แล้วหลังบ้าน<br>ดูตารางผ่าน Supabase MCP ได้ ยังไม่ต้องแก้ไฟล์ ถ้าต้องแก้ให้ถามเราก่อน</p></div>
+      <p class="hint">ถ้ารายชื่อไม่ขึ้นหรือบันทึกไม่ได้ คุณแทนข้อความในวงเล็บด้วยอาการที่ปิดข้อมูลแล้ว พอแก้เสร็จคุณกลับไปลองร้านเดิม</p>
+      <div class="prompt" id="p18"><p>เราเปิด workers.dev แล้วเจอ [อาการที่ลบชื่อ รหัส ลิงก์ และกุญแจแล้ว]<br>คุณไล่ตรวจหน้าบ้าน กลางบ้าน แล้วค่อยตรวจตารางใน kj-crm ขององค์กรฝึกผ่าน MCP ถ้าต้องใช้ SQL คุณแสดงให้เราตรวจก่อน คุณยังไม่แก้ไฟล์หรือข้อมูลจนกว่าเราจะอนุญาต</p></div>
       <button type="button" class="btn btn-primary" data-copy="p18">คัดลอกคำสั่ง 18</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 19</span> เซฟเวอร์ชันเฟส 2 <span class="cmdof">เฟส 2 ขั้น 5 เช็ค 3 ชั้น</span></h3>
-      <p class="hint">เครื่องต้องมี Git จากคำสั่ง 0 ก่อน</p>
-      <div class="prompt" id="p19"><p>ทำจุดเซฟ Git เฉพาะโฟลเดอร์ CRM ใช้ข้อความว่า "เฟส 2 ขึ้น Cloudflare แล้ว" ตามด้วยวันที่วันนี้<br>ห้ามเซฟไฟล์ .dev.vars กับโฟลเดอร์ .wrangler ถ้ายังไม่มี .gitignore ให้สร้างกันไว้ก่อน เสร็จแล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
+      <p class="hint">ถ้าไม่มี Git คุณเก็บสำเนาเฉพาะไฟล์งานเอง โดยไม่เก็บกุญแจ</p>
+      <div class="prompt" id="p19"><p>ถ้าไม่มี Git คุณหยุดให้เราเก็บสำเนาเอง ถ้า CRM ยังไม่มีคลัง Git คุณขออนุญาตเริ่มเฉพาะใน CRM<br>คุณตรวจ .gitignore ให้ข้าม .dev.vars และ .wrangler/ ถ้ายังไม่ครบ คุณขออนุญาตแก้ก่อน<br>คุณแสดงรายชื่อไฟล์ที่จะเซฟเฉพาะใน CRM แล้วรอเราอนุญาต ถ้าพบไฟล์ลับ .dev.vars หรือ .wrangler/ คุณหยุดทันที<br>คุณเซฟในเครื่องด้วยข้อความ "เฟส 2 ขึ้น Cloudflare แล้ว" ตามด้วยวันที่วันนี้ แล้วแจ้งชื่อรุ่นกับไฟล์ที่เซฟ คุณห้ามลบไฟล์ แก้ค่าทั้งเครื่อง หรือส่งขึ้นเว็บ</p></div>
       <button type="button" class="btn btn-primary" data-copy="p19">คัดลอกคำสั่ง 19</button>
       <p class="msg" aria-live="polite"></p>
     </section>
     <section class="card" aria-labelledby="h-more">
       <h2 id="h-more">ทำต่อในแอปอื่น</h2>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 12</span> ทำต่อจากงานเดิม <span class="cmdof">ทำต่อในแอปอื่น</span></h3>
-      <p class="hint">ถ้าโควตาหมดกลางทาง เปิดโฟลเดอร์ Project AI เดิมใน Coding Agent ตัวอื่นที่คุณมี Antigravity ก็ใช้ได้เหมือนกัน แล้ววาง</p>
-      <div class="prompt" id="p12"><p>อ่าน CRM/SPEC.md แล้วดูไฟล์ในโฟลเดอร์ CRM ว่าทำถึงขั้นไหนแล้ว<br>ตอบสั้นๆ ว่าทำถึงขั้นไหน และขั้นต่อไปคืออะไร ยังไม่ต้องลงมือ รอเราวางคำสั่งของขั้นนั้นก่อน</p></div>
+      <p class="hint">เมื่อคุณกลับมาทำต่อหรือเปลี่ยนแอป คุณเปิด Project AI เดิมแล้วให้ AI อ่านงานก่อน</p>
+      <div class="prompt" id="p12"><p>คุณอ่าน AGENTS.md และ CRM/SPEC.md แล้วดูไฟล์ใน CRM เพื่อบอกว่าเราทำถึงขั้นไหน ขั้นถัดไปคืออะไร คุณรอคำสั่งของเราก่อนลงมือและยังไม่แก้ไฟล์</p></div>
       <p class="hint">พอ AI ตอบว่าทำถึงขั้นไหน คุณวางคำสั่งของขั้นนั้นต่อได้เลย</p>
       <button type="button" class="btn btn-primary" data-copy="p12">คัดลอกคำสั่ง 12</button>
       <p class="msg" aria-live="polite"></p>
@@ -223,7 +266,7 @@
   <footer class="wrap">
     <div class="rules">
       <p><b>กติกาข้อมูลวันนี้</b> CRM ของคลาสใช้ข้อมูลสมมุติเท่านั้น ห้ามใส่รายชื่อร้านค้าจริง ราคาขายส่ง ต้นทุน เบอร์โทรจริง และรหัสผ่านหรือกุญแจ ลงในชีต โค้ด หรือแชท AI</p>
-      <p>ถ้าติด ยกมือถามในคลาสได้เลยครับ</p>
+      <p>ถ้าคุณติดตรงไหน คุณยกมือถามในคลาสได้เลยครับ</p>
     </div>
     <p class="foot-brand">อบรม AI Agent  KJ Trading × @pun_nattapatch</p>
   </footer>
