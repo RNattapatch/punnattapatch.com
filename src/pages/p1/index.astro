@@ -566,6 +566,34 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <p class="mt-4 text-[1rem] font-semibold leading-[1.6] text-[#F5E6C8] sm:text-[1.15rem] md:text-[1.3rem]"><Phrases text="สอนออกแบบและสร้างระบบ / บริหารฝ่ายขาย / ด้วย AI Agent" /></p>
           {/* Pun 2026-12-11. Bonuses outside the class add up to six figures (bonusTotal minus the class price), so "หลักแสน" holds while the values stay as set. */}
           <p class="mx-auto mt-7 w-fit max-w-full rounded-2xl bg-white/[0.08] px-5 py-3 text-[1.05rem] font-semibold leading-[1.6] text-white ring-1 ring-[#FF8A97]/50 sm:text-[1.2rem]" data-statement-update><Phrases text="เนื้อหาอัปเดตต้อนรับปี 2027 / พร้อมโบนัสหลังคลาส / ==มูลค่าหลักแสน==" /></p>
+          <!-- Pun 2026-12-21: module names and a teaser of the secret tier right under the statement, so a reader knows what the 2 days hold before scrolling on. -->
+          <div class="mx-auto mt-12 max-w-[56rem] rounded-3xl bg-white/[0.05] p-5 text-left ring-1 ring-white/15 sm:p-8" data-statement-modules>
+            <p class="text-center text-[1.15rem] font-bold text-white sm:text-[1.3rem]"><Phrases text={`คุณได้เรียน ${classModules.length} โมดูล / ใน 2 วัน`} /></p>
+            <div class="mt-6 grid gap-6 md:grid-cols-2 md:gap-8">
+              {moduleDays.map((day, d) => (
+                <div>
+                  <p class="text-sm font-bold text-[#FF8A97]">วันที่ {d + 1}</p>
+                  <ol class="mt-2 space-y-1.5">
+                    {day.items.map((m) => (
+                      <li class="flex gap-2.5 text-[0.95rem] leading-[1.55] text-[#E5E5EA]">
+                        <span class="w-6 flex-none font-semibold tabular-nums text-[#AEAEB2]">{m.number}</span>
+                        <span><Phrases words text={m.title} />{moduleOutline[m.number].tier === 'secret' && <P1Icon name="lock" class="ml-1.5 inline size-4 -translate-y-px text-[#C79BFF]" stroke={2} />}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+            <a href="#vault" class="p1-vault mt-7 block rounded-2xl p-5 transition hover:brightness-125 motion-reduce:transition-none sm:p-6" data-statement-vault>
+              <span class="flex items-center gap-3">
+                <span class="flex size-9 flex-none items-center justify-center rounded-full border border-[#C79BFF]/60 bg-[#C79BFF]/15 text-[#E4CCFF]" aria-hidden="true"><P1Icon name="lock" class="size-4" stroke={2} /></span>
+                <span class="text-[1.1rem] font-bold text-[#F3E8FF] sm:text-[1.2rem]">{TIER3_NAME}</span>
+              </span>
+              <span class="mt-3 block text-[0.95rem] leading-[1.6] text-[#D9C7F2]">ในคลาสนี้ผมเปิดแฟ้มลับ 4 เรื่อง</span>
+              <span class="mt-2 grid gap-1.5 sm:grid-cols-2">{secretItems.map((it, i) => <span class="flex gap-2 text-[0.95rem] leading-[1.55] text-white"><span class="flex-none font-semibold tabular-nums text-[#C79BFF]">{String(i + 1).padStart(2, '0')}</span><span><Phrases words text={it.title} /></span></span>)}</span>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#C79BFF]">เปิดดูแฟ้มลับ<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg></span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -1086,7 +1114,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               ))}
             </ul>
             <!-- Pun 2026-12-21: the secret tier should feel like a sealed file. Violet sits outside the coral / sky-blue / black brand set, so it reads as a different room. -->
-            <div class="p1-vault relative mt-4 overflow-hidden rounded-3xl p-6 sm:p-10" data-tier="secret" data-vault>
+            <div id="vault" class="p1-vault relative mt-4 scroll-mt-24 overflow-hidden rounded-3xl p-6 sm:p-10" data-tier="secret" data-vault>
               <div class="relative flex flex-wrap items-center gap-3">
                 <span class="flex size-11 items-center justify-center rounded-full border border-[#C79BFF]/60 bg-[#C79BFF]/15 text-[#E4CCFF]" aria-hidden="true"><P1Icon name="lock" class="size-5" stroke={2} /></span>
                 <span class="text-sm font-semibold text-[#C79BFF]">แฟ้มลับของคลาสนี้</span>
