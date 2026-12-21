@@ -384,6 +384,32 @@ const salesMgmtModule = {
 };
 const fixedModules = modules.map((m) => m.number === '12' ? { ...m, why: 'ทีมรู้ว่าต้องทำอะไรให้ครบ ก่อนเริ่มใช้กับลูกค้าจริง' } : m);
 const classModules = [salesMgmtModule, ...fixedModules].map((m, i) => ({ ...m, number: String(i + 1).padStart(2, '0') }));
+// 3-tier curriculum like อ.เบิร์ด's (Pun 2026-12-21): core every team needs (never called "basic"), class highlights, and Pun's own secret.
+// Tier placement and bullets are Claude's draft from OUTLINE-DRAFT-v10 + the module lines above; Pun to confirm. TIER3_NAME is his working name, one line to swap.
+const TIER3_NAME = 'สูตรลับปั้นทีมขาย × AI';
+const TIERS = {
+  core: { chip: 'แกนระบบ', title: 'แกนที่ทีมขายต้องมี', line: 'ทีมขายนับดีล ดูตัวเลข และใช้ข้อมูลชุดเดียวกัน', tone: 'border-white/30 text-white' },
+  highlight: { chip: 'ไฮไลท์', title: 'ไฮไลท์ของคลาส', line: 'คุณสร้างระบบที่ทีมใช้จริงตั้งแต่วันเรียน', tone: 'border-[#DD4155] bg-[#DD4155] text-white' },
+  secret: { chip: TIER3_NAME, title: TIER3_NAME, line: 'ผมเปิดสิ่งที่ใช้ปั้นทีมขายจริง และวิธีคิดก่อนสั่ง AI', tone: 'border-[#FFD60A] bg-[#FFD60A] text-black' },
+} as const;
+type TierKey = keyof typeof TIERS;
+const moduleOutline: Record<string, { tier: TierKey; sub: string; points: string[] }> = {
+  '01': { tier: 'secret', sub: 'ผมเล่า know-how จากทีมขายที่ผมปั้นเอง แล้วคุณใช้ร่วมกับ AI ได้ทันที', points: ['ค่าคอมกับ KPI ที่ทำให้บริษัทโต โดยเจ้าของไม่ต้องคอยบี้ทีม', 'วิธีหาเซลล์ จากการสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน', 'การบริหารทีมขาย และการวัดผลเซลล์', 'สิ่งที่ผมเจอตอนปั้นทีมขายจากติดลบสู่ 100 ล้าน'] },
+  '02': { tier: 'core', sub: 'คุณเริ่มจากปัญหาที่ทีมเจอทุกวัน ก่อนแตะระบบ', points: ['จุดเจ็บของเซลล์ หัวหน้า เจ้าของ และลูกค้า', 'สัมภาษณ์คู่ แล้วแปลงจุดเจ็บเป็นข้อมูลที่ต้องเก็บ', 'ใครกรอก กรอกเมื่อไหร่ และคนกรอกได้อะไรกลับ'] },
+  '03': { tier: 'core', sub: 'ทุกคนในทีมเรียกสถานะดีลเหมือนกัน', points: ['ขั้นดีล จุดอนุมัติ และจุดที่ข้อมูลเกิด', 'ทุกนัดลูกค้าจบด้วย 1 ใน 4 ทาง', 'ขั้นตอนขาย 1 หน้า ที่ลองวางดีลจริง 10 รายการ'] },
+  '04': { tier: 'core', sub: 'หัวหน้าโค้ชทีมจากหลักฐาน โดยไม่ต้องไล่ถามทีละคน', points: ['แยกกิจกรรมที่เซลล์ทำ ออกจากยอดขาย', 'ตัวเลขนำ 3 ถึง 5 ตัว ที่หัวหน้าดูทุกวัน', 'กิจกรรมที่เซลล์ต้องบันทึก'] },
+  '05': { tier: 'core', sub: 'ทีมใช้ AI กับข้อมูลลูกค้าได้ โดยข้อมูลไม่รั่ว', points: ['AI คือน้องฝึกงานที่รู้ทุกอย่าง แต่ไม่รู้จักบริษัทคุณ', 'ข้อมูลไหนส่งให้ AI ได้ และข้อมูลไหนห้ามออกนอกบริษัท', 'แผนที่ข้อมูลฝ่ายขาย ว่าอยู่ที่ไหนและใครถือ', 'กติกาใช้ AI ของทีมขาย 1 หน้า'] },
+  '06': { tier: 'core', sub: 'รายงานที่หัวหน้าเปิดแล้วตัดสินใจได้', points: ['หนึ่งภาพ หนึ่งประเด็น หนึ่งการตัดสินใจ', 'กราฟแบบไหนที่ทำให้คนเข้าใจผิด', 'แผนรายงานเช้า 1 หน้า ที่บอกว่าต้องตามใคร'] },
+  '07': { tier: 'highlight', sub: 'ผู้ช่วย AI ที่สั่งงานจากมือถือ แบบที่ผมใช้ทำงานทุกวัน', points: ['แฟ้มประจำตัว AI ของฝ่ายขาย ที่ AI สัมภาษณ์คุณ 10 ข้อแล้วร่างให้', 'สั่งร่างใบเสนอราคาจากมือถือ แล้วได้เอกสารกลับมาในแชท', 'ราคาอ่านจากไฟล์ราคาเท่านั้น และต้องมีคนอนุมัติก่อนส่งลูกค้า', 'ทำผ่าน Telegram หรือ ChatGPT Dots ก็ได้'] },
+  '08': { tier: 'secret', sub: 'AI คือตัวคูณ คนที่ออกแบบระบบเป็นจึงได้ระบบที่ทีมใช้จริง', points: ['เดโม AI ตัวเดียวกัน 2 รอบ ระหว่างสั่งลอยๆ กับสั่งด้วยแบบระบบ', 'การ์ดเลือกระบบ 3 คำถาม ที่บอกว่าต้องสร้างระบบชนิดไหน', 'แผนผังระบบ 4 ช่อง บนบ้าน 3 ชั้น', 'ด่านตรวจ 5 ข้อ ก่อนเริ่มให้ AI สร้าง'] },
+  '09': { tier: 'core', sub: 'AI ปรับระบบตามแบบที่ตกลงไว้ตั้งแต่รอบแรก', points: ['ใบสั่งงานกับสเปก ที่ AI ต้องทำตาม', 'ให้ AI ตอบก่อนว่าจะแก้อะไรในชุดตั้งต้น', 'คุณสร้างจากชุดตั้งต้น โดยไม่ต้องเริ่มจากศูนย์'] },
+  '10': { tier: 'highlight', sub: 'ข้อมูลลูกค้าอยู่กับบริษัท และคนถัดไปรับช่วงดีลต่อได้', points: ['ขั้นดีล ช่องบังคับ และสิทธิ์ผู้ใช้', 'ย้ายข้อมูลเดิมโดยไม่ซ้ำและไม่หาย', 'นำเข้าดีล 10 รายการ แล้วตรวจตัวเลขเทียบข้อมูลจริง'] },
+  '11': { tier: 'highlight', sub: 'เซลล์บันทึกงานผ่านแอปที่ใช้ทุกวัน โดยไม่ต้องกรอกซ้ำ', points: ['เซลล์พิมพ์ผลเยี่ยมจากมือถือ แล้วงานเข้า CRM พร้อมวันติดตาม', 'แยกข้อความที่เป็นข้อมูล ออกจากคำสั่ง', 'การบันทึกที่สั้นและคาดเดาได้'] },
+  '12': { tier: 'highlight', sub: 'หัวหน้าเริ่มวันจากงานที่ต้องตาม และตัวเลขที่ตรวจที่มาได้', points: ['งานไหนให้ AI วิเคราะห์ และงานไหนใช้กติกา', 'ระบบต้องแจ้งยังไง เมื่อ AI สรุปไม่ออก', 'ผู้ช่วย AI ตัวเดียวกัน ส่งสรุปเช้าให้หัวหน้า'] },
+  '13': { tier: 'core', sub: 'ทีมรู้ว่าต้องทำอะไรให้ครบ ก่อนใช้กับลูกค้าจริง', points: ['สิทธิ์ผู้ใช้ กุญแจระบบ และ PDPA', 'ผู้ตรวจในแชทใหม่ ไล่ checklist 10 ข้อ', 'ลองทำระบบให้พัง แล้วซ่อม', 'ตั้ง backup และระบุเจ้าของระบบ ก่อนแผนนำร่อง 30 วัน'] },
+};
+if (classModules.some((m) => !moduleOutline[m.number]) || Object.keys(moduleOutline).length !== classModules.length) throw new Error('P1 curriculum tiers must cover every module exactly once');
+const tierSummary = (Object.keys(TIERS) as TierKey[]).map((key) => ({ key, ...TIERS[key], mods: classModules.filter((m) => moduleOutline[m.number].tier === key) }));
 const DAY_ONE_COUNT = 7;
 const moduleDays = [
   { title: DAY_ONE, items: classModules.slice(0, DAY_ONE_COUNT) },
@@ -1039,32 +1065,40 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               ))}
             </div>
           </div>
-          <!-- Funnel Lab fix 8: the timeline above already shows the 2 days, so the 12 module cards fold away until someone asks for them. -->
-          <details class="group mt-10" data-outline-details>
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl border border-white/15 px-5 py-4 text-[1.05rem] font-semibold text-white transition hover:border-white/40 [&::-webkit-details-marker]:hidden">
-              <span>ดูรายละเอียดทีละโมดูล ครบ {classModules.length} โมดูล</span>
-              <svg class="size-5 flex-none text-[#AEAEB2] transition group-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            </summary>
-          <div class="mt-10 space-y-12" data-outline-blocks>
+          <!-- Curriculum in 3 tiers, always open (Pun 2026-12-21: an agency read the page and still asked what the class teaches, because the modules sat folded away). -->
+          <div class="mt-16" data-curriculum>
+            <p class="text-sm font-bold text-[#DD4155]">Curriculum</p>
+            <h3 class="mt-2 text-[1.4rem] font-bold leading-snug text-white md:text-[1.8rem]"><Phrases text={`หลักสูตร ${classModules.length} โมดูล / แบ่งเป็น 3 ชั้น`} /></h3>
+            <ul class="mt-6 grid gap-3 md:grid-cols-3" data-tier-summary>
+              {tierSummary.map((t) => (
+                <li class:list={['rounded-2xl bg-[#1C1C1E] p-5', t.key === 'secret' ? 'ring-1 ring-[#FFD60A]/60' : '']} data-tier={t.key}>
+                  <span class:list={['inline-block rounded-full border px-3 py-1 text-sm font-bold', t.tone]}>{t.chip}</span>
+                  <p class="mt-3 text-[0.98rem] leading-[1.6] text-[#E5E5EA]"><Phrases words text={t.line} /></p>
+                  <ul class="mt-3 space-y-1 text-[0.95rem] leading-[1.55] text-white">{t.mods.map((m) => <li class="flex gap-2"><span class="flex-none font-semibold text-[#AEAEB2] tabular-nums">{m.number}</span><span><Phrases words text={m.title} /></span></li>)}</ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="mt-12 space-y-12" data-outline-blocks>
             {moduleDays.map((day) => (
               <div>
                 <h3 class="border-b border-white/15 pb-3 text-[1.15rem] font-bold text-white"><Phrases words text={day.title} /></h3>
-                <ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {day.items.map((m) => (
-                    <li class="rounded-2xl border border-white/10 p-5" data-module>
-                      <div class="flex items-center gap-3"><P1Icon name={MODULE_ICONS[m.number]} tile /><p class="text-sm font-bold text-[#DD4155] tabular-nums">โมดูล {m.number}</p></div>
-                      <h4 class="mt-2 text-[1.05rem] font-bold leading-snug text-white"><Phrases words text={m.title} /></h4>
-                      <dl class="mt-4 space-y-3 text-[0.95rem] leading-[1.65]">
-                        <div><dt class="font-semibold text-[#AEAEB2]">ได้เรียน</dt><dd class="mt-0.5 text-[#E5E5EA]"><Phrases words text={m.learn.replace(/^ผู้เรียน/, 'คุณ')} /></dd></div>
-                        <div><dt class="font-semibold text-[#AEAEB2]">เอาไปใช้</dt><dd class="mt-0.5 text-[#E5E5EA]"><Phrases words text={m.why} /></dd></div>
-                      </dl>
-                    </li>
-                  ))}
+                <ol class="mt-6 grid gap-3 lg:grid-cols-2">
+                  {day.items.map((m) => {
+                    const o = moduleOutline[m.number], t = TIERS[o.tier];
+                    return (
+                      <li class:list={['rounded-2xl border p-5 sm:p-6', o.tier === 'secret' ? 'border-[#FFD60A]/60 bg-[#FFD60A]/[0.06]' : 'border-white/10']} data-module data-level={o.tier}>
+                        <div class="flex flex-wrap items-center gap-3"><P1Icon name={MODULE_ICONS[m.number]} tile /><p class="text-sm font-bold text-[#AEAEB2] tabular-nums">โมดูล {m.number}</p><span class:list={['rounded-full border px-2.5 py-0.5 text-xs font-bold', t.tone]}>{t.chip}</span></div>
+                        <h4 class="mt-3 text-[1.1rem] font-bold leading-snug text-white"><Phrases words text={m.title} /></h4>
+                        <p class="mt-1.5 text-[0.95rem] leading-[1.6] text-[#AEAEB2]"><Phrases words text={o.sub} /></p>
+                        <ul class="mt-4 space-y-2">{o.points.map((x) => <li class="flex gap-2.5 text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><P1Icon name="check" class={`mt-1 size-4 flex-none ${o.tier === 'secret' ? 'text-[#FFD60A]' : 'text-[#DD4155]'}`} stroke={2.2} /><span><Phrases words text={x} /></span></li>)}</ul>
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
             ))}
           </div>
-          </details>
         </div>
       </section>
 
