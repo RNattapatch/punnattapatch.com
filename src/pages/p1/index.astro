@@ -13,6 +13,7 @@ import P1Countdown from '../../components/p1/P1Countdown.astro';
 import P1Icon from '../../components/p1/P1Icon.astro';
 import P1QuoteLink from '../../components/p1/P1QuoteLink.astro';
 import P1KitButton from '../../components/p1/P1KitButton.astro';
+import P1SalesOps from '../../components/p1/P1SalesOps.astro';
 import MetaPixel from '../../components/MetaPixel.astro';
 import WebHit from '../../components/WebHit.astro';
 import ContactTracking from '../../components/ContactTracking.astro';
@@ -23,6 +24,9 @@ import {
   CLASS_NAME_EN, CLASS_NAME_TH, DATE, DATE_PHRASES, VENUE, VENUE_PHRASES, VENUE_EN, SEATS, SEATS_BOOKED, CLASS_START,
   ADMIN_YEAR, AI_YEAR, COST_GAP, COST_GAP_TOTAL, COST_YEARS, COST_RATIO, DAY_ONE, DAY_TWO, modules, testimonials, groupPhotos,
 } from '../../data/p1';
+import {
+  heroSub, heroLine, pillarsTitle, pillars, problemsClose, fitOps, notFitOps, differsH2, differsLead, curriculumLead, opsFaqs, moduleOps,
+} from '../../data/p1-sales-ops';
 import { CHECKED, EQUIVALENTS, howMany } from '../../data/money-equivalents';
 import '../../styles/global.css';
 
@@ -54,7 +58,7 @@ const quoteUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeU
 const takeaways = [
   {
     title: 'หลักคิด System Design',
-    line: 'สำหรับออกแบบระบบงานในฝ่ายขาย',
+    line: 'สำหรับวางระบบ Sales Operation ในฝ่ายขาย',
     detail: 'คุณออกแบบงานในฝ่ายขายก่อนเลือกเครื่องมือ แล้วคุณก็รู้ว่า งานไหนให้คนทำ และงานไหนให้ AI ช่วย',
     modules: 'โมดูล 1 ถึง 6 และ 8',
     icons: ['workflow'],
@@ -183,7 +187,7 @@ const whyClass = [
 ];
 const differs = [
   { title: 'สร้างจากประสบการณ์จริง ของผู้สอน', detail: 'คลาสนี้เรียงบทเรียนจากงานที่ผมเข้าไปช่วยวางระบบฝ่ายขาย และจาก AI Agent ที่ผมใช้ในธุรกิจจริง' },
-  { title: 'สอน 2 มุมในคลาสเดียว', detail: 'คุณเรียนทั้งมุมของคนคุมฝ่ายขาย และมุมของคนหยิบ AI Agent มาใช้กับทีม' },
+  { title: 'สอน 2 มุมในคลาสเดียว', detail: 'คุณเรียนทั้งมุม Sales Operation ของคนคุมฝ่ายขาย และมุมของคนหยิบ AI Agent มาใช้กับทีม' },
   { title: 'เขียนโค้ดไม่เป็นก็เรียนได้', detail: 'คลาสนี้สอนด้วยภาษาที่เข้าใจง่าย แล้วคุณก็ใช้ AI ช่วยสร้างตามแบบที่ออกแบบไว้' },
   { title: 'เรียนจบได้ระบบไปใช้จริง', detail: 'คุณกลับไปพร้อมระบบฝ่ายขาย ที่เอาไปใช้กับทีมต่อได้ทันที' },
 ];
@@ -196,6 +200,7 @@ const principles = [
 // Class outline card above the module blocks (Pun 2026-12-10: like อ.เบิร์ด's curriculum card, in our design).
 // Topic chips carry the same icon as their module card and timeline step (Pun 2026-12-11).
 const outlineTags = [
+  { icon: 'briefcase', label: 'Sales Operation' },
   { icon: 'percent', label: 'Sales Management' }, { icon: 'search', label: 'จุดติดขัดของทีม' }, { icon: 'funnel', label: 'ขั้นตอนขาย' }, { icon: 'target', label: 'KPI ทีมขาย' },
   { icon: 'database', label: 'ข้อมูลที่เดียว' }, { icon: 'lock', label: 'กติกาใช้ AI' }, { icon: 'chart', label: 'เล่าตัวเลข' },
   { icon: 'telegram', label: 'AI Agent Office' }, { icon: 'workflow', label: 'System Design' }, { icon: 'terminal', label: 'คำสั่งงาน AI' },
@@ -233,9 +238,11 @@ const fit = [
   'คุณเป็นเจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR หรือ Senior Sales ที่ดูแลระบบของทีม',
   'ทีมของคุณมีข้อมูลขายอยู่แล้ว แต่กระจายอยู่ใน LINE Excel CRM และโปรแกรมบัญชี',
   'คุณอยากพัฒนาทีมขาย และวางระบบให้ฝ่ายขายของคุณโตเองได้',
+  fitOps,
   'คุณอยากเอา AI มาใช้ในการพัฒนาฝ่ายขาย',
 ];
 const notFit = [
+  notFitOps,
   'คุณทำงานคนเดียวและยังไม่มีทีมขาย',
   'คุณกำลังอยากเริ่มทำธุรกิจ และกำลังศึกษาหาไอเดีย',
   'คุณเชื่อทุกอย่างที่ AI บอกคุณ',
@@ -278,6 +285,7 @@ const prepare = [
   'เช็กลิสต์เตรียมเครื่องที่ทีมงานส่งให้ ทำให้ครบก่อนวันเรียน',
 ];
 const faqs = [
+  ...opsFaqs,
   { q: 'คลาสนี้เหมาะกับใคร', a: 'คลาสนี้เหมาะกับเจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR หรือ Senior Sales ที่ดูแลระบบของทีม และอยากเอา AI มาพัฒนาฝ่ายขายครับ' },
   { q: 'ถ้าเขียนโค้ดไม่เป็น จะทำตามได้ไหม', a: 'ทำตามได้ครับ เพราะทุกคนเริ่มจากชุดระบบตั้งต้น แล้วใช้ AI ช่วยปรับตามแบบที่ออกแบบไว้ โดยไม่ต้องเริ่มสร้างจากหน้าว่าง' },
   { q: 'ถ้าข้อมูลบริษัทเอาออกมาไม่ได้ จะเรียนได้ไหม', a: 'เรียนได้ครับ ในห้องมีชุดข้อมูลบริษัทวัตถุดิบอาหารสมมติให้ทำครบทุกขั้น แล้วคุณค่อยกลับไปย้ายข้อมูลจริงหลังเรียน โดยห้ามนำข้อมูลส่วนบุคคล ที่ยังไม่ได้รับอนุญาตเข้าห้อง' },
@@ -360,7 +368,7 @@ const proofLogos = CLIENT_LOGOS.filter((logo) => !logo.src.includes('denla'));
 const timelineItems = [
   { kind: 'day', label: 'วันที่ 1', title: 'ปูพื้นฐานฝ่ายขาย / และออกแบบงานขาย / จากปัญหาของทีม' },
   { kind: 'step', icon: 'percent', mods: 'โมดูล 01', title: 'Sales Management Fundamental', detail: 'คุณวางค่าคอมกับ KPI / แล้วเรียนวิธีหาเซลล์ / บริหารทีม และวัดผลเซลล์' },
-  { kind: 'step', icon: 'search', mods: 'โมดูล 02 ถึง 04', title: 'หาจุดติดขัดของทีม', detail: 'คุณวางขั้นตอนขาย / แล้วเลือกตัวเลข / ที่หัวหน้าดูทุกวัน' },
+  { kind: 'step', icon: 'search', mods: 'โมดูล 02 ถึง 04', title: 'วาง Sales Operation ของทีม', detail: 'คุณหาจุดติดขัด / วางขั้นตอนขาย / แล้วเลือกตัวเลข / ที่หัวหน้าดูทุกวัน' },
   { kind: 'step', icon: 'database', mods: 'โมดูล 05 ถึง 06', title: 'รวมข้อมูลไว้ที่เดียว', detail: 'คุณตั้งกติกาใช้ AI / แล้วเล่าตัวเลข / ให้ทั้งคนและ AI เข้าใจ' },
   { kind: 'step', icon: 'telegram', mods: 'โมดูล 07', title: 'ตั้ง AI Agent Office', detail: 'ท้ายวันแรกคุณสร้าง AI Agent / ทั้งแบบสำเร็จรูป / และ Custom AI Agent', outcome: 'จบวันได้ AI Agent Office' },
   { kind: 'day', label: 'วันที่ 2', title: 'ออกแบบระบบก่อน / แล้วค่อยให้ AI ลงมือสร้าง' },
@@ -481,11 +489,11 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <meta name="description" content={`${CLASS_NAME_EN} ${CLASS_NAME_TH} คลาสสด 2 วัน ${DATE} ที่${VENUE} อโศก`} />
+    <meta name="description" content={`${CLASS_NAME_EN} คลาสวางระบบ Sales Operation ด้วย AI ${CLASS_NAME_TH} คลาสสด 2 วัน ${DATE} ที่${VENUE} อโศก`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
-    <title>{`${CLASS_NAME_EN} | คลาส Public On-site`}</title>
+    <title>{`${CLASS_NAME_EN} | คลาส Sales Operation กับ AI`}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <MetaPixel />
     <WebHit />
@@ -528,7 +536,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <div class="min-w-0 pt-8 sm:pt-12 md:pt-20">
             <p class="inline-block max-w-full rounded-lg bg-[#DD4155] px-2.5 py-1 text-sm font-bold leading-snug text-white" data-hero-badge><Phrases text="คลาส Public On-site / เปิดตามคำเรียกร้อง / ของทุกคน" /></p>
             <h1 id="hero-title" lang="en" class="p1-en-display mt-4 text-[1.7rem] font-bold leading-[1.04] text-white min-[390px]:text-[1.95rem] sm:text-[3rem] md:text-[3.1rem] lg:text-[4.5rem]"><span class="inline-block">Sales System</span> <span class="inline-block">Design with</span> <span class="inline-block text-[#FF8A97]">AI Agents</span></h1>
-            <p class="mt-4 text-[0.95rem] font-semibold leading-[1.5] text-[#F5E6C8] sm:text-[1.1rem] md:text-[1.35rem]"><Phrases text="คุณได้ทั้งหลักคิดระบบงานขาย / และวิธีใช้ AI Agent ในองค์กร" /></p>
+            <p class="mt-4 text-[0.95rem] font-semibold leading-[1.5] text-[#F5E6C8] sm:text-[1.1rem] md:text-[1.35rem]"><Phrases text={heroSub} /></p>
             <!-- Brand capsule (Pun 2026-12-11): under the subtitle on desktop; phones get a full-size one above the facts, since this column is too narrow there -->
             <P1BrandCapsule class="mt-5 hidden md:inline-flex" />
             <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} class="mt-5 hidden max-w-[30rem] md:block" />
@@ -538,6 +546,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <P1BrandCapsule class="mb-6 inline-flex md:hidden" />
             <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} class="mb-6 md:hidden" />
             <ul class="space-y-2.5 text-[1rem] leading-6 text-[#E5E5EA]" data-class-facts>
+              <!-- Pun 2026-12-23: say on the first screen that this is a Sales Operation class, not an AI content class. -->
+              <li class="flex gap-3" data-hero-ops><P1Icon name="briefcase" class="mt-0.5 size-5 flex-none text-[#FF8A97]" /><span class="font-semibold text-white"><Phrases words text={heroLine} /></span></li>
               <!-- Funnel Lab fix 1: the 5-second glance failed on all 3 screenshot sets because the hero never said who the class is for. Wording = fit[0]. -->
               <li class="flex gap-3" data-hero-fit><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" /></svg><span>คลาสนี้เหมาะกับ <span class="font-semibold text-white">เจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR และ Senior Sales</span> ที่ดูแลระบบของทีม</span></li>
               <!-- Pun 2026-12-19: the first screen says how people learn (principles + hands-on, beginners welcome) and the proof behind it. -->
@@ -572,6 +582,18 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <p class="mt-4 text-[1rem] font-semibold leading-[1.6] text-[#F5E6C8] sm:text-[1.15rem] md:text-[1.3rem]"><Phrases text="สอนออกแบบและสร้างระบบ / บริหารฝ่ายขาย / ด้วย AI Agent" /></p>
           {/* Pun 2026-12-11. Bonuses outside the class add up to six figures (bonusTotal minus the class price), so "หลักแสน" holds while the values stay as set. */}
           <p class="mx-auto mt-7 w-fit max-w-full rounded-2xl bg-white/[0.08] px-5 py-3 text-[1.05rem] font-semibold leading-[1.6] text-white ring-1 ring-[#FF8A97]/50 sm:text-[1.2rem]" data-statement-update><Phrases text="เนื้อหาอัปเดตต้อนรับปี 2027 / พร้อมโบนัสหลังคลาส / ==มูลค่าหลักแสน==" /></p>
+          <!-- Pun 2026-12-23: sales thinking, Sales Operation, then AI, so a reader sorts this class correctly at a glance. -->
+          <div class="mx-auto mt-12 max-w-[56rem]" data-pillars>
+            <p class="text-[1.15rem] font-bold text-white sm:text-[1.3rem]"><Phrases text={pillarsTitle} /></p>
+            <ol class="mt-6 grid gap-3 text-left md:grid-cols-3">
+              {pillars.map((p, i) => (
+                <li class="rounded-2xl bg-white/[0.08] p-5 ring-1 ring-white/15">
+                  <span class="flex items-center gap-3"><span class="flex size-10 flex-none items-center justify-center rounded-full bg-[#DD4155] text-white" aria-hidden="true"><P1Icon name={p.icon} class="size-5" stroke={1.8} /></span><span class="text-[1.2rem] font-bold leading-snug text-white">{i + 1} {p.title}</span></span>
+                  <span class="mt-3 block text-[1rem] leading-[1.65] text-[#F5E6C8]"><Phrases words text={p.detail} /></span>
+                </li>
+              ))}
+            </ol>
+          </div>
           <!-- Pun 2026-12-21: module names and a teaser of the secret tier right under the statement, so a reader knows what the 2 days hold before scrolling on. -->
           <div class="mx-auto mt-12 max-w-[56rem] rounded-3xl bg-white/[0.05] p-5 text-left ring-1 ring-white/15 sm:p-8" data-statement-modules>
             <p class="text-center text-[1.15rem] font-bold text-white sm:text-[1.3rem]"><Phrases text={`คุณได้เรียน ${classModules.length} โมดูล / ใน 2 วัน`} /></p>
@@ -626,9 +648,12 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               </li>
             ))}
           </ul>
-          <p class="mt-10 max-w-[44rem] text-[1.15rem] font-semibold leading-[1.7] text-white md:text-[1.3rem]">คุณแก้ปัญหาพวกนี้ได้ ถ้าคุณออกแบบระบบฝ่ายขายก่อน แล้วค่อยให้ AI Agent รับงานซ้ำแทนทีม โดยในคลาสนี้คุณจะได้ทำทั้งสองอย่างภายใน 2 วันครับ</p>
+          <p class="mt-10 max-w-[44rem] text-[1.15rem] font-semibold leading-[1.7] text-white md:text-[1.3rem]"><Phrases words text={problemsClose} /></p>
         </div>
       </section>
+
+      <!-- 2b Sales Operation (Pun 2026-12-23; checklist 5.1, 10.1, 11.1) -->
+      <P1SalesOps wrap={wrap} h2={h2} body={body} eyebrowRow={eyebrowRow} />
 
       <!-- 3 Takeaways (checklist 10.1) -->
       <section id="outcomes" data-section="outcomes" class="py-16 md:py-24" aria-labelledby="outcomes-title">
@@ -892,7 +917,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <p class={eyebrowRow}><P1Icon name="mic" class="size-[18px] flex-none text-[#DD4155]" />ผู้สอน ปัน ณัฐพัชร์</p>
             <h2 id="story-title" class:list={[h2, 'mt-3']}><Phrases text="ผมเคยปั้นทีมขาย / จาก==ติดลบสู่ 100 ล้าน== / ภายใน 1 ปี" /></h2>
             <p class:list={[body, 'mt-6']}>
-              <Phrases words text="ผมเคยเริ่มจากธุรกิจที่ยอดติดลบ ตอนนั้นผมต้องวางระบบทีมขายกับเก็บ data เองทั้งหมด จนปั้นยอดขายได้ 100 ล้านบาทภายใน 1 ปี พอผมสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน ผมก็เห็นว่าทีมจะยอมใช้ระบบ ก็ต่อเมื่อระบบช่วยงานที่เขาเจอทุกวัน เลยในคลาสนี้ คุณจะออกแบบงานขายของทีมก่อน แล้วค่อยให้ AI สร้างครับ" />
+              <Phrases words text="ผมเคยเริ่มจากธุรกิจที่ยอดติดลบ ตอนนั้นผมต้องวางระบบทีมขายกับเก็บ data เองทั้งหมด หรือที่เรียกว่างาน Sales Operation จนปั้นยอดขายได้ 100 ล้านบาทภายใน 1 ปี พอผมสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน ผมก็เห็นว่าทีมจะยอมใช้ระบบ ก็ต่อเมื่อระบบช่วยงานที่เขาเจอทุกวัน เลยในคลาสนี้ คุณจะออกแบบงานขายของทีมก่อน แล้วค่อยให้ AI สร้างครับ" />
             </p>
             <dl class="mt-8 grid gap-4 sm:grid-cols-2">
               <div class="rounded-2xl bg-black p-5">
@@ -1019,8 +1044,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <section data-section="differs" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="differs-title">
         <div class={wrap}>
           <p class={eyebrowRow}><P1Icon name="sparkle" class="size-[18px] flex-none text-[#DD4155]" />คลาสนี้ต่างจากคลาส AI อื่นยังไง</p>
-          <h2 id="differs-title" class:list={[h2, 'mt-3']}><Phrases text="คลาสนี้โฟกัสที่การสร้าง / ==ระบบฝ่ายขายด้วย AI Agent==" /></h2>
-          <p class:list={[body, 'mt-5 max-w-[40rem]']}>คลาสนี้เริ่มจากฝ่ายขายของคุณก่อน แล้วค่อยเลือกงานที่ให้ AI Agent ทำแทนครับ</p>
+          <h2 id="differs-title" class:list={[h2, 'mt-3']}><Phrases text={differsH2} /></h2>
+          <p class:list={[body, 'mt-5 max-w-[40rem]']}><Phrases words text={differsLead} /></p>
           <div class="mt-10 grid gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-12">
             <ol class="divide-y divide-white/10 border-y border-white/10" data-differs>
               {differs.map((d, i) => (
@@ -1073,7 +1098,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         <div class={wrap}>
           <p class={eyebrowRow}><P1Icon name="calendar" class="size-[18px] flex-none text-[#DD4155]" />เนื้อหาตลอด 2 วัน {classModules.length} โมดูล</p>
           <h2 id="modules-title" class:list={[h2, 'mt-3']}><Phrases text="คุณออกแบบระบบก่อน / แล้วค่อยให้ ==AI ลงมือสร้าง==" /></h2>
-          <p class:list={[body, 'mt-5 max-w-[40rem]']}>วันแรกคุณปูพื้นฐานฝ่ายขายและออกแบบงานจากปัญหาของทีม พอวันที่สองคุณก็เปลี่ยนแบบงานเป็นแผนผังระบบ แล้วให้ AI สร้างตามแบบนั้นครับ</p>
+          <p class:list={[body, 'mt-5 max-w-[40rem]']}><Phrases words text={curriculumLead} /></p>
           <div class="relative mt-12" data-timeline>
             <div class="absolute bottom-10 left-[17px] top-3 w-0.5 bg-white/20 md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></div>
             <ol class="relative space-y-9 md:space-y-8">
@@ -1157,6 +1182,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                         <div class="flex flex-wrap items-center gap-3"><P1Icon name={MODULE_ICONS[m.number]} tile /><p class="text-sm font-bold text-[#AEAEB2] tabular-nums">โมดูล {m.number}</p><span class:list={['rounded-full border px-2.5 py-0.5 text-xs font-bold', t.tone]}>{t.chip}</span></div>
                         <h4 class="mt-3 text-[1.1rem] font-bold leading-snug text-white"><Phrases words text={m.title} /></h4>
                         <p class="mt-1.5 text-[0.95rem] leading-[1.6] text-[#AEAEB2]"><Phrases words text={o.sub} /></p>
+                        {moduleOps[m.number] && <p class:list={['mt-3 flex items-center gap-2 text-[0.95rem] font-semibold', o.tier === 'secret' ? 'text-[#C79BFF]' : 'text-[#DD4155]']} data-ops-label><P1Icon name="briefcase" class="size-4 flex-none" />Sales Operation เรื่อง{moduleOps[m.number]}</p>}
                         <ul class="mt-4 space-y-2">{o.points.map((x) => <li class="flex gap-2.5 text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><P1Icon name="check" class={`mt-1 size-4 flex-none ${o.tier === 'secret' ? 'text-[#C79BFF]' : 'text-[#DD4155]'}`} stroke={2.2} /><span><Phrases words text={x} /></span></li>)}</ul>
                       </li>
                     );

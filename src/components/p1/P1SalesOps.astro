@@ -1,0 +1,75 @@
+---
+// Sales Operation block (Pun 2026-12-23): why clients pick him, what Sales Operation is, where this class starts in the customer journey,
+// then 6 jobs shown as "you set the thinking, AI does the repeat work". Copy lives in src/data/p1-sales-ops.ts.
+import Phrases from './Phrases.astro';
+import P1Icon from './P1Icon.astro';
+import { ops, opsMap, opsOrder } from '../../data/p1-sales-ops';
+interface Props { wrap: string; h2: string; body: string; eyebrowRow: string }
+const { wrap, h2, body, eyebrowRow } = Astro.props;
+const h3 = 'text-balance text-[1.4rem] font-bold leading-snug text-white md:text-[1.8rem]';
+---
+<section id="sales-operation" data-section="sales-ops" class="scroll-mt-16 bg-[#1C1C1E] py-16 md:scroll-mt-32 md:py-24" aria-labelledby="sales-ops-title">
+  <div class={wrap}>
+    <p class={eyebrowRow}><P1Icon name="briefcase" class="size-[18px] flex-none text-[#DD4155]" />{ops.eyebrow}</p>
+    <h2 id="sales-ops-title" class:list={[h2, 'mt-3']}><Phrases text={ops.h2} /></h2>
+    <div class="mt-8 grid gap-6 rounded-2xl bg-black p-6 sm:p-8 md:grid-cols-[2fr_3fr] md:gap-10" data-ops-experience>
+      <div>
+        <p class="whitespace-nowrap text-[2.6rem] font-bold leading-none text-[#DD4155] md:text-[3.4rem]">{ops.expNumber}</p>
+        <p class="mt-3 text-[1rem] leading-[1.65] text-[#AEAEB2]"><Phrases words text={ops.expNumberNote} /></p>
+      </div>
+      <div>
+        <h3 class="text-[1.25rem] font-bold leading-snug text-white md:text-[1.5rem]"><Phrases text={ops.expTitle} /></h3>
+        {ops.exp.map((p) => <p class:list={[body, 'mt-3']}><Phrases words text={p} /></p>)}
+        <p class="mt-5 border-t border-white/10 pt-5 text-[1.2rem] font-bold leading-snug text-white md:text-[1.35rem]"><Phrases text={ops.expClose} /></p>
+      </div>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-2 md:gap-10">
+      <p class={body}><Phrases words text={ops.story} /></p>
+      <div class="border-l-2 border-[#DD4155] pl-5">
+        <h3 class="text-[1.15rem] font-bold text-white">{ops.defTitle}</h3>
+        <p class:list={[body, 'mt-1.5']}><Phrases words text={ops.def} /></p>
+      </div>
+    </div>
+
+    <div class="mt-12 rounded-2xl bg-black p-5 sm:p-8" data-ops-flow>
+      <h3 class="text-[1.2rem] font-bold leading-snug text-white md:text-[1.4rem]"><Phrases text={ops.flowTitle} /></h3>
+      <div class="mt-6 grid gap-6 lg:grid-cols-[2fr_5fr] lg:gap-4">
+        {[ops.flowBefore, ops.flowOps].map((part, i) => (
+          <div>
+            <p class:list={['border-t-4 pt-3 text-[0.95rem] font-bold', i ? 'border-[#DD4155] text-[#DD4155]' : 'border-white/20 text-[#AEAEB2]']}>{part.label}</p>
+            <ol class:list={['mt-3 grid gap-2', i ? 'sm:grid-cols-5' : 'sm:grid-cols-2']}>
+              {part.steps.map((s) => <li class:list={['flex items-center rounded-xl px-4 py-3 text-[1rem] font-semibold leading-snug sm:min-h-[4.5rem] sm:px-3', i ? 'bg-[#DD4155] text-white' : 'bg-[#1C1C1E] text-[#AEAEB2]']}><span><Phrases text={s} /></span></li>)}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <h3 class:list={[h3, 'mt-16']}><Phrases text={ops.mapTitle} /></h3>
+    <div class="mt-8 divide-y divide-white/10 border-y border-white/10" data-ops-map>
+      <div class="hidden grid-cols-[13rem_1fr_1fr] gap-8 py-3 text-sm font-semibold text-[#AEAEB2] md:grid"><span></span><span>{ops.mapHead[0]}</span><span class="text-[#DD4155]">{ops.mapHead[1]}</span></div>
+      {opsMap.map((row) => (
+        <div class="grid gap-3 py-6 md:grid-cols-[13rem_1fr_1fr] md:gap-8" data-ops-row>
+          <div class="flex items-center gap-3 md:items-start">
+            <P1Icon name={row.icon} tile />
+            <div><h4 class="text-[1.15rem] font-bold leading-snug text-white">{row.title}</h4><p class="mt-0.5 text-sm text-[#AEAEB2]">{row.mods}</p></div>
+          </div>
+          <p class="text-[1rem] leading-[1.7] text-[#E5E5EA]"><span class="block text-sm font-semibold text-[#AEAEB2] md:hidden">{ops.mapHead[0]}</span><Phrases words text={row.think} /></p>
+          <p class="text-[1rem] leading-[1.7] text-white"><span class="block text-sm font-semibold text-[#DD4155] md:hidden">{ops.mapHead[1]}</span><Phrases words text={row.ai} /></p>
+        </div>
+      ))}
+    </div>
+
+    <h3 class:list={[h3, 'mt-16']}><Phrases text={ops.orderTitle} /></h3>
+    <ol class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-ops-order>
+      {opsOrder.map((o, i) => (
+        <li class="rounded-2xl bg-black p-5">
+          <p class="text-[2rem] font-bold leading-none text-[#DD4155] tabular-nums">{i + 1}</p>
+          <h4 class="mt-4 text-[1.1rem] font-bold leading-snug text-white">{o.title}</h4>
+          <p class="mt-1.5 text-[0.98rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text={o.detail} /></p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-12 text-balance text-center text-[1.4rem] font-bold leading-[1.4] text-white md:text-[2rem]"><Phrases text={ops.close} /></p>
+  </div>
+</section>
