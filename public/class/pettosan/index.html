@@ -25,6 +25,7 @@
     .tile.soon { cursor: default; opacity: .72; }
     .tile.soon:hover, .tile.soon:active { transform: none; box-shadow: none; }
     .chip.soon { background: var(--soft); color: var(--navy); }
+    .tiles > .card[id^="t-d2"] { margin: 0; }
     .step-card { border: 2px solid var(--navy); scroll-margin-top: 12px; }
     .dl { display: grid; gap: 10px; margin: 12px 0 6px; }
     @media (min-width: 600px) { .dl { grid-template-columns: 1fr 1fr; } }
@@ -53,7 +54,7 @@
       <span class="logo-cap"><img src="/class/pettosan/img/pettosan-logo.png" alt="Pettosan เพ็ทโตะซัง" width="596" height="250" /></span>
       <p class="brand"><span class="nb">บริษัท เคเจ.เทรดดิ้ง (ประเทศไทย) จำกัด</span> <span class="nb">× @pun_nattapatch</span></p>
       <h1>อบรม AI Agent ทั้งบริษัท</h1>
-      <p class="lead"><span class="nb">หน้านี้รวมสไลด์ ไฟล์ และ Prompt</span> <span class="nb">ของทุกวันไว้ที่เดียว</span> คุณเปิดจากโน้ตบุ๊กที่ใช้เรียน <span class="nb">แล้วกดตามวันที่เรียนได้เลยครับ</span></p>
+      <p class="lead"><span class="nb">หน้านี้รวมสไลด์ ไฟล์ และ Prompt</span> <span class="nb">ของทุกวันไว้ที่เดียว</span> คุณเปิดจากมือถือหรือโน้ตบุ๊กที่ใช้เรียน <span class="nb">แล้วกดตามวันที่เรียนได้เลยครับ</span></p>
     </div>
   </header>
   <main class="wrap">
@@ -67,7 +68,7 @@
       <li><a class="tile" id="t-d1-prompts" href="/class/pettosan/prompts/"><span class="n" aria-hidden="true">1</span><span class="tx"><span class="t">Prompt และไฟล์ตั้งต้น CRM</span><span class="s"><span class="nb">โหลดโฟลเดอร์ CRM</span> <span class="nb">แล้วคัดลอกคำสั่งทีละขั้น</span></span></span><span class="go" aria-hidden="true">›</span></a></li>
       <li><a class="tile" id="t-d1-plan" href="/class/pettosan/plan/"><span class="n" aria-hidden="true">✎</span><span class="tx"><span class="t">แผนการลงมือทำของฉัน</span><span class="s"><span class="nb">คุณกรอกตอนท้ายวัน</span> <span class="nb">แล้วกดบันทึกรูป</span></span></span><span class="go" aria-hidden="true">›</span></a></li>
       <li class="card">
-        <h2><span class="nb">แบบฝึกแยกชื่อจริง</span><span class="nb">ก่อนส่งข้อมูลให้ AI</span></h2>
+        <h2><span class="nb">แบบฝึกแยกชื่อจริง</span> <span class="nb">ก่อนส่งข้อมูลให้ AI</span></h2>
         <p class="muted">ไฟล์ Excel นี้มีข้อมูลร้านสมมุติ 10 ร้าน <span class="nb">แบ่งเป็น 2 แท็บ</span> คุณเก็บชื่อกับเบอร์โทร<span class="nb">ไว้ในแท็บ User</span> แล้วส่งให้ AI เฉพาะไฟล์ CSV <span class="nb">ที่บันทึกจากแท็บ AI ครับ</span></p>
         <a class="btn btn-primary" href="/class/pettosan/files/kj-customer-list-template.xlsx" download="kj-customer-list-template.xlsx">ดาวน์โหลดไฟล์ Excel</a>
       </li>
@@ -96,12 +97,14 @@
 
     <div class="day-head">
       <span class="d">วันที่ 2<b>23 ธ.ค.</b></span>
-      <div><h2>คลาสแยกแผนก 3 กลุ่ม</h2><p><span class="nb">พุธ 23 ธ.ค. 2569</span> <span class="nb">คุณเปิดเฉพาะสไลด์ของกลุ่มตัวเอง</span></p></div>
+      <div><h2>คลาสแยกแผนก 3 กลุ่ม</h2><p><span class="nb">พุธ 23 ธ.ค. 2569</span> <span class="nb">คุณเปิดเฉพาะไฟล์ของกลุ่มตัวเอง</span></p></div>
     </div>
     <ul class="tiles">
-      <li><div class="tile soon" id="t-d2-sales"><span class="n" aria-hidden="true">▶</span><span class="tx"><span class="t">ฝ่ายขาย และ Sale Op</span><span class="s">08:00 ถึง 11:00</span><span class="chip soon">ขึ้นเช้าวันคลาส</span></span></div></li>
-      <li><div class="tile soon" id="t-d2-wh"><span class="n" aria-hidden="true">▶</span><span class="tx"><span class="t">ฝ่ายคลังสินค้า</span><span class="s">12:00 ถึง 15:00</span><span class="chip soon">ขึ้นเช้าวันคลาส</span></span></div></li>
-      <li><div class="tile soon" id="t-d2-mk"><span class="n" aria-hidden="true">▶</span><span class="tx"><span class="t">ฝ่ายการตลาด และกราฟิก</span><span class="s">15:00 ถึง 18:00</span><span class="chip soon">ขึ้นเช้าวันคลาส</span></span></div></li>
+      <!-- day2-tiles:start built by build-day2.py in the knowledge repo, do not edit by hand -->
+      <li class="card" id="t-d2-sales"><h2>ฝ่ายขาย และ Sale Op</h2><p class="muted">08:00 ถึง 11:00</p><div class="dl"><a class="btn btn-primary" href="/class/pettosan/files/kj-day2-sales.pdf?v=7962c9ae" target="_blank" rel="noopener">สไลด์<small>ไฟล์ PDF จะเปิดในแท็บใหม่</small></a><a class="btn btn-primary" href="/class/pettosan/prompts/#d2-sales">Prompt<small>มี 13 คำสั่ง</small></a><a class="btn" href="/class/pettosan/files/sales-sheet.xlsx" download="สมุดงานขาย.xlsx">sales-sheet.xlsx<small>ชีตสำรอง ใช้เมื่อเลขาสร้างให้ไม่ได้</small></a><a class="btn" href="/class/pettosan/files/order-C-002.png" target="_blank" rel="noopener">order-C-002.png<small>รูปใบสั่งซื้อสมมุติ คุณกดค้างที่รูปเพื่อบันทึก</small></a><a class="btn" href="/class/pettosan/files/bill-C-002.png" target="_blank" rel="noopener">bill-C-002.png<small>รูปใบส่งของสมมุติ คุณกดค้างที่รูปเพื่อบันทึก</small></a></div></li>
+      <li class="card" id="t-d2-wh"><h2>ฝ่ายคลังสินค้า</h2><p class="muted">12:00 ถึง 15:00</p><div class="dl"><a class="btn btn-primary" href="/class/pettosan/files/kj-day2-warehouse.pdf?v=55172bc5" target="_blank" rel="noopener">สไลด์<small>ไฟล์ PDF จะเปิดในแท็บใหม่</small></a><a class="btn btn-primary" href="/class/pettosan/prompts/#d2-wh">Prompt<small>มี 14 คำสั่ง</small></a><a class="btn" href="/class/pettosan/files/SPEC-stock.md" download="SPEC-stock.md">SPEC-stock.md<small>คุณวางในโฟลเดอร์ STOCK</small></a><a class="btn" href="/class/pettosan/files/kj-stock-answer.zip" download="kj-stock-answer.zip">kj-stock-answer.zip<small>เฉลยแอปสต็อก ใช้เมื่อตามไม่ทัน</small></a></div></li>
+      <li class="card" id="t-d2-mk"><h2>ฝ่ายการตลาด และกราฟิก</h2><p class="muted">15:00 ถึง 18:00</p><div class="dl"><a class="btn btn-primary" href="/class/pettosan/files/kj-day2-content.pdf?v=07871007" target="_blank" rel="noopener">สไลด์<small>ไฟล์ PDF จะเปิดในแท็บใหม่</small></a><a class="btn btn-primary" href="/class/pettosan/prompts/#d2-mk">Prompt<small>มี 21 คำสั่ง</small></a><a class="btn" href="/class/pettosan/files/ref-30s.mp4" download="ref-30s.mp4">ref-30s.mp4<small>คลิปต้นแบบของผม ใช้กับคำสั่ง 30</small></a><a class="btn" href="/class/pettosan/files/clip-cut-style.zip" download="clip-cut-style.zip">clip-cut-style.zip<small>สกิลตัดคลิปตัวอย่าง</small></a><a class="btn" href="/class/pettosan/files/clip-backup.zip" download="clip-backup.zip">clip-backup.zip<small>คลิปสำรอง ใช้เมื่อไฟล์จากมือถือส่งไม่ได้</small></a><a class="btn" href="/class/pettosan/files/character-sheet.png" target="_blank" rel="noopener">character-sheet.png<small>Character Sheet ของนุ่น ใช้ลองคำสั่ง 82</small></a><a class="btn" href="/class/pettosan/files/clip-demo.mp4" download="clip-demo.mp4">clip-demo.mp4<small>คลิปตัวอย่างที่มีภาพกับเสียง</small></a></div></li>
+      <!-- day2-tiles:end -->
     </ul>
 
     <div class="day-head">

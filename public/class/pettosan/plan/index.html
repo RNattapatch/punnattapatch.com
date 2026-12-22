@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex" />
   <title>แผนการลงมือทำของฉัน KJ Trading</title>
-  <meta name="description" content="แผนการลงมือทำของฉัน หลังคลาส AI Agent วันที่ 1 ทีมงาน KJ Trading กรอกบนมือถือหรือโน้ตบุ๊ก" />
+  <meta name="description" content="แผนการลงมือทำของฉัน หลังคลาส AI Agent ทีมงาน KJ Trading กรอกบนมือถือหรือโน้ตบุ๊ก" />
   <meta name="theme-color" content="#072B4E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -127,6 +127,7 @@
     </div>
     <div class="clip" id="bring"></div>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <a class="btn btn-link clear" id="other-day" hidden></a>
     <button type="button" class="btn btn-link clear" id="b-clear">ล้างคำตอบทั้งหมด</button>
   </main>
   <footer class="wrap">
@@ -140,12 +141,16 @@
   <div id="export" aria-hidden="true"></div>
 
   <script>
+    // Day 2 starts on 23 Dec 2569 (Bangkok); ?d=1 opens the Day 1 plan again, ?d=2 forces Day 2. Each day has its own storage key.
+    const forced = new URLSearchParams(location.search).get("d");
+    const DAY = forced === "1" || forced === "2" ? +forced : Date.now() >= Date.parse("2026-12-23T00:00:00+07:00") ? 2 : 1;
+    const KEYS = { 1: "class-plan:kj-trading-2026-12-22-fs", 2: "class-plan:kj-trading-2026-12-23-fs" };
     // ===== CONFIG =====
     const CONFIG = {
       company: "KJ Trading",
       tagline: "คุณเปลี่ยนสิ่งที่เรียนวันนี้ ให้เป็นงานที่ทำจริง",
-      className: "อบรม AI Agent ทั้งบริษัท วันที่ 1",
-      date: "22 ธ.ค. 2569",
+      className: `อบรม AI Agent ทั้งบริษัท วันที่ ${DAY}`,
+      date: `${21 + DAY} ธ.ค. 2569`,
       subtitle: '<span class="nb">คุณกรอก 5 ช่องกับคำมั่น 1 ข้อตอนท้ายวัน</span> <span class="nb">แล้วกด บันทึกรูป ด้านล่างครับ</span>',
       privacy: '<span class="nb">คำตอบของคุณเก็บไว้</span><wbr><span class="nb">ในเบราว์เซอร์เครื่องนี้เท่านั้น</span> <span class="nb">ระบบไม่ส่งไปที่ไหน</span>',
       depts: ["ฝ่ายขาย", "Sale Op", "ฝ่ายคลังสินค้า", "ฝ่ายการตลาด", "ฝ่ายกราฟิก", "ฝ่ายบัญชีการเงิน", "ฝ่ายขนส่ง", "อื่นๆ"],
@@ -163,7 +168,7 @@
     };
     // ===== END CONFIG =====
 
-    const KEY = "class-plan:kj-trading-2026-12-22-fs";
+    const KEY = KEYS[DAY];
     // 5 column colours like the FutureSkill sheet, tuned to the KJ class kit (navy #072B4E, coral #DD4155): main, dark text, column tint, border, pill
     const PAL = [
       { m: "#072B4E", d: "#072B4E", t: "#E6ECF3", b: "#C5D2E0", p: "#D3DEEA" },
@@ -191,6 +196,10 @@
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
     $("sub").innerHTML = CONFIG.subtitle;
+    try {
+      if (DAY === 2 && localStorage.getItem(KEYS[1])) Object.assign($("other-day"), { hidden: false, href: "?d=1", textContent: "เปิดแผนของวันที่ 1" });
+      if (DAY === 1 && Date.now() >= Date.parse("2026-12-23T00:00:00+07:00")) Object.assign($("other-day"), { hidden: false, href: "?d=2", textContent: "เปิดแผนของวันที่ 2" });
+    } catch (e) {}
     $("privacy").innerHTML = CONFIG.privacy;
     $("m-class").textContent = CONFIG.className;
     $("m-date").textContent = CONFIG.date;
