@@ -173,7 +173,7 @@ test('round 5: CRM problems, 2027 update, FutureSkill, why, differs, outline, bo
   const problems = html.slice(at('problems'), at('outcomes'));
   assert.ok((problems.match(/<li/g) ?? []).length >= 9, 'problem boxes');
   const update = visibleText(html.slice(at('update2027'), at('gallery')));
-  for (const s of ['2027', 'ChatGPT Dots', 'Claude Opus 5.5', 'GPT 6.3 Astra', 'Gemini 4', '30 องค์กร']) assert.ok(update.includes(s), s);
+  for (const s of ['2027', 'ChatGPT Dots', 'Claude Opus 5.6', 'GPT 6.3 Astra', 'Gemini 4', '30 องค์กร']) assert.ok(update.includes(s), s);
   const fs = html.slice(html.indexOf('data-futureskill'), at('why'));
   assert.match(fs, /futureskill-logo\.png/);
   assert.match(fs, /futureskill-instructor\.webp/);
