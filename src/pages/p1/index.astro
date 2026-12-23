@@ -1670,6 +1670,15 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
 
     <script>
       import '../../scripts/p1-book-form';
+      import { paidAdTag } from '../../scripts/line-prefill';
+
+      // Ad visitors send the ad name along, so LINE chats can be counted per ad. The kit buttons stay as they are: that keyword stops matching past 30 characters.
+      const adTag = paidAdTag(window.location.search);
+      if (adTag) {
+        document.querySelectorAll<HTMLAnchorElement>('a[data-product-code="public-p1-bootcamp"][href*="/R/oaMessage/"]').forEach((a) => {
+          a.href += encodeURIComponent(` ${adTag}`);
+        });
+      }
 
       document.querySelector('[data-gallery-toggle]')?.addEventListener('click', (event) => {
         document.querySelectorAll('[data-gallery-more]').forEach((el) => el.classList.remove('hidden'));

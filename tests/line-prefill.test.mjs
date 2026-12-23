@@ -42,3 +42,16 @@ test('P1 closes via LINE: page declares keyword + per-button events, booking but
 test('ContactTracking fires the per-button custom event next to Contact', () => {
   assert.match(tracking, /trackCustom', cta\.dataset\.ctaEvent/);
 });
+
+// 2026-12-23: /p1 LINE buttons carry the ad name, only for visitors who came from an ad
+const { paidAdTag } = await import('../src/scripts/line-prefill.ts');
+
+test('paidAdTag tags ad visitors with a name the bot can parse, and nobody else', () => {
+  const BOT_TAG = /\[(T[1-4]|C1|I1|P1|WEB)(?:\/([a-z0-9-]{1,40}))?\]/i; // AD_TAG_RE in line-relay core-lead.mjs
+  const paid = (name) => paidAdTag(`?utm_source=fb&utm_medium=paid&utm_content=${encodeURIComponent(name)}`);
+  assert.equal(paid('p1-ops-a-red-ai-for-sales-operation'), '[P1/p1-ops-a-red-ai-for-sales-operation]');
+  assert.equal(paid('p1-ig-carousel-1 – Copy'), '[P1/p1-ig-carousel-1-copy]');
+  assert.match(paid('x'.repeat(39) + ' long name'), BOT_TAG);
+  assert.equal(paid(''), '[P1/ad]');
+  for (const search of ['', '?fbclid=abc', '?utm_source=line&utm_medium=keyword&utm_content=p1']) assert.equal(paidAdTag(search), '');
+});

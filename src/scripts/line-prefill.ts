@@ -32,6 +32,14 @@ export function buildTag(productCode: string | undefined, angle: string | undefi
   return safeAngle ? `[${code}/${safeAngle}]` : `[${code}]`;
 }
 
+/** /p1 only: visitors from a Meta ad get [P1/<ad name>] (the ads send utm_medium=paid, utm_content={{ad.name}}); everyone else gets ''. */
+export function paidAdTag(search: string): string {
+  const query = new URLSearchParams(search);
+  if (query.get('utm_medium') !== 'paid') return '';
+  const adName = (query.get('utm_content') || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40).replace(/^-|-$/g, '');
+  return buildTag('P1', adName || 'ad');
+}
+
 export function buildPrefillText(productCode: string | undefined, angle: string | undefined, keyword?: string): string {
   if (keyword) return `${keyword} ${buildTag(productCode, angle)}`;
   const label = COURSE_LABEL[productCode || ''];
