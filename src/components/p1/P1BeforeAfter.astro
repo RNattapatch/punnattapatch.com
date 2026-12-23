@@ -1,0 +1,120 @@
+---
+// Before / after company diagram (Pun 2026-12-24, modelled on the workflow maps he shows clients). Copy: src/data/p1-before-after.ts.
+// Two drawings per state, both left to right (Pun 2026-12-24): wide (lg and up) and narrow (phones, tablets) with two-line labels, so nobody has to swipe.
+import Phrases from './Phrases.astro';
+import P1Icon from './P1Icon.astro';
+import { beforeAfter as c, teams, aiBefore, hub, aiAfter, outputs } from '../../data/p1-before-after';
+interface Props { h2: string; body: string; eyebrowRow: string }
+const { h2, body, eyebrowRow } = Astro.props;
+
+const flat = (t: string) => t.replaceAll('|', '');
+const box = (cls: string, x: number, y: number, w: number, h: number) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`;
+const text = (cls: string, x: number, y: number, t: string, anchor = 'middle') => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${flat(t)}</text>`;
+const line = (cls: string, d: string) => `<path class="${cls}" d="${d}"/>`;
+// Drawn arrowheads: <marker> ids would clash between the four drawings.
+const right = (cls: string, x: number, y: number) => `<path class="${cls}" d="M${x - 9} ${y - 5}L${x} ${y}L${x - 9} ${y + 5}Z"/>`;
+const cross = (x: number, y: number) => `<circle class="xo" cx="${x}" cy="${y}" r="11"/><path class="xm" d="M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8"/>`;
+const two = (x: number, y: number, a: string, b: string, sub: string) => text('t', x, y - 5, a) + text(sub, x, y + 16, b);
+
+// Wide, 1000 units
+const P = 78, H = 60, rows = teams.length, mid = (i: number) => 44 + i * P + H / 2, bottom = 44 + (rows - 1) * P + H;
+const tallMid = (44 + bottom) / 2;
+const beforeWide = [
+  text('c', 0, 22, 'ฝ่ายงาน', 'start'), text('c', 270, 22, 'ข้อมูลอยู่ที่ไหน', 'start'), text('c', 760, 22, 'AI ของบริษัท', 'start'),
+  ...teams.map((r, i) => box('n', 0, mid(i) - H / 2, 190, H) + text('t', 95, mid(i) + 5, r.name)
+    + line('e', `M190 ${mid(i)}H262`) + right('eh', 268, mid(i))
+    + box('n', 270, mid(i) - H / 2, 310, H) + two(425, mid(i), r.store, r.pain, 's bad')
+    + line('e no', `M580 ${mid(i)}H758`) + cross(669, mid(i))),
+  box('n gap', 760, 44, 240, bottom - 44), text('big', 880, tallMid - 4, aiBefore[0]), text('s bad', 880, tallMid + 24, aiBefore[1]),
+].join('');
+const afterWide = [
+  text('c', 0, 22, 'ฝ่ายงานส่งข้อมูล', 'start'), text('c', 760, 22, 'สิ่งที่ทีมได้กลับไปใช้', 'start'),
+  ...teams.map((r, i) => box('n', 0, mid(i) - H / 2, 200, H) + two(100, mid(i), r.name, r.sends, 's') + line('g', `M200 ${mid(i)}H228`)),
+  line('g', `M228 ${mid(0)}V${mid(rows - 1)}`), line('g', `M228 ${tallMid}H266`), right('gh', 274, tallMid),
+  box('hub', 276, tallMid - 85, 212, 170), text('big onhub', 382, tallMid - 22, hub.title), ...hub.lines.map((l, i) => text('s onhub', 382, tallMid + 10 + i * 24, l)),
+  line('g', `M488 ${tallMid}H518`), right('gh', 526, tallMid),
+  box('n ok', 528, tallMid - 65, 176, 130), text('big', 616, tallMid - 16, aiAfter.title), ...aiAfter.lines.map((l, i) => text('s good', 616, tallMid + 14 + i * 23, l)),
+  line('g', `M704 ${tallMid}H730`), line('g', `M730 ${mid(0)}V${mid(rows - 1)}`),
+  ...outputs.map((o, i) => line('g', `M730 ${mid(i)}H750`) + right('gh', 758, mid(i)) + box('n ok', 760, mid(i) - H / 2, 240, H) + two(880, mid(i), o.title, o.sub, 's good')),
+].join('');
+
+// Narrow, 360 units
+type Label = [cls: string, text: string];
+// Stacks the "|" pieces of each label and centres the block on y.
+const stack = (x: number, y: number, ...labels: Label[]) => {
+  const ls = labels.flatMap(([cls, t]) => t.split('|').map((piece) => [cls, piece.trim()]));
+  const split = labels.length > 1; // 4 units of air between the bold name and the small line
+  return ls.map(([cls, t], i) => text(cls, x, y + 5 + (i - (ls.length - 1) / 2) * 17 + (split ? (cls.startsWith('t') ? -2 : 2) : 0), t)).join('');
+};
+const Q = 92, K = 82, m = (i: number) => 26 + i * Q + K / 2, narrowH = 26 + (rows - 1) * Q + K, center = (26 + narrowH) / 2;
+const beforeNarrow = [
+  text('c', 0, 13, 'ฝ่ายงาน', 'start'), text('c', 98, 13, 'ข้อมูลอยู่ที่ไหน', 'start'), text('c', 360, 13, 'AI ของบริษัท', 'end'),
+  ...teams.map((r, i) => box('n', 0, m(i) - K / 2, 82, K) + stack(41, m(i), ['t', r.name]) + line('e', `M82 ${m(i)}H90`) + right('eh', 97, m(i))
+    + box('n', 98, m(i) - K / 2, 132, K) + stack(164, m(i), ['t', r.store], ['s bad', r.pain]) + line('e no', `M230 ${m(i)}H274`) + cross(252, m(i))),
+  box('n gap', 274, 26, 86, narrowH - 26), stack(317, center, ['t', aiBefore[0]], ['s bad', aiBefore[1]]),
+].join('');
+const afterNarrow = [
+  text('c', 0, 13, 'ฝ่ายงานส่งข้อมูล', 'start'), text('c', 360, 13, 'สิ่งที่ทีมได้กลับไปใช้', 'end'),
+  ...teams.map((r, i) => box('n', 0, m(i) - K / 2, 86, K) + stack(43, m(i), ['t', r.name], ['s', r.sends]) + line('g', `M86 ${m(i)}H93`)),
+  line('g', `M93 ${m(0)}V${m(rows - 1)}`), line('g', `M93 ${center}H97`), right('gh', 104, center),
+  box('hub', 105, center - 92, 76, 184), stack(143, center, ['t onhub', hub.title], ...hub.lines.map((l): Label => ['s onhub', l])),
+  line('g', `M181 ${center}H184`), right('gh', 192, center),
+  box('n ok', 193, center - 72, 66, 144), stack(226, center, ['t', aiAfter.title], ...aiAfter.lines.map((l): Label => ['s good', l])),
+  line('g', `M259 ${center}H264`), line('g', `M264 ${m(0)}V${m(rows - 1)}`),
+  ...outputs.map((o, i) => right('gh', 272, m(i)) + box('n ok', 273, m(i) - K / 2, 87, K) + stack(316.5, m(i), ['t', o.title], ['s good', o.sub])),
+].join('');
+
+const alt = {
+  before: flat(`ผังก่อนเรียน ${teams.map((r) => `${r.name}เก็บข้อมูลไว้ใน${r.store} ${r.pain}`).join(' ')} ${aiBefore.join(' ')}`),
+  after: flat(`ผังหลังเรียน ${teams.map((r) => `${r.name}${r.sends}`).join(' ')} ทุกเส้นเข้า${hub.title} แล้ว ${aiAfter.title} ${aiAfter.lines.join(' ')} ทีมได้ ${outputs.map((o) => `${o.title} ${o.sub}`).join(' ')}`),
+};
+const parts = [
+  { key: 'before', copy: c.before, alt: alt.before, wide: beforeWide, narrow: beforeNarrow },
+  { key: 'after', copy: c.after, alt: alt.after, wide: afterWide, narrow: afterNarrow },
+];
+---
+<div class="p1-ba mx-auto mt-16 w-full max-w-[1080px] px-3 sm:px-5 md:mt-24 md:px-8" data-before-after>
+  <div class="px-2 sm:px-0">
+    <p class={eyebrowRow}><P1Icon name="workflow" class="size-[18px] flex-none text-[#DD4155]" />{c.eyebrow}</p>
+    <h2 class:list={[h2, 'mt-3']}><Phrases text={c.h2} /></h2>
+    <p class:list={[body, 'mt-5 max-w-[42rem]']}><Phrases words text={c.lead} /></p>
+  </div>
+  {parts.map((p) => (
+    <figure class="mt-8 rounded-3xl bg-black px-4 py-6 sm:p-8" data-ba={p.key}>
+      <figcaption>
+        <p class:list={['w-fit rounded-full px-3.5 py-1 text-[0.95rem] font-bold', p.key === 'before' ? 'bg-[#5F1824] text-[#FFF1F2]' : 'bg-[#14532D] text-[#F0FDF4]']}>{p.copy.label}</p>
+        <h3 class="mt-4 text-[1.25rem] font-bold leading-snug text-white md:text-[1.6rem]"><Phrases text={p.copy.title} /></h3>
+        <p class:list={[body, 'mt-3 max-w-[46rem]']}><Phrases words text={p.copy.body} /></p>
+      </figcaption>
+      <svg class="mt-8 hidden w-full lg:block" viewBox={`-1 0 1002 ${bottom + 2}`} role="img" aria-label={p.alt} set:html={p.wide} />
+      <div class="-mx-2.5 mt-6 sm:mx-auto sm:max-w-[600px] lg:hidden">
+        <svg class="w-full" viewBox={`-1 0 362 ${narrowH + 1}`} role="img" aria-label={p.alt} set:html={p.narrow} />
+      </div>
+    </figure>
+  ))}
+  <p class="mt-6 max-w-[46rem] px-2 text-[0.98rem] leading-[1.7] text-[#AEAEB2] sm:px-0" data-ba-note><Phrases words text={c.note} /></p>
+</div>
+<style is:global>
+  .p1-ba { --n: #1C1C1E; --nl: #6E6E73; --t: #fff; --s: #C7C7CC; --bad: #FF9AA5; --badbg: #34121A; --good: #4ADE80; --goodt: #A7F3C0; --goodbg: #0F2E1B; }
+  .p1light .p1-ba { --n: #F5F5F7; --nl: #8E8E93; --t: #1D1D1F; --s: #48484A; --bad: #B4233A; --badbg: #FDECEE; --good: #15803D; --goodt: #14532D; --goodbg: #E9F8EE; }
+  .p1-ba svg text { font-family: 'IBM Plex Sans Thai', sans-serif; fill: var(--t); }
+  .p1-ba .t { font-size: 15.5px; font-weight: 700; }
+  .p1-ba .big { font-size: 19px; font-weight: 700; }
+  .p1-ba .s { font-size: 13.5px; fill: var(--s); }
+  .p1-ba .c { font-size: 14px; font-weight: 600; fill: var(--s); }
+  .p1-ba .s.bad { fill: var(--bad); }
+  .p1-ba .s.good { fill: var(--goodt); }
+  .p1-ba .n { fill: var(--n); stroke: var(--nl); stroke-width: 1.2; }
+  .p1-ba .n.gap { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.8; stroke-dasharray: 7 5; }
+  .p1-ba .n.ok { fill: var(--goodbg); stroke: var(--good); }
+  .p1-ba .hub { fill: #166534; stroke: var(--good); stroke-width: 2; }
+  .p1-ba svg .onhub { fill: #fff; }
+  .p1-ba .e, .p1-ba .g { fill: none; stroke: var(--nl); stroke-width: 1.6; }
+  .p1-ba .e.no { stroke: var(--bad); stroke-dasharray: 6 5; }
+  .p1-ba .g { stroke: var(--good); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .p1-ba .eh { fill: var(--nl); }
+  .p1-ba .gh { fill: var(--good); }
+  .p1-ba .xo { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.6; }
+  .p1-ba .xm { fill: none; stroke: var(--bad); stroke-width: 2.2; stroke-linecap: round; }
+  @media (max-width: 1023px) { .p1-ba .t { font-size: 13px; } .p1-ba .s, .p1-ba .c { font-size: 12px; } }
+</style>

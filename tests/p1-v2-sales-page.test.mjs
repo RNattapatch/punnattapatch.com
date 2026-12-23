@@ -245,3 +245,14 @@ test('/link P1 card reads seats and countdown from /p1/status.json, the same num
   assert.match(link, /href="https:\/\/punnattapatch\.com\/p1\?utm_source=link/);
   assert.doesNotMatch(link.slice(card, fs), /data-primary-route/, 'link hub keeps its four primary routes');
 });
+
+test('/p1 fit section ends with the before / after company diagram (Pun 2026-12-24)', () => {
+  const html = pageHtml();
+  const ba = html.indexOf('data-before-after');
+  assert.ok(ba > html.indexOf('data-not-fit') && ba < html.indexOf('data-section="proof"'), 'diagram sits between fit and proof');
+  const block = html.slice(ba, html.indexOf('data-section="proof"'));
+  assert.ok(block.indexOf('data-ba="before"') < block.indexOf('data-ba="after"'), 'before comes first');
+  assert.equal((block.match(/<svg[^>]*role="img"[^>]*aria-label="[^"]+/g) ?? []).length, 4, 'wide and narrow drawing per state, each with a text alternative');
+  assert.doesNotMatch(block, /[·•—–]|คอร์ส/, 'house copy rules apply inside the drawings too');
+  assert.match(visibleText(block.slice(block.indexOf('data-ba-note'))), /ใน 2 วันนี้คุณจะได้สร้างส่วนของฝ่ายขายก่อน/, 'the note keeps the claim to what the class builds');
+});
