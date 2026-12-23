@@ -339,7 +339,7 @@
     <section class="card d2" id="d2-wh" aria-labelledby="h-d2-wh">
       <h2 id="h-d2-wh">วันที่ 2 ฝ่ายคลังสินค้า</h2>
       <p class="hint">วางทีละข้อ แล้วรอ AI ตอบจบก่อนค่อยวางข้อต่อไป ใช้ได้ทั้ง Codex ในแอป ChatGPT และ Claude Code</p>
-      <div class="dlrow"><a class="btn" href="/class/pettosan/files/SPEC-stock.md" download="SPEC-stock.md">SPEC-stock.md<small>คุณวางในโฟลเดอร์ STOCK</small></a><a class="btn" href="/class/pettosan/files/kj-stock-answer.zip" download="kj-stock-answer.zip">kj-stock-answer.zip<small>เฉลยแอปสต็อก ใช้เมื่อตามไม่ทัน</small></a></div>
+      <div class="dlrow"><a class="btn" href="/class/pettosan/files/SPEC-stock.md" download="SPEC-stock.md">SPEC-stock.md<small>คุณวางในโฟลเดอร์ STOCK</small></a><a class="btn" href="/class/pettosan/files/kj-stock-answer.zip" download="kj-stock-answer.zip">kj-stock-answer.zip<small>ไฟล์อ่านบาร์โค้ดและเฉลย ทุกกลุ่มต้องโหลด</small></a><a class="btn" href="/class/pettosan/files/barcodes.png" target="_blank" rel="noopener">barcodes.png<small>บาร์โค้ดฝึก 3 ตัว คุณเปิดในอีกเครื่องแล้วสแกน</small></a></div>
       <h3 class="sub">ตอนที่ 1 ติดตั้งและต่อเครื่องมือ</h3>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 20</span> เช็คเครื่องก่อนติดตั้ง</h3>
       <div class="prompt" id="p20"><p>ช่วยเช็คเครื่องนี้ก่อนทำเว็บแอป โดยยังไม่ต้องติดตั้งหรือแก้อะไร<br>ดูให้ว่าเป็น Windows หรือ Mac รุ่นอะไร มี Node.js รุ่นไหน ใช้คำสั่ง npx ได้ไหม มี Git ไหม และตอนนี้คุณต่อ Supabase กับ Cloudflare ผ่านปลั๊กอินหรือ MCP แล้วหรือยัง<br>ตอบเป็นตาราง 3 ช่อง คือ เครื่องมือ สถานะ และสิ่งที่ต้องทำต่อ ใช้ภาษาไทยคำง่ายๆ</p></div>
@@ -371,7 +371,7 @@
       <button type="button" class="btn btn-primary" data-copy="p25">คัดลอกคำสั่ง 25</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 26</span> สร้างกลางบ้านกับหน้าบ้าน 2 หน้า</h3>
-      <div class="prompt" id="p26"><p>อ่าน STOCK/SPEC-stock.md แล้วสร้างไฟล์ตามหัวข้อกลางบ้าน หน้าบ้าน และที่ฝากเว็บ ใช้ Supabase MCP ดู Project URL มาใส่ใน SUPABASE_URL ถ้าดูไม่ได้ให้ขอแค่ URL จากเรา<br>ทั้งสองหน้าต้องเรียกกลางบ้านที่ /api ห้ามต่อ Supabase ตรง ในโค้ดเขียนได้แค่ชื่อ env.SUPABASE_SECRET_KEY ห้ามขอหรือเขียนค่ากุญแจจริง<br>ยังไม่ต้องส่งขึ้น Cloud ให้บอกรายชื่อไฟล์ที่สร้าง และบอกว่าแต่ละไฟล์อยู่ชั้นไหนของบ้าน</p></div>
+      <div class="prompt" id="p26"><p>อ่าน STOCK/SPEC-stock.md แล้วสร้างไฟล์ตามหัวข้อกลางบ้าน หน้าบ้าน และที่ฝากเว็บ ใช้ Supabase MCP ดู Project URL มาใส่ใน SUPABASE_URL ถ้าดูไม่ได้ให้ขอแค่ URL จากเรา<br>ไฟล์อ่านบาร์โค้ดให้หยิบ public/scan.js กับโฟลเดอร์ public/vendor จาก kj-stock-answer.zip ที่เราวางไว้ในโฟลเดอร์งาน แล้วใช้ตามเดิม ห้ามเขียนใหม่ ถ้าไม่เจอไฟล์ zip ให้หยุดบอกเรา<br>ทั้งสองหน้าต้องเรียกกลางบ้านที่ /api ห้ามต่อ Supabase ตรง ในโค้ดเขียนได้แค่ชื่อ env.SUPABASE_SECRET_KEY ห้ามขอหรือเขียนค่ากุญแจจริง<br>ยังไม่ต้องส่งขึ้น Cloud ให้บอกรายชื่อไฟล์ที่สร้าง และบอกว่าแต่ละไฟล์อยู่ชั้นไหนของบ้าน</p></div>
       <button type="button" class="btn btn-primary" data-copy="p26">คัดลอกคำสั่ง 26</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 27</span> ส่งแอปขึ้น Cloudflare</h3>
@@ -379,7 +379,7 @@
       <button type="button" class="btn btn-primary" data-copy="p27">คัดลอกคำสั่ง 27</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="cmd"><span class="cmdno">คำสั่ง 60</span> ใช้ชุดสำเร็จ เมื่อกลุ่มตามไม่ทัน</h3>
-      <div class="prompt" id="p60"><p>เราตามไม่ทัน ขอใช้ชุดสำเร็จ เราวางไฟล์ kj-stock-answer.zip ไว้ในโฟลเดอร์งานนี้แล้ว<br>ช่วยแตกไฟล์ ข้างในมีโฟลเดอร์ STOCK ถ้าเรามี STOCK อยู่แล้ว ให้เปลี่ยนชื่อของเดิมเป็น STOCK-old ก่อน ห้ามลบ แล้วคัดลอก SPEC-stock.md จากของเดิมมาไว้ใน STOCK ตัวใหม่<br>ใส่ Project URL ของโปรเจกต์ kj-stock แทนข้อความในช่อง SUPABASE_URL ของไฟล์ STOCK/wrangler.jsonc โดยดูจาก Supabase MCP ถ้าดูไม่ได้ให้ขอแค่ URL จากเรา ส่วนโค้ดอื่นห้ามแก้<br>ตรวจใน kj-stock ว่ามีตาราง stock_products stock_moves stock_counts และ stock_staff ครบไหม ถ้ายังไม่มีเลย ให้โชว์ STOCK/supabase/schema.sql แล้วรอเราพิมพ์ว่า ตกลง ก่อนรัน ถ้ามีแค่บางตาราง ให้หยุดบอกเรา ห้ามลบ<br>เสร็จแล้วบอกว่าพร้อมใช้คำสั่ง 27 หรือยัง</p></div>
+      <div class="prompt" id="p60"><p>เราตามไม่ทัน ขอใช้ชุดสำเร็จ เราวางไฟล์ kj-stock-answer.zip ไว้ในโฟลเดอร์งานนี้แล้ว<br>ช่วยแตกไฟล์ ข้างในมีโฟลเดอร์ STOCK ถ้าเรามี STOCK อยู่แล้ว ให้เปลี่ยนชื่อของเดิมเป็น STOCK-old ก่อน ห้ามลบ แล้วคัดลอก SPEC-stock.md จากของเดิมมาไว้ใน STOCK ตัวใหม่<br>ใส่ Project URL ของโปรเจกต์ kj-stock แทนข้อความในช่อง SUPABASE_URL ของไฟล์ STOCK/wrangler.jsonc โดยดูจาก Supabase MCP ถ้าดูไม่ได้ให้ขอแค่ URL จากเรา ส่วนโค้ดอื่นห้ามแก้<br>ตรวจใน kj-stock ว่ามีตาราง stock_products stock_barcodes stock_bills stock_moves stock_counts และ stock_staff ครบไหม ถ้ายังไม่มีเลย ให้โชว์ STOCK/supabase/schema.sql แล้วรอเราพิมพ์ว่า ตกลง ก่อนรัน ถ้ามีแค่บางตาราง ให้หยุดบอกเรา ห้ามลบ<br>เสร็จแล้วบอกว่าพร้อมใช้คำสั่ง 27 หรือยัง</p></div>
       <button type="button" class="btn btn-primary" data-copy="p60">คัดลอกคำสั่ง 60</button>
       <p class="msg" aria-live="polite"></p>
       <h3 class="sub">ตอนที่ 3 ต่อ LINE OA</h3>
