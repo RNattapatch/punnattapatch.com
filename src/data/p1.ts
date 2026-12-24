@@ -10,8 +10,8 @@ export const VENUE_EN = 'Grande Centre Point Hotel Terminal 21';
 if (DATE_PHRASES.join(' ') !== DATE || VENUE_PHRASES.join(' ') !== VENUE) throw new Error('P1 phrases drifted from DATE or VENUE');
 // Pun 2026-12-09: the first cohort takes 20 people only.
 export const SEATS = 20;
-// Countdown + seats (Pun 2026-12-11). SEATS_BOOKED is the one place to change the booked count (/p1 and /link via /p1/status.json): it must always equal real paid bookings.
-export const SEATS_BOOKED = 7;
+// Countdown + seats (Pun 2026-12-11). SEATS_BOOKED is the one place to change the booked count (/p1 and /link via /p1/status.json): it must always equal the real sign-up count Pun gives (12 on 2026-12-24).
+export const SEATS_BOOKED = 12;
 export const CLASS_START = '2027-01-30T09:00:00+07:00';
 if (!(SEATS_BOOKED >= 0 && SEATS_BOOKED <= SEATS)) throw new Error('P1 SEATS_BOOKED outside 0 to SEATS');
 // Cost example locked on the poster: admin salary 20,000 + employer social security 875 a month; AI account 20 USD rounded to 700 baht a month.

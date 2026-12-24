@@ -1,7 +1,7 @@
 ---
 // Countdown to the first class morning + seats booked (Pun 2026-12-11: top of page, the payment block and the instructor block).
 // Without JS (or before it runs) the class date shows instead; once the class has started the numbers give way to a line, never negatives.
-// booked comes from one constant on the page and never moves on its own: it must equal real paid bookings.
+// booked comes from one constant on the page and never moves on its own: it must equal the real sign-up count Pun gives.
 // The bar is one fixed-height line (it sticks to the top of the page), so phones get shorter labels: dateShort, "อีก" and no trailing "ที่นั่ง".
 interface Props { variant?: 'bar' | 'card'; start: string; dateLabel: string; dateShort?: string; booked: number; seats: number; class?: string }
 const { variant = 'card', start, dateLabel, dateShort = dateLabel, booked, seats, class: cls = '' } = Astro.props;
@@ -19,7 +19,7 @@ const units = [['d', 'วัน'], ['h', 'ชั่วโมง'], ['m', 'นา
       <span class="hidden group-data-[state=done]:inline">ถึงวันเรียนแล้ว</span>
     </span>
     <span class="flex items-center gap-1.5 sm:gap-2" data-seats-booked={booked}>
-      <span>จองแล้ว{' '}<b class="font-semibold text-white tabular-nums">{booked}/{seats}</b><span class="hidden sm:inline"> ที่นั่ง</span></span>
+      <span>สมัครแล้ว{' '}<b class="font-semibold text-white tabular-nums">{booked}/{seats}</b><span class="hidden sm:inline"> ที่นั่ง</span></span>
       <span class="hidden h-1.5 w-8 overflow-hidden rounded-full bg-[#8E8E93]/40 min-[400px]:block sm:w-14" aria-hidden="true"><span class="block h-full rounded-full bg-[#DD4155]" style={`width:${pct}%`}></span></span>
       <span class="font-semibold text-[#FF8A97]">{left > 0 ? <>เหลือ {left}<span class="hidden sm:inline"> ที่นั่ง</span></> : 'เต็มแล้ว'}</span>
     </span>
@@ -44,10 +44,10 @@ const units = [['d', 'วัน'], ['h', 'ชั่วโมง'], ['m', 'นา
     </div>
     <div class="mt-5" data-seats-booked={booked}>
       <div class="flex items-baseline justify-between gap-3 text-[0.95rem]">
-        <span class="text-[#E5E5EA]">จองแล้ว <b class="text-[1.15rem] font-bold text-white tabular-nums">{booked}/{seats}</b> ที่นั่ง</span>
+        <span class="text-[#E5E5EA]">สมัครแล้ว <b class="text-[1.15rem] font-bold text-white tabular-nums">{booked}/{seats}</b> ที่นั่ง</span>
         <span class="font-semibold text-[#DD4155]">{left > 0 ? `เหลือ ${left} ที่นั่ง` : 'ที่นั่งเต็มแล้ว'}</span>
       </div>
-      <div class="mt-2 h-2 overflow-hidden rounded-full bg-[#8E8E93]/30" role="img" aria-label={`จองแล้ว ${booked} จาก ${seats} ที่นั่ง`}><div class="h-full rounded-full bg-[#DD4155]" style={`width:${pct}%`}></div></div>
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-[#8E8E93]/30" role="img" aria-label={`สมัครแล้ว ${booked} จาก ${seats} ที่นั่ง`}><div class="h-full rounded-full bg-[#DD4155]" style={`width:${pct}%`}></div></div>
     </div>
   </div>
 )}
