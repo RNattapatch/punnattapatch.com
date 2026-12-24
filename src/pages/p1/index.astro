@@ -216,15 +216,17 @@ const outlineFor = [
   { who: 'หัวหน้าฝ่ายขาย HR และ Senior Sales', need: 'ดูแลระบบของทีม และอยากให้ทีมขายใช้ AI ช่วยงานทุกวัน' },
 ];
 
-// Bonus block (Pun 2026-12-10): the class itself first, then 5 bonuses in Pun's order.
+// Bonus block (Pun 2026-12-10): the class itself first, then the bonuses in Pun's order.
 // Values (Pun 2026-12-11): community = his rate 34,900 x 12 as he set it; the 2 e-books and the playbook are Claude's picks
 // inside the ranges Pun gave (e-books in the low thousands, playbook near ten thousand and above the use-case e-book),
-// ending in 7 like the house price rule, until Pun confirms them. The certificate has no figure on purpose and stays out of the total.
+// ending in 7 like the house price rule. Pun confirmed all of them on 2026-12-24. The certificate has no figure on purpose and stays out of the total.
 const bonuses = [
+  // Pun 2026-12-24: the replay videos count as a bonus too. He set no figure, so it reads as included and stays out of the total.
+  { icon: 'video', title: 'วิดีโอย้อนหลังแยกโมดูล ดูได้ 1 ปี', detail: 'คุณกลับมาดูทีละโมดูลได้ ในกลุ่ม Facebook ปิดและหน้าเว็บ', items: [], value: null, noValue: 'รวมให้แล้ว' },
   { icon: 'people', title: 'Community Support ตลอดชีพ', detail: 'คุณอยู่ในกลุ่ม LINE ของรุ่นได้ตลอดชีพ แล้วถามเรื่องนำระบบไปใช้กับทีม ได้ทุกเมื่อ', items: ['ถามต่อได้หลังเรียนจบ', 'รู้จักเพื่อนร่วมรุ่นที่วางระบบแบบเดียวกัน'], value: 34900 * 12 },
   { icon: 'book', title: 'E-book รวม Use Case Workflow ของ AI', detail: 'คุณได้ตัวอย่าง Workflow ที่ใช้ AI ในงานขาย ไว้เลือกไปปรับใช้กับทีม', items: [], value: 1970 },
   { icon: 'clipboard', title: 'Playbook บริหารฝ่ายขาย', detail: 'ผมเขียนจากประสบการณ์ปั้นทีมขาย 100 ล้าน และสัมภาษณ์เซลล์มากกว่า 1,000 คน โดยแบ่งเป็น 3 ช่วง', items: ['หาเซลล์', 'พัฒนาเซลล์', 'วัดผลเซลล์'], value: 9470 },
-  { icon: 'award', title: 'ใบประกาศนียบัตร', detail: 'คุณได้ใบประกาศนียบัตร หลังจบกิจกรรมวันที่สอง', items: [], value: null },
+  { icon: 'award', title: 'ใบประกาศนียบัตร', detail: 'คุณได้ใบประกาศนียบัตร หลังจบกิจกรรมวันที่สอง', items: [], value: null, noValue: 'ประเมินค่าไม่ได้' },
   { icon: 'sliders', title: 'E-book คู่มือตั้งค่า AI Agent พื้นฐาน', detail: 'คุณกลับไปเปิดคู่มือ แล้วทำตามทีละขั้นได้เลย', items: [], value: 1470 },
 ];
 // The class counts at its catalog price, so the total moves with pricing.mjs and the "you pay" line is the same number.
@@ -547,7 +549,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <P1BrandCapsule class="mb-6 inline-flex md:hidden" />
             <!-- Phones: price and venue sit above the countdown card, so both show on the first screen. Desktop keeps them in the list below. -->
             <ul class="mb-6 space-y-2.5 text-[1rem] leading-6 text-[#E5E5EA] md:hidden" data-hero-price-mobile>
-              <li class="flex gap-3"><P1Icon name="gift" class="mt-0.5 size-5 flex-none text-[#FF8A97]" /><span>ค่าเรียน <span class="font-semibold text-white">{priceLabel} ต่อท่าน</span> <a href="#offer" class="inline-block font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">พร้อมโบนัส 5 ชิ้น</a></span></li>
+              <li class="flex gap-3"><P1Icon name="gift" class="mt-0.5 size-5 flex-none text-[#FF8A97]" /><span>ค่าเรียน <span class="font-semibold text-white">{priceLabel} ต่อท่าน</span> <a href="#offer" class="inline-block font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">พร้อมโบนัส 6 ชิ้น</a></span></li>
               <li class="flex gap-3"><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg><span>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="block text-sm text-[#C9D6DF]"><Phrases text="คุณเดินเชื่อมจาก BTS อโศก / และ MRT สุขุมวิท ได้เลย" /></span></span></li>
             </ul>
             <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} class="mb-6 md:hidden" />
@@ -562,7 +564,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <li class="hidden gap-3 md:flex"><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg><span>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="block text-sm text-[#C9D6DF]"><Phrases text="คุณเดินเชื่อมจาก BTS อโศก / และ MRT สุขุมวิท ได้เลย" /></span></span></li>
               <li class="flex gap-3" data-seats><svg class="mt-0.5 size-5 flex-none text-[#FF8A97]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16 14.6c2.3.1 4 1.6 4.5 4.4" /></svg><span class="font-semibold text-white">คลาสสด 2 วัน รุ่นแรกรับแค่ {SEATS} ท่านเท่านั้น</span></li>
               <!-- Pun 2026-12-24: the price is on the first block too, with a jump to the full offer. -->
-              <li class="hidden gap-3 md:flex" data-hero-price><P1Icon name="gift" class="mt-0.5 size-5 flex-none text-[#FF8A97]" /><span>ค่าเรียน <span class="font-semibold text-white">{priceLabel} ต่อท่าน</span> <a href="#offer" class="inline-block font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">พร้อมโบนัส 5 ชิ้น</a></span></li>
+              <li class="hidden gap-3 md:flex" data-hero-price><P1Icon name="gift" class="mt-0.5 size-5 flex-none text-[#FF8A97]" /><span>ค่าเรียน <span class="font-semibold text-white">{priceLabel} ต่อท่าน</span> <a href="#offer" class="inline-block font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">พร้อมโบนัส 6 ชิ้น</a></span></li>
             </ul>
             <div class="mt-6">
               <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} location="hero" />
@@ -579,7 +581,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <!-- 1a Offer (Pun 2026-12-24): price, bonuses, date and venue together right after the hero, so visitors see the whole offer early. The full bonus, price and venue sections stay below. -->
       <section id="offer" data-section="offer" class="scroll-mt-16 md:scroll-mt-32 bg-[#1C1C1E] py-14 md:py-20" aria-labelledby="offer-title">
         <div class={wrap}>
-          <h2 id="offer-title" class={h2}><Phrases text="คลาสสด 2 วัน / ==พร้อมโบนัส 5 ชิ้น== / ในราคาเดียว" /></h2>
+          <h2 id="offer-title" class={h2}><Phrases text="คลาสสด 2 วัน / ==พร้อมโบนัส 6 ชิ้น== / ในราคาเดียว" /></h2>
           <div class="mt-8 grid items-start gap-4 md:grid-cols-[0.9fr_1.1fr] md:gap-6">
             <div class="rounded-3xl bg-black p-6 ring-2 ring-[#DD4155] sm:p-8" data-offer-price>
               <p class="text-[1rem] font-semibold text-[#E5E5EA]">ค่าเรียนรุ่นแรก</p>
@@ -596,11 +598,11 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <div class="rounded-3xl bg-black p-6 sm:p-8" data-offer-list>
               <h3 class="text-[1.15rem] font-bold text-white">สิ่งที่คุณได้ทั้งหมด</h3>
               <ul class="mt-3 divide-y divide-white/10">
-                {[{ icon: 'people', title: `คลาสสด 2 วัน ครบ ${classModules.length} โมดูล`, value: product.amount }, ...bonuses].map((b, i) => (
+                {[{ icon: 'people', title: `คลาสสด 2 วัน ครบ ${classModules.length} โมดูล`, value: product.amount, noValue: '' }, ...bonuses].map((b, i) => (
                   <li class="flex items-center gap-3 py-3">
                     <P1Icon name={i === 0 ? 'laptop' : b.icon} class="size-6 flex-none text-[#DD4155]" />
-                    <span class="min-w-0 flex-1 text-[1rem] leading-[1.5] text-white">{i > 0 && <span class="block text-sm font-semibold text-[#AEAEB2]">โบนัส {i}</span>}<span class="font-semibold"><Phrases words text={b.title} /></span>{i === 0 && <span class="block text-sm text-[#AEAEB2]"><Phrases text="พร้อมวิดีโอทบทวนแยกโมดูล / ดูย้อนหลังได้ 1 ปี" /></span>}</span>
-                    <span class="flex-none text-right text-[0.98rem] font-semibold tabular-nums text-[#E5E5EA]">{b.value ? `฿${baht(b.value)}` : <><span class="block">ประเมินค่า</span>ไม่ได้</>}</span>
+                    <span class="min-w-0 flex-1 text-[1rem] leading-[1.5] text-white">{i > 0 && <span class="block text-sm font-semibold text-[#AEAEB2]">โบนัส {i}</span>}<span class="font-semibold"><Phrases words text={b.title} /></span></span>
+                    <span class="flex-none text-right text-[0.98rem] font-semibold tabular-nums text-[#E5E5EA]">{b.value ? `฿${baht(b.value)}` : b.noValue === 'ประเมินค่าไม่ได้' ? <><span class="block">ประเมินค่า</span>ไม่ได้</> : b.noValue}</span>
                   </li>
                 ))}
               </ul>
@@ -1322,7 +1324,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <section id="bonus" data-section="bonus" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="bonus-title">
         <div class={wrap}>
           <p class={eyebrowRow}><P1Icon name="gift" class="size-[18px] flex-none text-[#DD4155]" />โบนัสเมื่อจองคลาสนี้</p>
-          <h2 id="bonus-title" class:list={[h2, 'mt-3']}><Phrases text="นอกจากเนื้อหาในคลาสสด 2 วัน / คุณได้==โบนัสอีก 5 ชิ้น== / กลับไปใช้พัฒนาฝ่ายขายต่อ" /></h2>
+          <h2 id="bonus-title" class:list={[h2, 'mt-3']}><Phrases text="นอกจากเนื้อหาในคลาสสด 2 วัน / คุณได้==โบนัสอีก 6 ชิ้น== / กลับไปใช้พัฒนาฝ่ายขายต่อ" /></h2>
           <p class:list={[body, 'mt-5']}><Phrases text="ทุกอย่างรวมอยู่ในค่าเรียนแล้ว / คุณไม่ต้องจ่ายเพิ่มครับ" /></p>
           <div class="mt-10 rounded-2xl border border-[#DD4155]/60 bg-[#1C1C1E] p-5 sm:p-8" data-bonus-core>
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1336,7 +1338,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           </div>
           <ul class="mt-3 grid gap-3 sm:grid-cols-2 md:grid-cols-6" data-bonuses>
             {bonuses.map((b, i) => (
-              <li class:list={['flex flex-col rounded-2xl bg-[#1C1C1E] p-6', span5[i]]}>
+              <li class:list={['flex flex-col rounded-2xl bg-[#1C1C1E] p-6 md:col-span-2']}>
                 <div class="flex items-center justify-between gap-3">
                   <p class="text-sm font-bold text-[#DD4155] tabular-nums">โบนัส {String(i + 1).padStart(2, '0')}</p>
                   <P1Icon name={b.icon} tile />
@@ -1347,7 +1349,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                   <ul class="mt-3 space-y-1.5">{b.items.map((x) => <li class="flex gap-2.5 text-[0.95rem] leading-[1.6] text-[#E5E5EA]"><P1Icon name="check" class="mt-1 size-4 flex-none text-[#DD4155]" stroke={2.2} /><span><Phrases words text={x} /></span></li>)}</ul>
                 )}
                 <span class="min-h-5 flex-1" aria-hidden="true"></span>
-                <p class="border-t border-white/10 pt-4 text-[1rem] text-[#E5E5EA]" data-bonus-value>มูลค่า <span class="text-[1.35rem] font-bold text-white tabular-nums">{b.value ? `฿${baht(b.value)}` : 'ประเมินค่าไม่ได้'}</span></p>
+                <p class="border-t border-white/10 pt-4 text-[1rem] text-[#E5E5EA]" data-bonus-value>{i > 0 && 'มูลค่า '}<span class="text-[1.35rem] font-bold text-white tabular-nums">{b.value ? `฿${baht(b.value)}` : b.noValue}</span></p>
               </li>
             ))}
           </ul>

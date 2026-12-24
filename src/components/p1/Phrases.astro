@@ -5,7 +5,7 @@
 interface Props { text: string; block?: boolean; words?: boolean }
 const { text, block = false, words = false } = Astro.props;
 // Pairs kept in one phrase: names, AI + next word, number + unit.
-const KEEP = /Sales Operation จาก AI|Sales Operation|ChatGPT (?:Plus|Dots)|Claude (?:Pro|Duet)|Gemini agent|ใช้ AI|(?:ทำ|เอา|ด้วย) AI(?! Agent)|AI Agent(?: พื้นฐาน)?|AI (?=[^\s/])|ใน (?=\d)|ตลอด (?=\d)|Senior Sales|Use Case|Customer Academy|Business Academy|(?:ครบ )?\d[\d,.]* (?:ล้าน|วัน|ท่าน|สัปดาห์|องค์กร|คน|USD|ปี|โมดูล|เรื่อง|ช่วง|เล่ม)|ปี \d{4}/g;
+const KEEP = /Sales Operation จาก AI|Sales Operation|ChatGPT (?:Plus|Dots)|Claude (?:Pro|Duet)|Gemini agent|ใช้ AI|(?:ทำ|เอา|ด้วย) AI(?! Agent)|AI Agent(?: พื้นฐาน)?|AI (?=[^\s/])|ใน (?=\d)|ตลอด (?=\d)|Senior Sales|Use Case|Customer Academy|Business Academy|ดูได้ 1 ปี|Facebook ปิด|(?:ครบ )?\d[\d,.]* (?:ล้าน|วัน|ท่าน|สัปดาห์|องค์กร|คน|USD|ปี|โมดูล|เรื่อง|ช่วง|เล่ม)|ปี \d{4}/g;
 const COMPOUNDS = ['ระบบงานขาย', 'เครื่องมือ', 'ทุกวัน', 'ทุกครั้ง', 'ทุกขั้น', 'รายละเอียด', 'ฝ่ายขาย', 'ทีมขาย', 'ยอดขาย', 'บัตรเครดิต', 'ผู้สมัคร', 'ผู้สอน', 'ผู้เรียน', 'ผู้ช่วย', 'คำปรึกษา', 'ลูกค้า', 'ล้านบาท', 'ใบเสนอราคา', 'ประกาศนียบัตร', 'พื้นฐาน', 'นำร่อง', 'ต้นแบบ', 'วิดีโอ', 'ข้อมูล', 'ประสบการณ์'];
 const GLUE = new RegExp(`(${COMPOUNDS.join('|')})`);
 const SEP = '\u0001'; // placeholder while splitting, never rendered
