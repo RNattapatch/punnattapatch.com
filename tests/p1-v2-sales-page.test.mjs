@@ -268,6 +268,12 @@ test('credit card shows large in the hero and the calculator sits next to the fr
   assert.ok(existsSync(resolve(root, 'public/p1/commission-calculator.webp')));
 });
 
+test('the page uses one card shadow, black at 8 percent (Pun 2026-12-24)', () => {
+  const source = readFileSync(resolve(root, 'src/pages/p1/index.astro'), 'utf8');
+  assert.match(source, /--p1-shadow: 2px 4px 12px rgb\(0 0 0 \/ \.08\)/);
+  assert.doesNotMatch(source, /rgba\(191, 90, 242, 0\.45\)/, 'no coloured glow behind the vault card');
+});
+
 test('the whole offer sits right after the hero: price, bonuses, date, venue (Pun 2026-12-24)', () => {
   const html = pageHtml();
   const at = (name) => html.indexOf(`data-section="${name}"`);

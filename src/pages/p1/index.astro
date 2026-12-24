@@ -669,7 +669,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                 </div>
               ))}
             </div>
-            <a href="#vault" class="p1-vault mt-7 block rounded-2xl p-5 transition hover:brightness-125 motion-reduce:transition-none sm:p-6" data-statement-vault>
+            <a href="#vault" class="p1-vault mt-7 block rounded-2xl p-5 sm:p-6" data-statement-vault>
               <span class="flex items-center gap-3">
                 <span class="flex size-9 flex-none items-center justify-center rounded-full border border-[#C79BFF]/60 bg-[#C79BFF]/15 text-[#E4CCFF]" aria-hidden="true"><P1Icon name="lock" class="size-4" stroke={2} /></span>
                 <span class="text-[1.1rem] font-bold text-[#F3E8FF] sm:text-[1.2rem]">{TIER3_NAME}</span>
@@ -1257,7 +1257,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <!-- Pun 2026-12-11: the free clip list is off until the clips are filmed. -->
             <div class="flex flex-col rounded-3xl bg-black p-6 sm:p-8" data-free-kit>
               <h3 class="text-[1.35rem] font-bold leading-snug text-white"><Phrases text="ชุดตั้งทีมขาย / 8 ชิ้น" /></h3>
-              <p class="mt-2 text-[1rem] leading-[1.7] text-[#E5E5EA]">คุณใช้เช็กได้ว่าทีมยังขาดอะไร ตั้งแต่ตอนรับเซลล์จนถึงตอนวัดผลงาน</p>
+              <p class="mt-2 text-[1rem] leading-[1.7] text-[#E5E5EA]"><Phrases text="คุณใช้เช็กได้ว่าทีมยังขาดอะไร / ตั้งแต่ตอนรับเซลล์ / จนถึงตอนวัดผลงาน" /></p>
               <div class="my-6 flex flex-1 items-center gap-5 md:justify-center md:gap-8" data-line-qr>
                 <img src="/p1/line-qr.png" alt={`QR code LINE ${LINE_ID}`} width="540" height="540" loading="lazy" class="size-32 flex-none rounded-lg bg-white p-1.5 md:size-44" />
                 <div>
@@ -1273,7 +1273,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <!-- Pun 2026-12-24: the commission calculator sits next to the kit. Free tool, so its click has its own event and never counts as Contact or Lead. -->
             <div class="flex flex-col rounded-3xl bg-black p-6 sm:p-8" data-free-calculator>
               <h3 class="text-[1.35rem] font-bold leading-snug text-white">เครื่องมือคำนวณค่าคอมเซลล์</h3>
-              <p class="mt-2 text-[1rem] leading-[1.7] text-[#E5E5EA]">คุณใส่ยอดขายกับเงินเดือน แล้วเทียบได้เลยว่าเซลล์จะได้เท่าไร ถ้าจ่ายแบบ Flat rate หรือแบบขั้นบันได พอใส่เป้าของบริษัท ก็ดูได้ด้วยว่าควรรับเซลล์กี่คน</p>
+              <p class="mt-2 text-[1rem] leading-[1.7] text-[#E5E5EA]"><Phrases text="คุณใส่ยอดขายกับเงินเดือน / แล้วเทียบได้เลยว่าเซลล์จะได้เท่าไร / ถ้าจ่ายแบบ Flat rate / หรือแบบขั้นบันได / พอใส่เป้าของบริษัท / ก็ดูได้ด้วยว่าควรรับเซลล์กี่คน" /></p>
               <img src="/p1/commission-calculator.webp" alt="ตัวอย่างผลคำนวณที่ยอดขาย 800,000 บาท แบบ Flat rate เซลล์รับรวม 59,000 บาท แบบขั้นบันไดรับรวม 53,000 บาท" width="1412" height="696" loading="lazy" decoding="async" class="my-6 h-auto w-full rounded-xl" />
               <a href="/free/commission-calculator" target="_blank" rel="noopener" class:list={[lineQuiet, 'mt-auto w-full']} data-p1-calculator>ลองคำนวณค่าคอมฟรี</a>
             </div>
@@ -1663,6 +1663,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
 
     <style is:global>
       /* global.css paints an ivory notebook grid on body; v2 is plain black like the carousel. */
+      /* One card shadow for the whole page, the value Apple uses on its Store cards (Pun 2026-12-24, wiki teardown-apple-card-shadow): pure black at 8%, 16% on hover, no coloured or stacked shadows. */
+      body.p1v2 { --p1-shadow: 2px 4px 12px rgb(0 0 0 / .08); --p1-shadow-hover: 2px 4px 16px rgb(0 0 0 / .16); }
       body.p1v2 { font-family: 'IBM Plex Sans Thai', sans-serif; background: #000; background-image: none; }
       body.p1v2::before { display: none; }
       /* Secret tier: deep violet file with a faint sealed-stripe texture and one corner glow (static, so nothing to reduce for motion). */
@@ -1670,7 +1672,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         radial-gradient(120% 80% at 100% 0%, rgba(191, 90, 242, 0.35), transparent 60%),
         repeating-linear-gradient(135deg, rgba(199, 155, 255, 0.05) 0 2px, transparent 2px 14px),
         linear-gradient(160deg, #1B0B33 0%, #0B0614 75%);
-        box-shadow: inset 0 0 0 1px rgba(199, 155, 255, 0.35), 0 0 48px -12px rgba(191, 90, 242, 0.45); }
+        box-shadow: inset 0 0 0 1px rgba(199, 155, 255, 0.35), var(--p1-shadow); }
       .p1v2 .cta-btn { font-family: inherit; }
       /* Pun 2026-12-11: Book Now glows on a slow double beat. Only ::after opacity animates, so no layout or paint per frame. */
       .p1v2 [data-p1-book] .cta-btn:not([data-cta-location="header"]) { position: relative; isolation: isolate; }
@@ -1697,6 +1699,15 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
          Overrides are unlayered, so they win over Tailwind's utility layer. */
       body.p1v2.p1light { background: #fff; color: #3A3A3C; }
       .p1light .bg-black { background-color: #fff; }
+      /* White cards float; grey cards on white stay flat. --tw-ring-shadow keeps the coral ring on cards that have one. */
+      .p1light .bg-black:is(a.rounded-xl, .rounded-2xl, .rounded-3xl):not(.p1-stage *) { box-shadow: var(--tw-ring-shadow, 0 0 #0000), var(--p1-shadow); }
+      /* Only cards that lead somewhere react to the pointer. */
+      @media (hover: hover) and (pointer: fine) {
+        .p1light .bg-black:is(a.rounded-xl, .rounded-2xl:has(a, button), .rounded-3xl:has(a, button)):not(.p1-stage *), .p1light a.p1-vault { transition: box-shadow .3s ease, scale .3s ease; }
+        .p1light .bg-black:is(a.rounded-xl, .rounded-2xl:has(a, button), .rounded-3xl:has(a, button)):not(.p1-stage *):hover { box-shadow: var(--tw-ring-shadow, 0 0 #0000), var(--p1-shadow-hover); scale: 1.01; }
+        .p1light a.p1-vault:hover { box-shadow: inset 0 0 0 1px rgba(199, 155, 255, 0.35), var(--p1-shadow-hover); scale: 1.01; }
+      }
+      @media (prefers-reduced-motion: reduce) { .p1light .bg-black:hover, .p1light a.p1-vault:hover { scale: none !important; } }
       .p1light .bg-black\/90 { background-color: rgb(255 255 255 / .9); }
       .p1light .bg-black\/95 { background-color: rgb(255 255 255 / .95); }
       .p1light .bg-\[\#1C1C1E\] { background-color: #F5F5F7; }
