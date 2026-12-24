@@ -257,6 +257,17 @@ test('/p1 fit section ends with the before / after company diagram (Pun 2026-12-
   assert.match(visibleText(block.slice(block.indexOf('data-ba-note'))), /ใน 2 วันนี้คุณจะได้สร้างส่วนของฝ่ายขายก่อน/, 'the note keeps the claim to what the class builds');
 });
 
+test('credit card shows large in the hero and the calculator sits next to the free kit (Pun 2026-12-24)', () => {
+  const html = pageHtml();
+  const hero = html.slice(html.indexOf('data-section="hero"'), html.indexOf('data-section="offer"'));
+  assert.equal((hero.match(/data-card-pay/g) ?? []).length, 2, 'one for phones, one for desktop');
+  assert.match(visibleText(hero), /ชำระด้วยบัตรเครดิตได้/);
+  const free = html.slice(html.indexOf('data-section="free"'), html.indexOf('data-section="cost"'));
+  assert.ok(free.indexOf('data-free-kit') > 0 && free.indexOf('data-free-kit') < free.indexOf('data-free-calculator'));
+  assert.match(free, /href="\/free\/commission-calculator"/);
+  assert.ok(existsSync(resolve(root, 'public/p1/commission-calculator.webp')));
+});
+
 test('the whole offer sits right after the hero: price, bonuses, date, venue (Pun 2026-12-24)', () => {
   const html = pageHtml();
   const at = (name) => html.indexOf(`data-section="${name}"`);

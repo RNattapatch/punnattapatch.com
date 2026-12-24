@@ -1,0 +1,11 @@
+---
+// Pun 2026-12-24: say in large type, near the top, that a credit card works. Jumps to the booking block; no tracking so it never counts as a Book Now click.
+interface Props { class?: string }
+const { class: extra = '' } = Astro.props;
+import Phrases from './Phrases.astro';
+---
+
+<a href="#book" class:list={['items-center gap-4 rounded-2xl bg-white/[0.12] px-4 py-3.5 text-white ring-1 ring-white/30 transition active:scale-[0.98] motion-reduce:transition-none', extra]} data-card-pay>
+  <svg class="size-11 flex-none text-[#FF8A97]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" /><path d="M2.5 10h19M6 15h4" /></svg>
+  <span class="min-w-0"><span class="block text-[1.4rem] font-bold leading-[1.3] sm:text-[1.6rem]">ชำระด้วยบัตรเครดิตได้</span><span class="mt-0.5 block text-[0.95rem] leading-6 text-[#E5E5EA]"><Phrases text="คุณจ่ายบนหน้านี้ได้เลย / หรือจะโอนชำระก็ได้ครับ" /></span></span>
+</a>

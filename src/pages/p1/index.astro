@@ -11,6 +11,7 @@ import Phrases from '../../components/p1/Phrases.astro';
 import P1BrandCapsule from '../../components/p1/P1BrandCapsule.astro';
 import P1Countdown from '../../components/p1/P1Countdown.astro';
 import P1Icon from '../../components/p1/P1Icon.astro';
+import P1CardPay from '../../components/p1/P1CardPay.astro';
 import P1QuoteLink from '../../components/p1/P1QuoteLink.astro';
 import P1KitButton from '../../components/p1/P1KitButton.astro';
 import P1SalesOps from '../../components/p1/P1SalesOps.astro';
@@ -542,14 +543,18 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             <p class="mt-4 text-[0.95rem] font-semibold leading-[1.5] text-[#F5E6C8] sm:text-[1.1rem] md:text-[1.35rem]"><Phrases text={heroSub} /></p>
             <!-- Brand capsule (Pun 2026-12-11): under the subtitle on desktop; phones get a full-size one above the facts, since this column is too narrow there -->
             <P1BrandCapsule class="mt-5 hidden md:inline-flex" />
+            <P1CardPay class="mt-5 hidden max-w-[30rem] md:flex" />
             <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} class="mt-5 hidden max-w-[30rem] md:block" />
             <p class="mt-4 flex gap-2 text-[0.95rem] font-semibold leading-6 text-white sm:text-[1.05rem] md:text-[1.2rem]" data-class-date><svg class="mt-0.5 size-5 flex-none text-[#F5E6C8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span>{DATE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}</span></p>
           </div>
           <div id="hero-booking" class="col-span-2 pb-12 pt-2 md:col-span-1 md:col-start-2 md:pb-20 md:pt-8">
             <P1BrandCapsule class="mb-6 inline-flex md:hidden" />
             <!-- Phones: price and venue sit above the countdown card, so both show on the first screen. Desktop keeps them in the list below. -->
-            <ul class="mb-6 space-y-2.5 text-[1rem] leading-6 text-[#E5E5EA] md:hidden" data-hero-price-mobile>
+            <ul class="mb-4 text-[1rem] leading-6 text-[#E5E5EA] md:hidden" data-hero-price-mobile>
               <li class="flex gap-3"><P1Icon name="gift" class="mt-0.5 size-5 flex-none text-[#FF8A97]" /><span>ค่าเรียน <span class="font-semibold text-white">{priceLabel} ต่อท่าน</span> <a href="#offer" class="inline-block font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">พร้อมโบนัส 6 ชิ้น</a></span></li>
+            </ul>
+            <P1CardPay class="mb-5 flex md:hidden" />
+            <ul class="mb-6 text-[1rem] leading-6 text-[#E5E5EA] md:hidden">
               <li class="flex gap-3"><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg><span>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="block text-sm text-[#C9D6DF]"><Phrases text="คุณเดินเชื่อมจาก BTS อโศก / และ MRT สุขุมวิท ได้เลย" /></span></span></li>
             </ul>
             <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} class="mb-6 md:hidden" />
@@ -568,7 +573,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             </ul>
             <div class="mt-6">
               <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} location="hero" />
-              <p class="mt-3 flex items-center gap-2 text-sm text-[#C9D6DF]" data-card-line>
+              <p class="mt-3 flex items-center gap-2 text-sm text-[#C9D6DF] md:hidden" data-card-line>
                 <svg class="size-[18px] flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" /><path d="M2.5 10h19M6 15h4" /></svg>
                 จ่ายด้วยบัตรเครดิตผ่าน Stripe บนหน้านี้ได้เลย
               </p>
@@ -1244,25 +1249,34 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
 
       <!-- 14 Free before deciding (checklist 1.5) -->
       <section id="free" data-section="free" class="scroll-mt-16 md:scroll-mt-32 bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="free-title">
-        <div class:list={[wrap, 'grid gap-8 md:grid-cols-2 md:items-center md:gap-12']}>
-          <div>
-            <p class={eyebrowRow}><P1Icon name="download" class="size-[18px] flex-none text-[#DD4155]" />รับของฟรีไปดูก่อนตัดสินใจ</p>
-            <h2 id="free-title" class:list={[h2, 'mt-3']}><Phrases text="รับชุดตั้งทีมขาย ==8 ชิ้นฟรี== / แล้วลองจัดทีมของคุณก่อน" /></h2>
-            <p class:list={[body, 'mt-5']}>ผมทำชุดตั้งทีมขาย 8 ชิ้นไว้ให้คุณเช็กว่าทีมยังขาดอะไร ตั้งแต่ตอนรับเซลล์จนถึงตอนวัดผลงาน แล้วคุณก็รับไปใช้ได้เลย โดยยังไม่ต้องจองคลาสครับ</p>
-          </div>
-          <!-- Pun 2026-12-11: the free clip list is off until the clips are filmed; the QR and LINE button take the right column. -->
-          <div>
-            <div class="flex items-center gap-5 rounded-2xl bg-black p-5" data-line-qr>
-              <img src="/p1/line-qr.png" alt={`QR code LINE ${LINE_ID}`} width="540" height="540" loading="lazy" class="size-28 flex-none rounded-lg bg-white p-1.5" />
-              <div>
-                <p class="text-sm text-[#AEAEB2]">พิมพ์คำว่า</p>
-                <p class="text-[1.5rem] font-bold text-white">{KIT_KEYWORD}</p>
-                <p class="mt-1 text-[0.95rem] text-[#E5E5EA]">ใน LINE <span class="font-semibold text-white">{LINE_ID}</span></p>
+        <div class={wrap}>
+          <p class={eyebrowRow}><P1Icon name="download" class="size-[18px] flex-none text-[#DD4155]" />ลองของฟรีก่อนตัดสินใจ</p>
+          <h2 id="free-title" class:list={[h2, 'mt-3']}><Phrases text="ผมให้คุณใช้ฟรี ==2 อย่าง== / แล้วลองจัดทีมของคุณก่อน" /></h2>
+          <p class:list={[body, 'mt-4']}><Phrases text="คุณเอาไปใช้ได้เลย / โดยยังไม่ต้องจองคลาสครับ" /></p>
+          <div class="mt-8 grid gap-4 md:grid-cols-2 md:gap-6">
+            <!-- Pun 2026-12-11: the free clip list is off until the clips are filmed. -->
+            <div class="flex flex-col rounded-3xl bg-black p-6 sm:p-8" data-free-kit>
+              <h3 class="text-[1.35rem] font-bold leading-snug text-white"><Phrases text="ชุดตั้งทีมขาย / 8 ชิ้น" /></h3>
+              <p class="mt-2 text-[1rem] leading-[1.7] text-[#E5E5EA]">คุณใช้เช็กได้ว่าทีมยังขาดอะไร ตั้งแต่ตอนรับเซลล์จนถึงตอนวัดผลงาน</p>
+              <div class="my-6 flex flex-1 items-center gap-5 md:justify-center md:gap-8" data-line-qr>
+                <img src="/p1/line-qr.png" alt={`QR code LINE ${LINE_ID}`} width="540" height="540" loading="lazy" class="size-32 flex-none rounded-lg bg-white p-1.5 md:size-44" />
+                <div>
+                  <p class="text-sm text-[#AEAEB2]">พิมพ์คำว่า</p>
+                  <p class="text-[1.35rem] font-bold text-white">{KIT_KEYWORD}</p>
+                  <p class="mt-1 text-[0.95rem] text-[#E5E5EA]">ใน LINE <span class="font-semibold text-white">{LINE_ID}</span></p>
+                </div>
               </div>
+              <span data-p1-kit class="mt-auto flex *:w-full">
+                <a href={kitUrl} target="_blank" rel="noopener noreferrer" class={lineQuiet} data-contact-cta="" data-cta-location="free-kit" data-product-code="sales-team-kit"><img src="/p1/line-logo-96.png" alt="" width="24" height="24" class="size-6 flex-none rounded-md" />รับชุดตั้งทีมขายใน LINE</a>
+              </span>
             </div>
-            <span data-p1-kit class="mt-5 flex *:w-full sm:*:w-auto">
-              <a href={kitUrl} target="_blank" rel="noopener noreferrer" class={lineQuiet} data-contact-cta="" data-cta-location="free-kit" data-product-code="sales-team-kit"><img src="/p1/line-logo-96.png" alt="" width="24" height="24" class="size-6 flex-none rounded-md" />รับชุดตั้งทีมขายใน LINE</a>
-            </span>
+            <!-- Pun 2026-12-24: the commission calculator sits next to the kit. Free tool, so its click has its own event and never counts as Contact or Lead. -->
+            <div class="flex flex-col rounded-3xl bg-black p-6 sm:p-8" data-free-calculator>
+              <h3 class="text-[1.35rem] font-bold leading-snug text-white">เครื่องมือคำนวณค่าคอมเซลล์</h3>
+              <p class="mt-2 text-[1rem] leading-[1.7] text-[#E5E5EA]">คุณใส่ยอดขายกับเงินเดือน แล้วเทียบได้เลยว่าเซลล์จะได้เท่าไร ถ้าจ่ายแบบ Flat rate หรือแบบขั้นบันได พอใส่เป้าของบริษัท ก็ดูได้ด้วยว่าควรรับเซลล์กี่คน</p>
+              <img src="/p1/commission-calculator.webp" alt="ตัวอย่างผลคำนวณที่ยอดขาย 800,000 บาท แบบ Flat rate เซลล์รับรวม 59,000 บาท แบบขั้นบันไดรับรวม 53,000 บาท" width="1412" height="696" loading="lazy" decoding="async" class="my-6 h-auto w-full rounded-xl" />
+              <a href="/free/commission-calculator" target="_blank" rel="noopener" class:list={[lineQuiet, 'mt-auto w-full']} data-p1-calculator>ลองคำนวณค่าคอมฟรี</a>
+            </div>
           </div>
         </div>
       </section>
@@ -1745,6 +1759,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         window.location.href = intent;
       });
 
+      document.querySelector('[data-p1-calculator]')?.addEventListener('click', () => (window as any).fbq?.('trackCustom', 'P1Calculator'));
       document.querySelector('[data-gallery-toggle]')?.addEventListener('click', (event) => {
         document.querySelectorAll('[data-gallery-more]').forEach((el) => el.classList.remove('hidden'));
         (event.currentTarget as HTMLElement).remove();
