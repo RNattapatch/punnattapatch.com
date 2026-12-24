@@ -23,6 +23,8 @@ interface Props {
   schema?: SchemaProps;
   hideFloatingLine?: boolean;
   showFloatingLine?: boolean;
+  /** Tool pages bring their own menu: no site nav, footer or floating LINE button. */
+  bare?: boolean;
 }
 
 const {
@@ -35,6 +37,7 @@ const {
   schema = { type: 'WebPage' as const },
   hideFloatingLine = false,
   showFloatingLine = true,
+  bare = false,
 } = Astro.props;
 
 const fullTitle = title === SITE.titleDefault || title.includes(SITE.nameTh) ? title : `${title} · ${SITE.nameTh}`;
@@ -43,7 +46,7 @@ const floatingLineExcludedPaths = ['/booking', '/thank-you', '/intake-form'];
 const isFloatingLineExcluded = floatingLineExcludedPaths.some(
   (excludedPath) => path === excludedPath || path.startsWith(`${excludedPath}/`),
 );
-const shouldShowFloatingLine = showFloatingLine && !hideFloatingLine && !isFloatingLineExcluded;
+const shouldShowFloatingLine = showFloatingLine && !hideFloatingLine && !bare && !isFloatingLineExcluded;
 ---
 
 <!doctype html>
@@ -160,13 +163,13 @@ const shouldShowFloatingLine = showFloatingLine && !hideFloatingLine && !isFloat
       ข้ามไปยังเนื้อหาหลัก
     </a>
 
-    <Nav />
+    {!bare && <Nav />}
 
     <main id="main">
       <slot />
     </main>
 
-    <Footer />
+    {!bare && <Footer />}
     {shouldShowFloatingLine && <FloatingLineCTA />}
     <ContactTracking />
     <LinePrefill />

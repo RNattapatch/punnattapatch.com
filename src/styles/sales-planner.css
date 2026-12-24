@@ -1,0 +1,220 @@
+/* /free/commission-calculator. Structure: Green Deli center (docs/UX-DEFAULT.md in business-os-template). Colours: this site's tokens. */
+.sp { --edge: var(--pun-border-bright); --line: var(--pun-border); --soft: color-mix(in srgb, var(--pun-ink) 74%, transparent); --base: #a89f90; --oth: #cfc7b7; --flat: var(--pun-chart-blue); --stair: var(--pun-coral); --danger: #a12620;
+  font-size: 16px; line-height: 1.6; font-variant-numeric: tabular-nums; color: var(--pun-ink) }
+.sp :is(h1, h2, h3, p, dl, dd, figure, fieldset, legend, ol) { margin: 0; padding: 0; border: 0 }
+.sp :is(h1, h2, h3, b, legend) { font-weight: 600 }
+.sp h1 { font: 600 32px/1.35 var(--font-display); color: var(--pun-navy) }
+.sp h1:focus { outline: none }
+.sp h2 { font-size: 20px; line-height: 1.4; color: var(--pun-navy) }
+.sp h3 { font-size: 17px; line-height: 1.45; color: var(--pun-navy) }
+.sp .nb { display: inline-block }
+.sp :is(.sp-main, .sp-private, .sp-note) a:not(.sp-btn) { color: var(--pun-navy); text-decoration: underline; text-underline-offset: 4px }
+.sp :focus-visible { outline: 3px solid var(--pun-navy); outline-offset: 2px }
+.sp [hidden] { display: none !important }
+.sp-note { font-size: 15px; color: var(--soft) }
+
+/* menu */
+.sp-brand { font: 600 20px/44px var(--font-display); color: var(--pun-ink); white-space: nowrap }
+.sp-brand span + span { color: var(--pun-coral-dark) }
+.sp-rail { position: fixed; inset: 0 auto 0 0; width: 256px; padding: 24px 16px 16px; display: flex; flex-direction: column; overflow: auto; background: var(--pun-surface-1); border-right: 1px solid var(--line) }
+.sp-rail > .sp-brand, .sp-rail > .sp-brand + p { padding-inline: 16px }
+.sp-rail > .sp-brand + p { margin-bottom: 24px; font-size: 15px; color: var(--soft) }
+.sp :is(.sp-rail, .sp-bar details) nav { display: grid; gap: 4px }
+.sp :is(.sp-rail nav a, .sp-bar nav a, summary) { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 16px; border-radius: 8px; font-weight: 500; cursor: pointer; touch-action: manipulation; transition: background-color .12s ease-out }
+.sp :is(.sp-rail nav a, .sp-bar nav a, summary):is(:hover, :active) { background: var(--pun-ivory) }
+.sp nav a[aria-current] { background: var(--pun-surface-2); color: var(--pun-navy); font-weight: 600 }
+.sp-rail nav a[aria-current] { box-shadow: inset 3px 0 var(--pun-coral) }
+.sp hr { border: 0; border-top: 1px solid var(--line); margin: 16px }
+.sp-private { display: flex; gap: 12px; margin-top: auto !important; padding: 16px 16px 0 !important; font-size: 14px; color: var(--soft) }
+.sp-private svg { flex: none }
+.sp-bar { display: none }
+
+/* sheet */
+.sp-main { margin-left: 256px; padding: 36px 40px 64px; max-width: 1360px }
+.sp-main > * + *, .sp-view > * + * { margin-top: 24px !important }
+.sp-title, .sp-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px }
+.sp-actions { justify-content: flex-start }
+.sp-card { background: var(--pun-surface-1); border: 1px solid var(--line); border-radius: 16px; padding: 24px }
+.sp-card > * + *, .sp-form2 > div > * + * { margin-top: 16px !important }
+.sp-card > .sp-grid + h2 { margin-top: 24px !important }
+.sp-form2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px }
+.sp-form2 > div { margin-top: 0 !important }
+.sp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end }
+.sp-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.sp-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.sp-g5 { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+.sp-field { display: block; font-weight: 500 }
+.sp-field > span:first-child { display: block; margin-bottom: 4px; font-size: 15px; line-height: 1.45 }
+.sp :is(input[inputmode], select) { width: 100%; min-width: 0; height: 48px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 8px; background: #fff; color: var(--pun-ink); font: 500 16px/1.5 var(--font-body); text-align: right }
+.sp :is(input[inputmode=text], select) { text-align: left }
+.sp :is(input[inputmode], select):focus { outline: 3px solid var(--pun-navy); outline-offset: 1px }
+.sp-in { position: relative; display: block }
+.sp-in input[inputmode] { padding-right: 52px }
+.sp-in i { position: absolute; inset: 0 12px 0 auto; display: flex; align-items: center; font-style: normal; font-weight: 400; font-size: 15px; color: var(--soft); pointer-events: none }
+.sp-form2 > div > .sp-field input { height: 56px; font-size: 22px; font-weight: 600 }
+.sp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 8px; background: var(--pun-surface-1); color: var(--pun-navy); font-weight: 600; cursor: pointer; touch-action: manipulation; transition: background-color .12s ease-out, transform .1s ease-out }
+.sp-btn:hover { background: var(--pun-surface-2) }
+.sp :is(.sp-btn, .sp-x, .sp-seats label):active { transform: scale(.97) }
+.sp-btn:disabled { opacity: .5; cursor: default }
+.sp-primary { background: var(--pun-navy); border-color: var(--pun-navy); color: #fff }
+.sp-primary:hover { background: var(--pun-navy-deep) }
+.sp-line { background: #06713a; border-color: #06713a; color: #fff }
+.sp-line:hover { background: #055a2e }
+.sp-x { min-width: 44px; min-height: 44px; border-radius: 8px; font-size: 15px; color: var(--soft); cursor: pointer }
+.sp-x:hover { background: var(--pun-surface-2); color: var(--danger) }
+.sp-x:disabled { opacity: .35; cursor: default }
+.sp-tierhead, .sp-tier { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 44px; gap: 8px }
+.sp-tierhead { font-size: 15px; font-weight: 500 }
+.sp-tierhead + div { margin-top: 4px !important }
+.sp-tier + .sp-tier { margin-top: 8px }
+.sp-seg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px }
+.sp-seg legend { font-size: 15px; font-weight: 500; float: left; width: 100% }
+.sp-seg label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer }
+.sp input[type=radio] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--pun-navy) }
+.sp input[type=range] { appearance: none; display: block; width: 100%; height: 32px; margin-top: 4px !important; background: none; cursor: pointer }
+.sp input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--pun-navy) var(--at, 50%), #d8d0c0 0) }
+.sp input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--pun-navy) var(--at, 50%), #d8d0c0 0) }
+.sp input[type=range]::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -11px; border: 3px solid var(--pun-surface-1); border-radius: 50%; background: var(--pun-navy); box-shadow: 0 0 0 1px var(--pun-navy) }
+.sp input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 3px solid var(--pun-surface-1); border-radius: 50%; background: var(--pun-navy) }
+
+/* results */
+.sp-say { font: 600 26px/1.45 var(--font-display); color: var(--pun-navy); text-wrap: balance }
+.sp-big { font-size: 34px; font-weight: 600; line-height: 1.3; color: var(--pun-navy) }
+.sp small { font-size: 15px; font-weight: 400; color: var(--soft) }
+.sp .key::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--c) }
+.sp .key + .key { margin-left: 16px }
+.sp .flat { --c: var(--flat) } .sp .stair { --c: var(--stair) } .sp .base { --c: var(--base) } .sp .oth { --c: var(--oth) } .sp .navy { --c: var(--pun-navy) }
+.sp-dl > div, .sp-net > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line) }
+.sp :is(.sp-dl, .sp-net) dd { font-weight: 600; white-space: nowrap; text-align: right }
+.sp-dl2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px }
+.sp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px }
+.sp-two .sp-hbar { margin: 8px 0; height: 24px }
+.sp-warn { padding: 12px 16px !important; border-radius: 8px; background: #fff6dc; color: #754300 }
+.sp-pay { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; align-items: start; filter: drop-shadow(0 0 1px var(--edge)) drop-shadow(3px 5px 0 rgba(30, 27, 22, .08)) }
+/* the slip: torn along its lower edge */
+.sp-slip { --tooth: 7px; display: flex; flex-direction: column; align-self: stretch; padding: 20px 20px 28px; background: #fff;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--tooth)) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat }
+.sp-slip h2 { margin-bottom: 8px; font-size: 18px }
+.sp-slip .sp-dl > div { border: 0; padding: 4px 0 }
+.sp-slip .sp-dl dt { color: var(--soft) }
+.sp-slip .sp-dl dd { font-weight: 500 }
+.sp-net { margin-top: auto !important; padding-top: 12px !important }
+.sp-net > div { border: 0; border-top: 1px dashed var(--edge); padding: 8px 0 }
+.sp-net > div:last-child { border-top-style: solid; font-weight: 600 }
+.sp-net > div:last-child dd { font-size: 26px; line-height: 1.3; color: var(--pun-navy) }
+.sp-chart-h { margin-top: 32px !important }
+#ch { display: block; width: 100%; height: 320px; touch-action: pan-y; cursor: ew-resize; user-select: none }
+#ch text { font: 500 14px var(--font-body); fill: var(--soft) }
+#ch .g { stroke: var(--line); stroke-opacity: .7 } #ch .t { stroke-dasharray: 2 5; stroke-opacity: 1 }
+#ch path { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linejoin: round }
+#ch .now { stroke: var(--pun-navy); stroke-width: 1.5 }
+#ch .cr { fill: var(--pun-surface-1); stroke: var(--pun-navy) }
+#ch circle:not(.cr) { fill: var(--c); stroke: var(--pun-surface-1); stroke-width: 2 }
+#ch .tip { font-size: 15px; font-weight: 600; fill: var(--pun-ink); paint-order: stroke; stroke: var(--pun-surface-1); stroke-width: 5px }
+/* seats */
+.sp-seats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; border-bottom: 1px solid var(--line) !important; padding-bottom: 24px !important }
+.sp-seats legend { margin-bottom: 8px; font-size: 15px; font-weight: 500; color: var(--soft) }
+.sp-seats label { position: relative; display: flex; flex-direction: column; align-items: center; padding: 16px 4px 12px; border: 1px solid transparent; border-radius: 12px; text-align: center; cursor: pointer; touch-action: manipulation; transition: background-color .12s ease-out, transform .1s ease-out }
+.sp-seats label:hover { background: var(--pun-ivory) }
+.sp-seats label:has(:checked) { background: var(--pun-surface-2); border-color: var(--pun-navy) }
+.sp-seats label:has(:focus-visible) { outline: 3px solid var(--pun-navy); outline-offset: 2px }
+.sp-seats input { position: absolute; opacity: 0 }
+.sp-seats svg { width: 72px; height: 80px; margin-bottom: 8px }
+.sp-seats .ch { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+.sp-seats .who { fill: var(--pun-navy); opacity: 0; transform: translateY(-4px); transition: opacity .18s ease-out, transform .18s ease-out }
+.sp-seats .in .who { opacity: 1; transform: none }
+.sp-seats .in .ch { stroke: var(--pun-navy) } .sp-seats .in .bk { opacity: 0 }
+.sp-seats span { font-size: 15px; color: var(--soft) }
+.sp-seats .bad span, .sp .loss { color: var(--danger); font-weight: 600 }
+.sp-hbar, .sp-split { display: flex; gap: 2px; height: 16px }
+.sp :is(.sp-hbar, .sp-split) i { background: var(--c, transparent); border-radius: 3px }
+.sp-split { height: 48px }
+/* team cost against the profit line */
+.sp-sub { margin-top: 4px !important }
+.sp-demo { padding: 10px 16px !important; border-radius: 8px; background: var(--pun-surface-2); font-size: 15px }
+.sp-be .lb, .sp-be .rw { display: grid; grid-template-columns: 56px minmax(0, 1fr) 120px; gap: 12px; align-items: center }
+.sp-be .lb > span { grid-column: 2; position: relative; left: var(--at); width: max-content; padding-left: 8px; border-left: 2px solid var(--pun-navy); font-size: 15px; font-weight: 600; color: var(--pun-navy) }
+.sp-be .lb .r { left: auto; right: calc(100% - var(--at) - 2px); justify-self: end; padding: 0 8px 0 0; border: 0; border-right: 2px solid var(--pun-navy) }
+.sp-be .rw { min-height: 52px; border-radius: 8px } .sp-be .on { background: var(--pun-surface-2) } .sp-be b { padding-left: 8px }
+.sp-be .tr { position: relative; display: flex; align-items: center; align-self: stretch }
+.sp-be .tr::after { content: ""; position: absolute; inset: 0 auto 0 var(--at); width: 2px; background: var(--pun-navy) }
+.sp-be i { height: 20px; background: var(--base) } .sp-be .over { background: var(--danger); border-radius: 0 4px 4px 0 }
+.sp-be .rw > span { padding-right: 8px; text-align: right; font-weight: 600; line-height: 1.35 } .sp-be small { display: block; font-size: 14px }
+.sp .sp-card .sp-more summary { width: max-content; min-height: 44px; padding: 8px 0; color: var(--pun-navy); text-decoration: underline; text-underline-offset: 4px; list-style: revert; display: list-item; line-height: 28px } .sp .sp-card .sp-more summary:hover { background: none }
+/* tables */
+.sp-table { width: 100%; border-collapse: collapse; text-align: left }
+.sp-table th { padding: 8px 12px; background: var(--pun-ivory); font-size: 15px; font-weight: 500; color: var(--soft) }
+.sp-table td { padding: 10px 12px; border-bottom: 1px solid var(--line) }
+.sp-table tr:last-child td { border-bottom: 0 }
+.sp-table .num { text-align: right; white-space: nowrap }
+.sp-table .sum { text-align: right; padding-right: 24px }
+.sp-table .on td { background: var(--pun-surface-2) }
+.sp-table tfoot td { border-top: 1px solid var(--edge); font-weight: 600 }
+.sp-read td { vertical-align: top } .sp-read td:first-child { width: 18%; font-weight: 600; color: var(--pun-navy) }
+#team td:last-child { width: 68px } #team td:nth-child(-n + 2) { width: 28% }
+#roles th:first-child { width: 21% } #roles th:nth-child(2) { width: 9% } #roles th:nth-child(5) { width: 23% } #roles :is(td, th) { padding-inline: 6px }
+.sp-lay { display: grid }
+.sp-lay label { display: grid; grid-template-columns: 24px minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: center; min-height: 72px; padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: pointer }
+.sp-lay label:last-child { border: 0 } .sp-lay label:hover { background: var(--pun-ivory) } .sp-lay label:has(:checked) { background: var(--pun-surface-2) }
+.sp-lay :is(b, small) { display: block } .sp-lay .v { text-align: right }
+.sp-models article { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px 40px; padding: 24px 0; border-top: 1px solid var(--line) }
+.sp-models article:last-child { padding-bottom: 0 } .sp-models p + p { margin-top: 8px }
+.sp-flow { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 8px !important; list-style: none }
+.sp-flow li { position: relative; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 8px; background: #fff; font-weight: 600; line-height: 1.4 }
+.sp-flow small { display: block; font-size: 14px }
+.sp-flow li:not(:last-child)::after { content: ""; position: absolute; right: -22px; top: calc(50% - 6px); border: 6px solid transparent; border-left: 9px solid var(--pun-coral) }
+.sp-flow.side { gap: 8px } .sp-flow.side li::after { display: none }
+.sp-cta { background: var(--pun-surface-2) } .sp-cta-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center }
+.sp-cta .sp-two { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--edge) } .sp-cta .sp-two > div { display: flex; flex-direction: column; align-items: flex-start } .sp-cta .sp-two .sp-btn { margin-top: auto }
+.sp-cta-line > * { margin: 0 !important } .sp-cta p { margin: 8px 0 16px; max-width: 62ch }
+.sp-cta img { width: 140px; height: 140px; border-radius: 8px; background: #fff } .sp-cta figcaption { margin-top: 4px; text-align: center; font-size: 15px; font-weight: 600 }
+.sp-reset button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+.sp-dock { display: none }
+
+@media (max-width: 1240px) {
+  .sp-g5 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .sp-rail { width: 224px } .sp-main { margin-left: 224px; padding: 24px }
+}
+@media (max-width: 1023px) {
+  .sp-rail { display: none } .sp-main { margin: 0; padding: 20px 16px 96px }
+  .sp-bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 16px; background: var(--pun-surface-1); border-bottom: 1px solid var(--line) }
+  .sp-bar .sp-brand { margin-right: auto; font-size: 17px } .sp-bar > nav { display: flex; gap: 2px }
+  .sp :is(.sp-bar > nav a, summary) { padding: 8px 10px; font-size: 15px; white-space: nowrap }
+  .sp summary { list-style: none; color: var(--pun-navy); font-weight: 600 } .sp summary::-webkit-details-marker { display: none }
+  .sp-bar details > div { position: absolute; inset: 100% 0 auto; padding: 12px 12px 16px; max-height: 80vh; overflow: auto; background: var(--pun-surface-1); border-bottom: 1px solid var(--edge); box-shadow: 0 12px 24px rgba(30, 27, 22, .1) } .sp-bar details .sp-note { padding-inline: 16px }
+  .sp-dock:not([hidden]) { position: fixed; inset: auto 0 0; z-index: 15; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: var(--pun-navy); color: #fff; font-weight: 600; text-align: center }
+}
+@media (max-width: 820px) {
+  .sp-form2, .sp-two, .sp-models article { grid-template-columns: minmax(0, 1fr) } .sp-form2 { gap: 32px }
+  .sp-g4, .sp-g5, .sp-g3 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .sp-lay label { grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; padding-block: 16px } .sp-lay label > :nth-child(n + 3) { grid-column: 2; text-align: left }
+}
+@media screen and (max-width: 820px) {
+  /* tables become cards: column name on the left, value on the right */
+  .sp-table:not(.x), .sp-table :is(tbody, tfoot, tr) { display: block } .sp-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+  .sp-table tr { padding: 12px 0; border-bottom: 1px solid var(--line) } .sp-table tbody:last-child tr:last-child, .sp-table tfoot tr { border: 0 }
+  .sp-table tr.on { margin-inline: -12px; padding-inline: 12px; background: var(--pun-surface-2); border-radius: 8px }
+  .sp-table td, #team td:nth-child(n), #roles td { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: center; width: auto; padding: 4px 0; border: 0; text-align: right }
+  .sp-table tfoot td { border: 0 } .sp-table tfoot { border-top: 1px solid var(--edge) }
+  .sp-table td::before { content: attr(data-l); font-size: 15px; font-weight: 400; text-align: left; color: var(--soft) } .sp-table td:empty { display: none }
+  .sp-table .sp-x { grid-column: 2; justify-self: end }
+  .sp-read td { grid-template-columns: minmax(0, 1fr); gap: 0; text-align: left; width: auto !important } .sp-read td:first-child { font-size: 17px } .sp-read td:first-child::before { display: none }
+}
+@media (max-width: 600px) {
+  .sp h1 { font-size: 26px } .sp-say { font-size: 22px } .sp-main > * + *, .sp-view > * + * { margin-top: 16px !important }
+  .sp-title .sp-btn { display: none }
+  .sp-card { padding: 16px; border-radius: 12px } .sp-pay, .sp-dl2 { grid-template-columns: minmax(0, 1fr) }
+  .sp-grid { gap: 12px } .sp-in input[inputmode] { padding-right: 46px }
+  .sp-be .lb, .sp-be .rw { grid-template-columns: 48px minmax(0, 1fr) 104px; gap: 8px }
+  .sp-be .lb > span { max-width: 134px; line-height: 1.35 } .sp-be .r { text-align: right }
+  .sp-seats { grid-template-columns: repeat(3, minmax(0, 1fr)) } .sp-seats svg { width: 56px; height: 63px }
+  #ch { height: 260px } .sp-cta-line { grid-template-columns: minmax(0, 1fr) } .sp-cta .sp-btn { width: 100% } .sp-cta figure { justify-self: center }
+}
+@media (max-width: 379px) { .sp-bar .sp-last { display: none } }
+@media (prefers-reduced-motion: reduce) { .sp-seats .who { transform: none } }
+@media print {
+  @page { margin: 12mm }
+  .sp { zoom: .74 } .sp-g4, .sp-g5, .sp-g3 { grid-template-columns: repeat(4, minmax(0, 1fr)) } .sp-form2, .sp-two { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .sp :is(.sp-rail, .sp-bar, .sp-dock, .sp-cta, .sp-reset, .sp-btn, .sp-x) { display: none !important }
+  .sp-main { margin: 0; padding: 0 } .sp-card { break-inside: avoid; border-color: #bbb } html, body { background: #fff !important }
+}
