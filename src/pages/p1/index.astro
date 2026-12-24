@@ -310,10 +310,10 @@ const classPhotos = [
   { src: '/p1/group/seminar-crowd.webp', alt: 'ภาพหมู่ผู้เข้าร่วมสัมมนาเต็มห้องชูมือหลังจบงาน' },
   { src: '/p1/class/f1996.webp', alt: 'คุณปันชี้สไลด์ถามผู้เรียนว่าตอนนี้ใช้ AI แบบไหน' },
   { src: '/p1/class/f2308.webp', alt: 'คุณปันสอนหน้าจอในห้องคอมพิวเตอร์ที่ผู้เรียนนั่งเต็มห้อง' },
-  { src: '/p1/group/inhouse-class.webp', alt: 'คุณปันยืนหน้าห้องอบรมในองค์กร ทีมงานใส่เสื้อเขียวนั่งเรียนพร้อมแล็ปท็อป' },
+  { src: '/p1/trust/lecture-full-room.webp', alt: 'คุณปันบรรยายหน้าจอใหญ่ ผู้เรียนนั่งหน้าคอมพิวเตอร์เต็มห้อง' },
   { src: '/p1/class/f2366.webp', alt: 'ผู้เรียนนั่งหน้าคอมพิวเตอร์ในห้องอบรมของมหาวิทยาลัย' },
-  { src: '/p1/speaking/dashboard-teaching.webp', alt: 'คุณปันชี้หน้าจอแดชบอร์ดสอนทีมที่นั่งเปิดแล็ปท็อปรอบโต๊ะ', focus: '55% 45%' },
-  { src: '/p1/group/full-room.webp', alt: 'ผู้เรียนนั่งเต็มห้องอบรมพร้อมแล็ปท็อปบนโต๊ะ หันมายิ้มให้กล้องหลังจบคลาส', focus: '50% 60%' },
+  { src: '/p1/trust/help-computer.webp', alt: 'คุณปันก้มช่วยผู้เรียนดูหน้าจอคอมพิวเตอร์' },
+  { src: '/p1/trust/full-room-back.webp', alt: 'ผู้เรียนนั่งเต็มห้องคอมพิวเตอร์ ถ่ายจากท้ายห้อง ขณะคุณปันสอนอยู่หน้าจอ' },
   { src: '/p1/speaking/seminar-pointing.webp', alt: 'คุณปันชี้มือขณะบรรยายในห้องสัมมนา', focus: '60% 35%' },
   { src: '/p1/speaking/seminar-qa.webp', alt: 'คุณปันยืนตอบคำถามช่วงถามตอบหน้าจอใหญ่', focus: '50% 55%' },
   { src: '/p1/class/f2011.webp', alt: 'คุณปันถือไมค์ชี้ไปที่ผู้เรียนระหว่างสอน' },
@@ -335,14 +335,15 @@ const classPhotos = [
   { src: '/p1/class/f570.webp', alt: 'ทีมงานในองค์กรนั่งเรียนคลาส Advance AI and Business Automation' },
   { src: '/p1/speaking/selfie-wave.webp', alt: 'คุณปันเซลฟีกับผู้เรียนที่โบกมือทักทายในห้องเรียน', focus: '50% 85%' },
 ];
-// Trust photos under the price (Pun 2026-12-24): full rooms, Pun teaching at the front, Pun helping learners at their screens.
+// Trust photos under the price (Pun 2026-12-24): one photo per job, so the block shows many clients, not one event.
+// The school group photo is here on Pun's own request; the school logo still stays off the page.
 const trustPhotos = [
-  { src: '/p1/trust/lecture-full-room.webp', alt: 'คุณปันบรรยายหน้าจอใหญ่ ผู้เรียนนั่งหน้าคอมพิวเตอร์เต็มห้อง', width: 1400, height: 1050 },
-  { src: '/p1/trust/full-room-back.webp', alt: 'ผู้เรียนนั่งเต็มห้องคอมพิวเตอร์ ถ่ายจากท้ายห้อง ขณะคุณปันสอนอยู่หน้าจอ', width: 900, height: 675 },
-  { src: '/p1/trust/help-computer.webp', alt: 'คุณปันก้มช่วยผู้เรียนดูหน้าจอคอมพิวเตอร์', width: 900, height: 675 },
-  { src: '/p1/trust/help-laptop.webp', alt: 'คุณปันก้มช่วยผู้เรียนแก้งานบนแล็ปท็อปที่โต๊ะ', width: 1400, height: 1050, focus: '50% 30%' },
-  { src: '/p1/trust/seminar-front.webp', alt: 'คุณปันถือไมค์บรรยายหน้าห้องสัมมนา ผู้เข้าร่วมนั่งฟังเต็มแถว', width: 900, height: 600 },
-  { src: '/p1/trust/computer-class.webp', alt: 'คุณปันถือไมค์สอนหน้าห้องคอมพิวเตอร์ที่มีผู้เรียนนั่งทำตาม', width: 900, height: 675 },
+  { src: '/p1/trust/inhouse-green.webp', alt: 'คุณปันยืนหน้าห้องอบรมในองค์กร ทีมงานใส่เสื้อเขียวนั่งเรียนเต็มห้อง', width: 1400, height: 1050, focus: '50% 90%' },
+  { src: '/p1/trust/seminar-front.webp', alt: 'คุณปันถือไมค์บรรยายหน้าห้องสัมมนาที่มหาวิทยาลัยกรุงเทพ ผู้เข้าร่วมนั่งฟังเต็มแถว', width: 900, height: 600 },
+  { src: '/p1/trust/help-laptop.webp', alt: 'คุณปันก้มช่วยผู้เรียนแก้งานบนแล็ปท็อปในคลาสที่สถาบันเทคโนโลยีไทย-ญี่ปุ่น', width: 1400, height: 1050, focus: '50% 30%' },
+  { src: '/p1/trust/school-group.webp', alt: 'ภาพหมู่คุณปันกับทีมงานโรงเรียนอนุบาลหลังจบคลาสจิตวิทยาการขายเชิงที่ปรึกษา', width: 1400, height: 933, focus: '50% 70%' },
+  { src: '/p1/speaking/dashboard-teaching.webp', alt: 'คุณปันชี้หน้าจอแดชบอร์ดสอนทีมที่นั่งเปิดแล็ปท็อปรอบโต๊ะ', width: 1200, height: 901, focus: '55% 45%' },
+  { src: '/p1/group/full-room.webp', alt: 'ผู้เรียนนั่งเต็มห้องอบรมพร้อมแล็ปท็อปบนโต๊ะ หันมายิ้มให้กล้องหลังจบคลาส', width: 1200, height: 900, focus: '50% 75%' },
 ];
 // Venue block (Pun 2026-12-10). Hotel photos: official hotel images + meeting rooms Pun sent; map image is the hotel's own.
 const venuePerks = [
@@ -640,7 +641,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <h2 id="trust-title" class={h2}><Phrases text="ผมสอนมาแล้ว / ==มากกว่า 1,000 คน== / ในคลาสและเวทีอบรม" /></h2>
           <p class:list={[body, 'mt-5 max-w-[40rem]']}><Phrases words text="ถ้าผู้เรียนติดตรงไหน ผมก็เดินไปช่วยดูถึงหน้าจอครับ" /></p>
         </div>
-        <div class="mx-auto mt-10 grid w-full max-w-[1280px] grid-flow-dense auto-rows-[10.5rem] grid-cols-2 gap-1.5 px-1.5 sm:auto-rows-[13rem] md:auto-rows-[15rem] md:grid-cols-3 md:gap-3 md:px-8" data-trust-photos>
+        <div class="mx-auto mt-10 grid w-full max-w-[1280px] grid-flow-dense auto-rows-[8rem] grid-cols-2 gap-1.5 px-1.5 sm:auto-rows-[13rem] md:auto-rows-[10rem] lg:auto-rows-[13rem] xl:auto-rows-[15rem] md:grid-cols-3 md:gap-3 md:px-8" data-trust-photos>
           {trustPhotos.map((photo, i) => (
             <figure class:list={['overflow-hidden rounded-lg md:rounded-xl', i % 3 === 0 && 'col-span-2 row-span-2', i === 3 && 'md:col-start-2']}>
               <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" class="size-full object-cover" style={photo.focus ? `object-position:${photo.focus}` : undefined} />
@@ -648,7 +649,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           ))}
         </div>
         <div class:list={[wrap, 'mt-14']}>
-          <h3 class="text-[1.4rem] font-bold leading-snug text-white md:text-[1.8rem]"><Phrases text="องค์กรที่ผม / เคยเข้าไปร่วมงานด้วย" /></h3>
+          <h3 class="text-[1.4rem] font-bold leading-snug text-white md:text-[1.8rem]"><Phrases text="ผมเคยเข้าไปร่วมงาน / กับองค์กรเหล่านี้" /></h3>
           <ul data-trust-logos class="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 md:gap-3">
             {trustLogos.map((logo) => (
               <li class="flex h-24 items-center justify-center rounded-xl bg-white px-5 py-4 md:h-32"><img src={logo.src} alt={logo.alt} loading="lazy" decoding="async" class="max-h-full w-auto max-w-full object-contain" /></li>
@@ -659,13 +660,20 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
 
       <!-- 1d Story / instructor (checklist 5.1, 9.1, 11.1). Pun 2026-12-24: moved up, right after the class photos and client logos. -->
       <section data-section="story" class="bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="story-title">
-        <div class:list={[wrap, 'grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14']}>
+        <div class:list={[wrap, 'grid items-start gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14']}>
           <figure class="-mx-5 md:mx-0">
             <img src="/lp/inhouse/pun-ceo-profile.jpg" alt="ปัน ณัฐพัชร์ ผู้สอนคลาสนี้" width="800" height="1000" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover md:rounded-2xl" />
           </figure>
           <div>
-            <p class={eyebrowRow}><P1Icon name="mic" class="size-[18px] flex-none text-[#DD4155]" />ผู้สอน ปัน ณัฐพัชร์</p>
-            <h2 id="story-title" class:list={[h2, 'mt-3']}><Phrases text="ผมเคยปั้นทีมขาย / จาก==ติดลบสู่ 100 ล้าน== / ภายใน 1 ปี" /></h2>
+            <p class={eyebrowRow}><P1Icon name="mic" class="size-[18px] flex-none text-[#DD4155]" />ผู้สอนคลาสนี้</p>
+            <!-- Pun 2026-12-24: his name is the biggest thing in this section, with his title word for word. -->
+            <h2 id="story-title" class="mt-3 text-[3.1rem] font-bold leading-[1.2] text-white sm:text-[4rem] md:text-[3.6rem] lg:text-[5rem]">ปัน ณัฐพัชร์</h2>
+            <div class="mt-3 border-l-4 border-[#DD4155] pl-4" data-instructor-title>
+              <p class="text-[1.35rem] font-bold leading-snug text-white md:text-[1.6rem]">ที่ปรึกษา &amp; วิทยากร</p>
+              <p class="mt-1 text-[1.1rem] font-semibold leading-[1.6] text-white md:text-[1.2rem]"><Phrases text="ด้านการปั้นทีมขาย / และ การนำ AI Agent มาใช้ในองค์กร" /></p>
+              <p class="mt-1 text-[1rem] text-[#AEAEB2]" lang="en">Consultant &amp; Instructor</p>
+            </div>
+            <h3 class="mt-9 text-balance text-[1.4rem] font-bold leading-[1.35] text-white md:text-[1.7rem]"><Phrases text="ผมเคยปั้นทีมขาย / จาก==ติดลบสู่ 100 ล้าน== / ภายใน 1 ปี" /></h3>
             <p class:list={[body, 'mt-6']}>
               <Phrases words text="ผมเคยเริ่มจากธุรกิจที่ยอดติดลบ ตอนนั้นผมต้องวางระบบทีมขายกับเก็บ data เองทั้งหมด หรือที่เรียกว่างาน Sales Operation จนปั้นยอดขายได้ 100 ล้านบาทภายใน 1 ปี พอผมสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน ผมก็เห็นว่าทีมจะยอมใช้ระบบ ก็ต่อเมื่อระบบช่วยงานที่เขาเจอทุกวัน เลยในคลาสนี้ คุณจะออกแบบงานขายของทีมก่อน แล้วค่อยให้ AI สร้างครับ" />
             </p>

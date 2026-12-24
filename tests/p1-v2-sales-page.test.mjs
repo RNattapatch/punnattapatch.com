@@ -301,4 +301,14 @@ test('under the price: 6 real class photos, then 8 big client logos (Pun 2026-12
   assert.doesNotMatch(trust, /denla/i);
   for (const [, src] of trust.matchAll(/src="(\/[^"]+)"/g)) assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
   assert.equal((html.match(/data-section="story"/g) ?? []).length, 1, 'instructor section moved, not copied');
+  const srcs = [...(trust + html.slice(html.indexOf('data-section="gallery"'), html.indexOf('data-section="why"'))).matchAll(/<img[^>]+src="(\/p1\/(?:trust|group|speaking|class)\/[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(srcs).size, srcs.length, 'no class photo shows twice');
+});
+
+test('instructor section leads with his name and title (Pun 2026-12-24)', () => {
+  const html = pageHtml();
+  const story = html.slice(html.indexOf('data-section="story"'), html.indexOf('data-futureskill'));
+  assert.equal(visibleText(story.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)[1]), 'ปัน ณัฐพัชร์');
+  const title = visibleText(story.slice(story.indexOf('data-instructor-title'), story.indexOf('<h3')));
+  for (const s of ['วิทยากร', 'ด้านการปั้นทีมขาย', 'การนำ AI Agent มาใช้ในองค์กร', 'Instructor']) assert.ok(title.includes(s), s);
 });
