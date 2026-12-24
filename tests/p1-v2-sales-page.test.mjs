@@ -256,3 +256,19 @@ test('/p1 fit section ends with the before / after company diagram (Pun 2026-12-
   assert.doesNotMatch(block, /[·•—–]|คอร์ส/, 'house copy rules apply inside the drawings too');
   assert.match(visibleText(block.slice(block.indexOf('data-ba-note'))), /ใน 2 วันนี้คุณจะได้สร้างส่วนของฝ่ายขายก่อน/, 'the note keeps the claim to what the class builds');
 });
+
+test('the whole offer sits right after the hero: price, bonuses, date, venue (Pun 2026-12-24)', () => {
+  const html = pageHtml();
+  const at = (name) => html.indexOf(`data-section="${name}"`);
+  assert.ok(at('hero') < at('offer') && at('offer') < at('statement'), 'offer between hero and statement');
+  assert.ok(visibleText(html.slice(at('hero'), at('offer'))).includes(fmtPrice('public-p1-bootcamp')), 'price in the hero');
+  const offer = visibleText(html.slice(at('offer'), at('statement')));
+  for (const s of [fmtPrice('public-p1-bootcamp'), 'เสาร์ 30 ถึง อาทิตย์ 31 ม.ค. 2570', 'โรงแรมแกรนด์ เซ็นเตอร์ พอยต์ เทอร์มินอล 21', 'Community Support ตลอดชีพ', 'Playbook บริหารฝ่ายขาย', 'ใบประกาศนียบัตร', 'รวมมูลค่าทั้งหมด']) assert.ok(offer.includes(s), s);
+  assert.equal((offer.match(/โบนัส \d(?! ชิ้น)/g) ?? []).length, 5);
+  assert.match(offer, new RegExp(`แต่คุณจ่ายเพียง ${fmtPrice('public-p1-bootcamp')}`), 'the struck total is followed by what people pay');
+  assert.match(offer, /วิดีโอทบทวนแยกโมดูล ดูย้อนหลังได้ 1 ปี/);
+  assert.match(offer, /คุณดูวิดีโอย้อนหลังได้ 1 ปี/, 'replay videos are named next to the price');
+  const mobile = html.indexOf('data-hero-price-mobile');
+  assert.ok(mobile > 0 && mobile < html.indexOf('data-class-facts'), 'phones: price and venue come before the countdown card');
+  for (const s of ['bonus', 'pricing', 'venue']) assert.ok(at(s) > 0, `${s} section stays`);
+});

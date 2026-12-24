@@ -55,3 +55,19 @@ test('paidAdTag tags ad visitors with a name the bot can parse, and nobody else'
   assert.equal(paid(''), '[P1/ad]');
   for (const search of ['', '?fbclid=abc', '?utm_source=line&utm_medium=keyword&utm_content=p1']) assert.equal(paidAdTag(search), '');
 });
+
+// 2026-12-24: LINE's in-between page only auto-opens on iPhone, so Android in-app browsers get the app link directly
+const { androidLineIntent } = await import('../src/scripts/line-prefill.ts');
+
+test('androidLineIntent opens the LINE app from the FB/IG browser on Android only, message kept', () => {
+  const href = `https://line.me/R/oaMessage/@011xgvap/?${encodeURIComponent('สนใจคลาสสดรุ่นแรก [P1/ad]')}`;
+  const fb = 'Mozilla/5.0 (Linux; Android 14; SM-A546E; wv) Chrome/131.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/493.0.0.50;]';
+  const intent = androidLineIntent(href, fb);
+  assert.ok(intent.startsWith(`intent://oaMessage/@011xgvap/${encodeURIComponent('สนใจคลาสสดรุ่นแรก [P1/ad]')}#Intent;scheme=line;`));
+  assert.ok(intent.includes(`S.browser_fallback_url=${encodeURIComponent(href)};end`), 'no LINE app: falls back to the normal page');
+  assert.ok(androidLineIntent(href, 'Mozilla/5.0 (Linux; Android 14) Chrome/131.0 Mobile Safari/537.36 Instagram 360.0 Android'));
+  assert.equal(androidLineIntent(href, 'Mozilla/5.0 (Linux; Android 14; SM-A546E) Chrome/131.0 Mobile Safari/537.36'), null, 'Chrome already opens the app');
+  assert.equal(androidLineIntent(href, 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1) [FBAN/FBIOS;FBAV/490.0]'), null);
+  assert.equal(androidLineIntent('https://lin.ee/ioSnSUG', fb), null);
+  for (const app of ['Line/14.20.0/IAB', 'BytedanceWebview/d8a21c6 trill_380000']) assert.equal(androidLineIntent(href, `Mozilla/5.0 (Linux; Android 14; SM-A546E; wv) Chrome/131.0 Mobile Safari/537.36 ${app}`), null, app);
+});

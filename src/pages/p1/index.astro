@@ -282,7 +282,7 @@ const extras = [
 ];
 const prepare = [
   'บัญชี AI แบบเสียเงิน Claude หรือ ChatGPT ราคา 20 USD ต่อเดือนขึ้นไป',
-  'โน้ตบุ๊กส่วนตัวที่ใช้ได้ตลอด 2 วัน',
+  'โน้ตบุ๊ก Windows หรือ Mac ที่ใช้ได้ตลอด 2 วัน (iPad ใช้เรียนไม่ได้)',
   'เช็กลิสต์เตรียมเครื่องที่ทีมงานส่งให้ ทำให้ครบก่อนวันเรียน',
 ];
 const faqs = [
@@ -545,17 +545,24 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           </div>
           <div id="hero-booking" class="col-span-2 pb-12 pt-2 md:col-span-1 md:col-start-2 md:pb-20 md:pt-8">
             <P1BrandCapsule class="mb-6 inline-flex md:hidden" />
+            <!-- Phones: price and venue sit above the countdown card, so both show on the first screen. Desktop keeps them in the list below. -->
+            <ul class="mb-6 space-y-2.5 text-[1rem] leading-6 text-[#E5E5EA] md:hidden" data-hero-price-mobile>
+              <li class="flex gap-3"><P1Icon name="gift" class="mt-0.5 size-5 flex-none text-[#FF8A97]" /><span>ค่าเรียน <span class="font-semibold text-white">{priceLabel} ต่อท่าน</span> <a href="#offer" class="inline-block font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">พร้อมโบนัส 5 ชิ้น</a></span></li>
+              <li class="flex gap-3"><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg><span>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="block text-sm text-[#C9D6DF]"><Phrases text="คุณเดินเชื่อมจาก BTS อโศก / และ MRT สุขุมวิท ได้เลย" /></span></span></li>
+            </ul>
             <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} class="mb-6 md:hidden" />
             <ul class="space-y-2.5 text-[1rem] leading-6 text-[#E5E5EA]" data-class-facts>
               <!-- Pun 2026-12-23: say on the first screen that this is a Sales Operation class, not an AI content class. -->
               <li class="flex gap-3" data-hero-ops><P1Icon name="briefcase" class="mt-0.5 size-5 flex-none text-[#FF8A97]" /><span class="font-semibold text-white"><Phrases words text={heroLine} /></span></li>
               <!-- Funnel Lab fix 1: the 5-second glance failed on all 3 screenshot sets because the hero never said who the class is for. Wording = fit[0]. -->
-              <li class="flex gap-3" data-hero-fit><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" /></svg><span>คลาสนี้เหมาะกับ <span class="font-semibold text-white">เจ้าของ ทายาท ผู้จัดการฝ่ายขาย HR และ Senior Sales</span> ที่ดูแลระบบของทีม</span></li>
+              <li class="flex gap-3" data-hero-fit><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" /></svg><span>คลาสนี้เหมาะกับ <span class="font-semibold text-white"><span class="inline-block">เจ้าของ ทายาท</span> <span class="inline-block">ผู้จัดการฝ่ายขาย</span> <span class="inline-block">HR และ Senior Sales</span></span> <span class="inline-block">ที่ดูแลระบบของทีม</span></span></li>
               <!-- Pun 2026-12-19: the first screen says how people learn (principles + hands-on, beginners welcome) and the proof behind it. -->
-              <li class="flex gap-3" data-hero-method><svg class="mt-0.5 size-5 flex-none text-[#64D2FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg><span><span class="font-semibold text-white">คุณได้ทั้งหลักคิดและลงมือทำจริง</span> ถึงเขียนโค้ดไม่เป็น หรือเป็นมือใหม่หัดใช้ AI ก็เรียนได้ครับ</span></li>
-              <li class="flex gap-3" data-hero-proof><svg class="mt-0.5 size-5 flex-none text-[#64D2FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg><span>ผมสอนด้วยวิธีที่พิสูจน์แล้วกับ<span class="font-semibold text-white">ผู้เรียนมากกว่า 1,000 คน</span> และ<span class="font-semibold text-white">องค์กรมากกว่า 30 แห่ง</span></span></li>
-              <li class="flex gap-3"><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg><span>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="block text-sm text-[#C9D6DF]">เดินเชื่อมจาก BTS อโศก และ MRT สุขุมวิท</span></span></li>
+              <li class="flex gap-3" data-hero-method><svg class="mt-0.5 size-5 flex-none text-[#64D2FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg><span><span class="font-semibold text-white">คุณได้ทั้งหลักคิดและลงมือทำจริง</span> <span class="inline-block">ถึงเขียนโค้ดไม่เป็น</span> <span class="inline-block">หรือเป็นมือใหม่หัดใช้ AI</span> <span class="inline-block">ก็เรียนได้ครับ</span></span></li>
+              <li class="flex gap-3" data-hero-proof><svg class="mt-0.5 size-5 flex-none text-[#64D2FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg><span><span class="inline-block">ผมสอนด้วยวิธีที่พิสูจน์แล้วกับ</span><span class="inline-block font-semibold text-white">ผู้เรียนมากกว่า 1,000 คน</span> <span class="inline-block">และ<span class="font-semibold text-white">องค์กรมากกว่า 30 แห่ง</span></span></span></li>
+              <li class="hidden gap-3 md:flex"><svg class="mt-0.5 size-5 flex-none text-[#C9D6DF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg><span>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="block text-sm text-[#C9D6DF]"><Phrases text="คุณเดินเชื่อมจาก BTS อโศก / และ MRT สุขุมวิท ได้เลย" /></span></span></li>
               <li class="flex gap-3" data-seats><svg class="mt-0.5 size-5 flex-none text-[#FF8A97]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16 14.6c2.3.1 4 1.6 4.5 4.4" /></svg><span class="font-semibold text-white">คลาสสด 2 วัน รุ่นแรกรับแค่ {SEATS} ท่านเท่านั้น</span></li>
+              <!-- Pun 2026-12-24: the price is on the first block too, with a jump to the full offer. -->
+              <li class="hidden gap-3 md:flex" data-hero-price><P1Icon name="gift" class="mt-0.5 size-5 flex-none text-[#FF8A97]" /><span>ค่าเรียน <span class="font-semibold text-white">{priceLabel} ต่อท่าน</span> <a href="#offer" class="inline-block font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">พร้อมโบนัส 5 ชิ้น</a></span></li>
             </ul>
             <div class="mt-6">
               <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} location="hero" />
@@ -564,6 +571,42 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                 จ่ายด้วยบัตรเครดิตผ่าน Stripe บนหน้านี้ได้เลย
               </p>
               <P1QuoteLink href={quoteUrl} location="hero" class="mt-2" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1a Offer (Pun 2026-12-24): price, bonuses, date and venue together right after the hero, so visitors see the whole offer early. The full bonus, price and venue sections stay below. -->
+      <section id="offer" data-section="offer" class="scroll-mt-16 md:scroll-mt-32 bg-[#1C1C1E] py-14 md:py-20" aria-labelledby="offer-title">
+        <div class={wrap}>
+          <h2 id="offer-title" class={h2}><Phrases text="คลาสสด 2 วัน / ==พร้อมโบนัส 5 ชิ้น== / ในราคาเดียว" /></h2>
+          <div class="mt-8 grid items-start gap-4 md:grid-cols-[0.9fr_1.1fr] md:gap-6">
+            <div class="rounded-3xl bg-black p-6 ring-2 ring-[#DD4155] sm:p-8" data-offer-price>
+              <p class="text-[1rem] font-semibold text-[#E5E5EA]">ค่าเรียนรุ่นแรก</p>
+              <p class="mt-1 text-[3.2rem] font-bold leading-none text-[#DD4155] tabular-nums sm:text-[3.8rem]">{priceLabel} <span class="text-[1.05rem] font-semibold text-white">ต่อท่าน</span></p>
+              <ul class="mt-6 space-y-4 text-[1.02rem] leading-[1.6] text-[#E5E5EA]">
+                <li class="flex gap-3"><P1Icon name="calendar" class="mt-0.5 size-6 flex-none text-[#DD4155]" /><span><span class="block font-bold text-white">{DATE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}</span>เวลา 09:00 ถึง 17:00</span></li>
+                <li class="flex gap-3"><P1Icon name="pin" class="mt-0.5 size-6 flex-none text-[#DD4155]" /><span><span class="block font-bold text-white">{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}</span><Phrases text="คุณเดินเชื่อมจาก BTS อโศก / และ MRT สุขุมวิท ได้เลย" /></span></li>
+                <li class="flex gap-3"><P1Icon name="check" class="mt-0.5 size-6 flex-none text-[#DD4155]" stroke={2.2} /><span><Phrases text="ค่าเรียนรวมอาหารกลางวัน / กาแฟ และของว่าง / ทั้ง 2 วันแล้ว" /></span></li>
+                <!-- Pun 2026-12-24: say early that the class comes with replay videos. -->
+                <li class="flex gap-3" data-offer-replay><P1Icon name="check" class="mt-0.5 size-6 flex-none text-[#DD4155]" stroke={2.2} /><span><span class="font-bold text-white"><Phrases text="คุณดูวิดีโอย้อนหลังได้ 1 ปี" /></span><Phrases text="เลยกลับมาทบทวน / ทีละโมดูลได้ / หลังจบคลาส" /></span></li>
+              </ul>
+              <P1BookActions lineUrl={lineUrl} class="mt-7" location="offer" />
+            </div>
+            <div class="rounded-3xl bg-black p-6 sm:p-8" data-offer-list>
+              <h3 class="text-[1.15rem] font-bold text-white">สิ่งที่คุณได้ทั้งหมด</h3>
+              <ul class="mt-3 divide-y divide-white/10">
+                {[{ icon: 'people', title: `คลาสสด 2 วัน ครบ ${classModules.length} โมดูล`, value: product.amount }, ...bonuses].map((b, i) => (
+                  <li class="flex items-center gap-3 py-3">
+                    <P1Icon name={i === 0 ? 'laptop' : b.icon} class="size-6 flex-none text-[#DD4155]" />
+                    <span class="min-w-0 flex-1 text-[1rem] leading-[1.5] text-white">{i > 0 && <span class="block text-sm font-semibold text-[#AEAEB2]">โบนัส {i}</span>}<span class="font-semibold"><Phrases words text={b.title} /></span>{i === 0 && <span class="block text-sm text-[#AEAEB2]"><Phrases text="พร้อมวิดีโอทบทวนแยกโมดูล / ดูย้อนหลังได้ 1 ปี" /></span>}</span>
+                    <span class="flex-none text-right text-[0.98rem] font-semibold tabular-nums text-[#E5E5EA]">{b.value ? `฿${baht(b.value)}` : <><span class="block">ประเมินค่า</span>ไม่ได้</>}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 border-t border-white/20 pt-4 text-[1.05rem] font-semibold text-white">รวมมูลค่าทั้งหมด <s class="text-[1.5rem] font-bold tabular-nums text-[#AEAEB2] decoration-[#DD4155] decoration-[3px]">฿{baht(bonusTotal)}</s></p>
+              <p class="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 text-[1.05rem] font-semibold text-white" data-offer-pay>แต่คุณจ่ายเพียง <span class="text-[1.9rem] font-bold leading-none tabular-nums text-[#DD4155]">{priceLabel}</span></p>
+              <a href="#bonus" class="mt-4 inline-flex min-h-11 items-center text-[0.98rem] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">ดูรายละเอียดโบนัสแต่ละชิ้น</a>
             </div>
           </div>
         </div>
@@ -1593,7 +1636,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       <p>ปัน ณัฐพัชร์ <a href="/terms" class="underline underline-offset-4">เงื่อนไขการซื้อคลาส</a> <a href="/privacy" class="ml-3 underline underline-offset-4">นโยบายความเป็นส่วนตัว</a></p>
     </footer>
 
-    <div class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-white/10 bg-black/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 opacity-0 transition duration-200 pointer-events-none motion-reduce:transition-none md:hidden" data-sticky-booking aria-hidden="true">
+    <div class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-white/10 bg-black/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 opacity-0 transition duration-200 pointer-events-none motion-reduce:transition-none md:hidden" data-sticky-booking aria-hidden="true" inert>
       <div class="grid grid-cols-2 gap-2">
         <span data-p1-book class="flex *:w-full"><CTAButton href="#book" label="Book Now" size="lg" data-contact-cta="" data-cta-location="sticky" data-product-code="public-p1-bootcamp" data-cta-event="P1BookNow" /></span>
         <span data-p1-booking class="flex *:w-full"><CTAButton href={lineUrl} label="สอบถาม" size="lg" variant="line" external data-contact-cta="" data-cta-location="sticky" data-product-code="public-p1-bootcamp" /></span>
@@ -1673,7 +1716,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
 
     <script>
       import '../../scripts/p1-book-form';
-      import { paidAdTag } from '../../scripts/line-prefill';
+      import { androidLineIntent, paidAdTag } from '../../scripts/line-prefill';
 
       // Ad visitors send the ad name along, so LINE chats can be counted per ad. The kit buttons stay as they are: that keyword stops matching past 30 characters.
       const adTag = paidAdTag(window.location.search);
@@ -1683,6 +1726,23 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         });
       }
 
+      // One-tap LINE from the Facebook and Instagram browsers on Android. Not tried on a real phone yet, and a blocked intent link could leave a blank page,
+      // so it only runs with ?lineapp=1. shortcut: test-only switch, drop the check once it works on a real Android phone in both apps.
+      const oneTapLine = new URLSearchParams(window.location.search).has('lineapp');
+      document.addEventListener('click', (event) => {
+        const a = oneTapLine && event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href*="/R/oaMessage/"]') : null;
+        const intent = a && androidLineIntent(a.href, navigator.userAgent);
+        if (!a || !intent || a.dataset.ctaLocation === 'book-transfer') return;
+        event.preventDefault();
+        const href = a.href;
+        const fallback = window.setTimeout(() => { window.location.href = href; }, 3000);
+        const stop = () => window.clearTimeout(fallback);
+        window.addEventListener('blur', stop, { once: true });
+        window.addEventListener('pagehide', stop, { once: true });
+        document.addEventListener('visibilitychange', stop, { once: true });
+        window.location.href = intent;
+      });
+
       document.querySelector('[data-gallery-toggle]')?.addEventListener('click', (event) => {
         document.querySelectorAll('[data-gallery-more]').forEach((el) => el.classList.remove('hidden'));
         (event.currentTarget as HTMLElement).remove();
@@ -1691,7 +1751,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       // Sticky bar: show after the hero buttons scroll away, hide over the form and the closing block (both have their own buttons).
       const sticky = document.querySelector<HTMLElement>('[data-sticky-booking]');
       const heroBooking = document.querySelector('#hero-booking');
-      const hideOver = ['#book', '#closing'].map((id) => document.querySelector(id)).filter((el): el is Element => !!el);
+      const hideOver = ['#book', '#closing', '[data-offer-price] [data-p1-actions]'].map((id) => document.querySelector(id)).filter((el): el is Element => !!el);
       const visible = new Set<Element>();
       let heroPassed = false;
       const render = () => {
@@ -1700,6 +1760,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         sticky?.classList.toggle('opacity-0', !show);
         sticky?.classList.toggle('pointer-events-none', !show);
         sticky?.setAttribute('aria-hidden', String(!show));
+        if (sticky) sticky.inert = !show;
       };
       if (sticky && heroBooking && 'IntersectionObserver' in window) {
         const update = () => {
@@ -1713,6 +1774,19 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           render();
         }, { threshold: 0.05 });
         hideOver.forEach((el) => io.observe(el));
+      }
+
+      // The early offer block has its own name, so p1-pricing below keeps counting the full price section as before.
+      const offer = document.querySelector('#offer');
+      if (offer && 'IntersectionObserver' in window) {
+        const seenOffer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          seenOffer.disconnect();
+          try {
+            (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq?.('trackCustom', 'P1-offer', { content_ids: ['public-p1-bootcamp'] });
+          } catch {}
+        }, { threshold: 0.3 });
+        seenOffer.observe(offer);
       }
 
       // Tracking goal: reached the price block once (ViewContent), next to Contact, FormStart and Lead.

@@ -116,3 +116,15 @@ export function rewriteLineLinks(root: ParentNode, oaId: string, angle: string |
   }
   return n;
 }
+
+/**
+ * Android in-app browsers (Facebook, Instagram) do not hand line.me links to the LINE app: they stop on LINE's own "Open LINE" page,
+ * which auto-opens on iPhone only (checked 2026-12-24). This is the exact link behind that page's button, so the chat opens in one tap.
+ * Returns null everywhere the plain link already works.
+ */
+export function androidLineIntent(href: string, ua: string): string | null {
+  if (!/Android/i.test(ua) || !/FB_IAB|FBAN|Instagram/i.test(ua)) return null;
+  const chat = href.match(/^https:\/\/line\.me\/R\/(oaMessage\/@[\w.-]+)\/\?([^#]*)$/);
+  if (!chat) return null;
+  return `intent://${chat[1]}/${chat[2]}#Intent;scheme=line;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=jp.naver.line.android;S.browser_fallback_url=${encodeURIComponent(href)};end`;
+}
