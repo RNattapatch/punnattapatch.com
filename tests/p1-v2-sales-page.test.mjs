@@ -91,10 +91,10 @@ test('v2 stays out of search and keeps the booking form wired', () => {
   assert.doesNotMatch(logos, /denla/i, 'no school logo on the wall');
 });
 
-test('top of the page runs class name, what you learn, fit, proof, instructor (Pun 2026-12-10)', () => {
+test('top of the page runs price, class photos, logos, instructor, then what you learn (Pun 2026-12-24)', () => {
   const html = pageHtml();
   const at = (name) => html.indexOf(`data-section="${name}"`);
-  const order = ['hero', 'outcomes', 'fit', 'proof', 'story'].map(at);
+  const order = ['hero', 'offer', 'trust', 'story', 'statement', 'outcomes', 'fit', 'proof'].map(at);
   assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), `section order ${order}`);
   const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
   assert.equal(visibleText(h1), 'Sales System Design with AI Agents');
@@ -120,8 +120,8 @@ test('round 4: one-line timeline, class gallery after reviews, venue after prici
   const tl = html.slice(html.indexOf('data-timeline'), html.indexOf('data-outline-card', html.indexOf('data-timeline')));
   assert.equal((tl.match(/data-timeline-step/g) ?? []).length, 7, 'seven stops on one line (V2.1)');
   assert.ok(visibleText(tl).includes('หลังเรียน'), 'line ends after class');
-  assert.ok(at('proof') < at('gallery') && at('gallery') < at('story'), 'gallery right after reviews');
-  const gallery = html.slice(at('gallery'), at('story'));
+  assert.ok(at('proof') < at('gallery') && at('gallery') < at('why'), 'gallery right after reviews');
+  const gallery = html.slice(at('gallery'), at('why'));
   assert.ok((gallery.match(/<img/g) ?? []).length >= 20, 'many class photos');
   assert.doesNotMatch(gallery, /bis-stage|IMG_1391|IMG_4630/, 'no BIS (Pun was a learner) or swapped selfies');
   assert.ok(at('pricing') < at('venue') && at('venue') < at('book'), 'venue right after pricing');
@@ -168,13 +168,13 @@ test('evergreen band: principles over model version, before the 2027 update (Pun
 test('round 5: CRM problems, 2027 update, FutureSkill, why, differs, outline, bonus (Pun 2026-12-10)', () => {
   const html = pageHtml();
   const at = (name) => html.indexOf(`data-section="${name}"`);
-  const order = ['hero', 'problems', 'outcomes', 'proof', 'update2027', 'gallery', 'story', 'why-class', 'differs', 'modules', 'bonus', 'pricing'].map(at);
+  const order = ['hero', 'problems', 'outcomes', 'proof', 'update2027', 'gallery', 'why-class', 'differs', 'modules', 'bonus', 'pricing'].map(at);
   assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), `section order ${order}`);
   const problems = html.slice(at('problems'), at('outcomes'));
   assert.ok((problems.match(/<li/g) ?? []).length >= 9, 'problem boxes');
   const update = visibleText(html.slice(at('update2027'), at('gallery')));
   for (const s of ['2027', 'ChatGPT Dots', 'Claude Opus 5.6', 'GPT 6.3 Astra', 'Gemini 4', '30 องค์กร']) assert.ok(update.includes(s), s);
-  const fs = html.slice(html.indexOf('data-futureskill'), at('why'));
+  const fs = html.slice(html.indexOf('data-futureskill'), at('statement'));
   assert.match(fs, /futureskill-logo\.png/);
   assert.match(fs, /futureskill-instructor\.webp/);
   const fsText = visibleText(fs);
@@ -289,4 +289,16 @@ test('the whole offer sits right after the hero: price, bonuses, date, venue (Pu
   const mobile = html.indexOf('data-hero-price-mobile');
   assert.ok(mobile > 0 && mobile < html.indexOf('data-class-facts'), 'phones: price and venue come before the countdown card');
   for (const s of ['bonus', 'pricing', 'venue']) assert.ok(at(s) > 0, `${s} section stays`);
+});
+
+test('under the price: 6 real class photos, then 8 big client logos (Pun 2026-12-24)', () => {
+  const html = pageHtml();
+  const trust = html.slice(html.indexOf('data-section="trust"'), html.indexOf('data-section="story"'));
+  const [photos, logos] = trust.split('data-trust-logos');
+  assert.equal((photos.match(/<img/g) ?? []).length, 6);
+  assert.equal((logos.match(/<img/g) ?? []).length, 8);
+  for (const s of ['nissan', 'roojai', 'futureskill']) assert.ok(logos.includes(`/${s}.`), s);
+  assert.doesNotMatch(trust, /denla/i);
+  for (const [, src] of trust.matchAll(/src="(\/[^"]+)"/g)) assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
+  assert.equal((html.match(/data-section="story"/g) ?? []).length, 1, 'instructor section moved, not copied');
 });

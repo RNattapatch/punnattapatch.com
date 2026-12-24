@@ -335,6 +335,15 @@ const classPhotos = [
   { src: '/p1/class/f570.webp', alt: 'ทีมงานในองค์กรนั่งเรียนคลาส Advance AI and Business Automation' },
   { src: '/p1/speaking/selfie-wave.webp', alt: 'คุณปันเซลฟีกับผู้เรียนที่โบกมือทักทายในห้องเรียน', focus: '50% 85%' },
 ];
+// Trust photos under the price (Pun 2026-12-24): full rooms, Pun teaching at the front, Pun helping learners at their screens.
+const trustPhotos = [
+  { src: '/p1/trust/lecture-full-room.webp', alt: 'คุณปันบรรยายหน้าจอใหญ่ ผู้เรียนนั่งหน้าคอมพิวเตอร์เต็มห้อง', width: 1400, height: 1050 },
+  { src: '/p1/trust/full-room-back.webp', alt: 'ผู้เรียนนั่งเต็มห้องคอมพิวเตอร์ ถ่ายจากท้ายห้อง ขณะคุณปันสอนอยู่หน้าจอ', width: 900, height: 675 },
+  { src: '/p1/trust/help-computer.webp', alt: 'คุณปันก้มช่วยผู้เรียนดูหน้าจอคอมพิวเตอร์', width: 900, height: 675 },
+  { src: '/p1/trust/help-laptop.webp', alt: 'คุณปันก้มช่วยผู้เรียนแก้งานบนแล็ปท็อปที่โต๊ะ', width: 1400, height: 1050, focus: '50% 30%' },
+  { src: '/p1/trust/seminar-front.webp', alt: 'คุณปันถือไมค์บรรยายหน้าห้องสัมมนา ผู้เข้าร่วมนั่งฟังเต็มแถว', width: 900, height: 600 },
+  { src: '/p1/trust/computer-class.webp', alt: 'คุณปันถือไมค์สอนหน้าห้องคอมพิวเตอร์ที่มีผู้เรียนนั่งทำตาม', width: 900, height: 675 },
+];
 // Venue block (Pun 2026-12-10). Hotel photos: official hotel images + meeting rooms Pun sent; map image is the hotel's own.
 const venuePerks = [
   { icon: 'train', title: 'ติดรถไฟฟ้า 2 สาย', detail: 'คุณเดินเชื่อมจาก BTS อโศก / และ MRT สุขุมวิท / ผ่านเทอร์มินอล 21 ได้เลย' },
@@ -368,6 +377,12 @@ const transit = [
 ];
 const MAP_QUERY = encodeURIComponent('Grande Centre Point Hotel Terminal 21 Bangkok');
 const proofLogos = CLIENT_LOGOS.filter((logo) => !logo.src.includes('denla'));
+// Pun 2026-12-24: the best-known names, in this order, under the price. Same source as the full wall.
+const trustLogos = ['nissan', 'roojai', 'futureskill', 'royal-enfield', 'lambretta', 'bangkok-university', 'ramkhamhaeng', 'tni'].map((name) => {
+  const logo = CLIENT_LOGOS.find((l) => l.src.includes(`/${name}.`));
+  if (!logo) throw new Error(`P1 trust logo missing: ${name}`);
+  return logo;
+});
 // Timeline above the module list (Pun 2026-12-10): one long line from day 1 to after class; module numbers match the list below.
 const timelineItems = [
   { kind: 'day', label: 'วันที่ 1', title: 'ปูพื้นฐานฝ่ายขาย / และออกแบบงานขาย / จากปัญหาของทีม' },
@@ -615,6 +630,110 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <p class="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 text-[1.05rem] font-semibold text-white" data-offer-pay>แต่คุณจ่ายเพียง <span class="text-[1.9rem] font-bold leading-none tabular-nums text-[#DD4155]">{priceLabel}</span></p>
               <a href="#bonus" class="mt-4 inline-flex min-h-11 items-center text-[0.98rem] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">ดูรายละเอียดโบนัสแต่ละชิ้น</a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1c Trust (Pun 2026-12-24): right under the price, full rooms and Pun helping learners, then the big client logos. The full gallery and logo wall stay below. -->
+      <section data-section="trust" class="py-16 md:py-24" aria-labelledby="trust-title">
+        <div class={wrap}>
+          <h2 id="trust-title" class={h2}><Phrases text="ผมสอนมาแล้ว / ==มากกว่า 1,000 คน== / ในคลาสและเวทีอบรม" /></h2>
+          <p class:list={[body, 'mt-5 max-w-[40rem]']}><Phrases words text="ถ้าผู้เรียนติดตรงไหน ผมก็เดินไปช่วยดูถึงหน้าจอครับ" /></p>
+        </div>
+        <div class="mx-auto mt-10 grid w-full max-w-[1280px] grid-flow-dense auto-rows-[10.5rem] grid-cols-2 gap-1.5 px-1.5 sm:auto-rows-[13rem] md:auto-rows-[15rem] md:grid-cols-3 md:gap-3 md:px-8" data-trust-photos>
+          {trustPhotos.map((photo, i) => (
+            <figure class:list={['overflow-hidden rounded-lg md:rounded-xl', i % 3 === 0 && 'col-span-2 row-span-2', i === 3 && 'md:col-start-2']}>
+              <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" class="size-full object-cover" style={photo.focus ? `object-position:${photo.focus}` : undefined} />
+            </figure>
+          ))}
+        </div>
+        <div class:list={[wrap, 'mt-14']}>
+          <h3 class="text-[1.4rem] font-bold leading-snug text-white md:text-[1.8rem]"><Phrases text="องค์กรที่ผม / เคยเข้าไปร่วมงานด้วย" /></h3>
+          <ul data-trust-logos class="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 md:gap-3">
+            {trustLogos.map((logo) => (
+              <li class="flex h-24 items-center justify-center rounded-xl bg-white px-5 py-4 md:h-32"><img src={logo.src} alt={logo.alt} loading="lazy" decoding="async" class="max-h-full w-auto max-w-full object-contain" /></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- 1d Story / instructor (checklist 5.1, 9.1, 11.1). Pun 2026-12-24: moved up, right after the class photos and client logos. -->
+      <section data-section="story" class="bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="story-title">
+        <div class:list={[wrap, 'grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14']}>
+          <figure class="-mx-5 md:mx-0">
+            <img src="/lp/inhouse/pun-ceo-profile.jpg" alt="ปัน ณัฐพัชร์ ผู้สอนคลาสนี้" width="800" height="1000" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover md:rounded-2xl" />
+          </figure>
+          <div>
+            <p class={eyebrowRow}><P1Icon name="mic" class="size-[18px] flex-none text-[#DD4155]" />ผู้สอน ปัน ณัฐพัชร์</p>
+            <h2 id="story-title" class:list={[h2, 'mt-3']}><Phrases text="ผมเคยปั้นทีมขาย / จาก==ติดลบสู่ 100 ล้าน== / ภายใน 1 ปี" /></h2>
+            <p class:list={[body, 'mt-6']}>
+              <Phrases words text="ผมเคยเริ่มจากธุรกิจที่ยอดติดลบ ตอนนั้นผมต้องวางระบบทีมขายกับเก็บ data เองทั้งหมด หรือที่เรียกว่างาน Sales Operation จนปั้นยอดขายได้ 100 ล้านบาทภายใน 1 ปี พอผมสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน ผมก็เห็นว่าทีมจะยอมใช้ระบบ ก็ต่อเมื่อระบบช่วยงานที่เขาเจอทุกวัน เลยในคลาสนี้ คุณจะออกแบบงานขายของทีมก่อน แล้วค่อยให้ AI สร้างครับ" />
+            </p>
+            <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl bg-black p-5">
+                <dt class="text-[2rem] font-bold leading-none text-white">100 ล้านบาท</dt>
+                <dd class="mt-3 text-[0.98rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text="ยอดขายที่ผมปั้นได้ภายใน 1 ปี หลังเริ่มจากยอดติดลบ" /></dd>
+              </div>
+              <div class="rounded-2xl bg-black p-5">
+                <dt class="text-[2rem] font-bold leading-none text-white">ทุกวัน</dt>
+                <dd class="mt-3 text-[0.98rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text="ผมใช้ AI Agent ในบริษัทตัวเองทุกวัน แล้วเอาระบบที่ใช้จริงมาสอน" /></dd>
+              </div>
+            </dl>
+            <!-- Pun 2026-12-11: where to see his work + his private services. Facebook = the page Pun confirmed on 2026-09-24. -->
+            <div class="mt-8" data-channels>
+              <p class="text-[1.05rem] font-semibold text-white">คุณดูผลงานต่างๆ ของผมได้ทาง</p>
+              <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                {channels.map((c) => (
+                  <li>
+                    <a href={c.href} target="_blank" rel="me noopener" class="flex h-full items-center gap-3 rounded-xl bg-black p-3 transition hover:bg-white/10">
+                      <P1Icon name={c.icon} class="size-10 flex-none" />
+                      <span class="min-w-0 leading-tight"><span class="block font-semibold text-white">{c.name}</span><span class="block truncate text-sm text-[#AEAEB2]">{c.handle}</span></span>
+                    </a>
+                  </li>
+                ))}
+                <li class="sm:col-span-2">
+                  <a href={SITE.social.line} target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl bg-black p-3 transition hover:bg-white/10">
+                    <img src="/p1/line-qr.png" alt={`QR Code LINE ${LINE_ID}`} width="96" height="96" loading="lazy" class="size-20 flex-none rounded-lg bg-white p-1" />
+                    <span class="flex min-w-0 items-center gap-3"><P1Icon name="line" class="size-10 flex-none" /><span class="leading-tight"><span class="block font-semibold text-white">LINE OA</span><span class="block text-sm text-[#AEAEB2]">{LINE_ID}</span></span></span>
+                  </a>
+                </li>
+              </ul>
+              <div class="mt-6 rounded-2xl border border-white/15 p-5" data-services-cta>
+                <p class="text-[1.05rem] font-semibold leading-[1.6] text-white"><Phrases words text="นอกจากนี้ผมยังมีบริการ Consult และ In-house Training แบบ Private ที่จัดในองค์กรของคุณครับ" /></p>
+                <a href={`${SITE.url}/services`} target="_blank" rel="noopener" data-cta-location="instructor-services" class="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[0.95rem] font-bold text-black transition hover:bg-white/85">สนใจดูรายละเอียด คลิกเลย<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- FutureSkill Instructor block (Pun 2026-12-10): FS artwork + logo on white, paired with proof rings 1 and 2 -->
+        <div class:list={[wrap, 'mt-14 md:mt-20']}>
+          <div class="grid items-center gap-8 rounded-2xl bg-black p-5 sm:p-8 md:grid-cols-[0.85fr_1.15fr] md:gap-12 md:p-10" data-futureskill>
+            <figure class="mx-auto w-full max-w-[22rem] md:max-w-none">
+              <img src="/p1/futureskill-instructor.webp" alt="ภาพประกาศจาก FutureSkill ว่าปัน ณัฐพัชร์ได้รับเลือกเป็น FutureSkill Instructor ประจำปี 2026 ใน AI Academy, Digital Business Academy และ Sales & Customer Academy" width="1080" height="1356" loading="lazy" decoding="async" class="w-full rounded-xl" />
+            </figure>
+            <div>
+              <span class="inline-flex rounded-xl bg-white px-4 py-3"><img src="/logos/futureskill-logo.png" alt="FutureSkill" width="640" height="456" loading="lazy" decoding="async" class="h-14 w-auto" /></span>
+              <h3 class="mt-6 text-[1.5rem] font-bold leading-[1.35] text-white md:text-[2rem]"><Phrases text="ผมเป็น==ผู้สอน== / ==FutureSkill ปี 2026== / ใน 3 Academy" /></h3>
+              <p class:list={[body, 'mt-4']}><Phrases words text="ผมผ่านรอบคัดเลือกด้วยการสอนจริง แล้วได้สอนกับ FutureSkill ใน 3 Academy นี้ครับ" /></p>
+              <ul class="mt-6 space-y-2.5" data-academies>
+                {academies.map((a) => (
+                  <li class="flex items-center gap-3 rounded-xl border border-white/15 px-4 py-3">
+                    <P1Icon name="check" class="size-5 flex-none text-[#DD4155]" stroke={2} />
+                    <span lang="en" class="font-semibold text-white">{a}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="mt-6 text-[0.98rem] leading-[1.7] text-[#E5E5EA]">ผมใช้ AI Agent ในบริษัทตัวเองทุกวัน และสัมภาษณ์ผู้สมัครมาแล้วมากกว่า 1,000 คน เลยเอาทั้งสองเรื่องมาสอนในคลาสนี้ครับ</p>
+            </div>
+          </div>
+        </div>
+        <div class:list={[wrap, 'mt-10']} data-instructor-book>
+          <div class="grid items-center gap-6 md:grid-cols-2 md:gap-10">
+            <div>
+              <h3 class="text-[1.3rem] font-bold leading-snug text-white md:text-[1.6rem]"><Phrases text={`ผมรับรุ่นนี้แค่ ${SEATS} ท่าน / เพราะอยากช่วยคุณแก้ / ตรงที่ติดได้ทันทีครับ`} /></h3>
+              <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-6" location="instructor" />
+            </div>
+            <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} />
           </div>
         </div>
       </section>
@@ -957,87 +1076,6 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         </div>
         <div class="mt-8 text-center">
           <button type="button" class="rounded-full border border-white/25 px-6 py-3 text-[1rem] font-semibold text-white transition hover:border-white active:scale-[0.97]" data-gallery-toggle>ดูภาพบรรยากาศเพิ่มอีก {classPhotos.length - GALLERY_FIRST} ภาพ</button>
-        </div>
-      </section>
-
-      <!-- 8 Story (checklist 5.1, 9.1, 11.1) -->
-      <section data-section="story" class="bg-[#1C1C1E] py-16 md:py-24" aria-labelledby="story-title">
-        <div class:list={[wrap, 'grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14']}>
-          <figure class="-mx-5 md:mx-0">
-            <img src="/lp/inhouse/pun-ceo-profile.jpg" alt="ปัน ณัฐพัชร์ ผู้สอนคลาสนี้" width="800" height="1000" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover md:rounded-2xl" />
-          </figure>
-          <div>
-            <p class={eyebrowRow}><P1Icon name="mic" class="size-[18px] flex-none text-[#DD4155]" />ผู้สอน ปัน ณัฐพัชร์</p>
-            <h2 id="story-title" class:list={[h2, 'mt-3']}><Phrases text="ผมเคยปั้นทีมขาย / จาก==ติดลบสู่ 100 ล้าน== / ภายใน 1 ปี" /></h2>
-            <p class:list={[body, 'mt-6']}>
-              <Phrases words text="ผมเคยเริ่มจากธุรกิจที่ยอดติดลบ ตอนนั้นผมต้องวางระบบทีมขายกับเก็บ data เองทั้งหมด หรือที่เรียกว่างาน Sales Operation จนปั้นยอดขายได้ 100 ล้านบาทภายใน 1 ปี พอผมสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน ผมก็เห็นว่าทีมจะยอมใช้ระบบ ก็ต่อเมื่อระบบช่วยงานที่เขาเจอทุกวัน เลยในคลาสนี้ คุณจะออกแบบงานขายของทีมก่อน แล้วค่อยให้ AI สร้างครับ" />
-            </p>
-            <dl class="mt-8 grid gap-4 sm:grid-cols-2">
-              <div class="rounded-2xl bg-black p-5">
-                <dt class="text-[2rem] font-bold leading-none text-white">100 ล้านบาท</dt>
-                <dd class="mt-3 text-[0.98rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text="ยอดขายที่ผมปั้นได้ภายใน 1 ปี หลังเริ่มจากยอดติดลบ" /></dd>
-              </div>
-              <div class="rounded-2xl bg-black p-5">
-                <dt class="text-[2rem] font-bold leading-none text-white">ทุกวัน</dt>
-                <dd class="mt-3 text-[0.98rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text="ผมใช้ AI Agent ในบริษัทตัวเองทุกวัน แล้วเอาระบบที่ใช้จริงมาสอน" /></dd>
-              </div>
-            </dl>
-            <!-- Pun 2026-12-11: where to see his work + his private services. Facebook = the page Pun confirmed on 2026-09-24. -->
-            <div class="mt-8" data-channels>
-              <p class="text-[1.05rem] font-semibold text-white">คุณดูผลงานต่างๆ ของผมได้ทาง</p>
-              <ul class="mt-4 grid gap-2 sm:grid-cols-2">
-                {channels.map((c) => (
-                  <li>
-                    <a href={c.href} target="_blank" rel="me noopener" class="flex h-full items-center gap-3 rounded-xl bg-black p-3 transition hover:bg-white/10">
-                      <P1Icon name={c.icon} class="size-10 flex-none" />
-                      <span class="min-w-0 leading-tight"><span class="block font-semibold text-white">{c.name}</span><span class="block truncate text-sm text-[#AEAEB2]">{c.handle}</span></span>
-                    </a>
-                  </li>
-                ))}
-                <li class="sm:col-span-2">
-                  <a href={SITE.social.line} target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl bg-black p-3 transition hover:bg-white/10">
-                    <img src="/p1/line-qr.png" alt={`QR Code LINE ${LINE_ID}`} width="96" height="96" loading="lazy" class="size-20 flex-none rounded-lg bg-white p-1" />
-                    <span class="flex min-w-0 items-center gap-3"><P1Icon name="line" class="size-10 flex-none" /><span class="leading-tight"><span class="block font-semibold text-white">LINE OA</span><span class="block text-sm text-[#AEAEB2]">{LINE_ID}</span></span></span>
-                  </a>
-                </li>
-              </ul>
-              <div class="mt-6 rounded-2xl border border-white/15 p-5" data-services-cta>
-                <p class="text-[1.05rem] font-semibold leading-[1.6] text-white"><Phrases words text="นอกจากนี้ผมยังมีบริการ Consult และ In-house Training แบบ Private ที่จัดในองค์กรของคุณครับ" /></p>
-                <a href={`${SITE.url}/services`} target="_blank" rel="noopener" data-cta-location="instructor-services" class="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[0.95rem] font-bold text-black transition hover:bg-white/85">สนใจดูรายละเอียด คลิกเลย<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- FutureSkill Instructor block (Pun 2026-12-10): FS artwork + logo on white, paired with proof rings 1 and 2 -->
-        <div class:list={[wrap, 'mt-14 md:mt-20']}>
-          <div class="grid items-center gap-8 rounded-2xl bg-black p-5 sm:p-8 md:grid-cols-[0.85fr_1.15fr] md:gap-12 md:p-10" data-futureskill>
-            <figure class="mx-auto w-full max-w-[22rem] md:max-w-none">
-              <img src="/p1/futureskill-instructor.webp" alt="ภาพประกาศจาก FutureSkill ว่าปัน ณัฐพัชร์ได้รับเลือกเป็น FutureSkill Instructor ประจำปี 2026 ใน AI Academy, Digital Business Academy และ Sales & Customer Academy" width="1080" height="1356" loading="lazy" decoding="async" class="w-full rounded-xl" />
-            </figure>
-            <div>
-              <span class="inline-flex rounded-xl bg-white px-4 py-3"><img src="/logos/futureskill-logo.png" alt="FutureSkill" width="640" height="456" loading="lazy" decoding="async" class="h-14 w-auto" /></span>
-              <h3 class="mt-6 text-[1.5rem] font-bold leading-[1.35] text-white md:text-[2rem]"><Phrases text="ผมเป็น==ผู้สอน== / ==FutureSkill ปี 2026== / ใน 3 Academy" /></h3>
-              <p class:list={[body, 'mt-4']}><Phrases words text="ผมผ่านรอบคัดเลือกด้วยการสอนจริง แล้วได้สอนกับ FutureSkill ใน 3 Academy นี้ครับ" /></p>
-              <ul class="mt-6 space-y-2.5" data-academies>
-                {academies.map((a) => (
-                  <li class="flex items-center gap-3 rounded-xl border border-white/15 px-4 py-3">
-                    <P1Icon name="check" class="size-5 flex-none text-[#DD4155]" stroke={2} />
-                    <span lang="en" class="font-semibold text-white">{a}</span>
-                  </li>
-                ))}
-              </ul>
-              <p class="mt-6 text-[0.98rem] leading-[1.7] text-[#E5E5EA]">ผมใช้ AI Agent ในบริษัทตัวเองทุกวัน และสัมภาษณ์ผู้สมัครมาแล้วมากกว่า 1,000 คน เลยเอาทั้งสองเรื่องมาสอนในคลาสนี้ครับ</p>
-            </div>
-          </div>
-        </div>
-        <div class:list={[wrap, 'mt-10']} data-instructor-book>
-          <div class="grid items-center gap-6 md:grid-cols-2 md:gap-10">
-            <div>
-              <h3 class="text-[1.3rem] font-bold leading-snug text-white md:text-[1.6rem]"><Phrases text={`ผมรับรุ่นนี้แค่ ${SEATS} ท่าน / เพราะอยากช่วยคุณแก้ / ตรงที่ติดได้ทันทีครับ`} /></h3>
-              <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-6" location="instructor" />
-            </div>
-            <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} />
-          </div>
         </div>
       </section>
 
