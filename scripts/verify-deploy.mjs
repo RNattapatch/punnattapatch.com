@@ -121,7 +121,7 @@ async function catalog() {
   const tmp = mkdtempSync(join(tmpdir(), 'verify-deploy-'));
   try {
     // Generate from origin/main sources exactly as the Cloudflare build does, not from this checkout
-    const tar = execFileSync('git', ['archive', want, 'src/data', 'scripts/gen-catalog.mjs'], { cwd: ROOT });
+    const tar = execFileSync('git', ['archive', want, 'src/data', 'scripts/gen-catalog.mjs'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }); // src/data is over Node's 1 MB default
     execFileSync('tar', ['-x', '-C', tmp], { input: tar });
     mkdirSync(join(tmp, 'public'));
     execFileSync(process.execPath, [join(tmp, 'scripts/gen-catalog.mjs')], { cwd: tmp, stdio: 'ignore' });
