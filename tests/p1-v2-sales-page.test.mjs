@@ -268,6 +268,19 @@ test('credit card shows large in the hero and the calculator sits next to the fr
   assert.ok(existsSync(resolve(root, 'public/p1/commission-calculator.webp')));
 });
 
+test('company quote card sits right under every Book Now + LINE pair (Pun 2026-12-25)', () => {
+  const html = pageHtml();
+  const pairs = html.split('data-p1-actions').slice(1).filter((x) => x.match(/data-cta-location="([^"]+)"/)[1] !== 'header'); // the header row has no room for the card
+  const spots = ['hero', 'offer', 'instructor', 'agent-ways', 'cost', 'pricing', 'closing'];
+  assert.equal(pairs.length, spots.length, 'a new button pair needs the quote card too');
+  for (const spot of [...spots, 'book-choices', 'sticky']) assert.equal(html.split(`data-cta-location="${spot}-quote"`).length - 1, 1, spot);
+  for (const block of pairs) {
+    const quote = block.indexOf('data-p1-quote');
+    const kit = block.indexOf('data-p1-kit-row');
+    assert.ok(quote > block.indexOf('data-p1-booking') && (kit === -1 || quote < kit));
+  }
+});
+
 test('the page uses one card shadow, black at 8 percent (Pun 2026-12-24)', () => {
   const source = readFileSync(resolve(root, 'src/pages/p1/index.astro'), 'utf8');
   assert.match(source, /--p1-shadow: 2px 4px 12px rgb\(0 0 0 \/ \.08\)/);

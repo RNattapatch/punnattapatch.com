@@ -3,10 +3,12 @@
 // Pun 2026-12-19: a sky-blue free-kit button sits under the pair (pulses) so people not ready to pay still take one step.
 import CTAButton from './CTAButton.astro';
 import P1KitButton from './p1/P1KitButton.astro';
+import P1QuoteLink from './p1/P1QuoteLink.astro';
 
 interface Props {
   lineUrl: string;
   kitUrl?: string;
+  quoteUrl?: string;
   size?: 'md' | 'lg';
   bookLabel?: string;
   lineLabel?: string;
@@ -14,7 +16,7 @@ interface Props {
   location?: string;
   bookHref?: string;
 }
-const { lineUrl, kitUrl, size = 'lg', bookLabel = 'Book Now จองที่นั่ง', lineLabel = 'สอบถามรายละเอียด', class: extra = '', location, bookHref = '#book' } = Astro.props;
+const { lineUrl, kitUrl, quoteUrl, size = 'lg', bookLabel = 'Book Now จองที่นั่ง', lineLabel = 'สอบถามรายละเอียด', class: extra = '', location, bookHref = '#book' } = Astro.props;
 // data-contact-cta lets ContactTracking fire FormStart (Book Now) or Contact (LINE) per button location.
 const track = location ? { 'data-contact-cta': '', 'data-cta-location': location, 'data-product-code': 'public-p1-bootcamp' } : {};
 ---
@@ -26,6 +28,11 @@ const track = location ? { 'data-contact-cta': '', 'data-cta-location': location
   <span data-p1-booking class="flex *:w-full sm:*:w-auto">
     <CTAButton href={lineUrl} label={lineLabel} size={size} variant="line" external {...track} />
   </span>
+  {quoteUrl && (
+    <span class="flex sm:basis-full">
+      <P1QuoteLink href={quoteUrl} location={location ?? 'unknown'} />
+    </span>
+  )}
   {kitUrl && (
     <span class="flex sm:basis-full" data-p1-kit-row>
       <P1KitButton href={kitUrl} location={location ?? 'unknown'} />

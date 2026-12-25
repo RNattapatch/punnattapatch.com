@@ -1,6 +1,8 @@
 ---
 // Pun 2026-12-19: a way in for buyers who pay through company purchasing (quote first, company expense).
+// Pun 2026-12-25: large card under every Book Now + LINE pair, after the first company asked for a quote from this page.
 // Opens LINE with a prefilled request; P1Quote lets Events Manager count it apart from Book Now and plain questions.
+import Phrases from './Phrases.astro';
 interface Props {
   href: string;
   location: string;
@@ -9,7 +11,30 @@ interface Props {
 const { href, location, class: extra = '' } = Astro.props;
 ---
 
-<p class:list={['flex gap-2 text-[0.95rem] leading-6 text-[#C9D6DF]', extra]} data-p1-quote>
-  <svg class="mt-[3px] size-[18px] flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6" /></svg>
-  <span class="min-w-0 flex-1"><a href={href} target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white" data-contact-cta="" data-cta-location={`${location}-quote`} data-product-code="public-p1-bootcamp" data-cta-event="P1Quote">ขอใบเสนอราคาในนามบริษัท</a> <span class="inline-block">แล้วบริษัทลงเป็นค่าใช้จ่ายได้ครับ</span></span>
-</p>
+<a href={href} target="_blank" rel="noopener noreferrer" class:list={['p1-quote-card', extra]} data-p1-quote data-contact-cta="" data-cta-location={`${location}-quote`} data-product-code="public-p1-bootcamp" data-cta-event="P1Quote">
+  <svg class="size-10 flex-none text-[#C8374B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6" /></svg>
+  <span class="min-w-0 flex-1"><span class="block text-[1.3rem] font-bold leading-[1.35] sm:text-[1.45rem]"><span class="inline-block">ขอใบเสนอราคา</span><span class="inline-block">ในนามบริษัทได้</span></span><span class="mt-0.5 block text-[0.95rem] leading-6"><Phrases text="บริษัทลงเป็นค่าใช้จ่ายได้ / กดขอทาง LINE ได้เลยครับ" /></span></span>
+  <svg class="size-5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+</a>
+
+<style>
+  /* Sand with navy text reads the same on the navy hero, black and white blocks, so it needs no light-theme override. */
+  .p1-quote-card {
+    display: flex;
+    width: 100%;
+    max-width: 30rem;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    border-radius: 1rem;
+    background: #f5e6c8;
+    color: #072b4e;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: transform 100ms ease-out, background 0.15s ease;
+  }
+  .p1-quote-card:hover { background: #fbf1dc; }
+  .p1-quote-card:active { transform: scale(0.98); }
+  .p1-quote-card:focus-visible { outline: 3px solid #dd4155; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .p1-quote-card { transition: none; } .p1-quote-card:active { transform: none; } }
+</style>

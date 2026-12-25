@@ -588,12 +588,11 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <li class="hidden gap-3 md:flex" data-hero-price><P1Icon name="gift" class="mt-0.5 size-5 flex-none text-[#FF8A97]" /><span>ค่าเรียน <span class="font-semibold text-white">{priceLabel} ต่อท่าน</span> <a href="#offer" class="inline-block font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">พร้อมโบนัส 6 ชิ้น</a></span></li>
             </ul>
             <div class="mt-6">
-              <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} location="hero" />
+              <P1BookActions lineUrl={lineUrl} quoteUrl={quoteUrl} kitUrl={kitUrl} location="hero" />
               <p class="mt-3 flex items-center gap-2 text-sm text-[#C9D6DF] md:hidden" data-card-line>
                 <svg class="size-[18px] flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" /><path d="M2.5 10h19M6 15h4" /></svg>
                 จ่ายด้วยบัตรเครดิตผ่าน Stripe บนหน้านี้ได้เลย
               </p>
-              <P1QuoteLink href={quoteUrl} location="hero" class="mt-2" />
             </div>
           </div>
         </div>
@@ -614,7 +613,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                 <!-- Pun 2026-12-24: say early that the class comes with replay videos. -->
                 <li class="flex gap-3" data-offer-replay><P1Icon name="check" class="mt-0.5 size-6 flex-none text-[#DD4155]" stroke={2.2} /><span><span class="font-bold text-white"><Phrases text="คุณดูวิดีโอย้อนหลังได้ 1 ปี" /></span><Phrases text="เลยกลับมาทบทวน / ทีละโมดูลได้ / หลังจบคลาส" /></span></li>
               </ul>
-              <P1BookActions lineUrl={lineUrl} class="mt-7" location="offer" />
+              <P1BookActions lineUrl={lineUrl} quoteUrl={quoteUrl} class="mt-7" location="offer" />
             </div>
             <div class="rounded-3xl bg-black p-6 sm:p-8" data-offer-list>
               <h3 class="text-[1.15rem] font-bold text-white">สิ่งที่คุณได้ทั้งหมด</h3>
@@ -739,7 +738,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <div class="grid items-center gap-6 md:grid-cols-2 md:gap-10">
             <div>
               <h3 class="text-[1.3rem] font-bold leading-snug text-white md:text-[1.6rem]"><Phrases text={`ผมรับรุ่นนี้แค่ ${SEATS} ท่าน / เพราะอยากช่วยคุณแก้ / ตรงที่ติดได้ทันทีครับ`} /></h3>
-              <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-6" location="instructor" />
+              <P1BookActions lineUrl={lineUrl} quoteUrl={quoteUrl} kitUrl={kitUrl} class="mt-6" location="instructor" />
             </div>
             <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} />
           </div>
@@ -1064,7 +1063,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             ))}
           </ol>
           <p class:list={[body, 'mt-8 max-w-[44rem]']} data-agent-core><Phrases words text="คุณใช้หลักเดียวกันกับทั้ง 2 แบบ คือเขียนแฟ้มประจำตัวให้ AI รู้จักฝ่ายขายของบริษัท ให้ AI อ่านราคาจากไฟล์ และให้คนอนุมัติก่อนส่งงานออกทุกครั้ง พอเครื่องมือเปลี่ยนในปีหน้า คุณก็ยังใช้หลักนี้ต่อได้ครับ" /></p>
-          <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-10" location="agent-ways" />
+          <P1BookActions lineUrl={lineUrl} quoteUrl={quoteUrl} kitUrl={kitUrl} class="mt-10" location="agent-ways" />
         </div>
       </section>
 
@@ -1376,7 +1375,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             </div>
             <figcaption class="mt-4 text-sm leading-6 text-[#AEAEB2]">ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท บวกประกันสังคมฝั่งนายจ้าง 875 บาทต่อเดือน เทียบกับบัญชี AI 20 USD ปัดเป็น 700 บาทต่อเดือน ทั้งสองแถวเป็นบาทต่อปี โดย AI ช่วยเฉพาะงานบันทึก เอกสาร และรายงาน และคนยังต้องอนุมัติก่อนใช้ทุกครั้ง ผมยังไม่ได้นับโบนัส การขึ้นเงินเดือน ค่าประกาศหาคน คอมพิวเตอร์ และเวลาที่หัวหน้าต้องสอนงานคนใหม่ เลยตัวเลขจริงของบริษัทคุณน่าจะสูงกว่านี้ครับ ส่วนราคาของ ผมใช้ราคาขายในไทยเดือน {CHECKED} ค่าแพ็กเกจ AI ตัวท็อปคิดที่ 200 USD ต่อคนต่อเดือน ทริปญี่ปุ่นตีคนละ 50,000 บาท สุกี้ตี๋น้อยใช้ราคาบุฟเฟต์สาขาทั่วไป และนับเฉพาะชิ้นเต็ม</figcaption>
           </figure>
-          <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-10" location="cost" />
+          <P1BookActions lineUrl={lineUrl} quoteUrl={quoteUrl} kitUrl={kitUrl} class="mt-10" location="cost" />
         </div>
       </section>
 
@@ -1466,8 +1465,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <ul class="mt-3 space-y-2.5">{prepare.map((x) => <li class="flex gap-3 text-[1rem] leading-[1.65] text-[#E5E5EA]"><span class="mt-[0.7em] size-1.5 flex-none rounded-full bg-[#AEAEB2]" aria-hidden="true"></span><span><Phrases words text={x} /></span></li>)}</ul>
             </div>
           </div>
-          <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-10" location="pricing" />
-          <P1QuoteLink href={quoteUrl} location="pricing" class="mt-5" />
+          <P1BookActions lineUrl={lineUrl} quoteUrl={quoteUrl} kitUrl={kitUrl} class="mt-10" location="pricing" />
         </div>
       </section>
 
@@ -1644,8 +1642,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             </div>
             <!-- Pun 2026-12-19: people who leave at the payment step still get one smaller step (free kit) or a company quote. -->
             <div class="mt-5 flex flex-col gap-4" data-book-more>
-              <P1KitButton href={kitUrl} location="book-choices" />
               <P1QuoteLink href={quoteUrl} location="book-choices" />
+              <P1KitButton href={kitUrl} location="book-choices" />
             </div>
           </div>
         </div>
@@ -1679,8 +1677,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <li class="flex gap-3"><span class="font-bold text-[#DD4155]">1</span>มากี่ท่าน</li>
               <li class="flex gap-3"><span class="font-bold text-[#DD4155]">2</span>ธุรกิจชื่ออะไร ทำเกี่ยวกับด้านไหน</li>
             </ol>
-            <P1BookActions lineUrl={lineUrl} kitUrl={kitUrl} class="mt-8" location="closing" />
-            <P1QuoteLink href={quoteUrl} location="closing" class="mt-5" />
+            <P1BookActions lineUrl={lineUrl} quoteUrl={quoteUrl} kitUrl={kitUrl} class="mt-8" location="closing" />
             <p class="mt-5 text-sm text-[#AEAEB2]">รุ่นแรกรับแค่ {SEATS} ท่าน ทีมงานยืนยันที่นั่งให้หลังได้รับชำระเงินครับ</p>
           </div>
           <div class="flex items-center gap-4 rounded-2xl bg-black p-5 sm:gap-5 sm:p-6 md:flex-col md:text-center" data-line-qr>
@@ -1694,7 +1691,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       </section>
     </main>
 
-    <footer class="border-t border-white/10 py-8 pb-28 text-center text-sm text-[#AEAEB2] md:pb-8">
+    <footer class="border-t border-white/10 py-8 pb-40 text-center text-sm text-[#AEAEB2] md:pb-8">
       <p>ปัน ณัฐพัชร์ <a href="/terms" class="underline underline-offset-4">เงื่อนไขการซื้อคลาส</a> <a href="/privacy" class="ml-3 underline underline-offset-4">นโยบายความเป็นส่วนตัว</a></p>
     </footer>
 
@@ -1703,6 +1700,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         <span data-p1-book class="flex *:w-full"><CTAButton href="#book" label="Book Now" size="lg" data-contact-cta="" data-cta-location="sticky" data-product-code="public-p1-bootcamp" data-cta-event="P1BookNow" /></span>
         <span data-p1-booking class="flex *:w-full"><CTAButton href={lineUrl} label="สอบถาม" size="lg" variant="line" external data-contact-cta="" data-cta-location="sticky" data-product-code="public-p1-bootcamp" /></span>
       </div>
+      <a href={quoteUrl} target="_blank" rel="noopener noreferrer" class="-mb-1 mt-1 flex min-h-11 items-center justify-center text-[0.95rem] font-semibold text-white underline decoration-white/30 underline-offset-4" data-contact-cta="" data-cta-location="sticky-quote" data-product-code="public-p1-bootcamp" data-cta-event="P1Quote">ขอใบเสนอราคาในนามบริษัทได้</a>
     </div>
 
     <ContactTracking />
