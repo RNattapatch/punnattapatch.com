@@ -1,17 +1,21 @@
 // Interface for /free/commission-calculator. One state object, redrawn after every change, kept in localStorage only.
 import { flatPlan, stairPlan, pieceAt, comm, staysAbove, teamCost, salesGoal, hirePlan, roleCost, hiringAnswer } from './calc.js';
+import { costZone, payZone } from './territory.js';
 
 const $ = (i) => document.getElementById(i), all = (q, e = document) => [...e.querySelectorAll(q)];
 const fmt = (n) => Math.round(n).toLocaleString('en-US'), pct = (n) => (+n.toFixed(2)).toString(), p1 = (n) => (+n.toFixed(1)).toString();
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const num = (s, max = 1e10) => Math.min(max, Math.max(0, parseFloat(String(s).replace(/[^\d.]/g, '')) || 0));
-const LIMIT = { flat: 100, gm: 100, grow: 1000, lost: 100, hand: 100, ramp: 12 }, VIEWS = ['commission', 'headcount', 'cost', 'teams', 'guide'], KEY = 'pn_sales_planner_1';
+const LIMIT = { flat: 100, gm: 100, grow: 1000, lost: 100, hand: 100, ramp: 12, days: 31, hours: 14, meet: 240, speed: 120, near: 200, trip: 14, rate: 100 }, ZLIMIT = { reps: 6, visits: 500 }, VIEWS = ['commission', 'headcount', 'territory', 'cost', 'teams', 'guide'], KEY = 'pn_sales_planner_1';
 const KIND = { team: 'ยอดที่ทีมดูแล (%)', fresh: 'ยอดลูกค้าใหม่ (%)', old: 'ยอดลูกค้าเก่า (%)', case: 'ลูกค้าที่ส่งต่อ (บาทต่อราย)', none: 'ไม่มี' };
 const role = (name, n, base, oth, kind, rate) => ({ name, n, base, oth, kind, rate });
 const demo = () => ({
   x: 800000, flat: 3, mode: 'part', base: 35000, oth: 10000, gm: 20,
   tiers: [{ from: 200000, rate: 2 }, { from: 400000, rate: 3 }, { from: 600000, rate: 4 }, { from: 1000000, rate: 5 }],
   team: [{ name: 'เซลล์ 1', sales: 1200000 }, { name: 'เซลล์ 2', sales: 800000 }, { name: 'เซลล์ 3', sales: 450000 }],
+  home: 'กรุงเทพมหานคร', misc: 2000, rate: 4, hotel: 700, days: 20, hours: 8, meet: 60, speed: 60, near: 15, trip: 5, tz: 0,
+  zones: [{ name: 'กรุงเทพฯ และปริมณฑล', reps: 1, visits: 60, sell: 1200000, local: false }, { name: 'ชลบุรีและระยอง', reps: 1, visits: 50, sell: 800000, local: false }, { name: 'ภาคเหนือตอนบน', reps: 1, visits: 25, sell: 450000, local: false }],
+  of: Object.fromEntries(['กรุงเทพมหานคร นนทบุรี ปทุมธานี สมุทรปราการ นครปฐม สมุทรสาคร', 'ชลบุรี ระยอง ฉะเชิงเทรา', 'เชียงใหม่ เชียงราย ลำพูน ลำปาง'].flatMap((l, i) => l.split(' ').map((p) => [p, i]))),
   cur: 100000000, grow: 5, lost: 5, hand: 10, cap: 1000000, ramp: 3, pp: 'stair', pick: null, cases: 20, li: 1,
   lays: [
     { name: 'เซลล์คนเดียวดูแลจนจบ', how: 'เซลล์หาลูกค้า ปิดการขาย และดูแลต่อเอง', rows: [role('เซลล์ภาคสนาม', 2, 35000, 10000, 'team', 3)] },
@@ -46,9 +50,10 @@ function layRows() {
 }
 function fill(skip) {
   all('[data-s]').forEach((e) => { if (e !== skip) e.value = e.inputMode === 'decimal' ? pct(S[e.dataset.s]) : fmt(S[e.dataset.s]); });
-  all('[name=mode],[name=pp]').forEach((e) => { e.checked = S[e.name] === e.value; });
+  all('[name=mode],[name=pp],[name=pp2]').forEach((e) => { e.checked = S[e.name === 'pp2' ? 'pp' : e.name] === e.value; });
+  if (G) $('z-home').value = P[home()].name;
 }
-function rows() { tierRows(); teamRows(); layRows(); roleRows(); fill(); scale(); calc(); }
+function rows() { tierRows(); teamRows(); layRows(); roleRows(); if (G) { zoneRows(); provRows(); } fill(); scale(); calc(); }
 
 // ---- results ----
 function commission() {
@@ -75,8 +80,8 @@ function headcount() {
   const g = salesGoal(S), P = S.pp === 'flat' ? F : T, { need, gain, loss } = hiringAnswer(P, g, S), money = (v) => (v < 0 ? `ขาด ${fmt(-v)}` : `เหลือ ${fmt(v)}`);
   const n = Math.min(300, S.pick || need || 1), from = Math.max(1, Math.min(n, need || 1) - 3), R = Array.from({ length: Math.min(12, Math.max(6, n - from + 1)) }, (_, i) => hirePlan(P, from + i, g.team, S)), me = R.find((x) => x.n === n) || hirePlan(P, n, g.team, S), gp = (g.fresh * S.gm) / 100, max = Math.max(...R.map((x) => x.cost), gp, 1);
   const status = (x) => (need === null ? 'ใส่ยอดต่อคนก่อน' : x.n < need ? 'เป้าสูงเกินกำลัง' : gain(x.n) < 0 ? 'ต้นทุนเกินกำไร' : x.n === need ? 'พอดีกับเป้า' : 'มีกำลังเหลือ');
-  $('pp-flat').textContent = `Flat rate ${pct(S.flat)}%`;
-  $('pp-stair').textContent = S.tiers.length ? `ขั้นบันได ${pct(Math.min(...S.tiers.map((t) => t.rate)))} ถึง ${pct(Math.max(...S.tiers.map((t) => t.rate)))}%` : 'ขั้นบันได (ยังไม่มีขั้น)';
+  all('[data-pp=flat]').forEach((e) => { e.textContent = `Flat rate ${pct(S.flat)}%`; });
+  all('[data-pp=stair]').forEach((e) => { e.textContent = S.tiers.length ? `ขั้นบันได ${pct(Math.min(...S.tiers.map((t) => t.rate)))} ถึง ${pct(Math.max(...S.tiers.map((t) => t.rate)))}%` : 'ขั้นบันได (ยังไม่มีขั้น)'; });
   let say, more = '';
   if (need === null) say = 'ใส่ยอดที่เซลล์ 1 คนทำได้ก่อน แล้วจะเห็นจำนวนคนที่พอดี';
   else if (g.team <= 0) say = 'เป้านี้ยังไม่มียอดให้เซลล์ใหม่รับผิดชอบ จึงยังไม่ต้องรับคนเพิ่ม';
@@ -133,6 +138,88 @@ function teams(g) {
   [...$('roles').tBodies[0].rows].forEach((r, i) => { r.cells[6].textContent = fmt(roleCost(S.lays[S.li].rows[i], g, S.cases)); });
   $('addr').disabled = S.lays[S.li].rows.length >= 8;
 }
+// ---- territory: which seller drives where, and what the month costs ----
+const HUE = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#c23a3a'], DARK = [1, 2, 3, 4]; // DARK: hues that need dark text
+const AREA = { all: [-8, -8, 558, 1016], bkk: [49, 318, 270, 230], n: [-6, -6, 303, 406], ne: [222, 134, 326, 307], e: [197, 402, 175, 210], s: [26, 528, 290, 478] };
+const FLOOR = { days: 1, hours: 4, meet: 10, speed: 20, trip: 1 }, letter = (i) => String.fromCharCode(65 + i), sign = (v) => (v < 0 ? `ลด ${p1(-v)}%` : `เพิ่ม ${p1(v)}%`);
+const zoneName = (i) => `เขต ${i + 1} ${esc(S.zones[i].name)}`, minus = (v) => (v < -0.5 ? `ขาด ${fmt(-v)}` : fmt(v));
+let G, P, seen1 = null;
+async function loadMap() {
+  if (G) return;
+  try { G = (await import('../../data/sales-territory.json')).default; } catch { $('maperr').hidden = false; return; }
+  $('maperr').hidden = true; P = G.provinces;
+  P.forEach((p) => { p.biz_pct = (p.biz_now / p.biz_prev - 1) * 100; p.mfg_pct = (p.mfg_now / p.mfg_prev - 1) * 100; });
+  $('z-home').innerHTML = P.map((p) => `<option>${p.name}</option>`).join('');
+  $('map').innerHTML = `<g>${P.map((p, i) => `<path d="${p.d}" data-i="${i}"/>`).join('')}</g><g class="tx"></g>`;
+  zoneRows(); fill(); calc();
+}
+const home = () => Math.max(0, P.findIndex((p) => p.name === S.home));
+function zoneRows() {
+  const f = (i, k, l, v) => `<label class="sp-field" for="z${i}${k}"><span>${l}</span>${input(`z${i}${k}`, `data-z="${i}" data-k="${k}"`, fmt(v), `${l} เขต ${i + 1}`)}</label>`;
+  $('zones').innerHTML = S.zones.map((z, i) => `<article class="sp-zone" style="--c:${HUE[i]};--on:${DARK.includes(i) ? '#1e1b16' : '#fff'}"><div class="top"><b class="chip">${i + 1}</b>${input(`z${i}name`, `data-z="${i}" data-k="name"`, esc(z.name), `ชื่อเขต ${i + 1}`, 'text')}<button type="button" class="sp-btn" data-pickz="${i}"></button><button type="button" class="sp-x" data-delz="${i}" aria-label="ลบเขต ${i + 1}"${S.zones.length < 2 ? ' disabled' : ''}>ลบ</button></div><div class="sp-grid">${f(i, 'reps', 'เซลล์ (คน)', z.reps)}${f(i, 'visits', 'เข้าพบต่อเดือน (ครั้ง)', z.visits)}${f(i, 'sell', 'เป้าขายต่อเดือน (บาท)', z.sell)}<label class="sp-field" for="z${i}local"><span>เซลล์เริ่มวิ่งจาก</span><select id="z${i}local" data-z="${i}" data-k="local"><option value="">บริษัท</option><option value="1"${z.local ? ' selected' : ''}>บ้านในพื้นที่</option></select></label></div><div class="res"></div></article>`).join('');
+  $('addz').disabled = S.zones.length >= HUE.length;
+}
+function provRows() {
+  if (!G || !$('provmore').open) return;
+  const h = home(), key = $('z-sort').value, val = (i) => (key === 'km' ? -G.km[h][i] : key === 'estates' ? P[i].estates.length : P[i][key]);
+  $('provs').tBodies[0].innerHTML = P.map((_, i) => i).sort((a, b) => val(b) - val(a)).map((i) => {
+    const p = P[i], z = S.of[p.name], ch = (v) => cell('เทียบปีก่อน', sign(v), v < 0 ? 'num loss' : 'num');
+    return `<tr>${cell('จังหวัด', `<b>${p.name}</b>`)}${cell('เขต', `<select id="pz${i}" data-prov="${p.name}" aria-label="เขตของ${p.name}"><option value="">ไม่มีเขต</option>${S.zones.map((x, j) => `<option value="${j}"${j === z ? ' selected' : ''}>${j + 1} ${esc(x.name)}</option>`).join('')}</select>`)}${cell('โรงงาน', fmt(p.factories), 'num')}${cell('นิคม', p.estates.length, 'num')}${cell('ธุรกิจ', fmt(p.biz_now), 'num')}${ch(p.biz_pct)}${cell('ภาคการผลิต', fmt(p.mfg_now), 'num')}${ch(p.mfg_pct)}${cell('ห่างจากบริษัท', `${fmt(G.km[h][i])} กม.`, 'num')}</tr>`;
+  }).join('');
+}
+function assign(name, z) { if (z === undefined) delete S.of[name]; else S.of[name] = z; provRows(); calc(); }
+function showProv(i) {
+  if (i === null) { $('prov').innerHTML = '<p class="sp-note">แตะหรือชี้ที่จังหวัด แล้วจะเห็นจำนวนโรงงาน ธุรกิจ และรายชื่อนิคม</p>'; return; }
+  const p = P[i], z = S.of[p.name]; seen1 = i;
+  $('prov').innerHTML = `<h3>${p.name} <small>${z === undefined ? 'ยังไม่มีเขต' : zoneName(z)}</small></h3><dl class="sp-dl">${dl([['โรงงาน', `${fmt(p.factories)} แห่ง`], ['ธุรกิจ', `${fmt(p.biz_now)} ราย <small>${sign(p.biz_pct)}</small>`], ['ภาคการผลิต', `${fmt(p.mfg_now)} ราย <small>${sign(p.mfg_pct)}</small>`], ['ภาคการค้า', `${fmt(p.trade_now)} ราย`], ['ห่างจากบริษัท', `${fmt(G.km[home()][i])} กม.`]])}</dl>${p.estates.length ? `<p><b>นิคม ${p.estates.length} แห่ง</b> ${esc(p.estates.join(', '))}</p>` : '<p>ไม่มีนิคมในรายชื่อของ กนอ.</p>'}${p.sez ? `<p class="sp-note">บางพื้นที่ของจังหวัดอยู่ใน ${esc(p.sez)}</p>` : ''}`;
+}
+function drawMap(Z) {
+  const by = $('z-color').value, v = AREA[$('z-area').value], svg = $('map'), scale = svg.clientWidth / v[2], heat = by !== 'zone', val = (p) => (by === 'estates' ? p.estates.length : p[by]), top = heat ? Math.sqrt(Math.max(...P.map(val))) : 1;
+  const who = (i, z) => Z[z]?.team.flatMap((r, k) => (r.stops.some((x) => x.i === i) ? [k] : [])) || [];
+  const color = (p, i) => {
+    const z = S.of[p.name], mix = (c, k) => `color-mix(in srgb, ${c} ${Math.round(k)}%, #fff)`;
+    if (by.endsWith('_pct')) return mix(val(p) < 0 ? '#a12620' : '#1f7a4d', 8 + Math.min(1, Math.abs(val(p)) / 6) * 80);
+    if (heat) return val(p) ? mix('#1f5fa8', 6 + (Math.sqrt(val(p)) / top) * 88) : '#fff';
+    return z === undefined ? '#fff' : mix(HUE[z], Math.max(40, 100 - (who(i, z)[0] || 0) * 25));
+  };
+  svg.setAttribute('viewBox', v.join(' ')); svg.classList.toggle('heat', heat);
+  all('path', svg).forEach((e, i) => { e.style.fill = color(P[i], i); e.classList.toggle('on', S.of[P[i].name] === S.tz); });
+  svg.lastElementChild.innerHTML = P.map((p, i) => {
+    const z = S.of[p.name], n = val(p), t = heat ? (by.endsWith('_pct') ? `${n > 0 ? '+' : ''}${p1(n)}%` : n ? fmt(n) : '') : z === undefined ? '' : `${z + 1}${S.zones[z].reps > 1 ? who(i, z).map(letter).join('') : ''}`;
+    return t && p.r * scale >= 4 + t.length * 3 ? `<text x="${p.x}" y="${p.y}" font-size="${13 / scale}" style="stroke-width:${3 / scale}">${t}</text>` : '';
+  }).join('');
+  $('maphelp').textContent = !heat ? `แตะจังหวัดเพื่อเพิ่มเข้าเขต ${S.tz + 1} ${S.zones[S.tz].name} แล้วแตะซ้ำเพื่อเอาออก` : by.endsWith('_pct') ? 'สีเขียวคือเพิ่มขึ้นจากปี 2567 ส่วนสีแดงคือลดลง ถ้าอยากแบ่งเขตให้เปลี่ยนสีกลับเป็นเขตของเซลล์' : 'สีเข้มคือมีจำนวนมาก ถ้าอยากแบ่งเขตให้เปลี่ยนสีกลับเป็นเขตของเซลล์';
+}
+const legs = (z, com) => [[z.fixed, 'base'], [z.road, 'navy'], [z.stay, 'hotel'], [com, 'stair']];
+function territory() {
+  if (!G || view !== 'territory') return;
+  const a = { fixed: S.base + S.misc, ...Object.fromEntries(['rate', 'hotel', 'near', 'days', 'hours', 'meet', 'speed', 'trip'].map((k) => [k, Math.max(FLOOR[k] || 0, S[k])])) }, h = home(), weight = (i) => P[i][$('z-by').value], plan = S.pp === 'flat' ? F : T;
+  const lists = S.zones.map((_, z) => P.flatMap((p, i) => (S.of[p.name] === z ? [i] : [])));
+  const run = (i, more) => costZone({ list: lists[i], visits: S.zones[i].visits, reps: Math.max(1, S.zones[i].reps), local: S.zones[i].local, sell: S.zones[i].sell, ...more }, h, G.km, weight, a);
+  const Z = S.zones.map((_, i) => run(i)), pay = Z.map((z) => z && payZone(z, plan, S.gm)), used = Z.map((z, i) => i).filter((i) => Z[i]), tot = (f) => used.reduce((s, i) => s + f(Z[i], pay[i]), 0), bad = used.filter((i) => !Z[i].reach), slow = used.filter((i) => Z[i].reach && !Z[i].fit);
+  all('.sp-zone').forEach((e, i) => {
+    const z = Z[i], b = e.querySelector('[data-pickz]'); e.classList.toggle('on', i === S.tz); b.textContent = i === S.tz ? 'กำลังเลือก' : 'เลือกเขตนี้'; b.setAttribute('aria-pressed', i === S.tz);
+    const sum = (k) => lists[i].reduce((s, j) => s + (k === 'estates' ? P[j].estates.length : P[j][k]), 0);
+    e.querySelector('.res').innerHTML = !z ? '<p class="sp-note">เขตนี้ยังไม่มีจังหวัด เลือกเขตนี้แล้วแตะจังหวัดบนแผนที่</p>' : !z.reach ? `<p class="loss">มีจังหวัดที่ไกลเกินกว่าจะไปกลับในทริปเดียว ลองให้เซลล์เริ่มวิ่งจากบ้านในพื้นที่ หรือเพิ่มจำนวนวันที่ค้างได้</p>` : `<dl class="sp-dl">${dl([['วันวิ่งต่อคนต่อเดือน', `<span class="${z.fit ? '' : 'loss'}">${fmt(Math.ceil(z.days - 1e-9))} จาก ${fmt(a.days)} วัน</span>`], ['ระยะทางต่อเดือน', `${fmt(z.km)} กม.`], ['บริษัทจ่ายต่อเดือน', `${fmt(pay[i].total)} บาท`], ['ยอดที่เริ่มคุ้มค่าจ้าง', pay[i].even === null ? 'ค่าคอมกินกำไรหมด' : `${fmt(Math.ceil(pay[i].even))} บาท`]])}</dl>${z.fit ? '' : '<p class="loss">เขตนี้วิ่งไม่ทัน ลองเพิ่มเซลล์ ลดจำนวนครั้ง หรือให้เซลล์เริ่มวิ่งจากบ้านในพื้นที่</p>'}${z.team.map((r, k) => `<p class="rep"><b>เซลล์ ${i + 1}${z.reps > 1 ? letter(k) : ''}</b> ${r.stops.map((x) => `<span class="nb">${P[x.i].name} ${x.v} ครั้ง</span>`).join(' ')}${r.base !== h ? ` <span class="nb">เริ่มจาก${P[r.base].name}</span>` : ''}${r.nights ? ` <span class="nb">ออกต่างจังหวัด ${r.trips} รอบ ค้าง ${r.nights} คืน</span>` : ''}</p>`).join('')}<p class="sp-note">ในเขตนี้มีโรงงาน ${fmt(sum('factories'))} แห่ง นิคม ${sum('estates')} แห่ง และธุรกิจ ${fmt(sum('biz_now'))} ราย</p>`;
+  });
+  drawMap(Z); showProv(seen1);
+  const reps = tot((z) => z.reps), total = tot((_, p) => p.total), com = tot((_, p) => p.com), road = tot((z) => z.road), stay = tot((z) => z.stay), sell = tot((z) => z.sell), left = tot((_, p) => p.left), names = (l) => l.map((i, k) => `${k && k === l.length - 1 ? 'และ' : ''}เขต ${i + 1}`).join(' ');
+  $('tsay').innerHTML = !used.length ? 'เลือกจังหวัดให้เขตแรกก่อน แล้วจะเห็นค่าใช้จ่ายของทีม' : bad.length ? `${names(bad)} ไกลเกินไป จึงยังคิดค่าใช้จ่ายรวมไม่ได้` : `${nb(`แบ่ง ${used.length} เขต ใช้เซลล์ ${fmt(reps)} คน`)} ${nb(`บริษัทจ่ายเดือนละ ${fmt(total)} บาท`)}`;
+  const ready = used.length > 0 && !bad.length;
+  $('tsay2').textContent = !ready ? '' : `${slow.length ? `แต่${names(slow)} ยังวิ่งไม่ทันตามจำนวนครั้งที่ตั้งไว้ ` : ''}ถ้าทุกเขตขายได้ตามเป้ารวม ${fmt(sell)} บาท บริษัทจะ${left < 0 ? 'ขาดทุน' : 'เหลือกำไรขั้นต้น'}เดือนละ ${fmt(Math.abs(left))} บาทหลังจ่ายทีมขาย`;
+  for (const id of ['tsplit', 'tdl', 'tpay']) $(id).hidden = !ready;
+  $('useteam').disabled = !ready; out.zones = ready ? { Z, used, oth: S.misc + (road + stay) / reps } : null;
+  out.territory = ready ? `บริษัทจ่ายเดือนละ ${fmt(total)} บาท` : '';
+  if (ready) {
+    $('tsplit').innerHTML = seg(legs({ fixed: reps * a.fixed, road, stay }, com));
+    $('tdl').innerHTML = dl([['<span class="key base">เงินเดือนและค่าใช้จ่ายอื่น</span>', fmt(reps * a.fixed)], ['<span class="key navy">ค่าเดินทาง</span>', fmt(road)], ['<span class="key hotel">ค่าที่พัก</span>', fmt(stay)], ['<span class="key stair">ค่าคอม</span>', fmt(com)], ['ต้นทุนเทียบเป้าขาย', sell ? `${p1((total / sell) * 100)}%` : 'ยังไม่มีเป้า'], ['บริษัทจ่ายต่อปี', fmt(total * 12)]]);
+    $('tpay').tBodies[0].innerHTML = used.map((i) => { const z = Z[i], c = (pl) => fmt(payZone(z, pl, S.gm).com); return `<tr>${cell('เขต', `<div><b>${zoneName(i)}</b> <small class="nb">เซลล์ ${z.reps} คน</small></div>`)}${cell('เป้าขายต่อเดือน', fmt(z.sell), 'num')}${cell('เดินทางและที่พัก', fmt(z.road + z.stay), 'num')}${cell('ค่าคอม Flat rate', c(F), 'num')}${cell('ค่าคอมขั้นบันได', c(T), 'num')}${cell('บริษัทจ่ายรวม', fmt(pay[i].total), 'num')}${cell('กำไรที่เหลือ', minus(pay[i].left), pay[i].left < -0.5 ? 'num loss' : 'num')}</tr>`; }).join('');
+  }
+  // Same zone, same visits and sales: 1 to 3 sellers, from the office or from home.
+  const O = lists[S.tz].length ? [1, 2, 3].flatMap((n) => [false, true].map((local) => { const z = run(S.tz, { reps: n, local }); return { z, n, local, ...payZone(z, plan, S.gm) }; })) : [], fit = O.filter((o) => o.z.fit).sort((x, y) => x.total - y.total), best = fit.find((o) => !o.local && o.total <= fit[0].total * 1.03) || fit[0], how = (o) => `เซลล์ ${o.n} คน ${o.local ? 'เริ่มจากบ้านในพื้นที่' : 'เริ่มจากบริษัท'}`, max = Math.max(1, ...O.filter((o) => o.z.reach).map((o) => o.total));
+  $('cmp-title').innerHTML = !O.length ? 'เลือกเขตที่มีจังหวัดแล้ว เพื่อเทียบจำนวนเซลล์' : best ? `${zoneName(S.tz)} ใช้${how(best)} ก็วิ่งทัน` : `${zoneName(S.tz)} ใช้เซลล์ 3 คนก็ยังวิ่งไม่ทัน ควรแบ่งเป็นหลายเขต`;
+  $('cmp').innerHTML = O.map((o) => `<div class="rw${o === best ? ' on' : ''}"><div><b>${how(o)}</b><small class="${o.z.fit ? '' : 'loss'}">${!o.z.reach ? 'ไกลเกินกว่าจะไปกลับในทริปเดียว' : `ใช้ ${fmt(Math.ceil(o.z.days - 1e-9))} จาก ${fmt(a.days)} วันต่อคน${o.z.fit ? '' : ' จึงวิ่งไม่ทัน'}`}</small></div><div class="sp-hbar" aria-hidden="true">${o.z.reach ? seg([...legs(o.z, o.com).map(([w, c]) => [w / max, c]), [1 - o.total / max, '']]) : ''}</div><span>${o.z.reach ? `${fmt(o.total)} <small>บาท</small>` : ''}</span></div>`).join('');
+}
 function scale() {
   const top = Math.max(S.x, 1.4 * Math.max(0, ...S.tiers.map((t) => t.from)), 100000), p = 10 ** Math.floor(Math.log10(top));
   xmax = [1, 1.5, 2, 3, 4, 5, 6, 8, 10].map((k) => k * p).find((v) => v >= top);
@@ -140,8 +227,8 @@ function scale() {
 }
 function calc() {
   F = flatPlan(S.flat); T = stairPlan(S.tiers, S.mode);
-  $('demo').hidden = JSON.stringify({ ...S, pick: null, li: 1, mode: 'part', pp: 'stair' }) !== JSON.stringify(demo());
-  commission(); cost(); teams(headcount()); draw(); dock();
+  $('demo').hidden = JSON.stringify({ ...S, pick: null, tz: 0, li: 1, mode: 'part', pp: 'stair' }) !== JSON.stringify(demo());
+  commission(); cost(); teams(headcount()); territory(); draw(); dock();
   $('xr').style.setProperty('--at', `${(S.x / xmax) * 100}%`);
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode: the tool still works */ }
 }
@@ -181,6 +268,7 @@ function route(first) {
   all('.sp-rail nav a,.sp-bar nav a').forEach((a) => { if (a.hash === `#${view}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('sp-menu').open = false; watch.disconnect(); all(`#view-${view} [data-answer]`).forEach((e) => watch.observe(e));
   if (first !== true) { scrollTo({ top: 0, behavior: 'instant' }); $(`h-${view}`).focus({ preventScroll: true }); }
+  if (view === 'territory') { if (G) { provRows(); territory(); } else loadMap(); }
   draw(); dock();
 }
 // One event per page the visitor really uses. Never sends the numbers.
@@ -196,7 +284,7 @@ try {
 } catch { /* unreadable save: start from the example */ }
 rows(); route(true);
 addEventListener('hashchange', route);
-addEventListener('beforeprint', () => all('.sp-more').forEach((e) => { e.open = true; }));
+addEventListener('beforeprint', () => all('.sp-more:not(#provmore)').forEach((e) => { e.open = true; }));
 new ResizeObserver(draw).observe($('ch'));
 
 document.addEventListener('input', (e) => {
@@ -204,8 +292,13 @@ document.addEventListener('input', (e) => {
   track();
   if (t.id === 'xr') { S.x = +t.value; fill(); return calc(); }
   if (t.name === 'mode' || t.name === 'pp') { S[t.name] = t.value; return calc(); }
+  if (t.name === 'pp2') { S.pp = t.value; fill(); return calc(); }
   if (t.name === 'pick') { S.pick = +t.value; calc(); return document.querySelector('[name=pick]:checked')?.focus(); }
   if (t.name === 'li') { S.li = +t.value; roleRows(); return calc(); }
+  if (t.id === 'z-home') { S.home = t.value; provRows(); return calc(); }
+  if (t.id === 'z-sort') return provRows();
+  if (d.prov) return assign(d.prov, t.value === '' ? undefined : +t.value);
+  if (d.z) { S.zones[d.z][d.k] = d.k === 'name' ? t.value : d.k === 'local' ? !!t.value : Math.round(num(t.value, ZLIMIT[d.k])); if (d.k === 'name') provRows(); return calc(); }
   if (d.r) { const x = S.lays[S.li].rows[d.r]; x[d.k] = d.k === 'name' || d.k === 'kind' ? t.value : d.k === 'n' ? Math.round(num(t.value, 200)) : num(t.value); return calc(); }
   if (d.t) { S.tiers[d.t][d.k] = num(t.value, d.k === 'rate' ? 100 : 1e10); scale(); }
   else if (d.p) S.team[d.p][d.k] = d.k === 'name' ? t.value : num(t.value);
@@ -218,7 +311,7 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', (e) => {
   const t = e.target, d = t.dataset; if (!('n' in d)) return;
-  t.value = d.s ? (t.inputMode === 'decimal' ? pct(S[d.s]) : fmt(S[d.s])) : t.inputMode === 'decimal' ? pct(num(t.value, d.t ? 100 : 1e10)) : fmt(num(t.value, d.k === 'n' ? 200 : 1e10));
+  t.value = d.s ? (t.inputMode === 'decimal' ? pct(S[d.s]) : fmt(S[d.s])) : d.z ? fmt(S.zones[d.z][d.k]) : t.inputMode === 'decimal' ? pct(num(t.value, d.t ? 100 : 1e10)) : fmt(num(t.value, d.k === 'n' ? 200 : 1e10));
 });
 // Sort only once focus has left the list, so an open field never changes place under the cursor.
 $('tiers').addEventListener('focusout', (e) => {
@@ -232,9 +325,20 @@ document.addEventListener('click', async (e) => {
   if ($('sp-menu').open && (!$('sp-menu').contains(t) || t.closest('nav a'))) $('sp-menu').open = false;
   if (t.id === 'dock') { e.preventDefault(); return document.querySelector(`#view-${view} [data-answer]`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
   if (!b || !b.closest('.sp')) return;
-  const { delt, delp } = b.dataset;
+  const { delt, delp, delz, pickz } = b.dataset;
   if (delt) { S.tiers.splice(delt, 1); tierRows(); scale(); calc(); $('addt').focus(); }
   else if (delp) { S.team.splice(delp, 1); teamRows(); calc(); $('addp').focus(); }
+  else if (pickz) { S.tz = +pickz; calc(); }
+  else if (delz) {
+    S.zones.splice(delz, 1); S.of = Object.fromEntries(Object.entries(S.of).filter(([, z]) => z !== +delz).map(([p, z]) => [p, z > delz ? z - 1 : z]));
+    S.tz = Math.max(0, S.tz >= delz ? S.tz - 1 : S.tz); zoneRows(); provRows(); calc(); $('addz').focus();
+  }
+  else if (b.id === 'addz') { S.tz = S.zones.push({ name: `เขตใหม่ ${S.zones.length + 1}`, reps: 1, visits: 60, sell: S.cap, local: false }) - 1; zoneRows(); provRows(); calc(); $(`z${S.tz}name`).focus(); }
+  else if (b.id === 'useteam' && out.zones) {
+    const { Z, used, oth } = out.zones; S.oth = Math.round(oth);
+    S.team = used.flatMap((i) => Z[i].team.map((r, k) => ({ name: `เซลล์ ${i + 1}${Z[i].reps > 1 ? letter(k) : ''} ${S.zones[i].name}`.slice(0, 40), sales: Math.round(r.sales) })));
+    rows(); location.hash = 'cost';
+  }
   else if (b.id === 'addt') { const l = S.tiers.at(-1) || { from: 0, rate: 0 }; S.tiers.push({ from: l.from + 200000, rate: Math.min(100, l.rate + 1) }); tierRows(); scale(); calc(); $(`tf${S.tiers.length - 1}`).focus(); }
   else if (b.id === 'addp') { S.team.push({ name: `เซลล์ ${S.team.length + 1}`, sales: S.team.at(-1).sales }); teamRows(); calc(); $(`s${S.team.length - 1}`).focus(); }
   else if (b.id === 'addr') { S.lays[S.li].rows.push(role('ตำแหน่งใหม่', 1, S.base, S.oth, 'team', 1)); roleRows(); calc(); }
@@ -247,6 +351,13 @@ document.addEventListener('click', async (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('sp-menu').open) { $('sp-menu').open = false; $('sp-menu').querySelector('summary').focus(); } });
 const at = (e) => { const r = $('ch').getBoundingClientRect(), v = ((e.clientX - r.left - geo.L) / geo.w) * xmax, s = +$('xr').step; S.x = Math.round(Math.min(xmax, Math.max(0, v)) / s) * s; fill(); calc(); track(); };
+$('map').addEventListener('click', (e) => {
+  const i = e.target.dataset.i; if (!i) return; const p = P[i].name; seen1 = +i; track();
+  if ($('z-color').value === 'zone') assign(p, S.of[p] === S.tz ? undefined : S.tz); else showProv(+i);
+});
+$('map').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && e.target.dataset.i) showProv(+e.target.dataset.i); });
+$('provmore').addEventListener('toggle', provRows);
+new ResizeObserver(territory).observe($('map'));
 let drag = false;
 $('ch').addEventListener('pointerdown', (e) => { drag = true; try { $('ch').setPointerCapture(e.pointerId); } catch { /* old browser */ } at(e); });
 $('ch').addEventListener('pointermove', (e) => { if (drag) at(e); });

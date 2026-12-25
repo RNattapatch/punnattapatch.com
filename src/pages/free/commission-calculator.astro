@@ -4,6 +4,7 @@
  *
  * Layout follows the Green Deli center (worksheet: menu on the side, form first, result under it, tables turn into
  * cards on a phone). Colours and type are this site's own. Formulas: src/scripts/sales-planner/calc.js.
+ * Territory page: public province data only (src/data/sales-territory.json). Never add client data to that file.
  * Nothing the visitor types leaves the browser. Free tool = audience, so never fire `Lead` from here.
  */
 import { Image } from 'astro:assets';
@@ -18,13 +19,14 @@ import '../../styles/sales-planner.css';
 // Checked at build time: once the class has started, the button falls back to the waitlist page.
 const classOpen = new Date(CLASS_START) > new Date();
 const canonical = `${SITE.url}/free/commission-calculator`;
-const title = 'เครื่องคำนวณค่าคอมเซลล์ขั้นบันได และจำนวนเซลล์ที่ควรจ้าง ใช้ฟรี';
+const title = 'เครื่องคำนวณค่าคอมเซลล์ แบ่งเขตขาย และจำนวนเซลล์ที่ควรจ้าง ใช้ฟรี';
 const description =
-  'ใส่ยอดขายแล้วเห็นสลิปค่าคอมแบบ Flat rate เทียบกับแบบขั้นบันได ดูว่าบริษัทต้องจ่ายทีมขายเดือนละเท่าไร และควรรับเซลล์กี่คนถึงจะคุ้มกับเป้า ใช้ฟรี ไม่ต้องสมัคร';
+  'ใส่ยอดขายแล้วเห็นสลิปค่าคอมแบบ Flat rate เทียบกับแบบขั้นบันได แบ่งเขตให้เซลล์วิ่งบนแผนที่ 77 จังหวัด แล้วดูว่าบริษัทต้องจ่ายทีมขายเดือนละเท่าไร ใช้ฟรี ไม่ต้องสมัคร';
 
 const views = [
   { id: 'commission', label: 'ค่าคอม', icon: 'banknotes', common: true },
   { id: 'headcount', label: 'จำนวนเซลล์', icon: 'users', common: true },
+  { id: 'territory', label: 'แบ่งเขตขาย', icon: 'map' },
   { id: 'cost', label: 'ต้นทุนทีมขาย', icon: 'clipboard-list' },
   { id: 'teams', label: 'แบบทีมขาย', icon: 'building-office' },
   { id: 'guide', label: 'คู่มือค่าคอม', icon: 'document-text' },
@@ -46,6 +48,16 @@ const sellerFields = [
   f('h', 'gm', 'กำไรขั้นต้นของสินค้า', '%', true),
 ];
 const costFields = [f('t', 'base', 'เงินเดือนต่อคน'), f('t', 'oth', 'ค่าเดินทางและอื่นๆ ต่อคน'), f('t', 'gm', 'กำไรขั้นต้นของสินค้า', '%', true)];
+const territoryFields = [f('z', 'base', 'เงินเดือน'), f('z', 'misc', 'ค่าใช้จ่ายอื่นที่ไม่ใช่เดินทาง'), f('z', 'rate', 'ค่าเดินทางต่อกิโลเมตร', 'บาท', true), f('z', 'hotel', 'ค่าที่พักต่อคืน')];
+const dayFields = [
+  f('z', 'days', 'วันที่ออกวิ่งได้ต่อเดือน', 'วัน'),
+  f('z', 'hours', 'ชั่วโมงทำงานต่อวัน', 'ชม.'),
+  f('z', 'meet', 'เวลาเข้าพบต่อครั้ง', 'นาที'),
+  f('z', 'speed', 'ความเร็วเฉลี่ยต่อชั่วโมง', 'กม.'),
+  f('z', 'near', 'ระยะระหว่างลูกค้า', 'กม.'),
+  f('z', 'trip', 'ค้างต่างจังหวัดครั้งละไม่เกิน', 'วัน'),
+  f('z', 'gm', 'กำไรขั้นต้นของสินค้า', '%'),
+];
 const evidence = [
   ['การตั้งเพดานค่าคอมทำให้เซลล์เก่งหยุดขาย', 'Thomas Steenburgh ระบุว่าเมื่อบริษัทตั้งเพดาน เซลล์ที่เก่งจะหยุดเมื่อถึงเป้า เขาแนะนำให้จ่ายอัตราสูงขึ้นหลังเกินเป้าแทน', 'Darden, University of Virginia 2012', 'https://news.darden.virginia.edu/2012/07/18/1-size-does-not-fit-all-when-motivating-sales-force/'],
   ['โบนัสรายไตรมาสช่วยเซลล์ที่ตามหลัง', 'บริษัท Fortune 500 แห่งหนึ่งเปลี่ยนโบนัสรายไตรมาสเป็นรายปี แล้วรายได้จากเซลล์กลุ่มที่ตามหลังลดลงราว 10%', 'Darden, University of Virginia 2012', 'https://news.darden.virginia.edu/2012/07/18/1-size-does-not-fit-all-when-motivating-sales-force/'],
@@ -164,8 +176,8 @@ const sources = [
             {sellerFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode={x.decimal ? 'decimal' : 'numeric'} autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
           </div>
           <fieldset class="sp-seg"><legend>จ่ายค่าคอมแบบ</legend>
-            <label><input type="radio" name="pp" value="flat" /><span id="pp-flat"></span></label>
-            <label><input type="radio" name="pp" value="stair" /><span id="pp-stair"></span></label>
+            <label><input type="radio" name="pp" value="flat" /><span data-pp="flat"></span></label>
+            <label><input type="radio" name="pp" value="stair" /><span data-pp="stair"></span></label>
             <a href="#commission">แก้อัตรา</a>
           </fieldset>
         </div>
@@ -197,7 +209,71 @@ const sources = [
         </div>
       </section>
 
-      {/* 3 ต้นทุนทีมขาย */}
+      {/* 3 แบ่งเขตขาย */}
+      <section class="sp-view" id="view-territory" aria-labelledby="h-territory" hidden>
+        <div class="sp-title"><h1 id="h-territory" tabindex="-1">เซลล์แต่ละคน<span class="nb">ควรวิ่งเขตไหน</span></h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
+        <div class="sp-card">
+          <h2>ใส่ที่ตั้งบริษัทและค่าใช้จ่ายของเซลล์ 1 คน</h2>
+          <div class="sp-grid sp-g5">
+            <label class="sp-field" for="z-home"><span>บริษัทอยู่จังหวัด</span><select id="z-home"></select></label>
+            {territoryFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode={x.decimal ? 'decimal' : 'numeric'} autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
+          </div>
+          <details class="sp-more"><summary>แก้เวลาทำงานและระยะวิ่ง</summary>
+            <div class="sp-grid sp-g4">
+              {dayFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode="numeric" autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
+              <label class="sp-field" for="z-by"><span>แบ่งจำนวนครั้งเข้าพบตาม</span><select id="z-by"><option value="factories">จำนวนโรงงาน</option><option value="biz_now">จำนวนธุรกิจทั้งหมด</option><option value="mfg_now">ธุรกิจภาคการผลิต</option><option value="trade_now">ธุรกิจภาคการค้า</option></select></label>
+            </div>
+          </details>
+          <fieldset class="sp-seg"><legend>จ่ายค่าคอมแบบ</legend>
+            <label><input type="radio" name="pp2" value="flat" /><span data-pp="flat"></span></label>
+            <label><input type="radio" name="pp2" value="stair" /><span data-pp="stair"></span></label>
+            <a href="#commission">แก้อัตรา</a>
+          </fieldset>
+        </div>
+        <p class="sp-warn" id="maperr" role="alert" hidden>โหลดแผนที่ไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง</p>
+        <div class="sp-card sp-terr">
+          <div>
+            <h2>แผนที่เขตขาย</h2>
+            <div class="sp-grid">
+              <label class="sp-field" for="z-color"><span>สีบนแผนที่</span><select id="z-color"><option value="zone">เขตของเซลล์</option><option value="factories">จำนวนโรงงาน</option><option value="estates">จำนวนนิคมอุตสาหกรรม</option><option value="biz_now">จำนวนธุรกิจ</option><option value="biz_pct">ธุรกิจเพิ่มหรือลด</option><option value="mfg_pct">ภาคการผลิตเพิ่มหรือลด</option></select></label>
+              <label class="sp-field" for="z-area"><span>พื้นที่ที่แสดง</span><select id="z-area"><option value="all">ทั้งประเทศ</option><option value="bkk">กรุงเทพฯ และรอบข้าง</option><option value="n">ภาคเหนือและกลางตอนบน</option><option value="ne">ภาคอีสาน</option><option value="e">ภาคตะวันออก</option><option value="s">ภาคใต้</option></select></label>
+            </div>
+            <p class="sp-note" id="maphelp"></p>
+            <svg id="map" role="img" aria-label="แผนที่ประเทศไทยแสดงเขตของเซลล์ เลือกเขตของแต่ละจังหวัดได้ในตารางด้านล่างเช่นกัน"></svg>
+            <div class="sp-prov" id="prov"></div>
+          </div>
+          <div>
+            <div id="zones"></div>
+            <button type="button" class="sp-btn" id="addz">เพิ่มเขต</button>
+          </div>
+        </div>
+        <div class="sp-card" data-answer>
+          <p class="sp-say" id="tsay" aria-live="polite"></p>
+          <p class="sp-note" id="tsay2"></p>
+          <div class="sp-split" id="tsplit" aria-hidden="true"></div>
+          <dl class="sp-dl sp-dl2" id="tdl"></dl>
+          <table class="sp-table" id="tpay"><thead><tr><th>เขต</th><th class="num">เป้าขายต่อเดือน</th><th class="num">เดินทางและที่พัก</th><th class="num">ค่าคอม Flat rate</th><th class="num">ค่าคอมขั้นบันได</th><th class="num">บริษัทจ่ายรวม</th><th class="num">กำไรที่เหลือ</th></tr></thead><tbody></tbody></table>
+          <p class="sp-note">กำไรที่เหลือคือกำไรขั้นต้นจากเป้าขาย หลังหักเงินเดือน ค่าเดินทาง ค่าที่พัก และค่าคอมแบบที่เลือกไว้ด้านบน</p>
+          <div class="sp-actions"><button type="button" class="sp-btn sp-primary" id="useteam">ใช้ทีมนี้ในหน้าต้นทุนทีมขาย</button><span class="sp-note">รายชื่อเซลล์ ยอดขาย และค่าเดินทางเดิมในหน้านั้นจะถูกแทนที่</span></div>
+        </div>
+        <div class="sp-card">
+          <h2 id="cmp-title"></h2>
+          <p class="sp-note sp-sub">ต้นทุนต่อเดือนของเขตที่เลือก เมื่อเข้าพบและขายได้เท่ากันทุกแบบ</p>
+          <p class="sp-keys"><span class="key base">เงินเดือนและค่าใช้จ่ายอื่น</span> <span class="key navy">เดินทาง</span> <span class="key hotel">ที่พัก</span> <span class="key stair">ค่าคอม</span></p>
+          <div class="sp-cmp" id="cmp"></div>
+        </div>
+        <div class="sp-card">
+          <h2>ข้อมูลเศรษฐกิจ 77 จังหวัด</h2>
+          <details class="sp-more" id="provmore"><summary>ดูตารางทุกจังหวัด</summary>
+            <div class="sp-grid sp-g3"><label class="sp-field" for="z-sort"><span>เรียงตาม</span><select id="z-sort"><option value="factories">โรงงานมากที่สุด</option><option value="estates">นิคมมากที่สุด</option><option value="biz_now">ธุรกิจมากที่สุด</option><option value="biz_pct">ธุรกิจเพิ่มเร็วที่สุด</option><option value="mfg_pct">ภาคการผลิตเพิ่มเร็วที่สุด</option><option value="km">ใกล้บริษัทที่สุด</option></select></label></div>
+            <table class="sp-table" id="provs"><thead><tr><th>จังหวัด</th><th>เขต</th><th class="num">โรงงาน</th><th class="num">นิคม</th><th class="num">ธุรกิจ</th><th class="num">เทียบปีก่อน</th><th class="num">ภาคการผลิต</th><th class="num">เทียบปีก่อน</th><th class="num">ห่างจากบริษัท</th></tr></thead><tbody></tbody></table>
+          </details>
+          <p class="sp-note">จำนวนธุรกิจคือนิติบุคคลขนาดเล็กถึงกลางปี 2568 เทียบกับปี 2567 จาก <a href="https://opendata.sme.go.th" target="_blank" rel="noopener">สสว.</a> และนับตามที่อยู่จดทะเบียน จำนวนโรงงานนับเฉพาะโรงงานจำพวก 3 จาก<a href="https://data.go.th" target="_blank" rel="noopener">กรมโรงงานอุตสาหกรรม</a> ส่วนนิคมมี 69 แห่งที่ขึ้นรายชื่อบนเว็บ <a href="https://www.ieat.go.th/en/estates" target="_blank" rel="noopener">กนอ.</a> จากทั้งหมด 84 แห่ง</p>
+          <p class="sp-note">ระยะทางเป็นระยะถนนระหว่างจุดกลางของกลุ่มโรงงานในแต่ละจังหวัด จึงใช้เทียบแผนได้ แต่ไม่ควรใช้เบิกค่าเดินทางจริง ข้อมูลถนนจาก <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> และเส้นขอบเขตจังหวัดจากกรมแผนที่ทหารผ่าน OCHA</p>
+        </div>
+      </section>
+
+      {/* 4 ต้นทุนทีมขาย */}
       <section class="sp-view" id="view-cost" aria-labelledby="h-cost" hidden>
         <div class="sp-title"><h1 id="h-cost" tabindex="-1">บริษัทต้องจ่ายทีมขาย<span class="nb">เดือนละเท่าไร</span></h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
         <div class="sp-card">
@@ -216,7 +292,7 @@ const sources = [
         </div>
       </section>
 
-      {/* 4 แบบทีมขาย */}
+      {/* 5 แบบทีมขาย */}
       <section class="sp-view" id="view-teams" aria-labelledby="h-teams" hidden>
         <div class="sp-title"><h1 id="h-teams" tabindex="-1">จัดทีมขายแบบไหน<span class="nb">ถึงจะพอดี</span></h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
         <div class="sp-card" data-answer>
@@ -255,7 +331,7 @@ const sources = [
         </div>
       </section>
 
-      {/* 5 คู่มือค่าคอม */}
+      {/* 6 คู่มือค่าคอม */}
       <section class="sp-view" id="view-guide" aria-labelledby="h-guide" hidden>
         <div class="sp-title"><h1 id="h-guide" tabindex="-1">ค่าคอม 12 แบบ<span class="nb">เหมาะกับใคร</span></h1></div>
         <div class="sp-card">
