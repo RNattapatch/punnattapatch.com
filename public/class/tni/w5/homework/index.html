@@ -412,7 +412,7 @@
     function secretIn(v) {
       v = String(v || "");
       if (/sb_secret_[A-Za-z0-9_-]{8,}|eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\./.test(v)) return "ข้อความนี้คือกุญแจลับของ Supabase ระบบลบออกให้แล้ว กุญแจนี้ต้องอยู่ในสคริปต์ตั้งกุญแจบนเครื่องคุณเท่านั้น ห้ามวางในหน้าเว็บหรือแชท";
-      if (/[A-Za-z0-9+\/]{100,}={0,2}/.test(v)) return "ข้อความนี้หน้าตาเหมือนกุญแจจาก LINE Developers ระบบลบออกให้แล้ว กุญแจ LINE ต้องอยู่ในสคริปต์ตั้งกุญแจบนเครื่องคุณเท่านั้น ห้ามวางในหน้าเว็บหรือแชท";
+      if (/[A-Za-z0-9+\/]{100,}={0,2}/.test(v) || /(?:^|[^0-9a-f])[0-9a-f]{32}(?![0-9a-f])/i.test(v)) return "ข้อความนี้หน้าตาเหมือนกุญแจจาก LINE Developers ระบบลบออกให้แล้ว กุญแจ LINE ต้องอยู่ในสคริปต์ตั้งกุญแจบนเครื่องคุณเท่านั้น ห้ามวางในหน้าเว็บหรือแชท";
       return "";
     }
 
@@ -478,7 +478,7 @@
       const c = calc(EX, EX_P);
       console.assert([2, 3].every((i) => STEPS[i][1](EX, c)), "example fills slots 2 and 3");
       console.assert(checkLink(EX_LINK + "/").ok && !checkLink("crm-w5.me.workers.dev").ok && !checkLink("https://example.com").ok && !checkLink("https://evil.workers.dev.example.com").ok, "worker links");
-      console.assert(secretIn("sb_secret_" + "x".repeat(20)) && secretIn("aB1+/".repeat(34)) && !secretIn(EX_LINK) && !secretIn(EX.commit), "secret guard");
+      console.assert(secretIn("sb_secret_" + "x".repeat(20)) && secretIn("aB1+/".repeat(34)) && secretIn("abcdef0123456789abcdef0123456789") && !secretIn(EX_LINK) && !secretIn(EX.commit), "secret guard");
     })();
 
     // ===== quiz results (written by /class/tni/w5/pre-quiz and /post-quiz into the same learner row) =====
