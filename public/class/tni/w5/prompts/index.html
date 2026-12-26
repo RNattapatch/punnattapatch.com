@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Prompt และไฟล์ตั้งต้น สัปดาห์ 5</title>
+  <meta name="description" content="คำสั่งสั้นทีละขั้นสำหรับ Coding Agent พร้อมปุ่มคัดลอก และไฟล์ตั้งต้นของ CRM สัปดาห์ที่ 5" />
+  <meta name="theme-color" content="#072B4E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/class/tni/kit.css?v=ac4ffc0a" />
+  <!-- TNI × FutureSkill AI Pro Office 2569 W5 prompts, generated from knowledge repo w5-kit/PROMPTS.md (deck QR opens #p1 to #p14). TA fallbacks are not on this page. -->
+  <style>
+    .dlrow { display: grid; gap: 10px; margin: 10px 0 6px; }
+    @media (min-width: 600px) { .dlrow { grid-template-columns: 1fr 1fr; } }
+    .dlrow .btn { flex-direction: column; gap: 2px; width: 100%; }
+    .dlrow .btn small { font-size: 15px; font-weight: 500; opacity: .85; }
+    .stepno { display: inline-block; background: var(--navy); color: #fff; border-radius: 999px; padding: 2px 12px; font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+    .prompt p { white-space: normal; }
+    .jump { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0 4px; }
+    .jump a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; background: #fff; color: var(--navy); font: 700 20px "Prompt", sans-serif; text-decoration: none; }
+    .cmd { font-size: 19px; color: var(--navy); margin: 22px 0 4px; font-family: "Prompt", sans-serif; }
+    .cmdno { display: inline-block; background: var(--soft); color: var(--navy); border-radius: 8px; padding: 0 8px; margin-right: 4px; }
+    .cmdof { display: inline-block; vertical-align: middle; background: var(--navy); color: #fff; border-radius: 999px; padding: 0 10px; font-size: 13px; font-family: "Sukhumvit Set", "Noto Sans Thai", sans-serif; font-weight: 600; }
+    .prompt { scroll-margin-top: 210px; }
+    .prompt:target { border-color: var(--coral); box-shadow: 0 0 0 3px var(--coral); }
+    .sub { font-size: 18px; color: var(--navy); margin: 16px 0 2px; font-family: "Prompt", sans-serif; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="/class/tni/w5/">← กลับเมนูสัปดาห์ 5</a>
+      <p class="brand">สัปดาห์ที่ 5  ใช้ระหว่างเวิร์กช็อป</p>
+      <h1>Prompt และไฟล์ตั้งต้น</h1>
+      <p class="lead">คำสั่งมีทั้งหมด 14 เลข ตั้งแต่ 1 ถึง 14 เลขเดียวกับบนสไลด์ เห็นสไลด์บอกคำสั่งไหน ก็กดเลขนั้นด้านล่างแล้วคัดลอกได้เลยครับ คำสั่ง 8 กับ 11 มี 2 แบบ แบบ A สำหรับแพ็กเกจ 20 USD ขึ้นไป ส่วนแบบ B สำหรับแพ็กเกจฟรี</p>
+      <nav class="jump" aria-label="ไปที่คำสั่ง"><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#p10">10</a><a href="#p11">11</a><a href="#p12">12</a><a href="#p13">13</a><a href="#p14">14</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="card" aria-labelledby="h-files">
+      <h2 id="h-files">ไฟล์ของสัปดาห์นี้</h2>
+      <div class="dlrow">
+        <a class="btn btn-primary" id="dl-zip" href="/class/tni/w5/files/W5-files.zip" download="W5-files.zip">โหลด W5-files.zip<small>ไฟล์ตั้งต้นของสัปดาห์ที่ 5</small></a>
+        <a class="btn" href="/class/tni/w5/files/w5-signup-guide.pdf" target="_blank" rel="noopener">คู่มือสมัคร PDF<small>Supabase, Cloudflare และ LINE</small></a>
+      </div>
+      <h3 class="sub">ย้ายไฟล์เข้า CRM เดิม</h3>
+      <ol id="move">
+        <li>โหลด W5-files.zip จากปุ่มด้านบน</li>
+        <li>แตกไฟล์ zip ออกมา</li>
+        <li>ย้ายไฟล์ทั้งหมดข้างในเข้าโฟลเดอร์ CRM เดิมของสัปดาห์ที่ 4</li>
+        <li>เปิด Coding Agent ที่โฟลเดอร์ใหญ่ Project AI ทั้งโฟลเดอร์ ไม่ใช่แค่โฟลเดอร์ CRM</li>
+      </ol>
+      <p class="hint">ขึ้นขั้นใหม่ให้เปิดแชทใหม่แล้ววางคำสั่งของขั้นนั้นครับ</p>
+    </section>
+    <section class="card" aria-labelledby="h-s1">
+      <span class="stepno">ขั้น 1</span>
+      <h2 id="h-s1">เตรียมบ้านใหม่</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 1</span> วางแผนย้ายบ้าน</h3>
+      <div class="prompt" id="p1"><p>อ่าน CRM/SPEC-W5.md แล้วดูโค้ดของสัปดาห์ที่แล้วใน CRM/Code.gs กับ CRM/index.html จากนั้นเขียนแผนสั้นๆ ว่าอะไรย้าย อะไรอยู่เหมือนเดิม และเราจะตรวจทีละขั้นยังไง<br>ยังไม่ต้องสร้างหรือแก้ไฟล์อะไร</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p1">คัดลอกคำสั่ง 1</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 2</span> เช็คว่าต่อ Supabase แล้ว</h3>
+      <div class="prompt" id="p2"><p>เรียกดูรายชื่อโปรเจกต์ผ่าน Supabase MCP แล้วตอบสั้นๆ ว่าเห็นโปรเจกต์ crm-w5 ไหม ยังไม่ต้องสร้างหรือแก้อะไร<br>ถ้ายังต่อ Supabase MCP ไม่ได้ ให้บอกวิธีต่อทีละขั้นสำหรับแอปที่เราใช้อยู่ ที่อยู่คือ https://mcp.supabase.com/mcp</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p2">คัดลอกคำสั่ง 2</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 3</span> ติดตั้ง Wrangler แล้วล็อกอิน Cloudflare</h3>
+      <div class="prompt" id="p3"><p>เช็คว่าเครื่องนี้มี Node.js รุ่น 22.19 ขึ้นไปไหม ถ้าไม่มีหรือเก่ากว่านั้น ให้พาเราติดตั้งรุ่น LTS จาก nodejs.org ทีละขั้นก่อน<br>ถ้าพร้อมแล้ว ให้รัน npx --yes wrangler --version เพื่อติดตั้ง Wrangler CLI แล้วรัน npx wrangler login เราจะกดอนุญาตในเบราว์เซอร์เอง จบด้วย npx wrangler whoami แล้วบอกแค่ว่าล็อกอินสำเร็จไหม</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p3">คัดลอกคำสั่ง 3</button>
+      <p class="msg" aria-live="polite"></p>
+    </section>
+    <section class="card" aria-labelledby="h-s2">
+      <span class="stepno">ขั้น 2</span>
+      <h2 id="h-s2">หลังบ้าน</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 4</span> สร้างตารางแล้วขนข้อมูลเข้า</h3>
+      <div class="prompt" id="p4"><p>ทำหัวข้อหลังบ้านใน CRM/SPEC-W5.md ผ่าน Supabase MCP เฉพาะโปรเจกต์ crm-w5 สร้างตารางแล้วใส่ข้อมูลให้ครบแทนเราทั้งหมด<br>ก่อนรันแต่ละไฟล์ ให้บอกเป็นภาษาคนว่ากำลังจะทำอะไร แล้วรอเรากดอนุญาต เสร็จแล้วบอกว่าแต่ละตารางมีกี่แถว ตรงกับไฟล์ใน CRM/data ไหม</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p4">คัดลอกคำสั่ง 4</button>
+      <p class="msg" aria-live="polite"></p>
+    </section>
+    <section class="card" aria-labelledby="h-s3">
+      <span class="stepno">ขั้น 3</span>
+      <h2 id="h-s3">กลางบ้านและกุญแจ</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 5</span> สร้างกลางบ้าน</h3>
+      <div class="prompt" id="p5"><p>ทำหัวข้อกลางบ้านใน CRM/SPEC-W5.md สร้างไฟล์ CRM/src/worker.js โดยย้ายกฎตรวจข้อมูลจาก CRM/Code.gs มาให้ครบ ยังไม่ต้องทำแจ้งเตือน ให้ notify ตอบ not_set ไปก่อน<br>ใช้ Supabase MCP ดู Project URL ของ crm-w5 มาใส่ใน CRM/wrangler.jsonc ห้ามขอหรือเขียนกุญแจลงไฟล์ และยังไม่ต้องส่งขึ้น Cloudflare</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p5">คัดลอกคำสั่ง 5</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 6</span> ส่งขึ้น Cloudflare</h3>
+      <div class="prompt" id="p6"><p>ส่งเว็บในโฟลเดอร์ CRM ขึ้น Cloudflare ด้วย Wrangler ตามหัวข้อส่งขึ้น Cloudflare ใน CRM/SPEC-W5.md บอกคำสั่งก่อนรัน แล้วรอเรากดอนุญาต<br>เสร็จแล้วบอกลิงก์ workers.dev กับรายชื่อไฟล์ที่ส่งขึ้นไป</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p6">คัดลอกคำสั่ง 6</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 7</span> เขียนสคริปต์ตั้งกุญแจ</h3>
+      <div class="prompt" id="p7"><p>เขียนสคริปต์ CRM/set-secrets.mjs ตามหัวข้อกุญแจใน CRM/SPEC-W5.md ให้เรารันเองใน Terminal แล้ววางกุญแจทีละตัว<br>ห้ามรันสคริปต์นี้แทนเรา และห้ามขอหรืออ่านค่ากุญแจ เสร็จแล้วบอกคำสั่งเต็มที่เราคัดลอกไปวางใน Terminal ได้เลย เริ่มจากกุญแจของ Supabase</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p7">คัดลอกคำสั่ง 7</button>
+      <p class="msg" aria-live="polite"></p>
+      <p class="hint">ทำเอง: เปิด Terminal แล้ววางคำสั่งที่ AI บอก พอจอถามหา SUPABASE_SECRET_KEY ให้คัดลอก secret key จาก Supabase (Settings &gt; API Keys &gt; Secret keys) มาวางแล้วกด Enter จากนั้นเติม /quotes ต่อท้ายลิงก์เว็บของคุณ ช่องลูกค้าในหน้าใบเสนอราคาต้องมีลูกค้า 4 ราย</p>
+    </section>
+    <section class="card" aria-labelledby="h-s4">
+      <span class="stepno">ขั้น 4</span>
+      <h2 id="h-s4">สร้าง CRM เวอร์ชัน 2</h2>
+      <h3 class="cmd" id="p8"><span class="cmdno">คำสั่ง 8A</span> สร้าง 2 หน้าพร้อมกัน (แพ็กเกจ 20 USD ขึ้นไป)</h3>
+      <div class="prompt" id="p8a"><p>spawn subagent 2 ตัว ทำหัวข้อหน้าบ้านใน CRM/SPEC-W5.md ตัวแรกสร้าง CRM/public/customers.html ตัวที่สองสร้าง CRM/public/products.html<br>แต่ละตัวแก้ได้แค่ไฟล์ของตัวเอง และใช้โครงเดียวกับ CRM/public/quotes.html พอเสร็จทั้งคู่ ให้คุณตรวจงานของทั้ง 2 ตัว แล้วส่งขึ้น Cloudflare ตามหัวข้อส่งขึ้น Cloudflare ใน CRM/SPEC-W5.md</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p8a">คัดลอกคำสั่ง 8A</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 8B</span> สร้างทีละหน้า (แพ็กเกจฟรี)</h3>
+      <div class="prompt" id="p8b"><p>ทำหัวข้อหน้าบ้านใน CRM/SPEC-W5.md สร้าง CRM/public/customers.html ให้เสร็จก่อน แล้วค่อยสร้าง CRM/public/products.html ใช้โครงเดียวกับ CRM/public/quotes.html<br>ห้าม spawn subagent เสร็จแล้วส่งขึ้น Cloudflare ตามหัวข้อส่งขึ้น Cloudflare ใน CRM/SPEC-W5.md</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p8b">คัดลอกคำสั่ง 8B</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 9</span> เพิ่มส่วนที่เราอยากได้</h3>
+      <div class="prompt" id="p9"><p>ปรับหน้าสินค้า CRM/public/products.html โดยเพิ่ม search box ค้นหาชื่อสินค้า และ dropdown เรียงราคาจากน้อยไปมากหรือมากไปน้อย ไว้เหนือตาราง<br>แก้เท่าที่จำเป็นและใช้หน้าตาเดียวกับหน้าลูกค้า แล้วส่งขึ้น Cloudflare ตามหัวข้อส่งขึ้น Cloudflare ใน CRM/SPEC-W5.md เสร็จแล้วบอกว่าให้เราลองกดตรงไหน</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p9">คัดลอกคำสั่ง 9</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 10</span> สร้าง Dashboard</h3>
+      <div class="prompt" id="p10"><p>ทำหัวข้อ Dashboard ใน CRM/SPEC-W5.md สร้าง CRM/public/index.html ให้ตอบ 3 คำถามของหัวหน้า แล้วส่งขึ้น Cloudflare ตามหัวข้อส่งขึ้น Cloudflare ใน CRM/SPEC-W5.md<br>เสร็จแล้วบอกเป็นภาษาคนสั้นๆ ว่าตัวเลขแต่ละตัวบนหน้านี้มาจากตารางไหน และนับเฉพาะใบแบบไหน</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p10">คัดลอกคำสั่ง 10</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd" id="p11"><span class="cmdno">คำสั่ง 11A</span> ให้ผู้ช่วยตรวจเลข (แพ็กเกจ 20 USD ขึ้นไป)</h3>
+      <div class="prompt" id="p11a"><p>spawn subagent 1 ตัว ให้คิดยอดที่ปิดได้ของเดือนธันวาคม 2569 ใหม่จาก CRM/data/quotes.csv โดยไม่ดูโค้ดและไม่ดูเลขบน Dashboard<br>ห้ามแก้ไฟล์ใดๆ แล้วรายงานยอดที่คิดได้ พร้อมจำนวนใบที่เอามารวม</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p11a">คัดลอกคำสั่ง 11A</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 11B</span> ตรวจเลขในแชทใหม่ (แพ็กเกจฟรี)</h3>
+      <div class="prompt" id="p11b"><p>คิดยอดที่ปิดได้ของเดือนธันวาคม 2569 ใหม่จาก CRM/data/quotes.csv โดยไม่ดูโค้ดและไม่ดูเลขบน Dashboard<br>ห้ามแก้ไฟล์ใดๆ และห้าม spawn subagent แล้วรายงานยอดที่คิดได้ พร้อมจำนวนใบที่เอามารวม</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p11b">คัดลอกคำสั่ง 11B</button>
+      <p class="msg" aria-live="polite"></p>
+    </section>
+    <section class="card" aria-labelledby="h-s5">
+      <span class="stepno">ขั้น 5</span>
+      <h2 id="h-s5">แจ้งเตือนเข้า LINE</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 12</span> สร้าง webhook และแจ้งเตือน</h3>
+      <div class="prompt" id="p12"><p>ทำหัวข้อแจ้งเตือนใน CRM/SPEC-W5.md ให้ครบ คือสร้างตารางเพิ่มผ่าน Supabase MCP แล้วเพิ่ม webhook ของ LINE กับการแจ้งเตือนใน CRM/src/worker.js จากนั้นส่งขึ้น Cloudflare<br>ห้ามขอหรือเขียนกุญแจลงไฟล์ เสร็จแล้วบอก 2 อย่าง คือลิงก์ webhook ที่เราต้องเอาไปวางใน LINE กับคำสั่งเต็มของ CRM/set-secrets.mjs สำหรับกุญแจของ LINE ที่เราจะรันเองใน Terminal</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p12">คัดลอกคำสั่ง 12</button>
+      <p class="msg" aria-live="polite"></p>
+      <p class="hint">ก่อนเริ่มขั้นนี้: แอด LINE OA ของตัวเองเป็นเพื่อนแล้ว</p><p class="hint">ทำเอง 1 ตั้งกุญแจ: วางคำสั่งใน Terminal แล้ววาง LINE_TOKEN (Channel access token) กับ LINE_SECRET (Channel secret) ทีละตัว</p><p class="hint">ทำเอง 2 วาง webhook: เปิด LINE Developers แท็บ Messaging API วางลิงก์ที่ลงท้ายด้วย /api/line ในช่อง Webhook URL กด Update แล้วกด Verify พอขึ้น Success ให้เปิด Use webhook</p><p class="hint">ทำเอง 3 ผูก LINE: คัดลอก Your user ID จากแท็บ Basic settings แล้วพิมพ์ในแชท OA ว่า ผูก ตามด้วย User ID บอทต้องตอบว่าผูกแล้ว จากนั้นลองเพิ่มและลบใบเสนอราคา 1 ใบ</p><p class="hint">อีเมล (ทำต่อถ้ามีเวลา): วาง Mail.gs เป็นไฟล์ใหม่ใน Apps Script ของสัปดาห์ที่ 4 ตั้ง MAIL_PASS ในพร็อพเพอร์ตี้สคริปต์ กด testMail 1 ครั้ง Deploy เวอร์ชันใหม่ แล้วรัน set-secrets.mjs ต่อท้ายด้วย mail เพื่อวาง MAIL_URL กับ MAIL_PASS</p>
+    </section>
+    <section class="card" aria-labelledby="h-more">
+      <h2 id="h-more">ใช้ได้ทุกขั้น</h2>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 13</span> เซฟเวอร์ชันนี้ไว้</h3>
+      <div class="prompt" id="p13"><p>ทำจุดเซฟ Git เฉพาะโฟลเดอร์ CRM ใช้ข้อความว่า "สัปดาห์ที่ 5" ตามด้วยชื่อขั้นที่เพิ่งเสร็จ ถ้าโฟลเดอร์นี้ยังไม่มี Git ให้เริ่มเฉพาะในโฟลเดอร์นี้<br>ห้ามเซฟไฟล์ .dev.vars กับโฟลเดอร์ .wrangler เสร็จแล้วบอกสั้นๆ ว่าเซฟอะไร</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p13">คัดลอกคำสั่ง 13</button>
+      <p class="msg" aria-live="polite"></p>
+      <h3 class="cmd"><span class="cmdno">คำสั่ง 14</span> เจอปัญหา</h3>
+      <div class="prompt" id="p14"><p>เราทำถึงขั้น [ชื่อขั้น] แล้วเจอแบบนี้ [เล่าหรือแนบภาพ ปิดกุญแจก่อนแนบ] ช่วยไล่หาสาเหตุทีละชั้น เริ่มจากหน้าบ้าน กลางบ้าน แล้วหลังบ้าน<br>ยังไม่ต้องแก้ไฟล์ บอกสาเหตุที่น่าจะเป็นที่สุดกับวิธีแก้ก่อน แล้วรอเราตอบ</p></div>
+      <button type="button" class="btn btn-primary" data-copy="p14">คัดลอกคำสั่ง 14</button>
+      <p class="msg" aria-live="polite"></p>
+    </section>
+    <a class="btn" href="/class/tni/w5/homework/" style="width:100%;margin-top:14px">ไปหน้าการบ้าน</a>
+  </main>
+  <footer class="wrap">
+    <div class="rules">
+      <p><b>กติกาข้อมูลวันนี้</b> CRM ของคลาสใช้ข้อมูลสมมุติเท่านั้น ห้ามใส่ชื่อลูกค้าจริง เบอร์โทรจริง และรหัสผ่านหรือกุญแจ ลงในชีต โค้ด หรือแชท AI</p>
+      <p>ถ้าติด ยกมือแจ้ง TA ในคลาสได้เลย</p>
+    </div>
+    <p class="foot-brand">AI Pro Office  TNI × FutureSkill</p>
+  </footer>
+  <script>
+    try { var v = JSON.parse(localStorage.getItem("tniw5:v1") || "{}") || {}; v.prompts = 1; localStorage.setItem("tniw5:v1", JSON.stringify(v)); } catch (e) {}
+  </script>
+  <script>
+  (function () {
+    "use strict";
+    function legacy(text) {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); return ok;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var box = document.getElementById(btn.getAttribute("data-copy")), msg = btn.nextElementSibling;
+        var text = Array.prototype.map.call(box.querySelectorAll("p"), function (p) { return p.innerHTML.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").trim(); }).join("\n\n");
+        var p = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacy(text); }) : Promise.resolve(legacy(text));
+        p.then(function (ok) {
+          msg.className = ok ? "msg" : "msg bad";
+          msg.textContent = ok ? "คัดลอกแล้ว ไปวางในแชทได้เลยครับ" : "คัดลอกอัตโนมัติไม่ได้ กดค้างที่ข้อความด้านบนแล้วเลือกคัดลอกครับ";
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

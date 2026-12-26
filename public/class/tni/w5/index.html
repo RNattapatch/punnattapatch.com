@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>สัปดาห์ที่ 5 AI Pro Office</title>
+  <meta name="description" content="เมนูสัปดาห์ที่ 5 แบบทดสอบ Prompt ไฟล์ตั้งต้น และการบ้านที่ส่งเป็นไฟล์ Word ใน FutureSkill" />
+  <meta name="theme-color" content="#072B4E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/class/tni/kit.css?v=ac4ffc0a" />
+  <!-- TNI × FutureSkill AI Pro Office 2569 W5 (CRM v2 on Supabase + Cloudflare, alerts to LINE), deck v7. Built on the mini 26 Dec from the W4 page. -->
+  <style>
+    .step-card { border: 2px solid var(--navy); scroll-margin-top: 12px; }
+    .step-card .no { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--soft); color: var(--navy); font-family: "Prompt", sans-serif; font-weight: 800; font-size: 20px; margin: 0 10px 0 0; flex: none; }
+    .step-card h2 { display: flex; align-items: center; }
+    .dl { display: grid; gap: 10px; margin: 12px 0 6px; }
+    @media (min-width: 600px) { .dl { grid-template-columns: 1fr 1fr; } }
+    .dl .btn { flex-direction: column; gap: 2px; min-height: 72px; width: 100%; }
+    .dl .btn small { font-size: 15px; font-weight: 500; opacity: .85; }
+    .warn { background: var(--warnbg); color: var(--warn); border-radius: 12px; padding: 10px 12px; font-size: 17px; font-weight: 600; margin: 10px 0 14px; }
+    .imp { margin: 0; padding-left: 26px; }
+    .imp > li { margin: 0 0 14px; }
+    .imp b { color: var(--navy); }
+    .imp figure { margin: 8px 0 0; }
+    .imp img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .imp figcaption { font-size: 15px; color: var(--muted); margin-top: 4px; }
+    .pass { background: var(--okbg); color: var(--ok); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 17px; margin: 4px 0 8px; }
+    .line-card { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .line-card img { width: 132px; height: 132px; border: 1px solid var(--line); border-radius: 10px; flex: none; }
+    .line-card .tx { flex: 1; min-width: 200px; }
+    .line-card .tx p { margin: 0 0 8px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="/class/tni/">← หน้ารวมทุกสัปดาห์</a>
+      <p class="brand">AI Pro Office สัปดาห์ที่ 5  เสาร์ 26 ธ.ค. 2569</p>
+      <h1>สัปดาห์นี้ต้องทำ 3 อย่าง<br />คือปุ่ม 1 3 และ 4</h1>
+      <p class="lead">ปุ่มที่มีป้ายต้องทำ คือแบบทดสอบก่อนเรียน แบบทดสอบหลังเรียน และการบ้านที่ส่งเป็นไฟล์ Word ส่วนคำสั่งกับไฟล์ตั้งต้นอยู่ในปุ่ม 2 ครับ</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="progress" aria-live="polite">
+      <p id="pTxt">ทำแล้ว 0 จาก 3 อย่าง</p>
+      <div class="bar" role="progressbar" aria-label="ความคืบหน้าสัปดาห์ 5" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="pBar"><i id="pFill"></i></div>
+    </div>
+    <h2 class="group">สไลด์วันนี้</h2>
+    <ul class="tiles">
+      <li><a class="tile" id="t-slides" href="/class/tni/w5/files/tni-w5-slides.pdf?v=7" target="_blank" rel="noopener"><span class="n" aria-hidden="true">▶</span><span class="tx"><span class="t">เปิดสไลด์วันนี้</span><span class="s">ไฟล์ PDF 163 หน้า ขนาด 21 MB</span></span><span class="go" aria-hidden="true">›</span></a></li>
+    </ul>
+    <h2 class="group">ในคลาส ตามลำดับวันนี้</h2>
+    <ul class="tiles">
+      <li><a class="tile must" id="t-1" href="/class/tni/w5/pre-quiz/"><span class="n" aria-hidden="true">1</span><span class="tx"><span class="t">แบบทดสอบก่อนเรียน</span><span class="s">ทำตอนเริ่มคลาส 5 ข้อ ไม่นับคะแนน</span><span class="chip need" data-chip>ต้องทำ</span></span><span class="go" aria-hidden="true">›</span></a></li>
+      <li><a class="tile" id="t-2" href="/class/tni/w5/prompts/"><span class="n" aria-hidden="true">2</span><span class="tx"><span class="t">Prompt และไฟล์ตั้งต้น</span><span class="s">คำสั่ง 1 ถึง 14 พร้อมปุ่มคัดลอก และไฟล์ W5-files.zip</span><span class="chip done" data-chip hidden></span></span><span class="go" aria-hidden="true">›</span></a></li>
+    </ul>
+
+    <section class="card step-card" id="files" aria-labelledby="h-files" style="margin-top:12px">
+      <h2 id="h-files">ไฟล์ของสัปดาห์นี้</h2>
+      <div class="dl">
+        <a class="btn btn-primary" id="dl-zip" href="/class/tni/w5/files/W5-files.zip" download="W5-files.zip">ดาวน์โหลด W5-files.zip<small>ย้ายไฟล์ข้างในเข้าโฟลเดอร์ CRM เดิม</small></a>
+        <a class="btn" id="dl-guide" href="/class/tni/w5/files/w5-signup-guide.pdf" target="_blank" rel="noopener">คู่มือสมัคร PDF<small>Supabase, Cloudflare และ LINE</small></a>
+      </div>
+      <p class="hint">ถ้าคุณเปิดหน้านี้ในแอป LINE หรือ Facebook แล้วโหลดไฟล์ไม่ได้ คุณกดคัดลอกลิงก์ท้ายหน้า แล้วเปิดใน Chrome หรือ Safari บนคอม</p>
+    </section>
+
+    <ul class="tiles">
+      <li><a class="tile must" id="t-3" href="/class/tni/w5/post-quiz/"><span class="n" aria-hidden="true">3</span><span class="tx"><span class="t">แบบทดสอบหลังเรียน</span><span class="s">ทำท้ายคลาส 10 ข้อ ส่งได้ครั้งเดียว</span><span class="chip need" data-chip>ต้องทำ</span></span><span class="go" aria-hidden="true">›</span></a></li>
+      <li><a class="tile must" id="t-4" href="/class/tni/w5/homework/"><span class="n" aria-hidden="true">4</span><span class="tx"><span class="t">การบ้าน ส่งไฟล์ Word ใน FutureSkill</span><span class="s">แบบทดสอบหลังเรียน My Learning Action Plan และลิงก์เว็บแอปของตัวเอง ส่งภายในศุกร์ 8 ม.ค. 2570 เวลา 20:00 น.</span><span class="chip need" data-chip>ต้องทำ</span></span><span class="go" aria-hidden="true">›</span></a></li>
+    </ul>
+    <h2 class="group">ทบทวน</h2>
+    <ul class="tiles">
+      <li><a class="tile" id="t-5" href="/class/tni/w1/vocab/"><span class="n" aria-hidden="true">5</span><span class="tx"><span class="t">การ์ดศัพท์ทั้งหลักสูตร</span><span class="s">ศัพท์ที่จะเจอและสัปดาห์ที่สอน</span><span class="chip done" data-chip hidden></span></span><span class="go" aria-hidden="true">›</span></a></li>
+    </ul>
+    <div class="card" style="margin-top:18px">
+      <p class="muted">เพื่อนหาหน้านี้ไม่เจอ คุณส่งลิงก์ให้เพื่อนได้เลย</p>
+      <button type="button" class="btn" id="copyLink">คัดลอกลิงก์หน้านี้</button>
+      <p class="msg" id="copyMsg" aria-live="polite"></p>
+    </div>
+    <div class="card line-card">
+      <img src="/class/tni/img/line-oa-qr.png" alt="QR Code LINE @pun_nattapatch" width="132" height="132" loading="lazy" />
+      <div class="tx">
+        <p><b>ถ้าคุณติดตรงไหนหลังคลาส ทัก LINE @pun_nattapatch ได้เลยครับ</b></p>
+        <p class="hint">คุณสแกน QR หรือเซฟรูปนี้ไว้สแกนทีหลังก็ได้</p>
+        <a class="btn" href="https://line.me/R/ti/p/@pun_nattapatch" target="_blank" rel="noopener">เปิด LINE @pun_nattapatch</a>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <div class="rules">
+      <p><b>กติกาข้อมูลวันนี้</b> CRM ของคลาสใช้ข้อมูลสมมุติเท่านั้น ห้ามใส่ชื่อลูกค้าจริง เบอร์โทรจริง และรหัสผ่านหรือกุญแจ ลงในโค้ดหรือแชท AI</p>
+      <p>ถ้าติด ยกมือแจ้ง TA ในคลาสได้เลย</p>
+    </div>
+    <p class="foot-brand">AI Pro Office  TNI × FutureSkill</p>
+  </footer>
+  <script>
+  (function () {
+    "use strict";
+    function get(k) { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
+    var quiz = get("tniw5quiz:v1"), hw = get("w5hw:v1"), seen = get("tniw5:v1");
+    // state: done | wip | seen | ""  (tiles 1, 3, 4 count toward the 3 must-dos)
+    var st = {
+      1: quiz.pre && quiz.pre.picks ? "done" : "",
+      2: seen.prompts ? "seen" : "",
+      3: quiz.post && quiz.post.picks ? "done" : "",
+      4: hw.sent ? "done" : (hw.link ? "wip" : ""),
+      5: seen.vocab ? "seen" : ""
+    };
+    var done = 0;
+    Object.keys(st).forEach(function (n) {
+      var t = document.getElementById("t-" + n), chip = t.querySelector("[data-chip]"), s = st[n];
+      if (s === "done") { done++; t.classList.add("is-done"); chip.className = "chip done"; chip.textContent = "✓ ทำแล้ว"; chip.hidden = false; }
+      else if (s === "seen") { chip.className = "chip done"; chip.textContent = "✓ เปิดแล้ว"; chip.hidden = false; }
+      else if (s === "wip") { chip.className = "chip wip"; chip.textContent = "เริ่มแล้ว ยังไม่ได้ดาวน์โหลดไฟล์ Word"; chip.hidden = false; }
+    });
+    document.getElementById("pTxt").textContent = done === 3 ? "ครบ 3 อย่างแล้ว เก่งมากครับ" : "ทำแล้ว " + done + " จาก 3 อย่าง";
+    document.getElementById("pFill").style.width = (done / 3 * 100) + "%";
+    document.getElementById("pBar").setAttribute("aria-valuenow", String(done));
+    ["dl-zip", "dl-guide"].forEach(function (id) {
+      document.getElementById(id).addEventListener("click", function () {
+        try { seen[id] = 1; localStorage.setItem("tniw5:v1", JSON.stringify(seen)); } catch (e) {}
+      });
+    });
+    // copy link: Clipboard API first, textarea + execCommand for older Safari / LINE in-app browser
+    document.getElementById("copyLink").addEventListener("click", function () {
+      var url = location.origin + location.pathname, msg = document.getElementById("copyMsg");
+      function legacy() {
+        var ta = document.createElement("textarea"); ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, url.length);
+        var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta); return ok;
+      }
+      var p = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(url).then(function () { return true; }, legacy) : Promise.resolve(legacy());
+      p.then(function (ok) {
+        msg.className = ok ? "msg" : "msg bad";
+        msg.textContent = ok ? "คัดลอกแล้ว วางในแชทส่งให้เพื่อนได้เลย" : "คัดลอกไม่ได้ ลิงก์คือ " + url;
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
