@@ -211,7 +211,7 @@ function calc() {
   else if (view === 'headcount') headcount();
   else if (view === 'teams') teams(salesGoal(S));
   else pages[view]?.refresh();
-  save(S, fromAi);
+  save(S, fromAi); placeNext();
 }
 
 // ---- chart ----
@@ -242,6 +242,13 @@ function draw() {
 }
 
 // Only redraw the active page. Inputs survive updates, including IME composition.
+// The way to the class sits right under the result people came for. The bottom of the page is 3 to 6 phone screens down.
+const NEXT = { commission: '#compare', cost: '.sp-budget', breakeven: '.ev-work', activity: '#act-sales', territory: '.z-work', headcount: '.sp-work' };
+function placeNext() {
+  const next = $('next') || placeNext.el, spot = $(`view-${view}`).querySelector(NEXT[view] || '.sp-card'); placeNext.el = next; // a page that redraws itself drops the strip, so keep hold of it
+  if (spot.nextElementSibling !== next) spot.after(next);
+  next.querySelectorAll('[data-next]').forEach((e) => { e.hidden = e.dataset.next !== view; });
+}
 function route(first) {
   const h = location.hash.slice(1);
   if (h.includes('?')) return location.reload(); // a result link opened in this tab: the page head picks it up
@@ -252,7 +259,7 @@ function route(first) {
     if (a.hash === `#${view}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   $('sp-menu').open = false;
-  fill(); calc(); track();
+  fill(); calc();
   if (first !== true) { scrollTo({ top: 0, behavior: 'instant' }); $(`h-${view}`).focus({ preventScroll: true }); }
 }
 // One event per page the visitor really uses. Never sends the numbers.
@@ -323,7 +330,8 @@ $('tiers').addEventListener('focusout', () => {
 });
 let undo;
 document.addEventListener('click', async (e) => {
-  const t = e.target, b = t.closest('button');
+  const t = e.target, b = t.closest('button'), toClass = t.closest('[data-to-class]')?.dataset.toClass;
+  if (toClass) try { window.plausible?.('Sales Planner To Class', { props: { view, place: toClass } }); window.fbq?.('trackCustom', 'SalesPlannerToClass', { content_name: `${toClass}_${view}` }); } catch { /* tracking must never break the link */ }
   if ($('sp-menu').open && (!$('sp-menu').contains(t) || t.closest('nav a'))) $('sp-menu').open = false;
   if (!b || !b.closest('.sp')) return;
   const { delt, delp, delrole, list, addcrew } = b.dataset;

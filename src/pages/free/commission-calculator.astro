@@ -17,6 +17,18 @@ import '../../styles/sales-planner.css';
 
 // Checked at build time: once the class has started, the button falls back to the waitlist page.
 const classOpen = new Date(CLASS_START) > new Date();
+const toClass = classOpen ? '/p1' : '/training';
+// What is still open after each result, and the part of the P1 class that covers it (modules in src/data/p1).
+const next = {
+  commission: ['คุณได้อัตราค่าคอมแล้ว แต่ค่าคอมต้องไปทางเดียวกับ KPI ด้วย', 'ผมพาคุณออกแบบค่าคอมคู่กับ KPI เพื่อให้เซลล์ได้เงินจากงานที่ทำให้บริษัทโตครับ'],
+  cost: ['คุณเห็นต้นทุนทีมขายแล้ว แต่หัวหน้าต้องเห็นด้วยว่าดีลไหนกำลังหลุด', 'ผมพาคุณวางขั้นตอนขายที่ทั้งทีมนับเหมือนกัน หัวหน้าจึงรู้ว่าต้องตามดีลไหนครับ'],
+  breakeven: ['คุณรู้ยอดขั้นต่ำแล้ว แต่ทีมต้องรู้ว่าแต่ละวันควรทำอะไรให้ถึง', 'ผมพาคุณเลือกตัวเลข 3 ถึง 5 ตัวที่หัวหน้าใช้ติดตามทีมได้ทุกวันครับ'],
+  activity: ['คุณวางแผนกิจกรรมแล้ว แต่หัวหน้าต้องเลือกว่าจะดูตัวเลขไหนทุกวัน', 'ผมพาคุณเลือกตัวเลข 3 ถึง 5 ตัวที่หัวหน้าใช้ติดตามและโค้ชทีมครับ'],
+  territory: ['คุณแบ่งเขตแล้ว แต่หัวหน้าต้องเห็นว่าดีลในแต่ละเขตไปถึงไหน', 'ผมพาคุณวางขั้นตอนขายที่ทุกเขตนับเหมือนกัน แล้วรวมข้อมูลไว้ที่เดียวครับ'],
+  headcount: ['ก่อนรับเซลล์เพิ่ม คุณลองดูว่างานเอกสารส่วนไหนให้ AI ช่วยทำได้', 'ผมพาคุณตั้งผู้ช่วย AI ที่ช่วยร่างใบเสนอราคาและเอกสารฝ่ายขายครับ'],
+  teams: ['คุณเลือกแบบทีมแล้ว แต่ทุกตำแหน่งต้องส่งงานต่อกันให้ครบ', 'ผมพาคุณวางขั้นตอนขายที่ทั้งทีมนับเหมือนกัน ดีลจึงไม่หลุดตอนส่งต่อครับ'],
+  guide: ['คุณเลือกแบบค่าคอมได้แล้ว แต่ค่าคอมต้องไปทางเดียวกับ KPI ด้วย', 'ผมพาคุณออกแบบค่าคอมคู่กับ KPI เพื่อให้เซลล์ได้เงินจากงานที่ทำให้บริษัทโตครับ'],
+};
 const canonical = `${SITE.url}/free/commission-calculator`;
 const title = 'เครื่องคำนวณค่าคอมเซลล์ แบ่งเขตขาย และจำนวนเซลล์ที่ควรจ้าง ใช้ฟรี';
 const description =
@@ -423,6 +435,11 @@ const sources = [
         </div>
       </section>
 
+      <aside class="sp-next" id="next" aria-label="คลาสที่สอนเรื่องนี้ต่อ">
+        {Object.entries(next).map(([view, [open, teach]]) => <div data-next={view} hidden><p><strong>{open}</strong></p><p>{teach}</p></div>)}
+        <a class="sp-btn" href={toClass} data-to-class="result">{classOpen ? 'ดูคลาสที่สอนเรื่องนี้' : 'ลงชื่อรอคลาสที่สอนเรื่องนี้'}</a>
+        {classOpen && <p class="sp-note">คลาส Public 2 วัน <span class="nb">{DATE}</span></p>}
+      </aside>
       <aside class="sp-card sp-cta" aria-labelledby="sp-cta-h">
         <h2 id="sp-cta-h">ถ้าคุณอยากให้ทีมขายทำได้ตามแผนนี้ ผมช่วยได้ 2 ทางครับ</h2>
         <div class="sp-two">
@@ -431,7 +448,7 @@ const sources = [
             {classOpen
               ? <p>คลาส Public 2 วัน <span class="nb">{DATE}</span> ผมสอนออกแบบระบบฝ่ายขาย แล้วคุณให้ AI Agent ช่วยสร้างระบบนั้นในห้องเลยครับ</p>
               : <p>คลาส Public รอบถัดไปยังไม่ประกาศ แต่คุณลงชื่อไว้ก่อนได้ พอเปิดรอบแล้วผมจะแจ้งครับ</p>}
-            <a class="sp-btn sp-primary" href={classOpen ? '/p1' : '/training'}>{classOpen ? 'ดูคลาส Public' : 'ลงชื่อรอคลาสรอบถัดไป'}</a>
+            <a class="sp-btn sp-primary" href={toClass} data-to-class="bottom">{classOpen ? 'ดูคลาส Public' : 'ลงชื่อรอคลาสรอบถัดไป'}</a>
           </div>
           <div>
             <h3>ผมไปสอนทีมที่บริษัทคุณ</h3>
