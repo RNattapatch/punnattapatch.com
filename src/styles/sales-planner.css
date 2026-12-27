@@ -210,6 +210,9 @@ body:has(.sp)::before { content: none }
 .sp-cta .sp-cta-line { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line) }
 .sp-cta .sp-credit { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft) } .sp-credit a { display: inline-block }
 .sp-next { padding: 16px 20px; border-radius: 12px; background: #EDF0F5 } .sp .sp-next { margin: 20px 0 } .sp-next p { margin: 0 0 4px } .sp-next .sp-btn { margin: 8px 0; background: #fff }
+.sp-mcp { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 16px } .sp-mcp > div { flex: 1 1 380px } .sp-mcp > * { margin: 0 !important } .sp-mcp p { text-wrap: pretty } #mcp-title { font-size: 18px; font-weight: 600; line-height: 1.45; color: var(--pun-navy); text-wrap: balance } .sp-mcp nav { display: flex; gap: 8px } .sp-mcp .sp-btn { gap: 8px }
+/* first page only, and not for someone who just came from their AI */
+.sp-main:has(#view-commission[hidden]) .sp-mcp, .sp-mcp:has(+ .sp-ai:not([hidden])) { display: none }
 .sp-ai { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; border-color: var(--pun-navy) } .sp-ai p { flex: 1 1 320px } .sp-ai > * { margin: 0 !important }
 .sp :is(button,a,summary) { touch-action: manipulation }
 .sp :is(button,a,summary):active { opacity: .82 }
@@ -297,12 +300,13 @@ body:has(.sp)::before { content: none }
   .sp-person.position .person-name span, .sp-person.seller .person-name span { display: none }
   .sp-cta-line { grid-template-columns: minmax(0, 1fr) }
   .sp-cta .sp-btn { width: 100% }
+  .sp-mcp nav { flex: 1 1 100% } .sp-mcp .sp-btn { flex: 1; padding-inline: 4px }
   .sp-cta figure { justify-self: center }
 }
 @media (prefers-reduced-motion: reduce) { .sp-seats .who { transform: none; transition: none } .sp :is(.sp-btn, .sp-x, .sp-seats label):active { transform: none } }
 @media print {
   @page { margin: 12mm }
   .sp { zoom: .74; print-color-adjust: exact } .sp-person, .sp-slip { break-inside: avoid } .sp-link { display:none } .sp-g4, .sp-g5, .sp-g3 { grid-template-columns: repeat(4, minmax(0, 1fr)) } .sp-two { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .sp :is(.sp-rail, .sp-bar, .sp-cta, .sp-next, .sp-ai, .sp-reset, .sp-btn, .sp-x, .sp-actions, #provmore:not([open])) { display: none !important }
+  .sp :is(.sp-rail, .sp-bar, .sp-cta, .sp-next, .sp-ai, .sp-mcp, .sp-reset, .sp-btn, .sp-x, .sp-actions, #provmore:not([open])) { display: none !important }
   .sp-main { margin: 0; padding: 0 } .sp-card { break-inside: avoid; border-color: #bbb } html, body { background: #fff !important }
 }

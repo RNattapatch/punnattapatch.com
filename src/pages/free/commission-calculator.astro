@@ -29,6 +29,7 @@ const next = {
   teams: ['คุณเลือกแบบทีมแล้ว แต่ทุกตำแหน่งต้องส่งงานต่อกันให้ครบ', 'ผมพาคุณวางขั้นตอนขายที่ทั้งทีมนับเหมือนกัน ดีลจึงไม่หลุดตอนส่งต่อครับ'],
   guide: ['คุณเลือกแบบค่าคอมได้แล้ว แต่ค่าคอมต้องไปทางเดียวกับ KPI ด้วย', 'ผมพาคุณออกแบบค่าคอมคู่กับ KPI เพื่อให้เซลล์ได้เงินจากงานที่ทำให้บริษัทโตครับ'],
 };
+const MCP = 'https://mcp.punnattapatch.com'; // setup page and server: mac-mini-ops/sales-planner-mcp in the knowledge repo
 const canonical = `${SITE.url}/free/commission-calculator`;
 const title = 'เครื่องคำนวณค่าคอมเซลล์ แบ่งเขตขาย และจำนวนเซลล์ที่ควรจ้าง ใช้ฟรี';
 const description =
@@ -114,6 +115,7 @@ const sources = [
       </nav>
       <hr />
       <nav aria-label="ไปต่อ">
+        <a href={MCP}><Icon name="bolt" size={20} />ต่อกับ AI ของคุณ</a>
         <a href="/sales-team-kit"><Icon name="folder-open" size={20} />เอกสารทีมขาย 8 ไฟล์</a>
         <a href="/"><Icon name="user-circle" size={20} />หน้าเว็บคุณปัน</a>
       </nav>
@@ -129,6 +131,7 @@ const sources = [
           <nav aria-label="ทุกหน้าของเครื่องมือ">{views.map((v) => <>{v.group && <p class="sp-group">{v.group}</p>}<a href={`#${v.id}`}><Icon name={v.icon} size={20} />{v.label}</a></>)}</nav>
           <hr />
           <nav aria-label="ไปต่อจากเมนู">
+            <a href={MCP}><Icon name="bolt" size={20} />ต่อกับ AI ของคุณ</a>
             <a href="/sales-team-kit"><Icon name="folder-open" size={20} />เอกสารทีมขาย 8 ไฟล์</a>
             <a href="/"><Icon name="user-circle" size={20} />หน้าเว็บคุณปัน</a>
           </nav>
@@ -140,6 +143,15 @@ const sources = [
     <div class="sp-main">
       <noscript><p class="sp-card">หน้านี้ต้องเปิด JavaScript ก่อนจึงจะคำนวณได้</p></noscript>
 
+      <aside class="sp-card sp-mcp" aria-labelledby="mcp-title">
+        <div>
+          <p id="mcp-title">เครื่องมือนี้มี MCP ให้ Claude, ChatGPT และ Codex ใช้ได้แล้ว</p>
+          <p>คุณต่อครั้งเดียว แล้วเล่าเรื่องทีมขายให้ AI ช่วยคำนวณได้เลย ใช้ฟรีวันละ 3 ครั้ง</p>
+        </div>
+        <nav aria-label="เลือก AI ที่จะต่อ">
+          {['Claude', 'ChatGPT', 'Codex'].map((ai) => <a class="sp-btn" href={`${MCP}/#${ai.toLowerCase()}`} target="_blank" rel="noopener" aria-label={`ดูวิธีต่อกับ ${ai}`}><img src={`/p1/ai-logos/${ai.toLowerCase()}.svg`} alt="" width="24" height="24" />{ai}</a>)}
+        </nav>
+      </aside>
       <div class="sp-card sp-ai" id="ai" role="status" hidden>
         <p id="ai-say"></p>
         <button type="button" class="sp-btn" id="ai-keep">เก็บตัวเลขชุดนี้ไว้ใช้ต่อ</button>
