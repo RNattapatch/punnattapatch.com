@@ -18,7 +18,7 @@ export function staysAbove(plan,s,m,F){
     const {from,r,b}=plan[i],k=m+s*r,f=m*from+s*b-F,end=plan[i+1]?.from;
     if(end===undefined){if(k<-1e-12||(Math.abs(k)<=1e-12&&f<-1e-6))return null}
     else if(f+k*(end-from)<-1e-6)return end;
-    if(f<-1e-6)return from-f/k;
+    if(f<-1e-6)return+(from-f/k).toFixed(4); // answers are rounded up: a float tail would turn 875,000 into 875,001
   }
   return 0;
 }

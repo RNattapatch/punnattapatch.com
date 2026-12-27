@@ -1,0 +1,60 @@
+#view-breakeven { overflow-wrap: anywhere }
+#e-scope { margin-top: 8px !important }
+.ev-work { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) }
+.ev-work > *, .ev-work figure { min-width: 0 }
+.ev-team, .ev-target, .ev-trial { padding-top: 16px; border-top: 1px solid var(--line) }
+.ev-team a { min-height: 44px; display: inline-flex; align-items: center }
+.ev-work :is(.ev-team,.ev-target) p { margin-top: 8px }
+.ev-work .ev-target { margin-top: 8px !important }
+.ev-trial { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-weight: 500 }
+.ev-trial .sp-in { flex: 1 1 180px; min-width: 0 }
+#e-range { min-height: 48px }
+.ev-results .ev-ledger { margin-top: 0 !important }
+.ev-ledger div:last-child { font-weight: 600; color: var(--pun-navy); border: 0 }
+.ev-ledger div.loss:last-child { color: var(--danger) }
+.ev-ledger div:last-child dd { font-size: 20px }
+.ev-ledger > div { flex-wrap: wrap; row-gap: 0 }
+.ev-ledger dd { margin-inline-start: auto }
+.ev-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; color: var(--pun-navy) }
+.ev-key span:not(:last-child) { display: inline-flex; align-items: center; gap: 8px }
+.ev-key span:not(:last-child)::before { content: ''; width: 12px; height: 12px; background: var(--pun-navy) }
+.ev-key span:first-child::before { border-radius: 50%; background: var(--pun-coral) }
+#e-chart { display: block; width: 100%; height: 336px; margin-block: 8px; font: 400 13px var(--font-body); overflow: visible }
+#e-chart text { fill: var(--pun-navy) }
+#e-chart .ev-zone, #e-chart .ev-present-label, #e-chart .ev-threshold { font-weight: 600 }
+#e-chart .ev-present-label { paint-order: stroke; stroke: white; stroke-width: 4px }
+#e-chart .ev-threshold { fill: var(--pun-coral-dark) }
+.ev-gain { fill: color-mix(in srgb, var(--pun-navy) 6%, white) }
+.ev-loss { fill: color-mix(in srgb, var(--pun-coral) 8%, white) }
+#e-chart path { fill: none; stroke: var(--pun-navy) }
+#e-chart .ev-grid { stroke-opacity: .13 }
+#e-chart .ev-cost { stroke-width: 2.5 }
+#e-chart .ev-gross { stroke-width: 3.5; stroke: var(--pun-coral) }
+#e-chart .ev-break { stroke: var(--pun-coral-dark); stroke-width: 1.5; stroke-dasharray: 3 4 }
+#e-chart .ev-current { stroke-dasharray: 6 4; stroke-width: 1.5 }
+#e-chart .ev-sim { stroke-width: 2 }
+.ev-cross { fill: white; stroke: var(--pun-coral-dark); stroke-width: 3 }
+.ev-gross-dot, .ev-cost-dot { fill: var(--pun-coral); stroke: white; stroke-width: 2 }
+.ev-cost-dot { fill: var(--pun-navy) }
+.ev-bar { display: grid; grid-template-columns: 112px 1fr 144px; align-items: center; gap: 12px; min-height: 36px }
+.ev-bar > span:last-child { text-align: right }
+.ev-bar > span:nth-child(2) { grid-column: 2 / -1 }
+.ev-bar i { height: 12px; background: #abb6c0; border-radius: 0 2px 2px 0 }
+.ev-bar.ev-present { font-weight: 600; color: var(--pun-navy) }
+.ev-present i { background: var(--pun-coral) }
+.ev-study #e-bars { margin-top: 0 !important }
+@media (min-width: 1100px) {
+  .ev-work { grid-template-columns: minmax(304px, 31%) minmax(0, 1fr); align-items: start }
+}
+@media (max-width: 600px) {
+  .ev-work { gap: 16px }
+  .ev-bar { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px; padding-block: 8px }
+  .ev-bar i { grid-column: 1 / -1; grid-row: 2 }
+  .ev-bar span:last-child { grid-column: 2; grid-row: 1 }
+  #e-chart { height: 304px }
+}
+@media print {
+  .ev-work { grid-template-columns: 304px minmax(0, 1fr) }
+  .ev-work, .ev-study { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  #e-range { display: none }
+}

@@ -2,8 +2,7 @@
 /**
  * /free/commission-calculator: free sales commission and headcount tool.
  *
- * Layout follows the Green Deli center (worksheet: menu on the side, form first, result under it, tables turn into
- * cards on a phone). Colours and type are this site's own. Formulas: src/scripts/sales-planner/calc.js.
+ * Forms and results share one browser-local plan. Formulas live in src/scripts/sales-planner.
  * Territory page: public province data only (src/data/sales-territory.json). Never add client data to that file.
  * Nothing the visitor types leaves the browser. Free tool = audience, so never fire `Lead` from here.
  */
@@ -24,16 +23,18 @@ const description =
   'ใส่ยอดขายแล้วเห็นสลิปค่าคอมแบบ Flat rate เทียบกับแบบขั้นบันได แบ่งเขตให้เซลล์วิ่งบนแผนที่ 77 จังหวัด แล้วดูว่าบริษัทต้องจ่ายทีมขายเดือนละเท่าไร ใช้ฟรี ไม่ต้องสมัคร';
 
 const views = [
-  { id: 'commission', label: 'ค่าคอม', icon: 'banknotes', common: true },
-  { id: 'headcount', label: 'จำนวนเซลล์', icon: 'users', common: true },
-  { id: 'territory', label: 'แบ่งเขตขาย', icon: 'map' },
+  { group: 'ค่าคอมและต้นทุน', id: 'commission', label: 'ค่าคอมเซลล์', icon: 'banknotes', short: 'ค่าคอม' },
   { id: 'cost', label: 'ต้นทุนทีมขาย', icon: 'clipboard-list' },
+  { id: 'breakeven', label: 'ยอดขายขั้นต่ำ', icon: 'arrow-trending-up', short: 'ยอดขายขั้นต่ำ' },
+  { group: 'วางแผนทีมขาย', id: 'activity', label: 'แผนกิจกรรมการขาย', icon: 'pencil-square' },
+  { id: 'territory', label: 'แบ่งเขตเซลล์', icon: 'map' },
+  { id: 'headcount', label: 'จำนวนเซลล์', icon: 'users' },
   { id: 'teams', label: 'แบบทีมขาย', icon: 'building-office' },
-  { id: 'guide', label: 'คู่มือค่าคอม', icon: 'document-text' },
+  { group: 'อ่านเพิ่ม', id: 'guide', label: 'ค่าคอม 12 แบบ', icon: 'document-text' },
 ];
 type FieldProps = { key: string; view: string; label: string; unit?: string; decimal?: boolean };
 const f = (view: string, key: string, label: string, unit = 'บาท', decimal = false): FieldProps => ({ view, key, label, unit, decimal });
-const commissionFields = [f('c', 'base', 'เงินเดือน'), f('c', 'flat', 'Flat rate', '%', true)];
+const commissionFields = [f('c', 'flat', 'Flat rate', '%', true), f('c', 'base', 'เงินเดือน')];
 const goalFields = [
   f('h', 'cur', 'ยอดขายปีนี้'),
   f('h', 'grow', 'ปีหน้าอยากโต', '%', true),
@@ -56,10 +57,10 @@ const dayFields = [
   f('z', 'speed', 'ความเร็วเฉลี่ยต่อชั่วโมง', 'กม.'),
   f('z', 'near', 'ระยะระหว่างลูกค้า', 'กม.'),
   f('z', 'trip', 'ค้างต่างจังหวัดครั้งละไม่เกิน', 'วัน'),
-  f('z', 'gm', 'กำไรขั้นต้นของสินค้า', '%'),
+  f('z', 'gm', 'กำไรขั้นต้นของสินค้า', '%', true),
 ];
 const evidence = [
-  ['การตั้งเพดานค่าคอมทำให้เซลล์เก่งหยุดขาย', 'Thomas Steenburgh ระบุว่าเมื่อบริษัทตั้งเพดาน เซลล์ที่เก่งจะหยุดเมื่อถึงเป้า เขาแนะนำให้จ่ายอัตราสูงขึ้นหลังเกินเป้าแทน', 'Darden, University of Virginia 2012', 'https://news.darden.virginia.edu/2012/07/18/1-size-does-not-fit-all-when-motivating-sales-force/'],
+  ['พอบริษัทตั้งเพดานค่าคอม เซลล์เก่งก็หยุดขาย', 'Thomas Steenburgh ระบุว่าเมื่อบริษัทตั้งเพดาน เซลล์ที่เก่งจะหยุดเมื่อถึงเป้า เขาแนะนำให้จ่ายอัตราสูงขึ้นหลังเกินเป้าแทน', 'Darden, University of Virginia 2012', 'https://news.darden.virginia.edu/2012/07/18/1-size-does-not-fit-all-when-motivating-sales-force/'],
   ['โบนัสรายไตรมาสช่วยเซลล์ที่ตามหลัง', 'บริษัท Fortune 500 แห่งหนึ่งเปลี่ยนโบนัสรายไตรมาสเป็นรายปี แล้วรายได้จากเซลล์กลุ่มที่ตามหลังลดลงราว 10%', 'Darden, University of Virginia 2012', 'https://news.darden.virginia.edu/2012/07/18/1-size-does-not-fit-all-when-motivating-sales-force/'],
   ['เป้ารายวันเพิ่มยอดได้ 4.9%', 'ร้านเครื่องใช้ไฟฟ้าในสวีเดนทดลองกับพนักงาน 337 คน กลุ่มที่ผลงานต่ำสุดดีขึ้น 18% แต่ทุกคนขายสินค้ากำไรสูงได้น้อยลง', 'Harvard Business School 2017', 'https://www.library.hbs.edu/working-knowledge/what-s-the-ideal-frequency-for-a-sales-quota'],
   ['บริษัท 67% เรียกค่าคอมคืนเต็มจำนวน', 'ผลสำรวจของ Alexander Group พบว่าบริษัททำแบบนี้เมื่อลูกค้าไม่จ่ายเงินหรือยกเลิกคำสั่งซื้อ ถ้าจ่ายค่าคอมหลังเก็บเงินได้ก็ไม่ต้องตามเรียกคืน', 'WorldatWork 2023', 'https://worldatwork.org/publications/workspan-daily/double-sales-crediting-when-and-why-to-apply-it'],
@@ -90,12 +91,14 @@ const sources = [
     ],
   }}
 >
+  {/* A result link from the visitor's AI carries figures after the "?". Take them out of the address before any tracker reads it. */}
+  <script is:inline slot="before-trackers">if (location.hash.includes('?') || /%3f/i.test(location.hash)) { window.aiLink = location.hash; history.replaceState(null, '', location.pathname + location.search + location.hash.split(/\?|%3f/i)[0]); }</script>
   <div class="sp">
     <aside class="sp-rail">
       <a class="sp-brand" href="/"><span>Pun</span> <span>Nattapatch</span></a>
       <p>เครื่องมือวางแผนทีมขาย</p>
       <nav aria-label="เครื่องมือ">
-        {views.map((v) => <a href={`#${v.id}`}><Icon name={v.icon} size={20} />{v.label}</a>)}
+        {views.map((v) => <>{v.group && <p class="sp-group">{v.group}</p>}<a href={`#${v.id}`}><Icon name={v.icon} size={20} />{v.label}</a></>)}
       </nav>
       <hr />
       <nav aria-label="ไปต่อ">
@@ -107,11 +110,11 @@ const sources = [
 
     <header class="sp-bar">
       <a class="sp-brand" href="/"><span>Pun</span> <span class="sp-last">Nattapatch</span></a>
-      <nav aria-label="งานหลัก">{views.filter((v) => v.common).map((v) => <a href={`#${v.id}`}>{v.label}</a>)}</nav>
+      <nav aria-label="งานหลัก">{views.filter((v) => v.short).map((v) => <a href={`#${v.id}`}>{v.short}</a>)}</nav>
       <details id="sp-menu">
-        <summary>เมนู</summary>
+        <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>เมนู</summary>
         <div>
-          <nav aria-label="ทุกหน้าของเครื่องมือ">{views.map((v) => <a href={`#${v.id}`}><Icon name={v.icon} size={20} />{v.label}</a>)}</nav>
+          <nav aria-label="ทุกหน้าของเครื่องมือ">{views.map((v) => <>{v.group && <p class="sp-group">{v.group}</p>}<a href={`#${v.id}`}><Icon name={v.icon} size={20} />{v.label}</a></>)}</nav>
           <hr />
           <nav aria-label="ไปต่อจากเมนู">
             <a href="/sales-team-kit"><Icon name="folder-open" size={20} />เอกสารทีมขาย 8 ไฟล์</a>
@@ -125,54 +128,68 @@ const sources = [
     <div class="sp-main">
       <noscript><p class="sp-card">หน้านี้ต้องเปิด JavaScript ก่อนจึงจะคำนวณได้</p></noscript>
 
-      <p class="sp-demo" id="demo" hidden>ตัวเลขที่เห็นตอนนี้เป็นตัวอย่างสมมติ คุณแก้เป็นตัวเลขของบริษัทได้ทุกช่อง</p>
+      <div class="sp-card sp-ai" id="ai" role="status" hidden>
+        <p id="ai-say"></p>
+        <button type="button" class="sp-btn" id="ai-keep">เก็บตัวเลขชุดนี้ไว้ใช้ต่อ</button>
+        <button type="button" class="sp-btn" id="ai-drop">กลับไปใช้ตัวเลขเดิม</button>
+      </div>
+      <p class="sp-demo" id="demo" hidden>ตัวเลขที่เห็นเป็นตัวอย่าง คุณแก้ให้ตรงกับบริษัทได้</p>
 
-      {/* 1 ค่าคอม */}
       <section class="sp-view" id="view-commission" aria-labelledby="h-commission">
-        <div class="sp-title"><h1 id="h-commission" tabindex="-1">เซลล์ควรได้ค่าคอม<span class="nb">แบบไหน</span></h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
-        <div class="sp-card sp-form2">
-          <div>
-            <h2>ใส่ตัวเลขของเซลล์ 1 คน</h2>
-            <label class="sp-field" for="c-x"><span>ยอดขายต่อเดือน</span><span class="sp-in"><input id="c-x" data-s="x" data-n inputmode="numeric" autocomplete="off" enterkeyhint="done" /><i>บาท</i></span></label>
-            <input type="range" id="xr" min="0" aria-label="เลื่อนยอดขายต่อเดือน" />
+        <div class="sp-title"><h1 id="h-commission" tabindex="-1">ค่าคอมเซลล์</h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
+        <p class="sp-say" id="diff" data-answer aria-live="polite"></p>
+        <div class="sp-work">
+          <div class="sp-card sp-terms">
+            <h2>เป้าและค่าตอบแทน</h2>
+            <label class="sp-field sp-lead" for="c-goal"><span>เป้าขายต่อเซลล์ 1 คนต่อเดือน</span><span class="sp-in"><input id="c-goal" data-s="goal" data-n inputmode="numeric" autocomplete="off" enterkeyhint="done" /><i>บาท</i></span></label>
             <div class="sp-grid">
               {commissionFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode={x.decimal ? 'decimal' : 'numeric'} autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
             </div>
-            <fieldset class="sp-seg"><legend>เมื่อยอดถึงขั้นใหม่ ให้ใช้อัตราใหม่กับ</legend>
+            <h2>ค่าคอมแบบขั้นบันได</h2>
+            <fieldset class="sp-seg"><legend>เมื่อเซลล์ถึงขั้นใหม่ บริษัทจะใช้อัตราใหม่กับ</legend>
               <label><input type="radio" name="mode" value="part" />เฉพาะส่วนที่เกิน</label>
               <label><input type="radio" name="mode" value="all" />ทั้งยอด</label>
             </fieldset>
-          </div>
-          <div>
-            <h2>ขั้นของค่าคอม</h2>
-            <div class="sp-tierhead" aria-hidden="true"><span>เมื่อยอดตั้งแต่ (บาท)</span><span>ได้อัตรา (%)</span></div>
+            <div class="sp-tierhead" aria-hidden="true"><span>% ของเป้า</span><span>เท่ากับยอด<br/> (บาท)</span><span>อัตรา<br/>(%)</span><span>ค่าคอมเมื่อถึง<br/>ขั้นนี้ (บาท)</span></div>
             <div id="tiers"></div>
-            <button type="button" class="sp-btn" id="addt">เพิ่มขั้น</button>
+            <p class="sp-note" id="tier-note" hidden></p>
+            <div class="sp-actions"><button type="button" class="sp-btn" id="addt">เพิ่มขั้น</button>
+              <button type="button" class="sp-link" id="resett">กลับไปใช้ขั้นตัวอย่าง</button></div>
           </div>
-        </div>
-        <div class="sp-card" data-answer>
-          <p class="sp-say" id="diff" aria-live="polite"></p>
-          <div class="sp-pay">
-            <div class="sp-slip" id="slip-flat"></div>
-            <div class="sp-slip" id="slip-stair"></div>
+          <div class="sp-card sp-result">
+            <h2>รายได้ของเซลล์ 1 คน</h2>
+            <label class="sp-field sp-lead" for="c-x"><span>ยอดขายต่อเดือน</span><span class="sp-in"><input id="c-x" data-s="x" data-n inputmode="numeric" autocomplete="off" enterkeyhint="done" /><i>บาท</i></span></label>
+            <input type="range" id="xr" min="0" aria-label="เลื่อนยอดขายต่อเดือน" />
+            <p class="sp-note" id="ratio"></p>
+            <div class="sp-pay">
+              <div class="sp-slip" id="slip-flat"></div>
+              <div class="sp-slip" id="slip-stair"></div>
+            </div>
+            <p id="compare"></p>
+            <h2 id="cross"></h2>
+            <p class="sp-note sp-sub">แกนตั้งคือค่าคอม ส่วนแกนนอนคือยอดขายต่อเดือน (บาท) คุณลากบนกราฟเพื่อเทียบค่าคอมได้</p>
+            <svg id="ch" role="img" aria-label="กราฟเส้นเทียบค่าคอม Flat rate กับขั้นบันไดตามยอดขาย"></svg>
+            <p class="sp-warn" id="jump" hidden></p>
+            <a href="#cost" class="sp-btn sp-primary">ดูต้นทุนทั้งทีมขาย</a>
           </div>
-          <h2 class="sp-chart-h" id="cross"></h2>
-          <p class="sp-note sp-sub">แกนตั้งคือค่าคอมต่อเดือน (บาท) แกนนอนคือยอดขายต่อเดือน (บาท) เส้นประคือจุดที่ขั้นบันไดเปลี่ยนอัตรา</p>
-          <svg id="ch" role="img" aria-label="กราฟเส้นเทียบค่าคอม Flat rate กับขั้นบันไดตามยอดขาย"></svg>
-          <p class="sp-warn" id="jump" hidden></p>
         </div>
       </section>
 
+      <section class="sp-view" id="view-breakeven" aria-labelledby="h-breakeven" hidden></section>
+      <section class="sp-view" id="view-activity" aria-labelledby="h-activity" hidden></section>
+
       {/* 2 จำนวนเซลล์ */}
       <section class="sp-view" id="view-headcount" aria-labelledby="h-headcount" hidden>
-        <div class="sp-title"><h1 id="h-headcount" tabindex="-1">รับเซลล์เพิ่มอีกคน<span class="nb">คุ้มไหม</span></h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
+        <div class="sp-title"><h1 id="h-headcount" tabindex="-1">จำนวนเซลล์ที่พอดีกับเป้าขาย</h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
+        <p class="sp-say" id="advice" data-answer aria-live="polite"></p>
+        <div class="sp-work sp-hire-work">
         <div class="sp-card">
-          <h2>ใส่เป้าของบริษัท</h2>
-          <div class="sp-grid sp-g4">
+          <h2>เป้าของบริษัท</h2>
+          <div class="sp-grid">
             {goalFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode={x.decimal ? 'decimal' : 'numeric'} autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
           </div>
-          <h2>ใส่ตัวเลขของเซลล์ 1 คน</h2>
-          <div class="sp-grid sp-g5">
+          <h2>กำลังขายและค่าใช้จ่ายต่อคน</h2>
+          <div class="sp-grid">
             {sellerFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode={x.decimal ? 'decimal' : 'numeric'} autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
           </div>
           <fieldset class="sp-seg"><legend>จ่ายค่าคอมแบบ</legend>
@@ -181,14 +198,14 @@ const sources = [
             <a href="#commission">แก้อัตรา</a>
           </fieldset>
         </div>
-        <div class="sp-card" data-answer>
-          <p class="sp-say" id="advice" aria-live="polite"></p>
+        <div class="sp-card">
           <p class="sp-note" id="advice2"></p>
           <p id="risk" hidden></p>
           <fieldset class="sp-seats" id="seats"><legend>แตะเก้าอี้เพื่อลองรับเซลล์</legend></fieldset>
           <h2 id="d1"></h2>
           <p id="versus" hidden></p>
-          <dl class="sp-dl sp-dl2" id="dl1"></dl>
+          <dl class="sp-dl" id="dl1"></dl>
+        </div>
         </div>
         <div class="sp-card">
           <h2 id="be-title"></h2>
@@ -211,106 +228,157 @@ const sources = [
 
       {/* 3 แบ่งเขตขาย */}
       <section class="sp-view" id="view-territory" aria-labelledby="h-territory" hidden>
-        <div class="sp-title"><h1 id="h-territory" tabindex="-1">เซลล์แต่ละคน<span class="nb">ควรวิ่งเขตไหน</span></h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
-        <div class="sp-card">
-          <h2>ใส่ที่ตั้งบริษัทและค่าใช้จ่ายของเซลล์ 1 คน</h2>
-          <div class="sp-grid sp-g5">
-            <label class="sp-field" for="z-home"><span>บริษัทอยู่จังหวัด</span><select id="z-home"></select></label>
-            {territoryFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode={x.decimal ? 'decimal' : 'numeric'} autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
-          </div>
-          <details class="sp-more"><summary>แก้เวลาทำงานและระยะวิ่ง</summary>
-            <div class="sp-grid sp-g4">
-              {dayFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode="numeric" autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
-              <label class="sp-field" for="z-by"><span>แบ่งจำนวนครั้งเข้าพบตาม</span><select id="z-by"><option value="factories">จำนวนโรงงาน</option><option value="biz_now">จำนวนธุรกิจทั้งหมด</option><option value="mfg_now">ธุรกิจภาคการผลิต</option><option value="trade_now">ธุรกิจภาคการค้า</option></select></label>
+        <div class="sp-title"><h1 id="h-territory" tabindex="-1">แบ่งเขตเซลล์</h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
+        <p class="sp-say" id="tsay" data-answer aria-live="polite">ระบบกำลังคำนวณค่าใช้จ่ายของแต่ละเขต</p>
+        <p class="sp-warn" id="maperr" role="alert" hidden>เบราว์เซอร์เปิดแผนที่ไม่ได้ <button type="button" class="sp-btn" id="z-retry">โหลดแผนที่อีกครั้ง</button></p>
+        <div class="z-work">
+          <div class="sp-card z-map">
+            <div class="sp-grid">
+              <label class="sp-field" for="z-area"><span>ขยายแผนที่</span><select id="z-area"><option value="all">ทั้งประเทศ</option><option value="bkk">กรุงเทพฯ และรอบข้าง</option><option value="n">ภาคเหนือและกลางตอนบน</option><option value="ne">ภาคอีสาน</option><option value="e">ภาคตะวันออก</option><option value="s">ภาคใต้</option></select></label>
+              <label class="sp-field" for="z-color"><span>สีบนแผนที่</span><select id="z-color"><option value="zone">เขตของเซลล์</option><option value="factories">จำนวนโรงงาน</option><option value="estates">จำนวนนิคมอุตสาหกรรม</option><option value="biz_now">จำนวนธุรกิจ</option><option value="biz_pct">ธุรกิจเพิ่มหรือลด</option><option value="mfg_pct">ภาคการผลิตเพิ่มหรือลด</option></select></label>
             </div>
-          </details>
-          <fieldset class="sp-seg"><legend>จ่ายค่าคอมแบบ</legend>
+            <p id="maphelp"></p>
+            <div class="z-surface">
+              <svg id="map" role="img" aria-label="แผนที่ประเทศไทยแสดงเขตของเซลล์ เลือกเขตของแต่ละจังหวัดได้ในตารางด้านล่างเช่นกัน"></svg>
+              <div id="z-readout" hidden></div>
+            </div>
+            <details class="sp-more" id="z-prov">
+              <summary id="z-prov-title">ข้อมูลจังหวัด</summary>
+              <div id="prov"></div>
+            </details>
+          </div>
+          <div class="sp-card z-panel">
+            <div class="z-tools">
+              <h2>เขตของเซลล์</h2>
+              <button type="button" class="sp-btn" id="addz">เพิ่มเขต</button>
+            </div>
+            <div id="zones"></div>
+            <details id="z-region" class="sp-more">
+              <summary>เพิ่มเขตจากภาค</summary>
+              <p class="sp-note">ระบบจะเพิ่มเฉพาะจังหวัดที่ยังไม่มีเซลล์ดูแล</p>
+              <div class="z-tools">
+                <select id="z-region-name" aria-label="ภาคที่ต้องการเพิ่มเป็นเขตใหม่"></select>
+                <button class="sp-btn" type="button" id="z-region-add">เพิ่มเขตนี้</button>
+              </div>
+            </details>
+            <p id="z-max" class="sp-note" hidden>แผนที่นี้แบ่งเขตได้สูงสุด 8 เขต</p>
+          </div>
+        </div>
+        <div class="sp-card z-settings">
+          <h2>ต้นทุนและเวลาเดินทาง</h2>
+          <div class="sp-grid">
+            <label class="sp-field" for="z-home"><span>บริษัทอยู่จังหวัด</span><select id="z-home"></select></label>
+            <fieldset class="sp-seg"><legend>จ่ายค่าคอมแบบ</legend>
             <label><input type="radio" name="pp2" value="flat" /><span data-pp="flat"></span></label>
             <label><input type="radio" name="pp2" value="stair" /><span data-pp="stair"></span></label>
             <a href="#commission">แก้อัตรา</a>
           </fieldset>
-        </div>
-        <p class="sp-warn" id="maperr" role="alert" hidden>โหลดแผนที่ไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง</p>
-        <div class="sp-card sp-terr">
-          <div>
-            <h2>แผนที่เขตขาย</h2>
-            <div class="sp-grid">
-              <label class="sp-field" for="z-color"><span>สีบนแผนที่</span><select id="z-color"><option value="zone">เขตของเซลล์</option><option value="factories">จำนวนโรงงาน</option><option value="estates">จำนวนนิคมอุตสาหกรรม</option><option value="biz_now">จำนวนธุรกิจ</option><option value="biz_pct">ธุรกิจเพิ่มหรือลด</option><option value="mfg_pct">ภาคการผลิตเพิ่มหรือลด</option></select></label>
-              <label class="sp-field" for="z-area"><span>พื้นที่ที่แสดง</span><select id="z-area"><option value="all">ทั้งประเทศ</option><option value="bkk">กรุงเทพฯ และรอบข้าง</option><option value="n">ภาคเหนือและกลางตอนบน</option><option value="ne">ภาคอีสาน</option><option value="e">ภาคตะวันออก</option><option value="s">ภาคใต้</option></select></label>
+          </div>
+          <details class="sp-more">
+            <summary>แก้ค่าใช้จ่าย เวลาทำงาน และระยะทาง</summary>
+            <div class="sp-grid sp-g4">
+              {territoryFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode={x.decimal ? 'decimal' : 'numeric'} autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
+              {dayFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode={x.decimal ? 'decimal' : 'numeric'} autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
+              <label class="sp-field" for="z-by"><span>แบ่งจำนวนครั้งเข้าพบตาม</span><select id="z-by"><option value="factories">จำนวนโรงงาน</option><option value="biz_now">จำนวนธุรกิจทั้งหมด</option><option value="mfg_now">ธุรกิจภาคการผลิต</option><option value="trade_now">ธุรกิจภาคการค้า</option></select></label>
             </div>
-            <p class="sp-note" id="maphelp"></p>
-            <svg id="map" role="img" aria-label="แผนที่ประเทศไทยแสดงเขตของเซลล์ เลือกเขตของแต่ละจังหวัดได้ในตารางด้านล่างเช่นกัน"></svg>
-            <div class="sp-prov" id="prov"></div>
-          </div>
-          <div>
-            <div id="zones"></div>
-            <button type="button" class="sp-btn" id="addz">เพิ่มเขต</button>
-          </div>
+          </details>
         </div>
-        <div class="sp-card" data-answer>
-          <p class="sp-say" id="tsay" aria-live="polite"></p>
-          <p class="sp-note" id="tsay2"></p>
+        <div class="sp-card">
+          <h2 id="tsay2"></h2>
           <div class="sp-split" id="tsplit" aria-hidden="true"></div>
           <dl class="sp-dl sp-dl2" id="tdl"></dl>
-          <table class="sp-table" id="tpay"><thead><tr><th>เขต</th><th class="num">เป้าขายต่อเดือน</th><th class="num">เดินทางและที่พัก</th><th class="num">ค่าคอม Flat rate</th><th class="num">ค่าคอมขั้นบันได</th><th class="num">บริษัทจ่ายรวม</th><th class="num">กำไรที่เหลือ</th></tr></thead><tbody></tbody></table>
-          <p class="sp-note">กำไรที่เหลือคือกำไรขั้นต้นจากเป้าขาย หลังหักเงินเดือน ค่าเดินทาง ค่าที่พัก และค่าคอมแบบที่เลือกไว้ด้านบน</p>
-          <div class="sp-actions"><button type="button" class="sp-btn sp-primary" id="useteam">ใช้ทีมนี้ในหน้าต้นทุนทีมขาย</button><span class="sp-note">รายชื่อเซลล์ ยอดขาย และค่าเดินทางเดิมในหน้านั้นจะถูกแทนที่</span></div>
+          <details class="sp-more" id="z-pay">
+            <summary>เทียบค่าคอมและกำไรแต่ละเขต (บาทต่อเดือน)</summary>
+            <table class="sp-table" id="tpay"><thead><tr><th>เขต</th><th class="num">เป้าขายต่อเดือน</th><th class="num">เดินทางและที่พัก</th><th class="num">ค่าคอม Flat rate</th><th class="num">ค่าคอมขั้นบันได</th><th class="num">บริษัทจ่ายรวม</th><th class="num">กำไรที่เหลือ</th></tr></thead><tbody></tbody></table>
+            <p class="sp-note">กำไรที่เหลือคือกำไรขั้นต้นจากเป้าขาย หลังหักเงินเดือน ค่าเดินทาง ค่าที่พัก และค่าคอมแบบที่เลือกไว้ด้านบน</p>
+          </details>
+          <div class="sp-actions">
+            <button type="button" class="sp-btn sp-primary" id="useteam" disabled>ใช้ตัวเลขนี้ในหน้าต้นทุน</button>
+            <span class="sp-note">ระบบจะแทนที่รายชื่อเซลล์ ยอดขาย และค่าใช้จ่ายอื่นต่อคน โดยเก็บตำแหน่งอื่นไว้เหมือนเดิม</span>
+          </div>
         </div>
         <div class="sp-card">
           <h2 id="cmp-title"></h2>
-          <p class="sp-note sp-sub">ต้นทุนต่อเดือนของเขตที่เลือก เมื่อเข้าพบและขายได้เท่ากันทุกแบบ</p>
-          <p class="sp-keys"><span class="key base">เงินเดือนและค่าใช้จ่ายอื่น</span> <span class="key navy">เดินทาง</span> <span class="key hotel">ที่พัก</span> <span class="key stair">ค่าคอม</span></p>
-          <div class="sp-cmp" id="cmp"></div>
+          <details class="sp-more" id="z-compare">
+            <summary>เทียบค่าใช้จ่ายเมื่อมีเซลล์ 1 ถึง 3 คน</summary>
+            <p class="sp-note">แต่ละแผนใช้เป้าขายเดียวกัน โดยเซลล์จะเข้าพบอย่างน้อยคนละ 1 ครั้งและจังหวัดละ 1 ครั้งต่อเดือน</p>
+            <p class="sp-keys"><span class="key base">เงินเดือนและค่าใช้จ่ายอื่น</span> <span class="key navy">เดินทาง</span> <span class="key hotel">ที่พัก</span> <span class="key stair">ค่าคอม</span></p>
+            <div class="sp-cmp" id="cmp"></div>
+          </details>
         </div>
         <div class="sp-card">
           <h2>ข้อมูลเศรษฐกิจ 77 จังหวัด</h2>
-          <details class="sp-more" id="provmore"><summary>ดูตารางทุกจังหวัด</summary>
+          <details class="sp-more" id="provmore"><summary>ดูตารางและเลือกเขตให้แต่ละจังหวัด</summary>
             <div class="sp-grid sp-g3"><label class="sp-field" for="z-sort"><span>เรียงตาม</span><select id="z-sort"><option value="factories">โรงงานมากที่สุด</option><option value="estates">นิคมมากที่สุด</option><option value="biz_now">ธุรกิจมากที่สุด</option><option value="biz_pct">ธุรกิจเพิ่มเร็วที่สุด</option><option value="mfg_pct">ภาคการผลิตเพิ่มเร็วที่สุด</option><option value="km">ใกล้บริษัทที่สุด</option></select></label></div>
             <table class="sp-table" id="provs"><thead><tr><th>จังหวัด</th><th>เขต</th><th class="num">โรงงาน</th><th class="num">นิคม</th><th class="num">ธุรกิจ</th><th class="num">เทียบปีก่อน</th><th class="num">ภาคการผลิต</th><th class="num">เทียบปีก่อน</th><th class="num">ห่างจากบริษัท</th></tr></thead><tbody></tbody></table>
           </details>
-          <p class="sp-note">จำนวนธุรกิจคือนิติบุคคลขนาดเล็กถึงกลางปี 2568 เทียบกับปี 2567 จาก <a href="https://opendata.sme.go.th" target="_blank" rel="noopener">สสว.</a> และนับตามที่อยู่จดทะเบียน จำนวนโรงงานนับเฉพาะโรงงานจำพวก 3 จาก<a href="https://data.go.th" target="_blank" rel="noopener">กรมโรงงานอุตสาหกรรม</a> ส่วนนิคมมี 69 แห่งที่ขึ้นรายชื่อบนเว็บ <a href="https://www.ieat.go.th/en/estates" target="_blank" rel="noopener">กนอ.</a> จากทั้งหมด 84 แห่ง</p>
-          <p class="sp-note">ระยะทางเป็นระยะถนนระหว่างจุดกลางของกลุ่มโรงงานในแต่ละจังหวัด จึงใช้เทียบแผนได้ แต่ไม่ควรใช้เบิกค่าเดินทางจริง ข้อมูลถนนจาก <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> และเส้นขอบเขตจังหวัดจากกรมแผนที่ทหารผ่าน OCHA</p>
+          <details class="sp-more">
+            <summary>ที่มาของข้อมูลและวิธีคิดระยะทาง</summary>
+            <p class="sp-note">จำนวนธุรกิจคือนิติบุคคลขนาดเล็กถึงกลางปี 2568 เทียบกับปี 2567 จาก <a href="https://opendata.sme.go.th" target="_blank" rel="noopener">สสว.</a> และนับตามที่อยู่จดทะเบียน จำนวนโรงงานนับเฉพาะโรงงานจำพวก 3 จาก<a href="https://data.go.th" target="_blank" rel="noopener">กรมโรงงานอุตสาหกรรม</a> ส่วนนิคมมี 69 แห่งที่ขึ้นรายชื่อบนเว็บ <a href="https://www.ieat.go.th/en/estates" target="_blank" rel="noopener">กนอ.</a> จากทั้งหมด 84 แห่ง</p>
+            <p class="sp-note">ระยะทางเป็นระยะถนนระหว่างจุดกลางของกลุ่มโรงงานในแต่ละจังหวัด จึงใช้เทียบแผนได้ แต่ไม่ควรใช้เบิกค่าเดินทางจริง ข้อมูลถนนจาก <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> และเส้นขอบเขตจังหวัดจากกรมแผนที่ทหารผ่าน OCHA</p>
+          </details>
         </div>
       </section>
 
-      {/* 4 ต้นทุนทีมขาย */}
       <section class="sp-view" id="view-cost" aria-labelledby="h-cost" hidden>
-        <div class="sp-title"><h1 id="h-cost" tabindex="-1">บริษัทต้องจ่ายทีมขาย<span class="nb">เดือนละเท่าไร</span></h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
-        <div class="sp-card">
-          <h2>ใส่ยอดของเซลล์แต่ละคน</h2>
-          <div class="sp-grid sp-g3">
-            {costFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode={x.decimal ? 'decimal' : 'numeric'} autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
+        <div class="sp-title"><h1 id="h-cost" tabindex="-1">ต้นทุนทีมขาย</h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
+        <p class="sp-say" id="verdict" data-answer aria-live="polite"></p>
+        <div class="sp-work sp-budget">
+          <div class="sp-card">
+            <h2>ค่าใช้จ่ายต่อเซลล์ 1 คนต่อเดือน</h2>
+            <div class="sp-grid sp-g3">
+              {costFields.map((x) => <label class="sp-field" for={`${x.view}-${x.key}`}><span>{x.label}</span><span class="sp-in"><input id={`${x.view}-${x.key}`} data-s={x.key} data-n inputmode={x.decimal ? 'decimal' : 'numeric'} autocomplete="off" enterkeyhint="done" /><i>{x.unit}</i></span></label>)}
+            </div>
+            <fieldset class="sp-seg"><legend>วิธีคิดค่าคอม</legend>
+              <label><input type="radio" name="pp4" value="flat" /><span data-pp="flat"></span></label>
+              <label><input type="radio" name="pp4" value="stair" /><span data-pp="stair"></span></label>
+              <a href="#commission">แก้อัตรา</a>
+            </fieldset>
+            <div id="team"></div>
+            <p id="sum"></p>
+            <button type="button" class="sp-btn" id="addp">เพิ่มเซลล์</button>
           </div>
-          <table class="sp-table" id="team"><thead><tr><th>เซลล์</th><th>ยอดขายต่อเดือน (บาท)</th><th class="num">ค่าคอม Flat rate</th><th class="num">ค่าคอมขั้นบันได</th><th><span class="sr-only">ลบ</span></th></tr></thead><tbody></tbody><tfoot><tr id="sum"></tr></tfoot></table>
-          <button type="button" class="sp-btn" id="addp">เพิ่มเซลล์</button>
+          <div class="sp-card">
+            <h2>บริษัทจ่ายให้ใครบ้าง</h2>
+            <div id="cost-breakdown"></div>
+            <h3>ถ้าบริษัทเปลี่ยนวิธีจ่ายค่าคอม</h3>
+            <dl id="comparison" class="sp-dl"></dl>
+            <p id="verdict2" class="sp-note"></p>
+            <div class="sp-actions"><button type="button" class="sp-btn" id="copy">คัดลอกสรุปส่งต่อ</button><span role="status" id="msg"></span></div>
+          </div>
         </div>
-        <div class="sp-card" data-answer>
-          <p class="sp-say" id="verdict" aria-live="polite"></p>
-          <p class="sp-note" id="verdict2"></p>
-          <div class="sp-two" id="cost"></div>
-          <div class="sp-actions"><button type="button" class="sp-btn sp-primary" id="copy">คัดลอกสรุปส่งต่อ</button><span role="status" id="msg"></span></div>
+        <div class="sp-card">
+          <h2>ตำแหน่งอื่นในทีมขาย</h2>
+          <p class="sp-note">บริษัทจ่ายเงินเดือนและค่าใช้จ่ายอื่นต่อคน ส่วนค่าตอบแทนเพิ่มคิดรวมทั้งตำแหน่ง</p>
+          <div id="crew"></div>
+          <p class="sp-note" id="crew-note" hidden>ระบบยังคิดค่าตอบแทนเพิ่มแม้ตำแหน่งนั้นมีคน 0 คน ถ้าบริษัทไม่ได้จ่ายส่วนนี้ คุณเลือก “ไม่มี” หรือลบตำแหน่งได้</p>
+          <label class="sp-field sp-cases" for="t-cases"><span>ลูกค้าที่ส่งต่อทั้งเดือน</span><span class="sp-in"><input id="t-cases" data-s="cases" data-n inputmode="numeric" autocomplete="off" enterkeyhint="done"/><i>ราย</i></span></label>
+          <div class="sp-actions">
+            {['หัวหน้าทีมขาย','ประสานงานขาย','แอดมินขายออนไลน์','ตำแหน่งอื่น'].map((title,i) => <button type="button" class="sp-btn" data-addcrew={i}>เพิ่ม{title}</button>)}
+          </div>
         </div>
+        <a class="sp-btn sp-primary" href="#breakeven">ดูยอดขายขั้นต่ำที่บริษัทไม่ขาดทุน</a>
       </section>
 
       {/* 5 แบบทีมขาย */}
       <section class="sp-view" id="view-teams" aria-labelledby="h-teams" hidden>
-        <div class="sp-title"><h1 id="h-teams" tabindex="-1">จัดทีมขายแบบไหน<span class="nb">ถึงจะพอดี</span></h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
-        <div class="sp-card" data-answer>
-          <p class="sp-say" id="layt" aria-live="polite"></p>
+        <div class="sp-title"><h1 id="h-teams" tabindex="-1">แบบทีมขาย</h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
+        <p class="sp-say" id="layt" data-answer aria-live="polite"></p>
+        <div class="sp-card">
           <p id="layd"></p>
           <p class="sp-note">ทุกแบบใช้เป้าเดียวกับ<a href="#headcount">หน้าจำนวนเซลล์</a> แต่จำนวนคนไม่ได้เปลี่ยนตามเป้า คุณจึงควรแก้จำนวนคนและอัตราให้ตรงกับบริษัทก่อนเทียบ</p>
           <fieldset class="sp-lay" id="lay"><legend class="sr-only">แบบทีมขาย</legend></fieldset>
         </div>
         <div class="sp-card">
           <h2>แก้ตำแหน่งและอัตราของแบบนี้</h2>
-          <table class="sp-table" id="roles"><thead><tr><th>ตำแหน่ง</th><th>คน</th><th>เงินเดือน</th><th>ค่าใช้จ่ายอื่น</th><th>จ่ายตามผลงานจาก</th><th>อัตรา</th><th class="num">ต้นทุนต่อปี</th></tr></thead><tbody></tbody></table>
+          <div id="roles"></div>
           <div class="sp-grid sp-g3">
-            <label class="sp-field" for="r-cases"><span>ลูกค้าที่แอดมินส่งต่อต่อเดือน</span><span class="sp-in"><input id="r-cases" data-s="cases" data-n inputmode="numeric" autocomplete="off" enterkeyhint="done" /><i>ราย</i></span></label>
+            <label class="sp-field" for="r-cases"><span>ลูกค้าที่แอดมินส่งต่อทั้งเดือน</span><span class="sp-in"><input id="r-cases" data-s="cases" data-n inputmode="numeric" autocomplete="off" enterkeyhint="done" /><i>ราย</i></span></label>
           </div>
           <button type="button" class="sp-btn" id="addr">เพิ่มตำแหน่ง</button>
         </div>
         <div class="sp-card">
-          <h2>การจัดทีมขาย 6 แบบ</h2>
+          <h2>วิธีจัดทีมขาย 6 แบบ</h2>
           <p>ถ้าลูกค้าทักออนไลน์แล้วแอดมินส่งต่อให้เซลล์ บริษัทต้องเขียนกติกา 3 ข้อก่อน คือลูกค้าแบบไหนจึงส่งต่อได้ เซลล์ต้องติดต่อกลับภายในกี่ชั่วโมง และใครได้เครดิตเมื่อลูกค้าซื้อซ้ำ</p>
           <div class="sp-models">
             {MODELS.map(([name, en, flow, side, fit, bad, pay]: any) => (
@@ -333,9 +401,10 @@ const sources = [
 
       {/* 6 คู่มือค่าคอม */}
       <section class="sp-view" id="view-guide" aria-labelledby="h-guide" hidden>
-        <div class="sp-title"><h1 id="h-guide" tabindex="-1">ค่าคอม 12 แบบ<span class="nb">เหมาะกับใคร</span></h1></div>
+        <div class="sp-title"><h1 id="h-guide" tabindex="-1">ค่าคอม 12 แบบ</h1><button type="button" class="sp-btn" data-print>พิมพ์ผล</button></div>
+        <p class="sp-say" data-answer aria-live="polite">ถ้าเซลล์ตั้งราคาเอง บริษัทอาจคิดค่าคอมจากกำไรขั้นต้น เพื่อให้เซลล์เห็นว่าพอลดราคาแล้วจะได้ค่าคอมน้อยลงแค่ไหน</p>
         <div class="sp-card">
-          <p class="sp-note">ตัวอย่างใช้ยอดขาย 1,000,000 บาท และกำไรขั้นต้น 20% เท่ากันทุกแถว ส่วนอัตราเป็นตัวเลขสมมติ</p>
+          <p class="sp-note">ตัวอย่างทุกแถวใช้ยอดขาย 1,000,000 บาท และกำไรขั้นต้น 20% เท่ากัน</p>
           <table class="sp-table sp-read"><thead><tr><th>แบบ</th><th>วิธีจ่ายและตัวอย่าง</th><th>เหมาะเมื่อ</th><th>ควรระวัง</th></tr></thead>
             <tbody>{TYPES.map((row: string[]) => <tr>{row.map((c, i) => <td data-l={['แบบ', 'วิธีจ่ายและตัวอย่าง', 'เหมาะเมื่อ', 'ควรระวัง'][i]}>{c}</td>)}</tr>)}</tbody>
           </table>
@@ -345,42 +414,43 @@ const sources = [
           <div class="sp-two">{evidence.map(([h, p, src, href]) => <div><h3>{h}</h3><p>{p}</p><p class="sp-note"><a href={href} target="_blank" rel="noopener">{src}</a></p></div>)}</div>
         </div>
         <div class="sp-card">
-          <h2>เมื่อเซลล์ 2 คนช่วยกันปิดลูกค้ารายเดียว</h2>
+          <h2>เมื่อเซลล์ 2 คนช่วยกันปิดการขายกับลูกค้ารายเดียว</h2>
           <div class="sp-two">
             <div><h3>แบ่งเครดิตให้รวมกันได้ 100%</h3><p>เช่น เซลล์ได้ 70% และผู้ดูแลลูกค้าได้ 30% ของยอดเดียวกัน บริษัทคุมต้นทุนได้ แต่ต้องตกลงสัดส่วนตั้งแต่วันเปิดดีล</p></div>
             <div><h3>นับเครดิตซ้ำให้ทั้ง 2 คน</h3><p>ทั้งสองคนอยากช่วยกันมากขึ้น แต่บริษัทจ่ายจากยอดที่มากกว่ายอดจริง WorldatWork แนะนำให้ตรวจสอบเมื่อเครดิตรวมเกิน 112%</p></div>
           </div>
-          <p class="sp-note">ที่มาของหน้านี้ {sources.map(([n, h]) => <><a href={h} target="_blank" rel="noopener">{n}</a>{' '}</>)} ก่อนใส่เงื่อนไขค่าคอมในสัญญาจ้าง ควรให้ที่ปรึกษากฎหมายตรวจก่อน</p>
+          <p class="sp-note">ที่มาของหน้านี้ {sources.map(([n, h]) => <><a href={h} target="_blank" rel="noopener">{n}</a>{' '}</>)} บริษัทควรให้ที่ปรึกษากฎหมายตรวจเงื่อนไขค่าคอมก่อนใส่ในสัญญาจ้าง</p>
         </div>
       </section>
 
       <aside class="sp-card sp-cta" aria-labelledby="sp-cta-h">
+        <h2 id="sp-cta-h">ถ้าคุณอยากให้ทีมขายทำได้ตามแผนนี้ ผมช่วยได้ 2 ทางครับ</h2>
+        <div class="sp-two">
+          <div>
+            <h3>คุณมาเรียนกับผม</h3>
+            {classOpen
+              ? <p>คลาส Public 2 วัน <span class="nb">{DATE}</span> ผมสอนออกแบบระบบฝ่ายขาย แล้วคุณให้ AI Agent ช่วยสร้างระบบนั้นในห้องเลยครับ</p>
+              : <p>คลาส Public รอบถัดไปยังไม่ประกาศ แต่คุณลงชื่อไว้ก่อนได้ พอเปิดรอบแล้วผมจะแจ้งครับ</p>}
+            <a class="sp-btn sp-primary" href={classOpen ? '/p1' : '/training'}>{classOpen ? 'ดูคลาส Public' : 'ลงชื่อรอคลาสรอบถัดไป'}</a>
+          </div>
+          <div>
+            <h3>ผมไปสอนทีมที่บริษัทคุณ</h3>
+            <p>ผมจัดอบรม In-house ให้ทั้งทีม โดยใช้โจทย์และตัวเลขของบริษัทคุณ ทีมจึงเอากลับไปใช้กับงานจริงได้ครับ</p>
+            <a class="sp-btn" href="/services">ดูบริการ In-house</a>
+          </div>
+        </div>
         <div class="sp-cta-line">
           <div>
-            <h2 id="sp-cta-h">ปรึกษาผมเรื่องทีมขายของคุณ</h2>
-            <p>คุณแอด LINE <b class="nb">@pun_nattapatch</b> แล้วส่งภาพหน้าจอผลลัพธ์มาได้เลยครับ เล่ามาด้วยว่าทีมขายตอนนี้มีกี่คน และติดตรงไหน</p>
+            <h3>ถ้าคุณยังไม่แน่ใจว่าควรเริ่มทางไหน</h3>
+            <p>คุณส่งภาพผลคำนวณมาให้ผมทาง LINE แล้วเล่าว่าทีมขายติดตรงไหนได้ครับ</p>
             <a class="sp-btn sp-line" href={SITE.social.line} target="_blank" rel="noopener" data-contact-cta data-cta-location="commission_calculator" data-cta-label="แอด LINE ปรึกษาผม">แอด LINE ปรึกษาผม</a>
           </div>
           <figure><Image src={LINE_QR_IMAGE} alt="QR สำหรับเพิ่มเพื่อน LINE @pun_nattapatch" width={280} height={280} loading="lazy" /><figcaption>@pun_nattapatch</figcaption></figure>
         </div>
-        <div class="sp-two">
-          <div>
-            <h3>คุณอยากมาเรียนเอง</h3>
-            {classOpen
-              ? <p>คลาส Public 2 วัน <span class="nb">{DATE}</span> ผมสอนวางระบบทีมขายพร้อมกับใช้ AI Agent ทำงานจริงในห้องครับ</p>
-              : <p>คลาส Public รอบถัดไปยังไม่ประกาศ แต่คุณลงชื่อไว้ก่อนได้ พอเปิดรอบแล้วผมจะแจ้งครับ</p>}
-            <a class="sp-btn" href={classOpen ? '/p1' : '/training'}>{classOpen ? 'ดูคลาส Public' : 'ลงชื่อรอคลาสรอบถัดไป'}</a>
-          </div>
-          <div>
-            <h3>คุณอยากให้ผมไปที่บริษัท</h3>
-            <p>ผมไปจัดอบรม in-house ให้ทั้งทีมได้ หรือถ้าคุณอยากวางระบบทีมขายก่อน ผมก็เข้าไปเป็นที่ปรึกษาให้ได้เช่นกันครับ</p>
-            <a class="sp-btn" href="/services">ดูบริการทั้งหมด</a>
-          </div>
-        </div>
+        <p class="sp-credit">เครื่องมือนี้ใช้สูตรและ Framework ของ<a href="/about">คุณปัน ณัฐพัชร์</a> ที่ปรึกษาปั้นทีมขาย × AI ซึ่งเคยสัมภาษณ์ผู้สมัครมากกว่า 1,000 คน</p>
       </aside>
       <p class="sp-note sp-reset"><button type="button" id="reset">ล้างตัวเลขแล้วกลับไปใช้ตัวอย่าง</button></p>
     </div>
-    <a class="sp-dock" id="dock" href="#" hidden></a>
   </div>
 </BaseLayout>
 

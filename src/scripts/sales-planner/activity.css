@@ -1,0 +1,93 @@
+#view-activity .act-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  overflow-wrap: anywhere;
+}
+.act-work, .act-results, #act-people { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px }
+.act-work { justify-items: stretch }
+#act-add-person { justify-self: start }
+#view-activity .act-tools { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px }
+#view-activity summary { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 8px; color: var(--pun-navy); white-space: normal; list-style: none; cursor: pointer }
+#view-activity summary::-webkit-details-marker { display: none }
+#view-activity summary::after { content: ''; flex: none; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 4px 4px }
+#view-activity details[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0 }
+#view-activity summary:active { background-color: var(--pun-surface-2) }
+#act-editor[open] { width: 100% }
+#act-editor[open] summary { width: fit-content }
+#act-names { display: grid; gap: 8px; margin-block: 8px 12px }
+#act-names > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center }
+#view-activity .act-person { padding-block: 8px; container-type: inline-size }
+#view-activity .act-person[open] { padding-bottom: 16px }
+#view-activity .act-person > summary { margin-inline: -8px; scroll-margin-top: 72px }
+.act-person > summary b { font-size: 18px; font-weight: 600 }
+.act-person > summary span { font-size: 14px; font-weight: 500; color: var(--soft); text-align: right; margin-left: auto }
+.act-person .sp-actions { justify-content: space-between; gap: 8px }
+.act-person .sp-btn { padding-inline: 12px }
+.act-person [data-act-remove] { color: var(--danger) }
+.act-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1.2fr)) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-size: 15px;
+}
+.act-row > span:first-child { text-align: left; font-weight: 500 }
+.act-row:last-child > span:first-child { color: var(--pun-navy); font-weight: 600 }
+.act-averages { display: contents }
+.act-averages small { display: none }
+.act-head { font-size: 14px; font-weight: 500; align-items: end; line-height: 1.5 }
+.act-head small { display: block; font-size: 13px; font-weight: 400; color: var(--soft) }
+#view-activity .act-row input { padding-inline: 8px }
+#view-activity .act-results a { display: inline-flex; align-items: center; min-height: 44px }
+#view-activity .act-results dd { white-space: normal; min-width: 0; text-align: right }
+#act-sales { color: var(--pun-navy); text-align: right }
+#act-sales strong { font-size: 28px; font-weight: 600; line-height: 1.35 }
+#act-needed { font-weight: 500; color: var(--pun-navy) }
+.act-track { position: relative; height: 20px; margin: 16px 0 12px; background: var(--pun-ivory) }
+.act-track > div { background: var(--pun-navy); width: var(--sales); height: 100% }
+.act-track::after {
+  content: '';
+  position: absolute;
+  left: var(--goal);
+  top: -8px;
+  bottom: -8px;
+  border-left: 3px solid var(--pun-coral-dark);
+  outline: 2px solid white;
+  transform: translateX(-50%);
+}
+.act-scale { display: flex; gap: 8px; color: var(--soft); font-size: 14px; justify-content: space-between }
+#act-target { text-align: right; color: var(--pun-coral-dark); font-weight: 500 }
+#act-totals > div + div { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px }
+#act-totals h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px }
+#act-totals h3 span { text-align: right }
+#act-totals dl { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; text-align: right }
+#act-totals dt { font-size: 14px; color: var(--soft) }
+
+@container (max-width: 623px) {
+  .act-grid .act-row { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .act-grid .act-head > :is(:first-child, :nth-child(n+5)) { display: none }
+  .act-grid .act-row:not(.act-head) > span { grid-column: 1 / -1 }
+  .act-grid .act-averages { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 14px }
+  .act-grid .act-averages small { display: inline; font-size: 13px; color: var(--soft) }
+  #view-activity .act-person > .sp-note { font-size: 14px }
+}
+@media (min-width: 1220px) {
+  #view-activity .act-layout { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) }
+}
+@media (max-width: 520px) {
+  #view-activity .act-fields > label:nth-child(n+3) { grid-column: 1 / -1 }
+  #view-activity .act-tools h2 { font-size: 18px }
+  #view-activity .act-tools summary { font-size: 14px; padding-inline: 4px }
+  #view-activity .act-person summary b { font-size: 16px }
+}
+@media print {
+  #view-activity .act-layout { display: block }
+  #view-activity .act-results { margin-top: 16px }
+  #act-editor, #view-activity summary::after { display: none }
+  .act-track { print-color-adjust: exact }
+}

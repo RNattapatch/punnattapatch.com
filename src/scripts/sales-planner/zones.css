@@ -1,0 +1,101 @@
+/* One open territory beside the map. The same controls stack below it on phones. */
+#view-territory { overflow-wrap: anywhere }
+#view-territory :is(select, input, summary) { min-width: 0; max-width: 100% }
+#view-territory summary { white-space: normal }
+#view-territory dd { white-space: normal; min-width: 0 }
+#view-territory .z-work { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr); gap: 16px }
+#view-territory :is(.z-panel, .z-map) { min-width: 0 }
+#view-territory .z-map > * + * { margin-top: 12px !important }
+#view-territory .z-map .sp-grid, #view-territory .z-body .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+#view-territory .z-surface { position: relative; background: #edf2f5; border: 1px solid var(--line); border-radius: 8px; overflow: hidden }
+#map { display: block; width: 100%; height: min(132vw, 680px); touch-action: manipulation }
+#map.zoomed { height: min(84vw, 540px) }
+#map path { stroke: #879aaa; stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer }
+#map .tx { pointer-events: none }
+#map path.on { stroke: var(--pun-navy-deep); stroke-width: 2 }
+#map path:active { fill: var(--pun-navy) !important }
+@media (hover: hover) {
+  #map path:hover { stroke: var(--pun-navy); stroke-width: 3 }
+  #map path.unassigned:hover { fill: #bad6eb !important }
+}
+#map text { text-anchor: middle; dominant-baseline: central; pointer-events: none; font-family: var(--font-body); font-weight: 600; fill: var(--pun-navy-deep); stroke: white; stroke-linejoin: round; paint-order: stroke }
+#maphelp { display: flex; gap: 8px; align-items: center; font-size: 15px; line-height: 1.55 }
+#z-readout { display: flex; gap: 8px; padding: 8px 12px; font-size: 15px; pointer-events: none; color: var(--pun-navy); background: white }
+#view-territory .overview #z-readout { position: absolute; top: 64%; right: 12px; max-width: 44%; display: grid; gap: 0; background: transparent; text-align: right }
+#view-territory :is(#prov, .z-routes > div, #z-compare, #z-region) > * + * { margin-top: 8px !important }
+#view-territory .z-tools { display: flex; align-items: end; justify-content: space-between; gap: 12px }
+#view-territory .z-panel > .z-tools { align-items: center }
+#view-territory .z-tools :is(select, label) { min-width: 0; flex: 1 }
+#view-territory .z-tools .sp-btn { flex-shrink: 0 }
+#view-territory .z-remove { color: var(--danger) }
+#view-territory .sp-zone { border-bottom: 1px solid var(--line) }
+#view-territory .z-pick {
+  width: 100%; min-height: 56px; padding: 8px; display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto 16px; align-items: center; gap: 8px;
+  border: 0; border-radius: 8px; cursor: pointer; text-align: left; font-weight: 500;
+  color: var(--pun-navy); background: white; touch-action: manipulation;
+  transition: background-color 120ms ease-out;
+}
+#view-territory .z-chip {
+  display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px;
+  background: color-mix(in srgb, var(--zone) 17%, white); color: var(--pun-navy-deep);
+  border: 2px solid var(--zone); border-radius: 50%; font-weight: 600;
+}
+#view-territory .z-count { font-size: 14px; font-weight: 400; color: var(--soft) }
+#view-territory .z-pick::after { content: ''; width: 8px; height: 8px; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); justify-self: center; margin-bottom: 4px }
+#view-territory .z-pick[aria-expanded=true]::after { transform: rotate(225deg); margin: 4px 0 0 }
+#view-territory .z-pick[aria-expanded=true] { font-weight: 600; background: color-mix(in srgb, var(--zone) 8%, white); box-shadow: inset 4px 0 var(--zone) }
+#view-territory .z-pick:hover { background-color: color-mix(in srgb, var(--zone) 12%, white) }
+#view-territory .z-pick:active { background-color: color-mix(in srgb, var(--zone) 20%, white) }
+#view-territory .z-body { display: grid; gap: 12px; padding: 12px 0 4px }
+#view-territory .z-step > span { display: block; margin-bottom: 4px; font-size: 15px; line-height: 1.45; font-weight: 500 }
+#view-territory .z-step > div { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; text-align: center }
+#view-territory .z-step button { min-width: 48px; padding: 0; font-size: 20px }
+#view-territory .z-result, #view-territory .z-routes { font-size: 15px }
+#view-territory .z-result .sp-dl > div { padding: 4px 0 }
+#view-territory .z-result .sp-dl dd { text-align: right }
+#view-territory .z-result .loss { margin-top: 8px }
+#view-territory .z-routes .nb { display: inline-block; margin-right: 8px }
+#view-territory .hotel { --c: #8ba6bb }
+#view-territory .sp-keys { font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 16px }
+#view-territory .sp-keys .key { margin: 0 }
+#cmp .rw { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(128px, auto); gap: 16px; align-items: center; padding: 12px; border-bottom: 1px solid var(--line) }
+#cmp .on { background: #edf2f5; border-radius: 8px }
+#cmp :is(b, small) { display: block }
+#cmp .rw > span { text-align: right; font-weight: 600 }
+#cmp .rw > span small { display: inline }
+#view-territory :is(#provs, #tpay) { table-layout: fixed }
+#view-territory :is(#provs, #tpay) :is(td, th) { overflow-wrap: anywhere; white-space: normal; padding-inline: 4px }
+#provs select { width: 100% }
+@media (min-width: 821px) {
+  #provs th:nth-child(2) { width: 20% }
+  #provs th:nth-child(4) { width: 6% }
+  #tpay th:first-child { width: 20% }
+}
+@media (min-width: 1100px) {
+  #view-territory .z-work { grid-template-columns: minmax(0, 1fr) clamp(368px, 38%, 456px); gap: 20px }
+  #view-territory .z-panel { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; padding: 20px }
+  #map { height: clamp(704px, 88vh, 920px) }
+  #map.zoomed { height: clamp(480px, 72vh, 760px) }
+}
+@media (max-width: 680px) {
+  #view-territory .z-settings > .sp-grid { grid-template-columns: minmax(0, 1fr) }
+  #view-territory .z-map .sp-grid, #view-territory .z-body .sp-grid { gap: 8px }
+  #view-territory .z-map select, #view-territory .z-body :is(input, select) { padding-inline: 8px }
+  #view-territory .z-pick { gap: 8px; padding-inline: 8px }
+  #view-territory .z-count { font-size: 13px }
+  #cmp .rw { grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 4px 12px; padding-inline: 8px }
+  #cmp .sp-hbar { grid-column: 1 / -1; grid-row: 2 }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-territory .z-pick { transition: none }
+}
+@media print {
+  #view-territory .z-panel { position: static; max-height: none; overflow: visible }
+  #view-territory .z-work { grid-template-columns: minmax(0, 1fr) 380px }
+  #view-territory .z-step > div { display: block; text-align: right }
+  #view-territory :is(#z-region, #maphelp, #z-readout) { display: none }
+  #view-territory :is(#map, .z-chip, .sp-hbar, .sp-split) { print-color-adjust: exact }
+  #view-territory .sp-zone, #view-territory tr { break-inside: avoid }
+  #map { height: 700px }
+}

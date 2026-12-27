@@ -3,8 +3,8 @@ import { comm, staysAbove, roleCost } from './calc.js';
 import { teamPlan } from './territory.js';
 const sum = (l, f) => l.reduce((s, x) => s + f(x), 0);
 
-// The visitor sets each step as a percent of the target. No target = no steps, or every step would start at 0 baht.
-export const tiersAt = (tiers, goal) => (goal > 0 ? tiers.map((t) => ({ from: (goal * t.pct) / 100, rate: t.rate })) : []);
+// The visitor sets each step as a percent of the target. No target = no steps, or every step would start at 0 baht. Whole baht, or 400,000 could land a hair above the sales of exactly 400,000.
+export const tiersAt = (tiers, goal) => (goal > 0 ? tiers.map((t) => ({ from: Math.round((goal * t.pct) / 100), rate: t.rate })) : []);
 
 // Whole team per month. sales = baht per seller now. crew = everyone else ({ n, base, oth, kind: team | case | none, rate }).
 // extra = other fixed costs of the company, keep = profit the owner wants left, percent of sales.

@@ -1,26 +1,31 @@
-/* /free/commission-calculator. Structure: Green Deli center (docs/UX-DEFAULT.md in business-os-template). Colours: this site's tokens. */
-.sp { --edge: var(--pun-border-bright); --line: var(--pun-border); --soft: color-mix(in srgb, var(--pun-ink) 74%, transparent); --base: #a89f90; --oth: #cfc7b7; --flat: var(--pun-chart-blue); --stair: var(--pun-coral); --danger: #a12620;
+/* Planner surfaces sit over the site's notebook background. */
+body:has(.sp) { background: color-mix(in srgb, var(--pun-ivory) 50%, #fafafa) }
+body:has(.sp)::before { content: none }
+.sp { --edge: #a7acb0; --line: #dfe1e1; --soft: #505d69; --base: #a4b2bf; --oth: #ddd7cc;
+  --flat: var(--pun-navy); --stair: var(--pun-coral); --danger: #a12620;
+  --pun-surface-1: #fff; --pun-surface-2: #edf1f5;
+  color-scheme: light; font-family: var(--font-body); overflow-wrap: anywhere;
   font-size: 16px; line-height: 1.6; font-variant-numeric: tabular-nums; color: var(--pun-ink) }
 .sp :is(h1, h2, h3, p, dl, dd, figure, fieldset, legend, ol) { margin: 0; padding: 0; border: 0 }
 .sp :is(h1, h2, h3, b, legend) { font-weight: 600 }
-.sp h1 { font: 600 32px/1.35 var(--font-display); color: var(--pun-navy) }
+.sp h1 { font: 600 28px/1.35 var(--font-body); color: var(--pun-navy) }
 .sp h1:focus { outline: none }
 .sp h2 { font-size: 20px; line-height: 1.4; color: var(--pun-navy) }
 .sp h3 { font-size: 17px; line-height: 1.45; color: var(--pun-navy) }
-.sp .nb { display: inline-block }
+.sp .nb { display: inline-block; max-width: 100% }
 .sp :is(.sp-main, .sp-private, .sp-note) a:not(.sp-btn) { color: var(--pun-navy); text-decoration: underline; text-underline-offset: 4px }
 .sp :focus-visible { outline: 3px solid var(--pun-navy); outline-offset: 2px }
 .sp [hidden] { display: none !important }
 .sp-note { font-size: 15px; color: var(--soft) }
 
 /* menu */
-.sp-brand { font: 600 20px/44px var(--font-display); color: var(--pun-ink); white-space: nowrap }
+.sp-brand { font: 600 20px/44px var(--font-body); color: var(--pun-ink); white-space: nowrap }
 .sp-brand span + span { color: var(--pun-coral-dark) }
-.sp-rail { position: fixed; inset: 0 auto 0 0; width: 256px; padding: 24px 16px 16px; display: flex; flex-direction: column; overflow: auto; background: var(--pun-surface-1); border-right: 1px solid var(--line) }
+.sp-rail { position: fixed; inset: 0 auto 0 0; width: 240px; padding: 24px 16px 16px; display: flex; flex-direction: column; overflow: auto; background: var(--pun-surface-1); border-right: 1px solid var(--line) }
 .sp-rail > .sp-brand, .sp-rail > .sp-brand + p { padding-inline: 16px }
-.sp-rail > .sp-brand + p { margin-bottom: 24px; font-size: 15px; color: var(--soft) }
+.sp-rail > .sp-brand + p { margin-bottom: 0; font-size: 15px; color: var(--soft) }
 .sp :is(.sp-rail, .sp-bar details) nav { display: grid; gap: 4px }
-.sp :is(.sp-rail nav a, .sp-bar nav a, summary) { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 16px; border-radius: 8px; font-weight: 500; cursor: pointer; touch-action: manipulation; transition: background-color .12s ease-out }
+.sp :is(.sp-rail nav a, .sp-bar nav a, summary) { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 8px; font-weight: 500; cursor: pointer; touch-action: manipulation; transition: background-color .12s ease-out }
 .sp :is(.sp-rail nav a, .sp-bar nav a, summary):is(:hover, :active) { background: var(--pun-ivory) }
 .sp nav a[aria-current] { background: var(--pun-surface-2); color: var(--pun-navy); font-weight: 600 }
 .sp-rail nav a[aria-current] { box-shadow: inset 3px 0 var(--pun-coral) }
@@ -30,15 +35,23 @@
 .sp-bar { display: none }
 
 /* sheet */
-.sp-main { margin-left: 256px; padding: 36px 40px 64px; max-width: 1360px }
-.sp-main > * + *, .sp-view > * + * { margin-top: 24px !important }
+.sp-main { margin-left: 240px; padding: 24px 32px 48px; max-width: 1360px }
+.sp-main > .sp-cta, .sp-main > .sp-reset, .sp-view > * + * { margin-top: 20px !important }
 .sp-title, .sp-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px }
 .sp-actions { justify-content: flex-start }
 .sp-card { background: var(--pun-surface-1); border: 1px solid var(--line); border-radius: 16px; padding: 24px }
-.sp-card > * + *, .sp-form2 > div > * + * { margin-top: 16px !important }
+.sp-card > * + * { margin-top: 16px !important }
 .sp-card > .sp-grid + h2 { margin-top: 24px !important }
-.sp-form2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px }
-.sp-form2 > div { margin-top: 0 !important }
+.sp-group { margin: 16px 12px 0 !important; color: var(--soft); font-size: 14px; font-weight: 500 }
+.sp-main a:not(.sp-btn), .sp-private a, .sp-note a { display: inline-flex; align-items: center; min-height: 44px }
+.sp-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start }
+.sp-work > *, .sp-card, .sp fieldset, .sp label { min-width: 0 }
+.sp-view [data-answer] { margin-top: 4px !important; color: var(--pun-navy); font: 500 20px/1.5 var(--font-body); text-wrap: pretty }
+.sp-view [data-answer] strong { font-size: 24px; font-weight: 600 }
+.sp-view .sp-title { flex-wrap: nowrap }
+.sp-title .sp-btn { flex: none }
+.sp-demo { display: block; font-size: 14px; color: var(--soft); margin-bottom: 4px !important }
+.sp .sp-lead input[inputmode] { height: 56px; color: var(--pun-navy); font-size: 22px; font-weight: 600 }
 .sp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end }
 .sp-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .sp-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)) }
@@ -51,48 +64,70 @@
 .sp-in { position: relative; display: block }
 .sp-in input[inputmode] { padding-right: 52px }
 .sp-in i { position: absolute; inset: 0 12px 0 auto; display: flex; align-items: center; font-style: normal; font-weight: 400; font-size: 15px; color: var(--soft); pointer-events: none }
-.sp-form2 > div > .sp-field input { height: 56px; font-size: 22px; font-weight: 600 }
+
 .sp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 8px; background: var(--pun-surface-1); color: var(--pun-navy); font-weight: 600; cursor: pointer; touch-action: manipulation; transition: background-color .12s ease-out, transform .1s ease-out }
 .sp-btn:hover { background: var(--pun-surface-2) }
 .sp :is(.sp-btn, .sp-x, .sp-seats label):active { transform: scale(.97) }
 .sp-btn:disabled { opacity: .5; cursor: default }
 .sp-primary { background: var(--pun-navy); border-color: var(--pun-navy); color: #fff }
 .sp-primary:hover { background: var(--pun-navy-deep) }
-.sp-line { background: #06713a; border-color: #06713a; color: #fff }
-.sp-line:hover { background: #055a2e }
-.sp-x { min-width: 44px; min-height: 44px; border-radius: 8px; font-size: 15px; color: var(--soft); cursor: pointer }
+.sp-line { background: var(--pun-navy); color: white; border-color: var(--pun-navy) }
+.sp-line:hover { background: var(--pun-navy-deep) }
+.sp-link, .sp-reset button { min-height: 48px; color: var(--pun-navy); text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+.sp-x { display: grid; place-items: center; min-width: 48px; min-height: 48px; border-radius: 8px; font-size: 15px; color: var(--soft); cursor: pointer }
 .sp-x:hover { background: var(--pun-surface-2); color: var(--danger) }
 .sp-x:disabled { opacity: .35; cursor: default }
-.sp-tierhead, .sp-tier { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 44px; gap: 8px }
-.sp-tierhead { font-size: 15px; font-weight: 500 }
-.sp-tierhead + div { margin-top: 4px !important }
-.sp-tier + .sp-tier { margin-top: 8px }
+.sp-tierhead, .sp-tier { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, 1.35fr) 48px; gap: 8px; align-items: center; text-align: right }
+.sp-tierhead { font-size: 14px; font-weight: 500; align-items: end; line-height: 1.45; color: var(--soft) }
+.sp-tier { position: relative; padding-block: 8px 12px; font-variant-numeric: tabular-nums }
+.sp-tier::after { content: ''; position: absolute; bottom: 0; height: 4px; background: var(--base); width: var(--step); border-radius: 2px }
+#tiers { margin-top: 0 !important }
+#tiers input { padding-inline: 8px }
+.sp-tier b { color: var(--pun-navy) }
+.sp-person { display: grid; gap: 8px 12px; align-items: end; padding: 8px 0; border-bottom: 1px solid var(--line) }
+.sp-person > * { min-width: 0 }
+.seller { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, .85fr) 48px }
+.position { grid-template-columns: minmax(0, 2fr) minmax(0,.75fr) repeat(2, minmax(0,1.15fr)) minmax(0,1.8fr) minmax(0,.9fr) minmax(0,1.15fr) 48px }
+.sp-person > button { grid-column: -2; grid-row: 1; min-width: 48px }
+.sp-person > :is(label,div) > span { display: block; font-size: 14px; margin-bottom: 4px; color: var(--soft); font-weight: 500 }
+.sp-person > div { text-align: right }
+.sp-person b { display: flex; align-items: center; justify-content: flex-end; min-height: 48px; color: var(--pun-navy) }
+.sp-person input:disabled { background: var(--pun-surface-2); color: var(--soft) }
+.sp-person + .sp-person > :is(label,div) > span { display: none }
+.sp-cases { max-width: 300px }
+.sp-stack { display: flex; height: 44px; border-radius: 8px; overflow: hidden; margin-bottom: 8px; background: var(--pun-ivory) }
+.sp .commission { --c: #59718a }
+.sp .other { --c: #d4dee6 }
+.sp-stack div { min-width: 0; background: var(--c); color: white; display: grid; place-items: center; container-type: inline-size }
+.sp-stack .other { color: var(--pun-navy) }
+.sp-stack span { white-space: nowrap; font-size: 14px; font-weight: 500 }
+@container (max-width: 72px) { .sp-stack div span { display: none } }
+.sp-balance { margin-top: 12px !important; color: var(--pun-navy); font-size: 18px }
+#sum { font-weight: 500; text-align: right }
 .sp-seg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px }
 .sp-seg legend { font-size: 15px; font-weight: 500; float: left; width: 100% }
-.sp-seg label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer }
+.sp-seg label { display: flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer }
 .sp input[type=radio] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--pun-navy) }
-.sp input[type=range] { appearance: none; display: block; width: 100%; height: 32px; margin-top: 4px !important; background: none; cursor: pointer }
+.sp input[type=range] { appearance: none; display: block; width: 100%; height: 48px; margin-top: 4px !important; background: none; cursor: pointer }
 .sp input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--pun-navy) var(--at, 50%), #d8d0c0 0) }
 .sp input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--pun-navy) var(--at, 50%), #d8d0c0 0) }
 .sp input[type=range]::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -11px; border: 3px solid var(--pun-surface-1); border-radius: 50%; background: var(--pun-navy); box-shadow: 0 0 0 1px var(--pun-navy) }
 .sp input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 3px solid var(--pun-surface-1); border-radius: 50%; background: var(--pun-navy) }
 
 /* results */
-.sp-say { font: 600 26px/1.45 var(--font-display); color: var(--pun-navy); text-wrap: balance }
-.sp-big { font-size: 34px; font-weight: 600; line-height: 1.3; color: var(--pun-navy) }
 .sp small { font-size: 15px; font-weight: 400; color: var(--soft) }
 .sp .key::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--c) }
-.sp .key + .key { margin-left: 16px }
+
 .sp .flat { --c: var(--flat) } .sp .stair { --c: var(--stair) } .sp .base { --c: var(--base) } .sp .oth { --c: var(--oth) } .sp .navy { --c: var(--pun-navy) }
 .sp-dl > div, .sp-net > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line) }
-.sp :is(.sp-dl, .sp-net) dd { font-weight: 600; white-space: nowrap; text-align: right }
+.sp :is(.sp-dl, .sp-net) dd { font-weight: 600; min-width: 0; text-align: right }
 .sp-dl2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px }
 .sp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px }
-.sp-two .sp-hbar { margin: 8px 0; height: 24px }
+
 .sp-warn { padding: 12px 16px !important; border-radius: 8px; background: #fff6dc; color: #754300 }
-.sp-pay { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; align-items: start; filter: drop-shadow(0 0 1px var(--edge)) drop-shadow(3px 5px 0 rgba(30, 27, 22, .08)) }
+.sp-pay { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; filter: drop-shadow(0 0 1px var(--edge)) drop-shadow(3px 5px 0 rgba(30, 27, 22, .08)) }
 /* the slip: torn along its lower edge */
-.sp-slip { --tooth: 7px; display: flex; flex-direction: column; align-self: stretch; padding: 20px 20px 28px; background: #fff;
+.sp-slip { --tooth: 7px; display: flex; flex-direction: column; align-self: stretch; padding: 16px 16px 24px; background: #fff;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--tooth)) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat }
 .sp-slip h2 { margin-bottom: 8px; font-size: 18px }
 .sp-slip .sp-dl > div { border: 0; padding: 4px 0 }
@@ -101,25 +136,31 @@
 .sp-net { margin-top: auto !important; padding-top: 12px !important }
 .sp-net > div { border: 0; border-top: 1px dashed var(--edge); padding: 8px 0 }
 .sp-net > div:last-child { border-top-style: solid; font-weight: 600 }
-.sp-net > div:last-child dd { font-size: 26px; line-height: 1.3; color: var(--pun-navy) }
-.sp-chart-h { margin-top: 32px !important }
-#ch { display: block; width: 100%; height: 320px; touch-action: pan-y; cursor: ew-resize; user-select: none }
+.sp-net > div:last-child dd { font-size: 22px; line-height: 1.3; color: var(--pun-navy) }
+.sp-slip .sp-dl { font-size: 14px; line-height: 1.45 }
+.sp-slip .sp-dl > div, .sp-slip .sp-net > div { gap: 4px; flex-wrap: wrap }
+.sp-slip dd { margin-left: auto }
+.sp-net > div:last-child { display: grid; text-align: right }
+.sp-result #ratio { margin-top: 0 !important; text-align: right }
+#compare { font-weight: 500 }
+#ch path.flat { stroke-dasharray: 8 4 }
+#ch { display: block; width: 100%; height: 268px; touch-action: pan-y; cursor: ew-resize; user-select: none }
 #ch text { font: 500 14px var(--font-body); fill: var(--soft) }
 #ch .g { stroke: var(--line); stroke-opacity: .7 } #ch .t { stroke-dasharray: 2 5; stroke-opacity: 1 }
 #ch path { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linejoin: round }
 #ch .now { stroke: var(--pun-navy); stroke-width: 1.5 }
 #ch .cr { fill: var(--pun-surface-1); stroke: var(--pun-navy) }
 #ch circle:not(.cr) { fill: var(--c); stroke: var(--pun-surface-1); stroke-width: 2 }
-#ch .tip { font-size: 15px; font-weight: 600; fill: var(--pun-ink); paint-order: stroke; stroke: var(--pun-surface-1); stroke-width: 5px }
+#ch .tip { font-size: 14px; font-weight: 600; fill: var(--pun-ink); paint-order: stroke; stroke: var(--pun-surface-1); stroke-width: 5px }
 /* seats */
-.sp-seats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; border-bottom: 1px solid var(--line) !important; padding-bottom: 24px !important }
+.sp-seats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border-bottom: 1px solid var(--line) !important; padding-bottom: 24px !important }
 .sp-seats legend { margin-bottom: 8px; font-size: 15px; font-weight: 500; color: var(--soft) }
 .sp-seats label { position: relative; display: flex; flex-direction: column; align-items: center; padding: 16px 4px 12px; border: 1px solid transparent; border-radius: 12px; text-align: center; cursor: pointer; touch-action: manipulation; transition: background-color .12s ease-out, transform .1s ease-out }
 .sp-seats label:hover { background: var(--pun-ivory) }
 .sp-seats label:has(:checked) { background: var(--pun-surface-2); border-color: var(--pun-navy) }
 .sp-seats label:has(:focus-visible) { outline: 3px solid var(--pun-navy); outline-offset: 2px }
 .sp-seats input { position: absolute; opacity: 0 }
-.sp-seats svg { width: 72px; height: 80px; margin-bottom: 8px }
+.sp-seats svg { width: 44px; height: 52px; margin-bottom: 8px }
 .sp-seats .ch { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
 .sp-seats .who { fill: var(--pun-navy); opacity: 0; transform: translateY(-4px); transition: opacity .18s ease-out, transform .18s ease-out }
 .sp-seats .in .who { opacity: 1; transform: none }
@@ -131,40 +172,25 @@
 .sp-split { height: 48px }
 /* team cost against the profit line */
 .sp-sub { margin-top: 4px !important }
-.sp-demo { padding: 10px 16px !important; border-radius: 8px; background: var(--pun-surface-2); font-size: 15px }
 .sp-be .lb, .sp-be .rw { display: grid; grid-template-columns: 56px minmax(0, 1fr) 120px; gap: 12px; align-items: center }
-.sp-be .lb > span { grid-column: 2; position: relative; left: var(--at); width: max-content; padding-left: 8px; border-left: 2px solid var(--pun-navy); font-size: 15px; font-weight: 600; color: var(--pun-navy) }
+.sp-be .lb > span { grid-column: 2; position: relative; left: var(--at); width: max-content; max-width: 100%; padding-left: 8px; border-left: 2px solid var(--pun-navy); font-size: 15px; font-weight: 600; color: var(--pun-navy) }
 .sp-be .lb .r { left: auto; right: calc(100% - var(--at) - 2px); justify-self: end; padding: 0 8px 0 0; border: 0; border-right: 2px solid var(--pun-navy) }
 .sp-be .rw { min-height: 52px; border-radius: 8px } .sp-be .on { background: var(--pun-surface-2) } .sp-be b { padding-left: 8px }
 .sp-be .tr { position: relative; display: flex; align-items: center; align-self: stretch }
 .sp-be .tr::after { content: ""; position: absolute; inset: 0 auto 0 var(--at); width: 2px; background: var(--pun-navy) }
 .sp-be i { height: 20px; background: var(--base) } .sp-be .over { background: var(--danger); border-radius: 0 4px 4px 0 }
 .sp-be .rw > span { padding-right: 8px; text-align: right; font-weight: 600; line-height: 1.35 } .sp-be small { display: block; font-size: 14px }
-.sp .sp-card .sp-more summary { width: max-content; min-height: 44px; padding: 8px 0; color: var(--pun-navy); text-decoration: underline; text-underline-offset: 4px; list-style: revert; display: list-item; line-height: 28px } .sp .sp-card .sp-more summary:hover { background: none }
-/* territory */
-.sp .hotel { --c: #7fa3c7 }
-.sp-terr { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 32px; align-items: start } .sp-terr > * { margin: 0 !important } .sp-terr > div:first-child > * + *, .sp-zone > * + *, .sp-zone .res > * + * { margin-top: 12px !important }
-#map { display: block; width: 100%; max-height: 720px; border: 1px solid var(--line); border-radius: 12px; background: var(--pun-ivory); touch-action: manipulation }
-#map path { cursor: pointer; stroke: #b9b0a0; stroke-width: 1; vector-effect: non-scaling-stroke } #map path:hover, #map .on { stroke: var(--pun-ink); stroke-width: 1.5 } #map path:hover { stroke-width: 2.5 }
-#map text { pointer-events: none; text-anchor: middle; dominant-baseline: central; font-family: var(--font-body); font-weight: 700; fill: var(--pun-ink); paint-order: stroke; stroke: #fff; stroke-linejoin: round }
-.sp-prov { min-height: 330px } .sp-prov > * + * { margin-top: 8px !important }
-.sp-zone { padding: 16px; border: 1px solid var(--edge); border-radius: 12px } .sp-zone + .sp-zone, #zones + .sp-btn { margin-top: 16px } .sp-zone.on { border-color: var(--pun-navy); box-shadow: 0 0 0 1px var(--pun-navy) }
-.sp-zone .top { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 44px; gap: 8px; align-items: center } .sp-zone .chip { display: grid; place-items: center; height: 40px; border-radius: 8px; background: var(--c); color: var(--on) }
-.sp-zone .rep { font-size: 15px } .sp-keys { font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 16px } .sp .sp-keys .key { margin: 0 }
-.sp-cmp .rw { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) 128px; gap: 16px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line) } .sp-cmp .on { background: var(--pun-surface-2); border-radius: 8px } .sp-cmp :is(b, small) { display: block } .sp-cmp .rw > span { text-align: right; font-weight: 600 } .sp-cmp .rw > span small { display: inline }
-#provs select { min-width: 130px } #provs :is(td, th) { padding-inline: 6px }
+.sp .sp-card .sp-more summary { width: fit-content; min-height: 48px; padding: 8px 0; color: var(--pun-navy); text-decoration: underline; text-underline-offset: 4px; list-style: revert; display: list-item; line-height: 28px } .sp .sp-card .sp-more summary:hover { background: none }
 /* tables */
 .sp-table { width: 100%; border-collapse: collapse; text-align: left }
 .sp-table th { padding: 8px 12px; background: var(--pun-ivory); font-size: 15px; font-weight: 500; color: var(--soft) }
 .sp-table td { padding: 10px 12px; border-bottom: 1px solid var(--line) }
 .sp-table tr:last-child td { border-bottom: 0 }
-.sp-table .num { text-align: right; white-space: nowrap }
+.sp-table .num { text-align: right }
 .sp-table .sum { text-align: right; padding-right: 24px }
 .sp-table .on td { background: var(--pun-surface-2) }
 .sp-table tfoot td { border-top: 1px solid var(--edge); font-weight: 600 }
 .sp-read td { vertical-align: top } .sp-read td:first-child { width: 18%; font-weight: 600; color: var(--pun-navy) }
-#team td:last-child { width: 68px } #team td:nth-child(-n + 2) { width: 28% }
-#roles th:first-child { width: 21% } #roles th:nth-child(2) { width: 9% } #roles th:nth-child(5) { width: 23% } #roles :is(td, th) { padding-inline: 6px }
 .sp-lay { display: grid }
 .sp-lay label { display: grid; grid-template-columns: 24px minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: center; min-height: 72px; padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: pointer }
 .sp-lay label:last-child { border: 0 } .sp-lay label:hover { background: var(--pun-ivory) } .sp-lay label:has(:checked) { background: var(--pun-surface-2) }
@@ -176,29 +202,50 @@
 .sp-flow small { display: block; font-size: 14px }
 .sp-flow li:not(:last-child)::after { content: ""; position: absolute; right: -22px; top: calc(50% - 6px); border: 6px solid transparent; border-left: 9px solid var(--pun-coral) }
 .sp-flow.side { gap: 8px } .sp-flow.side li::after { display: none }
-.sp-cta { background: var(--pun-surface-2) } .sp-cta-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center }
-.sp-cta .sp-two { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--edge) } .sp-cta .sp-two > div { display: flex; flex-direction: column; align-items: flex-start } .sp-cta .sp-two .sp-btn { margin-top: auto }
-.sp-cta-line > * { margin: 0 !important } .sp-cta p { margin: 8px 0 16px; max-width: 62ch }
-.sp-cta img { width: 140px; height: 140px; border-radius: 8px; background: #fff } .sp-cta figcaption { margin-top: 4px; text-align: center; font-size: 15px; font-weight: 600 }
-.sp-reset button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
-.sp-dock { display: none }
+.sp-cta-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center }
+.sp-cta p { margin: 8px 0 16px }
+.sp-cta img { width: 120px; height: 120px; background: #fff }
+.sp-cta figcaption { text-align: center; font-size: 14px; font-weight: 500 }
+.sp-cta .sp-two { margin-top: 16px } .sp-cta .sp-two > div { display: flex; flex-direction: column; align-items: flex-start } .sp-cta .sp-two .sp-btn { margin-top: auto }
+.sp-cta .sp-cta-line { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line) }
+.sp-cta .sp-credit { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft) } .sp-credit a { display: inline-block }
+.sp-ai { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; border-color: var(--pun-navy) } .sp-ai p { flex: 1 1 320px } .sp-ai > * { margin: 0 !important }
+.sp :is(button,a,summary) { touch-action: manipulation }
+.sp :is(button,a,summary):active { opacity: .82 }
+.sp :is(input,select,button,a) { scroll-margin-block: 80px }
+.sp input { font-variant-numeric: tabular-nums }
+.sp .sp-dl dd { flex-shrink: 0; max-width: 62%; margin-left: auto }
+.sp .sp-slip .sp-dl dd { max-width: 100% }
+.sp .sp-net > div:last-child { justify-content: stretch }
+.sp .sp-actions .sp-btn { max-width: 100% }
+.sp .sp-title h1 { text-wrap: balance }
+.sp .sp-tier span, .sp .sp-tier b { line-height: 1.45 }
 
+@media (min-width: 1180px) {
+  .sp-work { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr) }
+  .sp-budget { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr) }
+}
 @media (max-width: 1240px) {
   .sp-g5 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-  .sp-rail { width: 224px } .sp-main { margin-left: 224px; padding: 24px }
+  .sp-main { padding: 24px }
+  .sp-person.position { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; padding-block: 16px }
+  .position .person-name { grid-column: 1 / 4 }
+  .position > button { justify-self: end }
+  .position .person-kind { grid-column: 1 / 3; grid-row: 3 }
+  .sp-person.position > :is(label,div) > span { display: block }
 }
-@media (max-width: 1023px) {
-  .sp-rail { display: none } .sp-main { margin: 0; padding: 20px 16px 96px }
+@media (max-width: 959px) {
+  .sp-rail { display: none } .sp-main { margin: 0; padding: 16px 16px 32px }
   .sp-bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 16px; background: var(--pun-surface-1); border-bottom: 1px solid var(--line) }
   .sp-bar .sp-brand { margin-right: auto; font-size: 17px } .sp-bar > nav { display: flex; gap: 2px }
-  .sp :is(.sp-bar > nav a, summary) { padding: 8px 10px; font-size: 15px; white-space: nowrap }
+  .sp :is(.sp-bar > nav a, .sp-bar summary) { padding: 8px 10px; font-size: 15px; white-space: nowrap }
   .sp summary { list-style: none; color: var(--pun-navy); font-weight: 600 } .sp summary::-webkit-details-marker { display: none }
   .sp-bar details > div { position: absolute; inset: 100% 0 auto; padding: 12px 12px 16px; max-height: 80vh; overflow: auto; background: var(--pun-surface-1); border-bottom: 1px solid var(--edge); box-shadow: 0 12px 24px rgba(30, 27, 22, .1) } .sp-bar details .sp-note { padding-inline: 16px }
-  .sp-dock:not([hidden]) { position: fixed; inset: auto 0 0; z-index: 15; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: var(--pun-navy); color: #fff; font-weight: 600; text-align: center }
+  .sp #sp-menu summary { gap: 4px; min-height: 48px }
+  .sp-bar nav a[aria-current] { box-shadow: inset 0 -3px var(--pun-coral) }
 }
-@media (max-width: 1100px) { .sp-terr { grid-template-columns: minmax(0, 1fr) } .sp-prov { min-height: 0 } }
 @media (max-width: 820px) {
-  .sp-form2, .sp-two, .sp-models article { grid-template-columns: minmax(0, 1fr) } .sp-form2 { gap: 32px }
+  .sp-two, .sp-models article { grid-template-columns: minmax(0, 1fr) }
   .sp-g4, .sp-g5, .sp-g3 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .sp-lay label { grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; padding-block: 16px } .sp-lay label > :nth-child(n + 3) { grid-column: 2; text-align: left }
 }
@@ -207,28 +254,54 @@
   .sp-table:not(.x), .sp-table :is(tbody, tfoot, tr) { display: block } .sp-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
   .sp-table tr { padding: 12px 0; border-bottom: 1px solid var(--line) } .sp-table tbody:last-child tr:last-child, .sp-table tfoot tr { border: 0 }
   .sp-table tr.on { margin-inline: -12px; padding-inline: 12px; background: var(--pun-surface-2); border-radius: 8px }
-  .sp-table td, #team td:nth-child(n), #roles td { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: center; width: auto; padding: 4px 0; border: 0; text-align: right }
+  .sp-table td { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: center; width: auto; padding: 4px 0; border: 0; text-align: right }
   .sp-table tfoot td { border: 0 } .sp-table tfoot { border-top: 1px solid var(--edge) }
   .sp-table td::before { content: attr(data-l); font-size: 15px; font-weight: 400; text-align: left; color: var(--soft) } .sp-table td:empty { display: none }
   .sp-table .sp-x { grid-column: 2; justify-self: end }
   .sp-read td { grid-template-columns: minmax(0, 1fr); gap: 0; text-align: left; width: auto !important } .sp-read td:first-child { font-size: 17px } .sp-read td:first-child::before { display: none }
 }
-@media (max-width: 600px) {
-  .sp h1 { font-size: 26px } .sp-say { font-size: 22px } .sp-main > * + *, .sp-view > * + * { margin-top: 16px !important }
-  .sp-title .sp-btn { display: none }
-  .sp-card { padding: 16px; border-radius: 12px } .sp-pay, .sp-dl2 { grid-template-columns: minmax(0, 1fr) }
-  .sp-grid { gap: 12px } .sp-in input[inputmode] { padding-right: 46px }
-  .sp-be .lb, .sp-be .rw { grid-template-columns: 48px minmax(0, 1fr) 104px; gap: 8px }
-  .sp-be .lb > span { max-width: 134px; line-height: 1.35 } .sp-be .r { text-align: right }
-  .sp-cmp .rw { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px } .sp-cmp .sp-hbar { grid-column: 1 / -1; grid-row: 2 } .sp-zone .top { grid-template-columns: 40px minmax(0, 1fr) 44px } .sp-zone .top .sp-btn { grid-column: 1 / -1; grid-row: 2 }
-  .sp-seats { grid-template-columns: repeat(3, minmax(0, 1fr)) } .sp-seats svg { width: 56px; height: 63px }
-  #ch { height: 260px } .sp-cta-line { grid-template-columns: minmax(0, 1fr) } .sp-cta .sp-btn { width: 100% } .sp-cta figure { justify-self: center }
+@media (max-width: 680px) {
+  .sp h1 { font-size: 24px }
+  .sp-title .sp-btn { font-size: 14px; padding: 8px 12px }
+  .sp .sp-view [data-answer] { font-size: 18px }
+  .sp-view [data-answer] strong { font-size: 20px }
+  .sp-main { padding: 16px 12px 32px }
+  .sp-view > * + *, .sp-main > .sp-cta { margin-top: 16px !important }
+  .sp-work { gap: 16px }
+  .sp-card { padding: 16px; border-radius: 12px }
+  .sp-grid { gap: 12px }
+  .sp-in input[inputmode] { padding-right: 44px; padding-left: 8px }
+  .sp-be .lb, .sp-be .rw { grid-template-columns: 48px minmax(0, 1fr) 108px; gap: 8px }
+  .sp-be .lb > span { max-width: 120px; line-height: 1.45 } .sp-be .r { text-align: right }
+  .sp-be .lb { padding-bottom: 8px }
+  .sp-bar .sp-last { display: none }
+  .sp-bar { padding: 4px 8px 4px 12px }
+  .sp-bar .sp-brand { font-size: 18px; color: var(--pun-navy) }
+  .sp :is(.sp-bar > nav a, .sp-bar summary) { padding-inline: 8px }
+  .sp-pay, .sp-dl2 { grid-template-columns: minmax(0, 1fr) }
+  .sp .sp-net > div:last-child { display: flex; justify-content: space-between }
+  .sp-seats { gap: 4px }
+  .sp-seats span { font-size: 13px }
+  .sp-tierhead, .sp-tier { grid-template-columns: 48px minmax(0, 1.2fr) 48px minmax(0, 1fr) 48px; gap: 4px }
+  .sp-tierhead, #ch .tip, #ch text { font-size: 13px }
+  .sp-tier { font-size: 14px }
+  #tiers input { padding-inline: 4px }
+  .sp-person.seller, .sp-person.position { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px }
+  .sp-person + .sp-person { margin-top: 12px }
+  .sp-person.seller > :is(label,div) > span { display: block }
+  .sp-person .person-name { grid-column: 1 / -1; grid-row: 1; padding-right: 56px }
+  .sp-person > button { justify-self: end; background: var(--pun-ivory) }
+  .sp-person .person-kind { grid-column: auto; grid-row: auto }
+  .sp-person :is(input[inputmode],select) { padding-inline: 8px }
+  .sp-person.position .person-name span, .sp-person.seller .person-name span { display: none }
+  .sp-cta-line { grid-template-columns: minmax(0, 1fr) }
+  .sp-cta .sp-btn { width: 100% }
+  .sp-cta figure { justify-self: center }
 }
-@media (max-width: 379px) { .sp-bar .sp-last { display: none } }
-@media (prefers-reduced-motion: reduce) { .sp-seats .who { transform: none } }
+@media (prefers-reduced-motion: reduce) { .sp-seats .who { transform: none; transition: none } .sp :is(.sp-btn, .sp-x, .sp-seats label):active { transform: none } }
 @media print {
   @page { margin: 12mm }
-  .sp { zoom: .74 } .sp-g4, .sp-g5, .sp-g3 { grid-template-columns: repeat(4, minmax(0, 1fr)) } .sp-form2, .sp-two { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .sp :is(.sp-rail, .sp-bar, .sp-dock, .sp-cta, .sp-reset, .sp-btn, .sp-x, .sp-actions, #provmore:not([open])) { display: none !important }
+  .sp { zoom: .74; print-color-adjust: exact } .sp-person, .sp-slip { break-inside: avoid } .sp-link { display:none } .sp-g4, .sp-g5, .sp-g3 { grid-template-columns: repeat(4, minmax(0, 1fr)) } .sp-two { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .sp :is(.sp-rail, .sp-bar, .sp-cta, .sp-reset, .sp-btn, .sp-x, .sp-actions, #provmore:not([open])) { display: none !important }
   .sp-main { margin: 0; padding: 0 } .sp-card { break-inside: avoid; border-color: #bbb } html, body { background: #fff !important }
 }
