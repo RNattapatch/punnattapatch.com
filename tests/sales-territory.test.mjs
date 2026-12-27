@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { flatPlan, stairPlan, comm } from '../src/scripts/sales-planner/calc.js';
 import { loopKm, tour, cut, runRep, visitsOf, costZone, payZone } from '../src/scripts/sales-planner/territory.js';
 
@@ -14,6 +15,9 @@ test('public data only, complete', () => {
   assert.deepEqual(Object.keys(P[0]).sort(), ['biz_now', 'biz_prev', 'd', 'estates', 'factories', 'mfg_now', 'mfg_prev', 'name', 'r', 'sez', 'trade_now', 'x', 'y']);
   assert.doesNotMatch(raw, /customer|sales/);
 });
+test('province order is frozen: result links people already have use the position', () => {
+  assert.equal(createHash('sha256').update(P.map((p) => p.name).join()).digest('hex').slice(0, 16), '6626056921b083f5');
+});
 test('routes', () => {
   // line of towns at 0, 100, 200, 300 km
   const line = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => Math.abs(i - j) * 100));
@@ -23,6 +27,8 @@ test('routes', () => {
   assert.deepEqual(cut([{ i: 0, v: 5 }, { i: 1, v: 5 }], 2, 0.25).map((p) => p.map((x) => x.i)), [[0], [1]]);
   // home town: 75 min each, 6 a day. 12 visits = 2 days, 12 × 15 km
   const home = runRep([{ i: 0, v: 12 }], 0, line, a); near(home.days, 2, 'home days'); near(home.km, 180, 'home km');
+  // one visit 100 km away takes half a day here, but the car still drives there and back
+  assert.equal(runRep([{ i: 1, v: 1 }], 0, line, a).km, 215);
   // 300 km away: 10 h of driving + 4 × 1.25 h = 15 h = 2 days, 1 night
   const far = runRep([{ i: 3, v: 4 }], 0, line, a); assert.deepEqual([far.days, far.nights, far.trips, far.km], [2, 1, 1, 660]);
   assert.equal(runRep([{ i: 3, v: 1 }], 0, line, { ...a, trip: 1 }).ok, false, 'too far for one day');

@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CalculatorBanner from '../../components/CalculatorBanner.astro';
 import { SITE } from '../../data/site';
 
 const READ_URL = '/downloads/ebook-stop-hiring-wrong-sales.html';
@@ -69,6 +70,8 @@ const description = 'เปิดอ่าน 67 คำถามสัมภา�
           คำถามที่ดีช่วยให้คุณเลือกคนถูกขึ้น แต่คนที่ใช่จะอยู่ได้นานแค่ไหน
           ขึ้นกับระบบที่รออยู่หลังวันแรกของเขา — ทั้งคนสอน KPI ค่าคอม และกระบวนการขาย
         </p>
+
+        <CalculatorBanner class="mt-6" />
 
         <div class="mt-6 grid gap-4 sm:grid-cols-2">
           <a

@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CalculatorBanner from '../../components/CalculatorBanner.astro';
 import LineAskCta from '../../components/LineAskCta.astro';
 
 const DIR = '/downloads/sales-team-kit';
@@ -123,6 +124,7 @@ const description = 'ดาวน์โหลดไฟล์ทั้ง 8 ต�
           ถ้าคุณกำลังจะรับเซลล์เดือนนี้ ให้เริ่มจาก JD กับคำถามสัมภาษณ์ก่อน แต่ถ้ามีเซลล์อยู่แล้ว
           ให้เริ่มจากไฟล์ KPI กับไฟล์ค่าคอม เพราะเซลล์จะรู้ทันทีว่าถูกวัดด้วยอะไรและทำยอดเท่าไหร่ได้เท่าไหร่ครับ
         </p>
+        <CalculatorBanner class="mt-6" />
         <LineAskCta
           variant="card"
           class="mt-6"

@@ -7,7 +7,7 @@ export const KIND = { team: 'ยอดทีม (%)', fresh: 'ยอดใหม
 export const role = (name, n, base, oth, kind, rate) => ({ name, n, base, oth, kind, rate });
 export const demo = () => ({
   x: 800000, flat: 3, mode: 'part', base: 35000, oth: 10000, gm: 20,
-  goal: 1000000, extra: 0, keep: 5, sim: null,
+  goal: 1000000, extra: 0, keep: 5, sim: null, aim: null,
   tiers: [{ pct: 20, rate: 2 }, { pct: 40, rate: 3 }, { pct: 60, rate: 4 }, { pct: 100, rate: 5 }],
   crew: [role('หัวหน้าทีมขาย', 1, 45000, 10000, 'team', 0.5), role('ประสานงานขาย', 1, 18000, 2000, 'none', 0)],
   act: {
@@ -53,6 +53,7 @@ export function restore(v) {
   if (!count(v.ramp, 12)) delete saved.ramp;
   if (saved.days === 0) saved.days = 1;
   if (amount(v.sim, 1e24)) saved.sim = v.sim;
+  if (amount(v.aim)) saved.aim = v.aim;
   if (count(v.pick, 200)) saved.pick = v.pick;
   if (['part', 'all'].includes(v.mode)) saved.mode = v.mode;
   if (['flat', 'stair'].includes(v.pp)) saved.pp = v.pp;
@@ -100,5 +101,5 @@ export function load(link, places) {
   const own = read(() => localStorage), sent = link && readLink(link, places), tab = sent ? { ...own, ...sent.state } : read(() => sessionStorage);
   return { S: restore(tab || own), fromAi: !!tab, broken: !!link && !sent };
 }
-export function save(S, fromAi) { try { (fromAi ? sessionStorage : localStorage).setItem(KEY, JSON.stringify(S)); } catch { /* Private mode still works in memory. */ } }
+export function save(S, fromAi) { try { (fromAi ? sessionStorage : localStorage).setItem(KEY, JSON.stringify(S)); return true; } catch { return false; /* Private mode still works in memory. */ } }
 export function leaveTab() { try { sessionStorage.removeItem(KEY); } catch { /* nothing was stored */ } }

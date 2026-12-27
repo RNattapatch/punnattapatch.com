@@ -116,7 +116,7 @@ export function setupEven({ getState, getPlans, $, fmt, pct, esc, calc, track, b
     const { now, even, heads, goal } = ledger;
     const answer = $('e-answer'), minimum = Math.ceil(even), gap = now.x - minimum;
     if (even === null) {
-      answer.textContent = 'ถึงทีมจะขายได้มากขึ้น ค่าคอมและค่าตอบแทนทีมก็ยังกินกำไรขั้นต้นจนหมด บริษัทจึงต้องเพิ่มอัตรากำไรขั้นต้นหรือลดอัตราค่าคอม';
+      answer.textContent = `ตอนนี้บริษัท${now.left < -0.5 ? 'ขาดทุน' : 'เหลือกำไร'}เดือนละ ${baht(Math.abs(now.left))} ${now.left < -0.5 ? 'และถึง' : 'แต่พอ'}ทีมขายได้มากขึ้น ค่าคอมและค่าตอบแทนทีมก็จะกินกำไรขั้นต้นจนหมด บริษัทจึงต้องเพิ่มอัตรากำไรขั้นต้นหรือลดอัตราค่าคอม`;
     } else if (even === 0) {
       answer.textContent = 'คุณยังไม่ได้ใส่ต้นทุนคงที่ บริษัทจึงยังไม่มียอดขายขั้นต่ำที่ต้องทำให้ได้';
     } else {
@@ -125,11 +125,11 @@ export function setupEven({ getState, getPlans, $, fmt, pct, esc, calc, track, b
     $('e-scope').hidden = s.extra !== 0;
     $('e-team').textContent = `ทีมขาย ${fmt(heads)} คน มีต้นทุน ${baht(now.pay)} ที่ยอดขาย ${baht(now.x)}`;
     $('e-average').hidden = !even;
-    $('e-average').textContent = `เซลล์ ${s.team.length} คน ต้องขายให้ได้เฉลี่ยคนละ ${baht(minimum / s.team.length)} บริษัทจึงคุ้มทุน`;
+    $('e-average').textContent = `เซลล์ ${s.team.length} คน ต้องขายให้ได้เฉลี่ยคนละ ${baht(Math.ceil(minimum / s.team.length))} บริษัทจึงคุ้มทุน`;
     $('e-profit').textContent = goal === null
-      ? `บริษัทจะเหลือกำไรไม่ถึง ${pct(s.keep)}% ของยอดขาย เพราะกำไรขั้นต้นหลังหักค่าคอมและค่าตอบแทนทีมไม่พอ`
+      ? `พอทีมขายได้มากขึ้น บริษัทจะเหลือกำไรไม่ถึง ${pct(s.keep)}% ของยอดขาย เพราะกำไรขั้นต้นหลังหักค่าคอมและค่าตอบแทนทีมไม่พอ`
       : `ถ้าบริษัทอยากเหลือกำไร ${pct(s.keep)}% ของยอดขาย ทีมต้องขายให้ได้ ${baht(Math.ceil(goal))}`;
-    $('e-title').textContent = even === null ? 'ทีมขายได้มากขึ้นแต่บริษัทยังไม่คุ้มทุน'
+    $('e-title').textContent = even === null ? (now.left < -0.5 ? 'ค่าคอมและค่าตอบแทนทีมสูงเกินอัตรากำไรขั้นต้น' : 'ยอดขายปัจจุบันยังมีกำไร แต่ถ้าขายเพิ่มมากๆ บริษัทจะขาดทุน')
       : !even ? 'บริษัทไม่มีต้นทุนคงที่ที่ต้องชดเชย'
       : !gap ? 'ยอดขายปัจจุบันถึงจุดคุ้มทุนพอดี'
       : `ยอดขายปัจจุบัน${gap > 0 ? 'สูง' : 'ต่ำ'}กว่าจุดคุ้มทุน ${baht(Math.abs(gap))}`;
@@ -154,7 +154,7 @@ export function setupEven({ getState, getPlans, $, fmt, pct, esc, calc, track, b
     const other = values.find((v) => v.delta === -5) ?? values.find((v) => v.delta === 5);
     const now = ledger.even === null ? null : Math.ceil(ledger.even);
     const label = `ถ้ากำไรขั้นต้น${other.delta < 0 ? 'ลด' : 'เพิ่ม'}จาก ${pct(s.gm)}% เป็น ${pct(other.gm)}%`;
-    $('e-margin-title').textContent = other.need === null ? `${label} ทีม${now === null ? 'ก็ยัง' : 'จะ'}ขายไม่คุ้มต้นทุน`
+    $('e-margin-title').textContent = other.need === null ? `${label} บริษัท${now === null ? 'ก็ยัง' : 'จะ'}ไม่มียอดขายขั้นต่ำที่กันขาดทุนได้`
       : now === null ? `${label} ทีมจะคุ้มทุนที่ยอดขาย ${baht(other.need)}`
       : now === other.need ? `${label} ยอดขายขั้นต่ำก็ยังเท่าเดิม`
       : `${label} ยอดขายขั้นต่ำจะ${other.need > now ? 'เพิ่มขึ้น' : 'ลดลง'} ${baht(Math.abs(other.need - now))}`;
@@ -162,7 +162,7 @@ export function setupEven({ getState, getPlans, $, fmt, pct, esc, calc, track, b
     $('e-bars').innerHTML = values.map(({ gm, delta, need }) => `
       <div class="ev-bar${delta ? '' : ' ev-present'}">
         <span>${esc(pct(gm))}%${delta ? '' : ' ปัจจุบัน'}</span>
-        ${need === null ? '<span>ขายเท่าไหร่ก็ยังขาดทุน</span>' : `
+        ${need === null ? '<span>ขายเพิ่มแล้วกลับขาดทุน</span>' : `
           <i aria-hidden="true" style="width:${need / max * 100}%"></i><span>${esc(fmt(need))}</span>`}
       </div>`).join('');
   }

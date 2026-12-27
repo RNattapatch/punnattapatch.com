@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CalculatorBanner from '../components/CalculatorBanner.astro';
 import { SITE } from '../data/site';
 
 const title = 'เช็คทีมขายคุณติดทางไหน — ฟรี 2 นาที';
@@ -140,6 +141,9 @@ const description =
       <div id="result-cta-section" class="mt-10 space-y-4">
         {/* Populated by script based on P3 answer */}
       </div>
+
+      <!-- Shown only when targets and commission is one of the two weakest topics -->
+      <CalculatorBanner id="result-calculator" class="mt-8" hidden />
 
       <!-- Next steps numbered list -->
       <div class="mt-8 space-y-4 rounded-2xl border border-base-content/10 bg-base-100 p-6">
@@ -491,6 +495,12 @@ const description =
 
         scoreAI.appendChild(row);
       });
+    }
+
+    const calculator = document.getElementById('result-calculator');
+    if (calculator) {
+      calculator.hidden = topTopic !== 'comp' && secondTopic !== 'comp';
+      calculator.classList.toggle('grid', !calculator.hidden);
     }
 
     // Render CTA section based on P3

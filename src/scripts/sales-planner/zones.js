@@ -261,7 +261,7 @@ export function setupZones({ getState, $, all, fmt, p1, esc, num, dl, seg, cell,
       ['วันวิ่งต่อคน', `<span class="${z.fit ? '' : 'loss'}">${fmt(Math.ceil(z.days - 1e-9))} จาก ${fmt(days)} วัน</span>`],
       ['ระยะทางต่อเดือน', `${fmt(z.km)} กม.`],
       ['บริษัทจ่ายต่อเดือน', `${fmt(pay.total)} บาท`],
-      ['ยอดที่เริ่มคุ้มค่าจ้าง', pay.even === null ? 'ค่าคอมกินกำไรหมด' : `${fmt(Math.ceil(pay.even))} บาท`],
+      ['ยอดที่เริ่มคุ้มค่าจ้าง', pay.even === null ? 'ค่าคอมสูงเกินกำไร' : `${fmt(Math.ceil(pay.even))} บาท`],
     ])}</dl>
     ${z.fit ? '' : '<p class="loss">เซลล์วิ่งไม่ทัน คุณเพิ่มเซลล์ ลดจำนวนครั้ง หรือให้เซลล์เริ่มจากบ้านในพื้นที่ได้</p>'}
     ${row.visits < z.visits ? `<p>ระบบปรับเป็นเดือนละ ${z.visits} ครั้ง เพื่อให้เซลล์ทุกคนได้เข้าพบและไปครบทุกจังหวัด</p>` : ''}`;
@@ -323,7 +323,7 @@ export function setupZones({ getState, $, all, fmt, p1, esc, num, dl, seg, cell,
     }
 
     const options = lists[S.tz].length ? [1, 2, 3].flatMap((n) => [false, true].map((local) => {
-      const z = run(S.tz, { reps: n, local });
+      const row = S.zones[S.tz], z = row.reps === n && row.local === local ? Z[S.tz] : run(S.tz, { reps: n, local });
       return { z, n, local, ...payZone(z, plan, S.gm) };
     })) : [];
     compare(options, a.days);
@@ -407,10 +407,10 @@ export function setupZones({ getState, $, all, fmt, p1, esc, num, dl, seg, cell,
     else if (b.id === 'z-region-add' && region.value) addZone(region.value, unassigned(region.value));
     else if (b.id === 'useteam' && handoff) {
       const { Z, used, oth } = handoff;
-      S.oth = Math.round(oth);
+      S.oth = oth; // exact, like the targets below: rounding up can lift a seller over a commission step
       S.team = used.flatMap((i) => Z[i].team.map((r, k) => ({
         name: `เซลล์ ${i + 1}${Z[i].reps > 1 ? letter(k) : ''} ${S.zones[i].name}`.slice(0, 40),
-        sales: Math.round(r.sales),
+        sales: r.sales,
       })));
       rows();
       location.hash = 'cost';

@@ -26,6 +26,10 @@ test('a link the AI copied wrong is refused, never shown as somebody else\'s num
   for (const bad of [link.replace('base=20000', 'base=2000'), link.slice(0, -4), link.replace(/&ok=.*/, ''), '#cost?', '#cost?base=1&ok=0', '#%E0%A4%A']) assert.equal(readLink(bad, places), null, bad.slice(0, 40));
   assert.equal(readLink(toLink('', 'territory', full), null), null, 'province list did not load');
 });
+test('a target travels with the activity plan, and 0 is a target too', () => {
+  const aim = (s) => restore(readLink(toLink('', 'activity', s), places).state).aim;
+  assert.deepEqual([aim({ aim: 2e5 }), aim({ aim: 0 }), aim({})], [2e5, 0, null]);
+});
 test('damaged saved plans fall back part by part', () => {
   for (const v of [null, 'x', [], 7]) assert.equal(restore(v).goal, 1e6);
   assert.equal(restore({ by: '__proto__', grow: 300 }).by, 'factories'); assert.equal(restore({ grow: 300 }).grow, 300);

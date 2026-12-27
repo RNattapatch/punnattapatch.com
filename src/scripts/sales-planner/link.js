@@ -1,6 +1,6 @@
 // A result link: #view?key=value. The figures sit after the #, so no server ever receives them.
 // Written by the MCP server, read by the page. An AI copies the link by hand, so a check value catches a wrong or missing digit.
-const NUM = ['x', 'flat', 'base', 'oth', 'gm', 'extra', 'keep', 'cases', 'cur', 'grow', 'lost', 'hand', 'cap', 'ramp', 'misc', 'rate', 'hotel', 'days', 'hours', 'meet', 'speed', 'near', 'trip'];
+const NUM = ['x', 'flat', 'base', 'oth', 'gm', 'extra', 'keep', 'cases', 'cur', 'grow', 'lost', 'hand', 'cap', 'ramp', 'misc', 'rate', 'hotel', 'days', 'hours', 'meet', 'speed', 'near', 'trip', 'aim'];
 const WORD = ['mode', 'pp', 'by', 'home'], VIEWS = ['commission', 'cost', 'breakeven', 'activity', 'territory', 'headcount'];
 const name = (s) => String(s).normalize('NFC').replace(/[^\p{L}\p{M}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'ไม่มีชื่อ', said = (s) => s.replace(/-/g, ' ');
 const check = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) % 2147483647; return h.toString(36); };
@@ -23,7 +23,7 @@ export function readLink(hash, places) {
     if (!text || check(text) !== ok) return null;
     const [view, query] = text.split('?'), q = Object.fromEntries(query.split('&').map((p) => p.split('='))), list = (k) => (q[k] ? q[k].split(',') : []), parts = (k) => list(k).map((x) => x.split(':'));
     if (!VIEWS.includes(view)) return null;
-    const state = { sim: null, pick: null, tz: 0 };
+    const state = { sim: null, pick: null, aim: null, tz: 0 };
     for (const k of NUM) if (k in q) state[k] = +q[k];
     for (const k of WORD) if (k in q) state[k] = q[k];
     if ('home' in q) state.home = places[q.home];

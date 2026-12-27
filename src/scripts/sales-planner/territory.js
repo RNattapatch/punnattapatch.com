@@ -37,7 +37,7 @@ export function runRep(stops, base, km, a) {
   const per = a.meet / 60 + a.near / a.speed, daily = (i) => Math.floor((a.hours - (2 * km[base][i]) / a.speed) / per + 1e-9);
   const isNear = (x) => x.i === base || daily(x.i) >= 2, far = stops.filter((x) => !isNear(x));
   let days = 0, dist = visits(stops) * a.near, nights = 0, trips = 0, ok = per <= a.hours;
-  for (const x of stops.filter(isNear)) { const d = x.v / Math.max(1, daily(x.i)); days += d; dist += d * 2 * km[base][x.i]; }
+  for (const x of stops.filter(isNear)) { const d = x.v / Math.max(1, daily(x.i)); days += d; dist += Math.ceil(d - 1e-9) * 2 * km[base][x.i]; } // a part of a day still needs the whole drive
   const length = (d, v) => Math.ceil((d / a.speed + v * per) / a.hours - 1e-9);
   if (far.some((x) => length(2 * km[base][x.i], 1) > a.trip)) ok = false;
   else if (far.length) {
@@ -59,7 +59,7 @@ export function visitsOf(list, total, weight) {
 }
 // A zone's commission as one plan of the zone's sales, when seller k sells the share w[k].
 export function teamPlan(plan, w) {
-  const W = w.filter((s) => s > 0), at = (from, s) => from * s + 1e-6;
+  const W = w.filter((s) => s > 0), at = (from, s) => from * s;
   return [...new Set(W.flatMap((s) => plan.map((p) => p.from / s)))].sort((x, y) => x - y).map((from) => ({ from, b: sum(W, (s) => comm(plan, at(from, s))), r: sum(W, (s) => s * pieceAt(plan, at(from, s)).r) }));
 }
 // zone = { list, visits, reps, local, sell }. local: each seller lives in the province they visit most.

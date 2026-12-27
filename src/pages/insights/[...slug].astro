@@ -6,6 +6,7 @@ import ArticleHero from '../../components/ArticleHero.astro';
 import Prose from '../../components/Prose.astro';
 import ProofRail from '../../components/proof/ProofRail.astro';
 import P1ArticleBanner from '../../components/p1/P1ArticleBanner.astro';
+import CalculatorBanner from '../../components/CalculatorBanner.astro';
 import { SITE } from '../../data/site';
 import { estimateReadingTimeMinutes } from '../../lib/reading-time';
 
@@ -121,6 +122,7 @@ const ogImage = heroImage
         </Prose>
 
         {(data as { classCta?: string }).classCta === 'p1' && <P1ArticleBanner />}
+        {pillar === 'sales-consulting' && <CalculatorBanner class="mt-14" />}
 
         <!-- ระบบจริงท้ายบทความ — แยกปันออกจากคนที่แปลบทความฝรั่งมาโพสต์ -->
         <ProofRail variant="article" />

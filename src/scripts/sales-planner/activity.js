@@ -61,6 +61,7 @@ export function setupActivity({ getState, $, fmt, pct, esc, num, calc, track, bo
               <div class="act-scale"><span>0</span><span id="act-target"></span></div>
             </figure>
             <p id="act-needed"></p>
+            <button type="button" class="sp-btn" id="act-least" hidden>เทียบกับยอดขายขั้นต่ำแทน</button>
             <p class="sp-note" id="act-scope" hidden>ยอดขั้นต่ำนี้ครอบคลุมเฉพาะค่าใช้จ่ายของทีมขาย เพราะคุณยังไม่ได้ใส่ค่าใช้จ่ายอื่นของบริษัท</p>
             <dl class="sp-dl" id="act-breakdown"></dl>
             <a href="#breakeven">ดูที่มาของยอดขายขั้นต่ำ</a>
@@ -125,33 +126,35 @@ export function setupActivity({ getState, $, fmt, pct, esc, num, calc, track, bo
   }
 
   function refresh() {
-    const { act, days, extra } = getState();
+    const { act, days, extra, aim } = getState();
     const { cards, names, repeat } = act;
     const { rows, orders, sales, quotesFor } = activityPlan(cards, act);
     const { even } = books();
-    const goal = even === null ? null : Math.ceil(even);
+    const least = aim ?? even, goal = least === null ? null : Math.ceil(least), name = aim === null ? 'ยอดขั้นต่ำ' : 'เป้าที่ตั้งไว้';
+    const show = aim !== null || goal > 0;
     const gap = Math.round(sales) - goal;
-    const difference = gap === 0 ? 'เท่ากับยอดขั้นต่ำ' : `${gap > 0 ? 'สูง' : 'ต่ำ'}กว่ายอดขั้นต่ำ ${fmt(Math.abs(gap))} บาท`;
-    const answer = `ทีมนี้น่าจะขายได้เดือนละ <strong>${fmt(sales)} บาท</strong>${goal ? ` ซึ่ง${difference}` : ''}`;
+    const difference = gap === 0 ? `เท่ากับ${name}` : `${gap > 0 ? 'สูง' : 'ต่ำ'}กว่า${name} ${fmt(Math.abs(gap))} บาท`;
+    const answer = `ทีมนี้น่าจะขายได้เดือนละ <strong>${fmt(sales)} บาท</strong>${show ? ` ซึ่ง${difference}` : ''}`;
     if ($('act-answer').innerHTML !== answer) $('act-answer').innerHTML = answer;
     $('act-sales').innerHTML = `<strong>${fmt(sales)}</strong> บาท`;
-    $('act-plot').hidden = !goal;
-    $('act-scope').hidden = !goal || extra !== 0;
-    if (goal) {
-      const scale = Math.max(sales, goal);
+    $('act-plot').hidden = !show;
+    $('act-least').hidden = aim === null;
+    $('act-scope').hidden = !show || aim !== null || extra !== 0;
+    if (show) {
+      const scale = Math.max(sales, goal, 1);
       $('act-plot').style.setProperty('--sales', `${sales / scale * 100}%`);
       $('act-plot').style.setProperty('--goal', `${goal / scale * 100}%`);
       $('act-comparison').textContent = `ยอดขายตามแผน${difference}`;
-      $('act-target').textContent = `ขั้นต่ำ ${fmt(goal)} บาท`;
-      const more = quotesFor(even);
+      $('act-target').textContent = `${aim === null ? 'ขั้นต่ำ' : 'เป้า'} ${fmt(goal)} บาท`;
+      const more = quotesFor(least);
       $('act-needed').textContent = more === null
         ? 'ทีมจะเพิ่มยอดจากใบเสนอราคาไม่ได้ เพราะอัตราปิดการขายหรือยอดต่อออเดอร์ยังเป็นศูนย์'
         : more ? `ทีมต้องส่งใบเสนอราคาเพิ่มอีก ${fmt(more)} ใบต่อเดือน`
-        : repeat >= goal ? 'ถ้าลูกค้าสั่งซ้ำเองตามแผน ทีมก็ถึงยอดขั้นต่ำแล้ว'
-        : 'ทีมส่งใบเสนอราคาตามแผนก็ถึงยอดขั้นต่ำแล้ว';
+        : repeat >= goal ? 'ถ้าลูกค้าสั่งซ้ำเองตามแผน ทีมก็ถึง' + name + 'แล้ว'
+        : `ทีมส่งใบเสนอราคาตามแผนก็ถึง${name}แล้ว`;
     } else {
       $('act-needed').textContent = even === null
-        ? 'ทีมยังเทียบกับยอดขั้นต่ำไม่ได้ เพราะกำไรขั้นต้นไม่พอจ่ายค่าคอมและค่าแรงของทีมไม่ว่าจะขายได้เท่าไร'
+        ? 'ทีมยังเทียบกับยอดขั้นต่ำไม่ได้ เพราะพอทีมขายได้มากขึ้น ค่าคอมและค่าแรงของทีมจะกินกำไรขั้นต้นจนหมด'
         : 'ทีมยังเทียบกับยอดขั้นต่ำไม่ได้ เพราะคุณยังไม่ได้กรอกต้นทุน';
     }
     $('act-breakdown').innerHTML = [
@@ -218,6 +221,7 @@ export function setupActivity({ getState, $, fmt, pct, esc, num, calc, track, bo
       requestAnimationFrame(() => summary.scrollIntoView({ block: 'nearest' }));
     }
     if (!button || button.disabled || button.hasAttribute('data-print')) return;
+    if (button.id === 'act-least') { getState().aim = null; track(); calc(); $('h-activity').focus(); return; }
     const { cards, names } = getState().act;
     const i = +button.closest('[data-act-person]')?.dataset.actPerson;
     const removeRow = button.dataset.actDelete;

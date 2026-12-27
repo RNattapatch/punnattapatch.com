@@ -10,7 +10,8 @@ export function stairPlan(tiers,mode){
   }
   return out;
 }
-export const pieceAt=(plan,x)=>plan.findLast(p=>x>=p.from)||plan[0];
+// Sales split by share or percent can land a hair under the step they reach (999,999.9999999999), so a step has a tiny relative tolerance.
+export const pieceAt=(plan,x)=>plan.findLast(p=>x>=p.from*(1-1e-12))||plan[0];
 export const comm=(plan,x)=>{const p=pieceAt(plan,x);return p.b+p.r*(x-p.from)};
 // Sales level after which m·x + s·commission − F never goes below zero again. null = never.
 export function staysAbove(plan,s,m,F){
@@ -45,7 +46,7 @@ export const roleCost=(x,g,cases)=>x.n*12*(x.base+x.oth)+(x.kind==='case'?x.rate
 // How many sellers the goal needs, and the first head count whose cost is more than the new sales earn.
 // Only new sales count: the company already has the old customers' profit without hiring anyone.
 export function hiringAnswer(plan,g,p){
-  const need=sellersNeeded(g.team,p.cap,p.ramp),gain=n=>g.fresh*p.gm/100-hirePlan(plan,n,g.team,p).cost;
+  const need=sellersNeeded(g.team,p.cap,p.ramp),gain=n=>Math.round((g.fresh*p.gm/100-hirePlan(plan,n,g.team,p).cost)*100)/100||0; // to the satang, so an exact tie is not a loss
   if(need===null)return{need,gain,loss:null};
   let loss=need;while(loss<=need+200&&gain(loss)>=0)loss++;
   return{need,gain,loss:loss>need+200?null:loss};

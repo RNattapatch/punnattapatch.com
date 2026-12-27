@@ -22,12 +22,14 @@ const contentTypes: Record<string, string> = {
 const routes = [
   ['สอบถามหรือจองคิว', 'https://lin.ee/ioSnSUG'],
   ['คลาสออนไลน์บน FutureSkill', 'https://futureskill.co/course/detail/6030'],
+  ['เครื่องคำนวณค่าคอมเซลล์ ใช้ฟรี', 'https://punnattapatch.com/free/commission-calculator'],
   ['ดูบริการที่ปรึกษาหรือจัดอบรม ทั้งหมด', 'https://punnattapatch.com/services'],
   ['ชวนไปร่วมงาน', 'https://punnattapatch.com/sponsor'],
 ] as const;
 const supportCopy = [
   'ทัก LINE เล่าโจทย์คร่าวๆ ได้เลย',
   'ตั้ง Worker บน Cloud ด้วย AI Agent',
+  'ใส่ยอดขาย แล้วดูว่าเซลล์ได้เท่าไร',
   'เลือกจากโจทย์จริงของทีมและองค์กร',
   'Sponsor · Partnership · Speaker',
 ] as const;
@@ -122,7 +124,7 @@ test.afterAll(async () => {
   await new Promise<void>((resolve, reject) => server?.close((error) => error ? reject(error) : resolve()));
 });
 
-test('content and destination contract exposes the four approved routes', async ({ browser }) => {
+test('content and destination contract exposes the five approved routes', async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = await preparePage(page);
 
@@ -130,7 +132,7 @@ test('content and destination contract exposes the four approved routes', async 
   await expect(page.locator('header').getByText('@pun_nattapatch', { exact: true })).toBeVisible();
   await expect(page.getByText('ที่ปรึกษาการปั้นทีมขาย × AI Agent', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'วันนี้คุณมาหาผมเรื่องไหนครับ?' })).toBeVisible();
-  await expect(page.locator('[data-primary-route]')).toHaveCount(4);
+  await expect(page.locator('[data-primary-route]')).toHaveCount(5);
   for (const [label, href] of routes) {
     await expect(page.getByRole('link', { name: new RegExp(label) })).toHaveAttribute('href', href);
   }
@@ -441,6 +443,7 @@ test('route analytics preserve real attribution and never invent TikTok', async 
 
   for (const [event, expectedName, target, platform] of [
     ['services', 'link_services_click', 'services', 'services'],
+    ['calculator', 'link_calculator_click', 'calculator', 'calculator'],
     ['sponsor', 'link_sponsor_click', 'sponsor', 'sponsor'],
     ['tiktok', 'link_social_click', 'social', 'tiktok'],
     ['instagram', 'link_social_click', 'social', 'instagram'],

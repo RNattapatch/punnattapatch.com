@@ -34,6 +34,10 @@ near(h.goal, 19.5e6 / 21, 'goal per seller'); near(h.com, g.team * .03, 'flat co
 let sum = 0; for (const f of [1 / 6, 3 / 6, 5 / 6, 1, 1, 1, 1, 1, 1, 1, 1, 1]) sum += 2 * comm(part, h.goal * f);
 near(hirePlan(part, 2, g.team, o).com, sum, 'tiered commission month by month');
 near(roleCost({ n: 1, base: 18000, oth: 2000, kind: 'case', rate: 200 }, g, 20), 288000, 'admin'); near(roleCost({ n: 1, base: 35000, oth: 10000, kind: 'fresh', rate: 4 }, g, 20), 940000, 'hunter');
+  // 12M +13%: the monthly goal is exactly the 130,000 step, so commission is paid and the hire loses money
+  const edge = salesGoal({ cur: 1.2e7, grow: 13, lost: 0, hand: 0 }), one = { base: 22100, oth: 0, gm: 20, ramp: 0, cap: 1e6 };
+  near(hirePlan(stairPlan([{ from: 130000, rate: 5 }], 'all'), 1, edge.team, one).com, 78000, 'a goal exactly on a step');
+  assert.equal(hiringAnswer(flatPlan(3), edge, one).gain(1), 0); assert.equal(hiringAnswer(flatPlan(3), edge, one).loss, 2, 'an exact tie covers its cost');
   const p = { ...o, cap: 1e6 }, a = hiringAnswer(part, g, p);
   assert.equal(a.need, 2); near(a.gain(2), 2e6 - hirePlan(part, 2, g.team, o).cost, 'gain from new sales');
   assert.equal(a.loss, 4); assert(a.gain(3) >= 0 && a.gain(4) < 0);

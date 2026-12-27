@@ -1,0 +1,15 @@
+---
+// Invites sales owners to the free commission calculator. Free tool: never tag it as a contact, class or lead button.
+// Used where the reader already thinks about running a sales team. Keep it off ad landing pages, booking and paid service pages.
+interface Props { class?: string; id?: string; hidden?: boolean }
+const { class: className, ...rest } = Astro.props;
+---
+
+<aside class:list={['not-prose overflow-hidden rounded-2xl border border-base-content/10 bg-base-100 sm:grid-cols-2 sm:items-center', !rest.hidden && 'grid', className]} aria-label="เครื่องคำนวณค่าคอมเซลล์ ใช้ฟรี" data-calculator-banner {...rest}>
+  <img src="/p1/commission-calculator.webp" alt="ตัวอย่างผลคำนวณที่ยอดขาย 800,000 บาท แบบ Flat rate เซลล์รับรวม 59,000 บาท ส่วนแบบขั้นบันไดเซลล์รับรวม 53,000 บาท" width="1412" height="696" loading="lazy" decoding="async" class="h-auto w-full" />
+  <div class="p-6">
+    <p class="font-display text-xl font-bold leading-snug text-navy">คุณลองคิดค่าคอมให้ทีมขายได้ฟรี</p>
+    <p class="mt-2 leading-relaxed text-base-content/80">คุณใส่ยอดขายกับอัตราที่อยากจ่าย แล้วดูได้เลยว่าเซลล์ได้เท่าไร และทีมต้องขายเท่าไรบริษัทถึงไม่ขาดทุน</p>
+    <a href="/free/commission-calculator" class="btn mt-4 min-h-12 border-0 bg-navy text-white hover:bg-navy/90">เปิดเครื่องคำนวณค่าคอม</a>
+  </div>
+</aside>

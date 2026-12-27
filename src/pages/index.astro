@@ -36,7 +36,8 @@ const paths = [
         name: 'เป้าและค่าคอม',
         now: 'เป้าตั้งจากยอดปีที่แล้วบวกเพิ่ม เซลล์เลือกขายแต่ของง่าย',
         after: 'KPI ที่ทั้งทีมเข้าใจตรงกัน และชีตคำนวณค่าคอมจากดีลจริง ลองย้อนหลัง 3 เดือนก่อนใช้',
-        link: { href: '/services/daily-consulting', label: 'ดูวันวางระบบฝ่ายขาย' },
+        link: { href: '/free/commission-calculator', label: 'ลองคำนวณค่าคอม (ฟรี)' },
+        more: { href: '/services/daily-consulting', label: 'ดูวันวางระบบฝ่ายขาย' },
       },
       {
         name: 'หัวหน้าคุมทีม',
@@ -266,6 +267,7 @@ const recentWork = [
               <p class="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-cyan">หลังวางระบบ</p>
               <p class="mt-1 leading-relaxed text-navy">{topic.after}</p>
               <a href={topic.link.href} class="mt-auto pt-6 text-sm font-semibold text-navy underline decoration-coral/50 decoration-2 underline-offset-4 hover:decoration-coral">{topic.link.label} →</a>
+              {'more' in topic && <a href={topic.more.href} class="pt-4 text-sm font-semibold text-navy underline decoration-coral/50 decoration-2 underline-offset-4 hover:decoration-coral">{topic.more.label} →</a>}
             </article>
           ))}
         </div>

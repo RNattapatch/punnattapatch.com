@@ -18,6 +18,8 @@ test('team cost by hand', () => {
   near(b.now.com, 59500, 'commission'); near(b.now.fixed, 135000, 'sellers');
   near(b.now.others, 55000 + 12250 + 40000 + 4000 + 20000, 'other positions'); near(b.now.left, 490000 - 135000 - 59500 - 131250 - 50000, 'left');
   assert.equal(b.heads, 7);
+  near(teamBooks(stairPlan(tiersAt(L, 1e6), 'all'), [1e6, 160000], [], o).now.com, 50000, 'a share of the total still reaches the step');
+  assert.equal(teamBooks(flatPlan(100), [0, 0, 0], [], { ...o, base: 0, oth: 0, gm: 100 }).even, 0, 'margin equal to commission, nothing to pay back');
   near(teamBooks(T, sales, [], o).now.pay, teamCost(T, sales, 45000, 20).pay, 'same as the seller-only formula');
   // flat rate, one line of algebra: fixed / (margin − commission − team rate)
   near(teamBooks(flatPlan(3), sales, crew, o).even, (135000 + 55000 + 40000 + 4000 + 20000) / 0.165, 'flat break-even');

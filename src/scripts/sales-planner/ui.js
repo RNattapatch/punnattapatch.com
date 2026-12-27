@@ -1,7 +1,7 @@
 // Interface for /free/commission-calculator. One state object, redrawn after every change, kept in this browser only.
 import { flatPlan, stairPlan, pieceAt, comm, staysAbove, salesGoal, hirePlan, roleCost, hiringAnswer } from './calc.js';
 import { tiersAt, teamBooks } from './plan.js';
-import { demo, load, save, leaveTab, role, KIND, LIMIT } from './state.js';
+import { KEY, demo, load, save, leaveTab, role, KIND, LIMIT } from './state.js';
 import { setupActivity } from './activity.js';
 import { setupEven } from './even.js';
 import { setupZones } from './zones.js';
@@ -15,6 +15,8 @@ const minus = (v) => v < -0.5 ? `ขาด ${fmt(-v)}` : fmt(v);
 // window.aiLink: set in the page head, which also takes the figures out of the address before any tracker reads it.
 const link = window.aiLink, places = link?.startsWith('#territory') ? await import('../../data/sales-territory.json').then((m) => m.default.provinces.map((p) => p.name), () => null) : [];
 let { S, fromAi, broken } = load(link, places), F, T, xmax, view = 'commission', comparison, geo;
+let kept = link && fromAi ? null : JSON.stringify(S); // what is stored now. An AI link is not stored yet.
+const RESET = 'ล้างตัวเลขแล้วกลับไปใช้ตัวอย่าง';
 const books = (plan = S.pp === 'flat' ? F : T) => teamBooks(plan, S.team.map(x => x.sales), S.crew, S);
 
 const nb = (s) => `<span class="nb">${s}</span>`; // Thai wraps mid phrase without this
@@ -103,7 +105,7 @@ function commission() {
   $('compare').textContent = d === 0 ? 'เซลล์ได้ค่าคอมเท่ากันทั้งสองแบบ' : `เซลล์ได้ค่าคอมแบบขั้นบันได${d > 0 ? 'มากกว่า' : 'น้อยกว่า'} Flat rate ${fmt(Math.abs(d))} บาท`;
   $('ratio').textContent = S.goal ? `ยอดนี้เท่ากับ ${pct(S.x / S.goal * 100)}% ของเป้า` : 'คุณยังไม่ได้ตั้งเป้าขาย จึงยังคิดค่าคอมแบบขั้นบันไดไม่ได้';
   all('.sp-tier').forEach((row, i) => {
-    const from = S.goal * S.tiers[i].pct / 100;
+    const from = tiersAt([S.tiers[i]], S.goal)[0]?.from ?? 0;
     row.querySelector('span').textContent = fmt(from);
     row.querySelector('b').textContent = fmt(comm(T, from));
     row.style.setProperty('--step', S.tiers[i].pct / Math.max(100, ...S.tiers.map(t => t.pct)) * 100 + '%');
@@ -139,9 +141,9 @@ function headcount() {
   $('seats').innerHTML = `<legend>แตะเก้าอี้เพื่อลองรับเซลล์</legend>${R.map((x) => `<label class="${x.n <= n ? 'in' : ''}${gain(x.n) < 0 && x.n >= need ? ' bad' : ''}"><input type="radio" name="pick" value="${x.n}"${x.n === n ? ' checked' : ''}>${SEAT}<b>${x.n} คน</b><span>${x.n < need ? 'เป้าเกินกำลัง' : money(gain(x.n))}</span></label>`).join('')}`;
   $('d1').textContent = `เมื่อรับเซลล์ ${fmt(n)} คน`;
   // Same goal, more people: say what the extra seat costs instead of leaving the visitor to compare rows.
-  const v = need !== null && g.team > 0 && n !== need, diff = Math.abs(gain(n) - gain(need));
+  const v = need !== null && g.team > 0 && n !== need, diff = Math.round(gain(n) - gain(need));
   $('versus').hidden = !v;
-  if (v) $('versus').textContent = n < need ? `ถ้ารับแค่ ${fmt(n)} คน เซลล์ต้องขายคนละ ${fmt(me.goal)} บาทต่อเดือน แต่คุณใส่ไว้ว่าทำได้จริง ${fmt(S.cap)} บาท ทีมจึงน่าจะไปไม่ถึงเป้า` : `ถ้ารับ ${fmt(n)} คน กำไรจะน้อยลงปีละ ${fmt(diff)} บาทเมื่อเทียบกับ ${fmt(need)} คน เพราะเป้ายังเท่าเดิม แต่บริษัทจ่ายเงินเดือนเพิ่ม`;
+  if (v) $('versus').textContent = n < need ? `ถ้ารับแค่ ${fmt(n)} คน เซลล์ต้องขายคนละ ${fmt(me.goal)} บาทต่อเดือน แต่คุณใส่ไว้ว่าทำได้จริง ${fmt(S.cap)} บาท ทีมจึงน่าจะไปไม่ถึงเป้า` : diff === 0 ? `ถ้ารับ ${fmt(n)} คน บริษัทจะได้กำไรเท่ากับตอนรับ ${fmt(need)} คน` : `ถ้ารับ ${fmt(n)} คน กำไรจะ${diff > 0 ? 'เพิ่มขึ้น' : 'น้อยลง'}ปีละ ${fmt(Math.abs(diff))} บาทเมื่อเทียบกับ ${fmt(need)} คน`;
   $('dl1').innerHTML = dl([['เป้าต่อคนต่อเดือน', fmt(me.goal)], ['รายได้เซลล์ต่อเดือนเมื่อถึงเป้า', fmt(me.income)], ['เงินเดือนและค่าใช้จ่ายต่อปี', fmt(me.fixed)], ['ค่าคอมต่อปี', fmt(me.com)], ['ต้นทุนรวมเฉลี่ยต่อเดือน', fmt(me.cost / 12)], ['ต้นทุนเทียบยอดขายทั้งบริษัท', `${p1(g.target ? (me.cost / g.target) * 100 : 0)}%`]]);
   $('hire').tBodies[0].innerHTML = R.map((x) => `<tr${x.n === n ? ' class="on"' : ''}>${cell('จำนวนเซลล์', `<b>${x.n} คน</b>`)}${cell('เป้าต่อคนต่อเดือน', fmt(x.goal), 'num')}${cell('ต้นทุนทีมต่อปี', fmt(x.cost), 'num')}${cell('เทียบยอดที่ทีมทำ', `${p1(x.pct)}%`, 'num')}${cell('กำไรจากยอดใหม่ที่เหลือ', money(gain(x.n)), gain(x.n) < 0 ? 'num loss' : 'num')}${cell('ผล', status(x))}</tr>`).join('');
   // Cost bars against one line, the gross profit new sales bring in. Only the part past the line is red.
@@ -211,7 +213,10 @@ function calc() {
   else if (view === 'headcount') headcount();
   else if (view === 'teams') teams(salesGoal(S));
   else pages[view]?.refresh();
-  save(S, fromAi); placeNext();
+  // Opening a page is not an edit: an old tab must never write its copy over a newer plan.
+  const now = JSON.stringify(S);
+  if (now !== kept) { save(S, fromAi); kept = now; }
+  placeNext();
 }
 
 // ---- chart ----
@@ -233,7 +238,7 @@ function draw() {
   T.forEach((q) => { if (q.from > xmax || (!q.r && !q.from)) return; h += `<line class="g t" x1="${X(q.from)}" x2="${X(q.from)}" y1="${U}" y2="${H - D}"/>`; if (X(q.from) - lx > 38) { lx = X(q.from); h += `<text x="${Math.min(lx + 4, W - 48)}" y="${U - 8}">${pct(q.r * 100)}%</text>`; } });
   h += `<path class="flat" d="${path(F)}"/><path class="stair" d="${path(T)}"/>`;
   const cr = staysAbove(T, 1, -S.flat / 100, 0);
-  if (cr > 0 && cr < xmax) h += `<circle class="cr" cx="${X(cr)}" cy="${Y(comm(F, cr))}" r="6"/>${W > 480 && X(cr) > L + 170 && Math.abs(X(cr) - X(S.x)) > 180 ? `<text class="tip" x="${X(cr) - 10}" y="${Y(comm(F, cr)) - 14}" text-anchor="end">เส้นตัดกันที่ ${fmt(cr)}</text>` : ''}`;
+  if (cr > 0 && cr < xmax) h += `<circle class="cr" cx="${X(cr)}" cy="${Y(comm(F, cr))}" r="6"/>${W > 480 && X(cr) > L + 170 && Math.abs(X(cr) - X(S.x)) > 180 ? `<text class="tip" x="${X(cr) - 10}" y="${Y(comm(F, cr)) - 14}" text-anchor="end">เส้นตัดกันที่ ${fmt(Math.ceil(cr))}</text>` : ''}`;
   // Both lines rise, so above-left of the higher dot and below-right of the lower dot stay clear.
   const x = X(S.x), pts = [['Flat rate', 'flat', comm(F, S.x)], ['ขั้นบันได', 'stair', comm(T, S.x)]].sort((a, b) => b[2] - a[2]), low = Math.min(H - D - 8, Y(pts[1][2]) + 26), high = Math.max(U + 14, Math.min(Y(pts[0][2]) - 14, low - 22));
   h += `<line class="now" x1="${x}" x2="${x}" y1="${U}" y2="${H - D}"/>`;
@@ -251,7 +256,7 @@ function placeNext() {
 }
 function route(first) {
   const h = location.hash.slice(1);
-  if (h.includes('?')) return location.reload(); // a result link opened in this tab: the page head picks it up
+  if (/\?|%3f/i.test(h)) return location.reload(); // a result link opened in this tab: the page head picks it up
   if (h && !VIEWS.includes(h) && first !== true) return;
   view = VIEWS.includes(h) ? h : 'commission';
   all('.sp-view').forEach(v => { v.hidden = v.id !== `view-${view}`; });
@@ -278,6 +283,8 @@ function aiBar() {
 }
 rows(); route(true); aiBar();
 addEventListener('hashchange', route);
+// Another tab changed the plan: show that one here too.
+addEventListener('storage', (e) => { if (e.key === KEY && e.newValue && !fromAi) { ({ S } = load()); kept = JSON.stringify(S); rows(); } });
 let expanded = [];
 addEventListener('beforeprint', () => {
   expanded = all('.sp-view:not([hidden]) .sp-more:not(#provmore, #z-region, [open])');
@@ -357,10 +364,13 @@ document.addEventListener('click', async (e) => {
   else if (b.id === 'addr') { const r = S.lays[S.li].rows; r.push(role('ตำแหน่งใหม่', 1, S.base, S.oth, 'team', 1)); roleRows(); calc(); $(`r${r.length-1}name`).focus(); }
   else if ('print' in b.dataset) window.print();
   else if (b.id === 'ai-keep' || b.id === 'ai-drop') {
-    leaveTab(); fromAi = false; if (b.id === 'ai-drop') { ({ S } = load()); undo = null; }
+    const drop = b.id === 'ai-drop';
+    if (!drop && !save(S)) { $('ai-say').textContent = 'เบราว์เซอร์นี้บันทึกตัวเลขให้ไม่ได้ ตัวเลขจาก AI จึงยังอยู่เฉพาะในแท็บนี้'; return; }
+    leaveTab(); fromAi = false; if (drop) { ({ S } = load()); undo = null; $('reset').textContent = RESET; }
+    kept = JSON.stringify(S);
     rows(); aiBar(); $(`h-${view}`).focus({ preventScroll: true });
   }
-  else if (b.id === 'reset') { if (undo) { S = undo; undo = null; } else { undo = S; S = demo(); } b.textContent = undo ? 'เลิกทำ เอาตัวเลขเดิมกลับมา' : 'ล้างตัวเลขแล้วกลับไปใช้ตัวอย่าง'; rows(); }
+  else if (b.id === 'reset') { if (undo) { S = undo; undo = null; } else { undo = S; S = demo(); } b.textContent = undo ? 'เลิกทำ เอาตัวเลขเดิมกลับมา' : RESET; rows(); }
   else if (b.id === 'copy') {
     const { A, B } = comparison, text = ['สรุปต้นทุนทีมขายต่อเดือน', $('verdict').textContent, `เซลล์ ${S.team.length} คน ยอดรวม ${fmt(A.x)} บาท`, '', `Flat rate ${pct(S.flat)}%`, `ค่าคอมรวม ${fmt(A.com)} บาท`, `บริษัทจ่ายรวม ${fmt(A.pay)} บาท`, '', `ขั้นบันได (${S.mode === 'all' ? 'คิดทั้งยอด' : 'คิดเฉพาะส่วนที่เกิน'})`, `ค่าคอมรวม ${fmt(B.com)} บาท`, `บริษัทจ่ายรวม ${fmt(B.pay)} บาท`, '', $('verdict2').textContent, '', `คำนวณที่ ${location.origin}${location.pathname}`].join('\n');
     try { await navigator.clipboard.writeText(text); $('msg').textContent = 'คัดลอกแล้ว'; } catch { $('msg').textContent = 'เบราว์เซอร์ไม่ให้คัดลอก กรุณาแคปหน้าจอแทน'; }
