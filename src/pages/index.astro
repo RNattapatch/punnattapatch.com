@@ -155,12 +155,20 @@ const testimonials = [
   { src: '/testimonial/2026-07/review-11.jpg', alt: 'รีวิวลูกค้า — แชทลูกค้าต่อยอดโปรเจกต์เลขา AI "สนุกดีครับ"', width: 914, height: 914 },
   { src: '/testimonial/2026-07/review-12.jpg', alt: 'รีวิวลูกค้า — งาน Nissan Sales Manager Seminar 2026 "One Team Energy Goal"', width: 1000, height: 1000 },
 ];
-// งานล่าสุดพร้อมคำบรรยาย — รูปเดี่ยวในแกลเลอรีรีวิวไม่บอกว่าเป็นงานไหน (คุณปันส่งมา 2026-09-23)
+// ไฮไลท์งานทั้งปี 2026 จำนวน 10 งาน เรียงตามเดือน (คุณปันสั่ง 2026-12-27 แทนชุด "กันยายน 2026")
+// วันที่มาจาก EXIF ของรูปต้นฉบับ + บันทึกงาน · จำนวนคนตรงกับ src/data/portfolio.json
+// | ใน title = จุดที่ขึ้นบรรทัดใหม่ได้ กันเบราว์เซอร์ตัดกลางคำไทย
 const recentWork = [
-  { src: '/testimonial/2026-09/ram-class.jpg', alt: 'ปัน ณัฐพัชร์ เซลฟี่กับนักศึกษาในห้องเรียน ม.รามคำแหง', kicker: 'สอนคลาส', title: 'คลาส AI ที่ ม.รามคำแหง' },
-  { src: '/testimonial/2026-09/ud-clinic-class.jpg', alt: 'ปัน ณัฐพัชร์ เซลฟี่กับทีม UD Clinic หลังจบคลาส', kicker: 'In-House', title: 'คลาส AI ให้ทีม UD Clinic' },
-  { src: '/testimonial/2026-09/futureskill-studio.jpg', alt: 'ปัน ณัฐพัชร์ กับทีมงานในสตูดิโอถ่ายคลาสออนไลน์ FutureSkill', kicker: 'คลาสออนไลน์', title: 'ถ่ายคลาสออนไลน์กับ FutureSkill' },
-  { src: '/testimonial/2026-09/kanchanok-meetme-consult.jpg', inset: '/testimonial/2026-09/kanchanok-meetme-consult-talk.jpg', alt: 'ปัน ณัฐพัชร์ กับทีมกานต์ชนกคลินิกและแบรนด์ MEET MÉ ในห้องประชุม', insetAlt: 'ปัน ณัฐพัชร์ อธิบายเครื่องมือ AI หน้าจอให้ทีมกานต์ชนกคลินิก', kicker: 'Consulting', title: 'วางระบบให้กานต์ชนกคลินิก และแบรนด์ MEET MÉ' },
+  { src: '/testimonial/2026-highlights/hfc-class.jpg', alt: 'ปัน ณัฐพัชร์ เซลฟี่กับทีม HFC เต็มห้องอบรม', kicker: 'พ.ค. In-House', title: 'คลาส AI|ให้ทีม HFC|ผู้เรียน 100+ คน' },
+  { src: '/testimonial/2026-highlights/ving-workshop.jpg', alt: 'ทีม VING นั่งเต็มห้องเวิร์กช็อปและโบกมือให้กล้อง', kicker: 'พ.ค. In-House', title: 'เวิร์กช็อป AI 3 วัน|ให้ทีม VING' },
+  { src: '/testimonial/2026-07/onsite-nissan-pun.jpg', alt: 'ปัน ณัฐพัชร์ หน้างาน Nissan Sales Manager Seminar 2026', kicker: 'มิ.ย. วิทยากร', title: 'ขึ้นเวที Nissan|Sales Manager|Seminar|ผู้ฟัง 300+ คน' },
+  { src: '/testimonial/2026-highlights/scenery-class.jpg', alt: 'ปัน ณัฐพัชร์ เซลฟี่กับทีม The Scenery Vintage Farm หลังจบคลาส', kicker: 'ก.ค. In-House', title: 'สอน AI|และวางระบบ|ให้ทีม|The Scenery|Vintage Farm' },
+  { src: '/testimonial/2026-09/ram-class.jpg', alt: 'ปัน ณัฐพัชร์ เซลฟี่กับนักศึกษาในห้องเรียน ม.รามคำแหง', kicker: 'ก.ย. มหาวิทยาลัย', title: 'บรรยายเรื่อง AI|ให้นักศึกษา ป.โท|ม.รามคำแหง' },
+  { src: '/testimonial/2026-09/futureskill-studio.jpg', alt: 'ปัน ณัฐพัชร์ กับทีมงานในสตูดิโอถ่ายคลาสออนไลน์ FutureSkill', kicker: 'ก.ย. คลาสออนไลน์', title: 'ถ่ายคลาส|AI Sales Agent|กับ FutureSkill' },
+  { src: '/testimonial/2026-09/kanchanok-meetme-consult.jpg', inset: '/testimonial/2026-09/kanchanok-meetme-consult-talk.jpg', alt: 'ปัน ณัฐพัชร์ กับทีมกานต์ชนกคลินิกและแบรนด์ MEET MÉ ในห้องประชุม', insetAlt: 'ปัน ณัฐพัชร์ อธิบายเครื่องมือ AI หน้าจอให้ทีมกานต์ชนกคลินิก', kicker: 'ก.ย. Consulting', title: 'วางระบบให้|กานต์ชนกคลินิก|และแบรนด์|MEET MÉ' },
+  { src: '/testimonial/2026-highlights/bangkok-university.jpg', alt: 'ปัน ณัฐพัชร์ ถ่ายรูปหมู่กับนักศึกษาการตลาดดิจิทัล ม.กรุงเทพ', kicker: 'พ.ย. วิทยากร', title: 'พูดเรื่อง AI|ให้นักศึกษา|การตลาดดิจิทัล|ม.กรุงเทพ' },
+  { src: '/testimonial/2026-highlights/tni-ai-pro-office.jpg', alt: 'ปัน ณัฐพัชร์ ถือไมค์สอนคลาส AI Pro Office ในห้องคอมพิวเตอร์ TNI', kicker: 'พ.ย. มหาวิทยาลัย', title: 'สอนคลาส|AI Pro Office|ที่ TNI ร่วมกับ|FutureSkill' },
+  { src: '/testimonial/2026-highlights/denla-class.jpg', alt: 'ปัน ณัฐพัชร์ ถ่ายรูปหมู่กับทีมโรงเรียนอนุบาลเด่นหล้า เพชรเกษม หลังจบคลาส', kicker: 'ธ.ค. In-House', title: 'คลาส|จิตวิทยาการขาย|ให้ทีมอนุบาล|เด่นหล้า|เพชรเกษม' },
 ];
 ---
 
@@ -354,10 +362,10 @@ const recentWork = [
       </div>
 
       <div class="mt-16 max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-cyan">งานล่าสุด</p>
-        <h2 class="mt-3 font-display text-3xl font-bold text-navy md:text-5xl">กันยายน 2026 ผมไปทำอะไรมา</h2>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-cyan">ไฮไลท์ 10 งาน</p>
+        <h2 class="mt-3 font-display text-3xl font-bold text-navy md:text-5xl">ปี 2026 ผมไปทำอะไรมา</h2>
       </div>
-      <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-5">
         {recentWork.map((work) => (
           <figure class="rounded-2xl border border-[#c9c2b2] bg-surface p-2 shadow-[3px_5px_0_rgba(30,27,22,0.07)]">
             <div class="relative">
@@ -368,7 +376,7 @@ const recentWork = [
             </div>
             <figcaption class="px-2 pb-2 pt-3">
               <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-cyan">{work.kicker}</p>
-              <p class="mt-1 font-display text-base font-bold leading-snug text-navy">{work.title}</p>
+              <p class="mt-1 font-display text-base font-bold leading-snug text-navy">{work.title.split('|').map((phrase) => <><span class="inline-block">{phrase}</span>{' '}</>)}</p>
             </figcaption>
           </figure>
         ))}
