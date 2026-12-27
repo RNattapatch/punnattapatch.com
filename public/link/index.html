@@ -119,8 +119,15 @@
       (function () {
         try {
           if (!/^(www\.)?punnattapatch\.com$/.test(location.hostname) || navigator.webdriver) return;
-          var d = JSON.stringify({ u: location.href, r: document.referrer });
-          if (!(navigator.sendBeacon && navigator.sendBeacon('/_hit', d))) fetch('/_hit', { method: 'POST', body: d, keepalive: true });
+          var send = function (button) {
+            var d = JSON.stringify({ u: location.href, r: document.referrer, b: button });
+            if (!(navigator.sendBeacon && navigator.sendBeacon('/_hit', d))) fetch('/_hit', { method: 'POST', body: d, keepalive: true });
+          };
+          send();
+          document.addEventListener('click', function (e) {
+            var button = e.target.closest && e.target.closest('[data-link-event]');
+            if (button) send(button.dataset.linkEvent);
+          });
         } catch (e) {}
       })();
     </script>
@@ -351,7 +358,7 @@
 
         <div class="mt-3 flex min-h-11 items-center justify-between gap-3 border-t border-[#d2cbbe] pt-2.5">
           <p class="text-[10.5px] leading-relaxed text-[#756e64]">คลิปจะโหลดเมื่อกดดูเท่านั้น</p>
-          <a href="https://www.tiktok.com/@pun_nattapatch/video/7680069615455636756" target="_blank" rel="noopener me" class="inline-flex min-h-11 shrink-0 touch-manipulation items-center rounded-[9px] px-2 text-[11px] font-bold text-navy underline decoration-coral/70 decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral" aria-label="เปิดใน TikTok">เปิดใน TikTok ↗</a>
+          <a href="https://www.tiktok.com/@pun_nattapatch/video/7680069615455636756" target="_blank" rel="noopener me" data-link-event="video-tiktok" class="inline-flex min-h-11 shrink-0 touch-manipulation items-center rounded-[9px] px-2 text-[11px] font-bold text-navy underline decoration-coral/70 decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral" aria-label="เปิดใน TikTok">เปิดใน TikTok ↗</a>
         </div>
       </section>
 
@@ -380,7 +387,7 @@
         </div>
         <div data-video-frame class="mx-auto aspect-[9/16] max-h-[calc(94dvh-118px)] w-full bg-[#00182f]"></div>
         <div class="flex min-h-12 items-center justify-center border-t border-white/15 px-4 py-2">
-          <a href="https://www.tiktok.com/@pun_nattapatch/video/7680069615455636756" target="_blank" rel="noopener me" class="inline-flex min-h-11 items-center text-[11px] font-semibold text-paper/75 underline decoration-coral decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral">ถ้าวิดีโอไม่เล่น เปิดใน TikTok ↗</a>
+          <a href="https://www.tiktok.com/@pun_nattapatch/video/7680069615455636756" target="_blank" rel="noopener me" data-link-event="video-tiktok" class="inline-flex min-h-11 items-center text-[11px] font-semibold text-paper/75 underline decoration-coral decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral">ถ้าวิดีโอไม่เล่น เปิดใน TikTok ↗</a>
         </div>
       </div>
     </dialog>

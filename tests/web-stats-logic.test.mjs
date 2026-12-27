@@ -16,4 +16,12 @@ const p1 = groupRows(rows, '/p1');
 assert.equal(p1.views, 11);
 assert.deepEqual(p1.sources.map((s) => s.label), ['line · s01', 'l.facebook.com', 'LINE']);
 assert.equal(sourceLabel({ utm_source: '', utm_content: '', referrer: '' }), 'เข้าตรง');
+// button presses never count as page views
+const link = [row({ path: '/link/', views: 9, visitors: 7 }), row({ path: '/link/#line', views: 3, visitors: 2 }), row({ path: '/link/#new-one' })];
+for (const path of [null, '/link/']) {
+  const g = groupRows(link, path);
+  assert.equal(g.views, 9); assert.equal(g.visitors, 7); assert.deepEqual(g.pages.map((p) => p.label), ['/link/']);
+  assert.deepEqual(g.buttons, [{ label: 'LINE', views: 3, visitors: 2 }, { label: 'new-one', views: 1, visitors: 1 }]);
+}
+assert.deepEqual(p1.buttons, []);
 console.log('web-stats logic ok');

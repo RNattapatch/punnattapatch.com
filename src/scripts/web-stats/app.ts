@@ -31,6 +31,7 @@ function render() {
   $('#ws-mobile').textContent = mobileShare === null ? '–' : `${Math.round(mobileShare * 100)}%`;
   fill($('#ws-pages'), g.pages, 'ยังไม่มีคนเข้า');
   fill($('#ws-sources'), g.sources, 'ยังไม่มีข้อมูล');
+  fill($('#ws-buttons'), g.buttons, 'ยังไม่มีคนกด');
   fill($('#ws-daily'), g.days, 'ยังไม่มีข้อมูล');
 }
 
@@ -40,7 +41,7 @@ async function load() {
   $('#ws-status').textContent = 'กำลังโหลด…';
   const [daily, devices] = await Promise.all([
     supabase.from('web_hits_daily').select('*').gte('day', from).limit(10000),
-    supabase.from('web_hits').select('device').gte('created_at', `${from}T00:00:00+07:00`).limit(10000),
+    supabase.from('web_hits').select('device').not('path', 'like', '%#%').gte('created_at', `${from}T00:00:00+07:00`).limit(10000),
   ]);
   if (daily.error) { $('#ws-status').textContent = `โหลดไม่ได้: ${daily.error.message}`; return; }
   rows = (daily.data ?? []) as DailyRow[];
@@ -48,7 +49,7 @@ async function load() {
   mobileShare = dev.length ? dev.filter((d) => d.device === 'mobile').length / dev.length : null;
   const pathSel = $<HTMLSelectElement>('#ws-path');
   const keep = pathSel.value;
-  const paths = [...new Set(rows.map((r) => r.path))].sort();
+  const paths = [...new Set(rows.map((r) => r.path.split('#')[0]))].sort();
   pathSel.replaceChildren(new Option('ทุกหน้า', ''), ...paths.map((p) => new Option(p, p)));
   pathSel.value = paths.includes(keep) ? keep : '';
   $('#ws-status').textContent = `ข้อมูลตั้งแต่ ${from} · อัปเดต ${new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}`;
