@@ -136,26 +136,6 @@ const description =
         if (packageCode) a.setAttribute('data-product-code', packageCode.toUpperCase());
       });
 
-      // Collect attribution from URL for conversion event payloads
-      const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-      const attribution = {};
-      utmKeys.forEach((k) => {
-        const v = params.get(k);
-        if (v) attribution[k] = v;
-      });
-      const fbclid = params.get('fbclid');
-      const ttclid = params.get('ttclid');
-      if (fbclid) attribution.fbclid = fbclid;
-      if (ttclid) attribution.ttclid = ttclid;
-
-      // Plausible — Lead Success conversion goal (fires always; Plausible is loaded in BaseLayout)
-      window.plausible =
-        window.plausible ||
-        function () {
-          (window.plausible.q = window.plausible.q || []).push(arguments);
-        };
-      window.plausible('Lead Success', { props: { ref, ...attribution } });
-
       // Meta Pixel — Lead event. Guarded; fires only if fbq loaded (post H1 unblock)
       if (typeof window.fbq === 'function') {
         window.fbq(

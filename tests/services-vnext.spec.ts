@@ -196,20 +196,18 @@ test('a CTA that leads to the form fires FormStart, not Contact', async ({ brows
   await formCta.waitFor();
 
   await page.evaluate(() => {
-    window.__contactCalls = { plausible: [], fbq: [], ttq: [] };
-    window.plausible = (...args) => window.__contactCalls.plausible.push(args);
+    window.__contactCalls = { fbq: [], ttq: [] };
     window.fbq = (...args) => window.__contactCalls.fbq.push(args);
     window.ttq = { track: (...args) => window.__contactCalls.ttq.push(args) };
     document.addEventListener('click', (event) => event.preventDefault(), { once: true });
   });
   await formCta.click();
   const calls = await page.evaluate(() => window.__contactCalls);
-  assert.equal(calls.plausible[0]?.[0], 'FormStart');
-  assert.equal(calls.plausible[0]?.[1]?.props?.cta_dest, 'form');
   assert.equal(calls.fbq[0]?.[0], 'trackCustom');
   assert.equal(calls.fbq[0]?.[1], 'FormStart');
   assert.ok(!calls.fbq.some((c) => c[0] === 'track' && c[1] === 'Contact'), 'form CTA must not fire Contact');
   assert.equal(calls.ttq[0]?.[0], 'ClickButton');
+  assert.equal(calls.ttq[0]?.[1]?.cta_dest, 'form');
 
   await page.close();
 });
@@ -221,8 +219,7 @@ test('one click derives Contact props once per provider and provider failures do
   const control = page.locator('[data-floating-line]');
 
   await page.evaluate(() => {
-    window.__contactCalls = { plausible: [], fbq: [], ttq: [] };
-    window.plausible = (...args) => window.__contactCalls.plausible.push(args);
+    window.__contactCalls = { fbq: [], ttq: [] };
     window.fbq = (...args) => window.__contactCalls.fbq.push(args);
     window.ttq = { track: (...args) => window.__contactCalls.ttq.push(args) };
     document.querySelector('[data-floating-line]')?.addEventListener('click', (event) => event.preventDefault(), { once: true });
@@ -236,14 +233,12 @@ test('one click derives Contact props once per provider and provider failures do
     cta_label: 'ทัก LINE · ให้ผมช่วยเลือก',
     cta_dest: 'line',
   };
-  assert.deepEqual(calls.plausible, [['Contact', { props }]]);
   assert.deepEqual(calls.fbq, [['track', 'Contact', { content_name: 'floating_line', content_ids: ['none'] }]]);
   assert.deepEqual(calls.ttq, [['Contact', props]]);
 
   await page.reload();
   await page.evaluate((nextUrl) => {
-    window.__contactCalls = { plausible: 0, fbq: 0, ttq: 0 };
-    window.plausible = () => { window.__contactCalls.plausible += 1; throw new Error('plausible failed'); };
+    window.__contactCalls = { fbq: 0, ttq: 0 };
     window.fbq = () => { window.__contactCalls.fbq += 1; throw new Error('fbq failed'); };
     window.ttq = { track: () => { window.__contactCalls.ttq += 1; } };
     document.querySelector('[data-floating-line]')?.setAttribute('href', nextUrl);
@@ -251,7 +246,7 @@ test('one click derives Contact props once per provider and provider failures do
   const [popup] = await Promise.all([page.waitForEvent('popup'), control.click()]);
   await popup.waitForLoadState('domcontentloaded');
   assert.match(popup.url(), /\/services\?line-nav=1$/, 'anchor navigation must survive analytics exceptions');
-  assert.deepEqual(await page.evaluate(() => window.__contactCalls), { plausible: 1, fbq: 1, ttq: 1 });
+  assert.deepEqual(await page.evaluate(() => window.__contactCalls), { fbq: 1, ttq: 1 });
 
   await popup.close();
   await page.close();

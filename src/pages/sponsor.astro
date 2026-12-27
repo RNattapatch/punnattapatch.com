@@ -828,21 +828,11 @@ const description =
           throw new Error(`webhook ${res.status}`);
         }
 
-        // Fire Plausible custom event
-        (window as unknown as { plausible?: (...args: unknown[]) => void }).plausible?.(
-          'Sponsor Submit',
-          { props: { brand: String(payload.brandName ?? 'unknown') } }
-        );
-
         reveal_();
       } catch (err) {
         console.error('Sponsor form submit failed:', err);
         // form-hook (มินิ) ไม่ตอบ → ชั้น 2: เขียน Supabase ตรง — การ์ดแจ้งเตือนมาจาก DB trigger → guardian
         if (await submitLeadFallback(payload as Record<string, unknown>, makeReference('SP'))) {
-          (window as unknown as { plausible?: (...args: unknown[]) => void }).plausible?.(
-            'Sponsor Submit',
-            { props: { brand: String(payload.brandName ?? 'unknown'), status: 'sent-fallback' } }
-          );
           reveal_();
         } else {
           showError();

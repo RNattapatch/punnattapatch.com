@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { createServer, type Server } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -81,7 +81,7 @@ async function preparePage(page: Page, path = '/link/') {
       || url.hostname === 'fonts.gstatic.com'
       || url.hostname === 'cdn.jsdelivr.net';
     const analyticsScript = route.request().resourceType() === 'script'
-      && (url.hostname === 'pl.punnattapatch.com' || url.hostname === 'connect.facebook.net');
+      && url.hostname === 'connect.facebook.net';
     if (analyticsScript) await route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
     else if (allowed) await route.continue();
     else await route.abort('blockedbyclient');
@@ -232,10 +232,6 @@ test('intro video facade stays lightweight and opens the exact TikTok player on 
     'https://www.tiktok.com/@pun_nattapatch/video/7680069615455636756',
   );
 
-  await page.evaluate(() => {
-    window.__linkEvents = [];
-    window.plausible = (...args) => window.__linkEvents.push(args);
-  });
   await play.click();
 
   const dialog = page.locator('[data-video-dialog]');
@@ -247,10 +243,6 @@ test('intro video facade stays lightweight and opens the exact TikTok player on 
   );
   await expect(player).toHaveAttribute('title', 'วิดีโอแนะนำตัวและบริการของปัน ณัฐพัชร์');
   assert.ok(tiktokRequests.some((url) => url.startsWith('https://www.tiktok.com/player/v1/7680069615455636756')));
-  assert.deepEqual(await page.evaluate(() => window.__linkEvents), [
-    ['link_intro_video_play', { props: { target: 'intro-video', platform: 'tiktok', source: 'direct', path: '/link/' } }],
-    ['Link Click', { props: { target: 'intro-video', platform: 'tiktok', source: 'direct', path: '/link/' } }],
-  ]);
 
   await dialog.locator('[data-video-close]').click();
   await expect(dialog).not.toBeVisible();
@@ -420,49 +412,10 @@ test('reduced motion disables automatic movement and enables manual logo scrolli
   await context.close();
 });
 
-async function collectClick(browser: Browser, path: string, event: string) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await preparePage(page, path);
-  await page.evaluate(() => {
-    window.__linkEvents = [];
-    window.plausible = (...args) => window.__linkEvents.push(args);
-    document.addEventListener('click', (click) => click.preventDefault(), true);
-  });
-  await page.locator(`[data-link-event="${event}"]`).click();
-  const calls = await page.evaluate(() => window.__linkEvents);
-  await page.close();
-  return calls;
-}
-
-test('route analytics preserve real attribution and never invent TikTok', async ({ browser }) => {
-  const instagram = await collectClick(browser, '/link/?utm_source=instagram&utm_medium=bio&utm_campaign=profile', 'line');
-  assert.deepEqual(instagram, [
-    ['link_line_click', { props: { target: 'line', platform: 'line', source: 'instagram', path: '/link/' } }],
-    ['Link Click', { props: { target: 'line', platform: 'line', source: 'instagram', path: '/link/' } }],
-  ]);
-
-  for (const [event, expectedName, target, platform] of [
-    ['services', 'link_services_click', 'services', 'services'],
-    ['calculator', 'link_calculator_click', 'calculator', 'calculator'],
-    ['sponsor', 'link_sponsor_click', 'sponsor', 'sponsor'],
-    ['tiktok', 'link_social_click', 'social', 'tiktok'],
-    ['instagram', 'link_social_click', 'social', 'instagram'],
-    ['facebook', 'link_social_click', 'social', 'facebook'],
-  ] as const) {
-    const calls = await collectClick(browser, '/link/', event);
-    assert.deepEqual(calls, [
-      [expectedName, { props: { target, platform, source: 'direct', path: '/link/' } }],
-      ['Link Click', { props: { target, platform, source: 'direct', path: '/link/' } }],
-    ]);
-  }
-});
-
 declare global {
   interface Window {
-    __linkEvents: unknown[][];
     __fbqEvents: unknown[][];
     fbq: (...args: unknown[]) => void;
-    plausible: (...args: unknown[]) => void;
   }
 }
 

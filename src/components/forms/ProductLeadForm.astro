@@ -355,7 +355,6 @@ const ROLES = ['เจ้าของ / ผู้บริหาร', 'หัว
         step1Sent = true;
         const props = { content_ids: [code], topics: topics.map((el) => el.value).join(','), team_size: team!.value, role: role!.value };
         try { pageWindow.fbq?.('trackCustom', 'FormStep1', props); } catch {}
-        try { (window as Window & { plausible?: (...a: unknown[]) => void }).plausible?.('FormStep1', { props }); } catch {}
       }
     });
 

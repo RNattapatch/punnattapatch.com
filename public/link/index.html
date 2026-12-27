@@ -24,18 +24,6 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- First-party Plausible proxy — same loader and endpoint as BaseLayout. -->
-    <script async src="https://pl.punnattapatch.com/js/pa-py-NKga-B2dlJColCdo-p.js"></script>
-    <script>
-      window.plausible = window.plausible || function () {
-        (window.plausible.q = window.plausible.q || []).push(arguments);
-      };
-      window.plausible.init = window.plausible.init || function (options) {
-        window.plausible.o = options || {};
-      };
-      window.plausible.init({ endpoint: 'https://pl.punnattapatch.com/api/event' });
-    </script>
-
     <!-- Meta Pixel · dataset Pun-Web. Never emit development traffic. -->
     <script>
       (function () {
@@ -461,32 +449,6 @@
           }
           window.pnAttribution = attribution;
         } catch {}
-      })();
-
-      (function trackRouteClicks() {
-        const eventNames = { 'p1-class': 'link_p1_click', line: 'link_line_click', services: 'link_services_click', calculator: 'link_calculator_click', sponsor: 'link_sponsor_click', 'intro-video': 'link_intro_video_play', tiktok: 'link_social_click', instagram: 'link_social_click', facebook: 'link_social_click', whatsapp: 'link_whatsapp_click' };
-        function sourceName() {
-          const current = new URLSearchParams(window.location.search).get('utm_source');
-          if (current) return current;
-          if (window.pnAttribution && window.pnAttribution.utm_source) return window.pnAttribution.utm_source;
-          try {
-            const host = new URL(document.referrer).hostname.toLowerCase();
-            if (host.includes('tiktok')) return 'tiktok';
-            if (host.includes('instagram')) return 'instagram';
-            if (host.includes('facebook') || host.includes('fb.com')) return 'facebook';
-          } catch {}
-          return 'direct';
-        }
-        document.addEventListener('click', function (event) {
-          const target = event.target;
-          if (!(target instanceof Element)) return;
-          const link = target.closest('[data-link-event]');
-          if (!link) return;
-          const key = link.dataset.linkEvent;
-          const props = { target: link.dataset.linkTarget, platform: link.dataset.linkPlatform, source: sourceName(), path: window.location.pathname };
-          try { window.plausible(eventNames[key], { props }); } catch {}
-          try { window.plausible('Link Click', { props }); } catch {}
-        });
       })();
 
       (function lazyTikTokPlayer() {

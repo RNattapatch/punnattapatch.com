@@ -193,9 +193,8 @@ for (const route of routes) {
 
       if (viewport.width === 1440) {
         await page.evaluate(() => {
-          const releaseWindow = window as Window & { __releaseEvents?: unknown[]; plausible?: (...args: unknown[]) => void; fbq?: (...args: unknown[]) => void; ttq?: { track: (...args: unknown[]) => void } };
+          const releaseWindow = window as Window & { __releaseEvents?: unknown[]; fbq?: (...args: unknown[]) => void; ttq?: { track: (...args: unknown[]) => void } };
           releaseWindow.__releaseEvents = [];
-          releaseWindow.plausible = (...args) => releaseWindow.__releaseEvents!.push(['plausible', ...args]);
           releaseWindow.fbq = (...args) => releaseWindow.__releaseEvents!.push(['meta', ...args]);
           releaseWindow.ttq = { track: (...args) => releaseWindow.__releaseEvents!.push(['tiktok', ...args]) };
           document.addEventListener('click', (event) => {
@@ -204,7 +203,7 @@ for (const route of routes) {
         });
         await booking.click();
         const events = await page.evaluate(() => (window as Window & { __releaseEvents?: unknown[] }).__releaseEvents ?? []);
-        assert.deepEqual((events as unknown[][]).map((event) => event[0]), ['plausible', 'meta', 'tiktok'], `${route.code} booking click must reach all three analytics adapters exactly once`);
+        assert.deepEqual((events as unknown[][]).map((event) => event[0]), ['meta', 'tiktok'], `${route.code} booking click must reach both analytics adapters exactly once`);
       }
 
       await page.emulateMedia({ reducedMotion: 'reduce' });

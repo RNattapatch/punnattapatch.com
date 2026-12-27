@@ -936,10 +936,6 @@ const faqs = [
           const payload = { _meta: { reference: ref, page: location.pathname } };
           fd.forEach((v, k) => { payload[k] = v; });
 
-          // Plausible event
-          if (typeof window.plausible === 'function') {
-            try { window.plausible('Kit Form Submit', { props: { ref } }); } catch (_) {}
-          }
           // Meta Pixel — conditional, fires only if loaded
           if (typeof window.fbq === 'function') {
             // eventID ต้องเป็น argument ที่ 4 ของ fbq — ใส่ event_id ใน custom data (แบบเดิม)

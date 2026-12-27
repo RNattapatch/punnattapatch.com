@@ -26,9 +26,6 @@
       };
 
       try {
-        window.plausible?.(eventName, { props });
-      } catch {}
-      try {
         if (isForm) window.fbq?.('trackCustom', 'FormStart', { content_name: props.cta_location, content_ids: [props.product_code] });
         else window.fbq?.('track', 'Contact', { content_name: props.cta_location, content_ids: [props.product_code] });
         // 2026-09-12 (แบบ อ.เบิร์ด): ปุ่มที่ประกาศ data-cta-event ยิง event ชื่อตามปุ่มเพิ่ม

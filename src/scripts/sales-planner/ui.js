@@ -271,7 +271,7 @@ function route(first) {
 const used = new Set();
 function track() {
   if (used.has(view)) return; used.add(view);
-  try { window.plausible?.('Sales Planner Use', { props: { view } }); window.fbq?.('trackCustom', 'SalesPlannerUse', { content_name: `sales_planner_${view}` }); } catch { /* tracking must never break the tool */ }
+  try { window.fbq?.('trackCustom', 'SalesPlannerUse', { content_name: `sales_planner_${view}` }); } catch { /* tracking must never break the tool */ }
 }
 
 const shared = { getState: () => S, getPlans: () => ({ F, T }), $, all, fmt, pct, p1, esc, num, dl, seg, cell, minus, calc, track, rows, books };
@@ -338,7 +338,7 @@ $('tiers').addEventListener('focusout', () => {
 let undo;
 document.addEventListener('click', async (e) => {
   const t = e.target, b = t.closest('button'), toClass = t.closest('[data-to-class]')?.dataset.toClass;
-  if (toClass) try { window.plausible?.('Sales Planner To Class', { props: { view, place: toClass } }); window.fbq?.('trackCustom', 'SalesPlannerToClass', { content_name: `${toClass}_${view}` }); } catch { /* tracking must never break the link */ }
+  if (toClass) try { window.fbq?.('trackCustom', 'SalesPlannerToClass', { content_name: `${toClass}_${view}` }); } catch { /* tracking must never break the link */ }
   if ($('sp-menu').open && (!$('sp-menu').contains(t) || t.closest('nav a'))) $('sp-menu').open = false;
   if (!b || !b.closest('.sp')) return;
   const { delt, delp, delrole, list, addcrew } = b.dataset;

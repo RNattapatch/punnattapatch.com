@@ -419,7 +419,6 @@ const TOTAL = 6;
     // ขั้นยาวบนมือถือ — เลื่อนหัวฟอร์มกลับเข้าจอก่อน แล้วย้ายโฟกัสไปที่คำถาม (screen reader อ่านคำถามใหม่)
     if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
     steps[current].querySelector<HTMLElement>('legend')?.focus({ preventScroll: true });
-    (window as unknown as { plausible?: (...args: unknown[]) => void }).plausible?.('Booking Step', { props: { step: String(current + 1) } });
   }
 
   function stepError(i: number): string {
@@ -539,8 +538,6 @@ const TOTAL = 6;
       if (submit) { submit.disabled = false; submit.textContent = SUBMIT_LABEL; }
       return;
     }
-
-    (window as unknown as { plausible?: (...args: unknown[]) => void }).plausible?.('Booking Submit', { props: { source: 'website-booking', status, start_path: startPath } });
 
     // แสดง success ในหน้าเดิม — ใช้เป็นตาข่ายเมื่อ redirect ด้านล่างไม่ทำงาน
     const revealInlineSuccess = () => {

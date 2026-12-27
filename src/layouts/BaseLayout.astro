@@ -111,27 +111,6 @@ const shouldShowFloatingLine = showFloatingLine && !hideFloatingLine && !bare &&
     <!-- AI discovery signal (announces llms.txt presence) -->
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 
-    <!-- Plausible Analytics — proxied through pl.punnattapatch.com to bypass
-         DNS-level filters (Pi-hole, NextDNS), Safari ITP, and Brave Shields.
-         First-party domain = counts visitors that would otherwise be dropped.
-         Worker config: input-to-agent/cloudflare-worker-plausible-proxy.js
-
-         Custom events fired via window.plausible():
-           - 'Intake Submit'  — /intake-form submission (หน้าเดิม · 301 ไป /booking ตั้งแต่ 2026-11-17)
-           - 'Booking Submit' — /booking submission
-           - 'BOSI Complete'  — /bosi-dna-quiz reached result
-    -->
-    <script is:inline async src="https://pl.punnattapatch.com/js/pa-py-NKga-B2dlJColCdo-p.js"></script>
-    <script is:inline>
-      window.plausible =
-        window.plausible ||
-        function () {
-          (window.plausible.q = window.plausible.q || []).push(arguments);
-        };
-      window.plausible.init = window.plausible.init || function (i) { window.plausible.o = i || {}; };
-      window.plausible.init({ endpoint: 'https://pl.punnattapatch.com/api/event' });
-    </script>
-
     <!-- TikTok Pixel — fires PageView on every page.
          Pixel ID: D7KBIH3C77UE6C4V7ETG (punnattapatch-web)
          ViewContent + CompleteRegistration fired elsewhere (see below + thank-you.astro).

@@ -278,11 +278,6 @@ const GITHUB_MIRROR =
         const fallback = document.getElementById('cta-fallback');
         if (fallback) fallback.classList.remove('hidden');
       }
-
-      // Plausible event
-      if (typeof window.plausible === 'function') {
-        try { window.plausible('Kit Download', { props: { ref: ref || 'unknown' } }); } catch (_) {}
-      }
     })();
   </script>
 </BaseLayout>
