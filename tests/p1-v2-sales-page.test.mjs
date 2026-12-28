@@ -91,10 +91,10 @@ test('v2 stays out of search and keeps the booking form wired', () => {
   assert.doesNotMatch(logos, /denla/i, 'no school logo on the wall');
 });
 
-test('top of the page runs price, class photos, logos, instructor, then what you learn (Pun 2026-12-24)', () => {
+test('top of the page runs price, cost chart, class photos, logos, instructor, then what you learn (Pun 2026-12-24)', () => {
   const html = pageHtml();
   const at = (name) => html.indexOf(`data-section="${name}"`);
-  const order = ['hero', 'offer', 'trust', 'story', 'statement', 'outcomes', 'fit', 'proof'].map(at);
+  const order = ['hero', 'offer', 'cost', 'trust', 'story', 'statement', 'outcomes', 'fit', 'proof'].map(at);
   assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), `section order ${order}`);
   const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
   assert.equal(visibleText(h1), 'Sales System Design with AI Agents');
@@ -262,7 +262,7 @@ test('credit card shows large in the hero and the calculator sits next to the fr
   const hero = html.slice(html.indexOf('data-section="hero"'), html.indexOf('data-section="offer"'));
   assert.equal((hero.match(/data-card-pay/g) ?? []).length, 2, 'one for phones, one for desktop');
   assert.match(visibleText(hero), /ชำระด้วยบัตรเครดิตได้/);
-  const free = html.slice(html.indexOf('data-section="free"'), html.indexOf('data-section="cost"'));
+  const free = html.slice(html.indexOf('data-section="free"'), html.indexOf('data-section="bonus"'));
   assert.ok(free.indexOf('data-free-kit') > 0 && free.indexOf('data-free-kit') < free.indexOf('data-free-calculator'));
   assert.match(free, /href="\/free\/commission-calculator"/);
   assert.ok(existsSync(resolve(root, 'public/p1/commission-calculator.webp')));
@@ -279,6 +279,14 @@ test('company quote card sits right under every Book Now + LINE pair (Pun 2026-1
     const kit = block.indexOf('data-p1-kit-row');
     assert.ok(quote > block.indexOf('data-p1-booking') && (kit === -1 || quote < kit));
   }
+});
+
+test('cost chart uses Pun\'s heading and shows the class fee next to the yearly costs (Pun 2026-12-28)', () => {
+  const html = pageHtml();
+  const cost = html.slice(html.indexOf('data-section="cost"'), html.indexOf('data-section="trust"'));
+  const heading = visibleText(cost.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)[1]).replace(/\s+/g, ' ');
+  assert.equal(heading, 'งาน Sales Operation จัดทำเอกสารงานขาย และรายงานบันทึกข้อมูล ในฝ่ายขายใช้ AI ถูกกว่าจ้างคนเพิ่มราว 30 เท่า');
+  assert.match(visibleText(cost.slice(cost.indexOf('data-cost-class-fee'))), new RegExp(`จ่ายครั้งเดียว\\s*${fmtPrice('public-p1-bootcamp').replace('฿', '')} บาท`));
 });
 
 test('the page uses one card shadow, black at 8 percent (Pun 2026-12-24)', () => {

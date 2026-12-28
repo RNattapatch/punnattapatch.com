@@ -486,7 +486,7 @@ const costBuys = [
   { name: 'ค่าเรียนคลาสนี้', note: '', img: '/p1/group/full-room.webp', alt: 'ผู้เรียนนั่งเต็มห้องอบรมของคุณปันพร้อมแล็ปท็อป', qty: `ให้คน ${howMany(COST_GAP_TOTAL, product.amount)} คน`, each: `คนละ ${baht(product.amount)} บาท` },
 ];
 if ([E.car, E.japan, E.mac, E.iphone].some((e) => howMany(COST_GAP_TOTAL, e.price) < 1) || aiPeople < 1) throw new Error('P1 cost gap no longer buys one of every item');
-const costTitle = `งานบันทึก เอกสาร และรายงาน / ใช้ AI ถูกกว่าจ้างคนเพิ่ม==ราว ${COST_RATIO} เท่า==`;
+const costTitle = ['งาน Sales Operation', 'จัดทำเอกสารงานขาย / และรายงานบันทึกข้อมูล', `ในฝ่ายขายใช้ AI / ถูกกว่าจ้างคนเพิ่ม==ราว ${COST_RATIO} เท่า==`];
 // Theme follows the device (Pun 2026-12-14): the inline script at the top of <body> adds p1light when the device is set to Light.
 // light = true still forces white for a build-time preview.
 interface Props { light?: boolean }
@@ -637,8 +637,65 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
         </div>
       </section>
 
-      <!-- 1c Trust (Pun 2026-12-24): right under the price, full rooms and Pun helping learners, then the big client logos. The full gallery and logo wall stay below. -->
-      <section data-section="trust" class="py-16 md:py-24" aria-labelledby="trust-title">
+      <!-- 1b Cost chart (chartosaur plan G1). Pun 2026-12-28: right under the price, so people weigh the class fee against what a new hire costs. -->
+      <section data-section="cost" class="py-16 md:py-24" aria-labelledby="cost-title">
+        <div class:list={[wrap, 'max-w-[860px]']}>
+          <h2 id="cost-title" class={h2}>{costTitle.map((line) => <span class="block"><Phrases text={line} /></span>)}</h2>
+          <figure class="mt-10" data-cost-chart>
+            <div class="space-y-7">
+              <div>
+                <p class="flex items-baseline justify-between gap-3"><span class="text-white">แอดมิน 1 คน ดูแลเซลล์ 2 คน</span><span class="flex-none font-bold text-white tabular-nums">{baht(ADMIN_YEAR)} บาท</span></p>
+                <div class="mt-2 h-4 rounded bg-[#48484A]" role="presentation"></div>
+              </div>
+              <div>
+                <p class="flex items-baseline justify-between gap-3"><span class="text-white">บัญชี AI ช่วยงานบันทึกและเอกสาร</span><span class="flex-none font-bold text-[#DD4155] tabular-nums">{baht(AI_YEAR)} บาท</span></p>
+                <div class="mt-2 h-4 rounded bg-white/[0.06]" role="presentation"><div class="h-full rounded bg-[#DD4155]" style={`width:${((AI_YEAR / ADMIN_YEAR) * 100).toFixed(2)}%;min-width:4px`}></div></div>
+              </div>
+            </div>
+            <p class="mt-6 text-[1.05rem] text-white">ส่วนต่างราว <span class="font-bold tabular-nums">{baht(COST_GAP)}</span> บาทต่อปี</p>
+            <div class="mt-7 border-t border-white/10 pt-6" data-cost-class-fee>
+              <p class="flex items-baseline justify-between gap-3"><span class="text-white">ค่าเรียนคลาสนี้ จ่ายครั้งเดียว</span><span class="flex-none font-bold text-white tabular-nums">{baht(product.amount)} บาท</span></p>
+              <div class="mt-2 h-4 rounded bg-white/[0.06]" role="presentation"><div class="h-full rounded bg-[#AEAEB2]" style={`width:${((product.amount / ADMIN_YEAR) * 100).toFixed(2)}%`}></div></div>
+            </div>
+            <div class="mt-10 rounded-2xl bg-[#1C1C1E] p-5 md:p-7" data-cost-buys>
+              <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2 md:gap-4" data-cost-versus>
+                <div class="rounded-xl bg-black px-2 py-4 text-center">
+                  <P1Icon name="person" class="mx-auto size-11 text-white md:size-14" stroke={1.4} />
+                  <p class="mt-2 whitespace-nowrap text-[0.95rem] leading-snug text-white">พนักงาน 1 คน<br />{COST_YEARS} ปี</p>
+                  <p class="mt-1 whitespace-nowrap text-[1.05rem] font-bold text-white tabular-nums md:text-[1.4rem]">{baht(ADMIN_YEAR * COST_YEARS)} บาท</p>
+                </div>
+                <p class="self-center text-[0.95rem] font-bold text-[#AEAEB2]">ปะทะ</p>
+                <div class="rounded-xl bg-black px-2 py-4 text-center">
+                  <P1Icon name="bot" class="mx-auto size-11 text-[#DD4155] md:size-14" stroke={1.4} />
+                  <p class="mt-2 whitespace-nowrap text-[0.95rem] leading-snug text-white">AI 1 บัญชี<br />{COST_YEARS} ปี</p>
+                  <p class="mt-1 whitespace-nowrap text-[1.05rem] font-bold text-[#DD4155] tabular-nums md:text-[1.4rem]">{baht(AI_YEAR * COST_YEARS)} บาท</p>
+                </div>
+              </div>
+              <p class="mt-6 text-[1.05rem] text-white"><Phrases text={`ถ้าแอดมินคนนี้ทำงานกับคุณ ${COST_YEARS} ปี / คุณจะเซฟเงินไปได้`} /></p>
+              <p class="mt-1 text-[2.6rem] font-bold leading-tight text-[#DD4155] tabular-nums md:text-[3.4rem]">{baht(COST_GAP_TOTAL)} บาท</p>
+              <p class="mt-6 font-semibold text-white">คุณเลือกเอาเงินก้อนนี้ไปซื้อได้ 1 อย่าง เช่น</p>
+              <ul class="mt-4 grid gap-3 md:grid-cols-4">
+                {costBuys.map((b) => (
+                  <li class="flex overflow-hidden rounded-xl bg-black md:block">
+                    <img src={b.img} alt={b.alt} width="640" height="480" loading="lazy" decoding="async" class:list={['h-auto min-h-[7.5rem] w-[7.5rem] flex-none self-stretch md:aspect-[4/3] md:min-h-0 md:w-full', 'contain' in b ? 'object-contain' : 'object-cover']} style={'contain' in b ? `background:${b.contain}` : undefined} />
+                    <div class="min-w-0 p-3.5 md:p-4">
+                      <p class="text-[0.95rem] font-semibold leading-snug text-white"><Phrases text={b.name} /></p>
+                      {b.note && <p class="mt-0.5 text-[0.85rem] leading-snug text-[#AEAEB2]"><Phrases text={b.note} /></p>}
+                      <p class="mt-2 text-[1.35rem] font-bold leading-tight text-[#DD4155] tabular-nums md:text-[1.45rem]"><Phrases text={b.qty} /></p>
+                      <p class="mt-1 text-xs leading-5 text-[#AEAEB2] tabular-nums"><Phrases text={b.each} /></p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figcaption class="mt-4 text-sm leading-6 text-[#AEAEB2]">ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท บวกประกันสังคมฝั่งนายจ้าง 875 บาทต่อเดือน เทียบกับบัญชี AI 20 USD ปัดเป็น 700 บาทต่อเดือน สองแถวแรกเป็นบาทต่อปี โดย AI ช่วยเฉพาะงานบันทึก เอกสาร และรายงาน และคนยังต้องอนุมัติก่อนใช้ทุกครั้ง ผมยังไม่ได้นับโบนัส การขึ้นเงินเดือน ค่าประกาศหาคน คอมพิวเตอร์ และเวลาที่หัวหน้าต้องสอนงานคนใหม่ เลยตัวเลขจริงของบริษัทคุณน่าจะสูงกว่านี้ครับ ส่วนราคาของ ผมใช้ราคาขายในไทยเดือน {CHECKED} ค่าแพ็กเกจ AI ตัวท็อปคิดที่ 200 USD ต่อคนต่อเดือน ทริปญี่ปุ่นตีคนละ 50,000 บาท สุกี้ตี๋น้อยใช้ราคาบุฟเฟต์สาขาทั่วไป และนับเฉพาะชิ้นเต็ม</figcaption>
+          </figure>
+          <P1BookActions lineUrl={lineUrl} quoteUrl={quoteUrl} kitUrl={kitUrl} class="mt-10" location="cost" />
+        </div>
+      </section>
+
+      <!-- 1c Trust (Pun 2026-12-24): after the price and cost chart, full rooms and Pun helping learners, then the big client logos. The full gallery and logo wall stay below. -->
+      <section data-section="trust" class="border-t border-white/10 py-16 md:py-24" aria-labelledby="trust-title">
         <div class={wrap}>
           <h2 id="trust-title" class={h2}><Phrases text="ผมสอนมาแล้ว / ==มากกว่า 1,000 คน== / ในคลาสและเวทีอบรม" /></h2>
           <p class:list={[body, 'mt-5 max-w-[40rem]']}><Phrases words text="ถ้าผู้เรียนติดตรงไหน ผมก็เดินไปช่วยดูถึงหน้าจอครับ" /></p>
@@ -1326,59 +1383,6 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
               <a href="/free/commission-calculator" target="_blank" rel="noopener" class:list={[lineQuiet, 'mt-auto w-full']} data-p1-calculator>ลองคำนวณค่าคอมฟรี</a>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- 15 Cost chart (chartosaur plan G1) -->
-      <section data-section="cost" class="py-16 md:py-24" aria-labelledby="cost-title">
-        <div class:list={[wrap, 'max-w-[860px]']}>
-          <h2 id="cost-title" class={h2}><Phrases text={costTitle} /></h2>
-          <figure class="mt-10" data-cost-chart>
-            <div class="space-y-7">
-              <div>
-                <p class="flex items-baseline justify-between gap-3"><span class="text-white">แอดมิน 1 คน ดูแลเซลล์ 2 คน</span><span class="flex-none font-bold text-white tabular-nums">{baht(ADMIN_YEAR)} บาท</span></p>
-                <div class="mt-2 h-4 rounded bg-[#48484A]" role="presentation"></div>
-              </div>
-              <div>
-                <p class="flex items-baseline justify-between gap-3"><span class="text-white">บัญชี AI ช่วยงานบันทึกและเอกสาร</span><span class="flex-none font-bold text-[#DD4155] tabular-nums">{baht(AI_YEAR)} บาท</span></p>
-                <div class="mt-2 h-4 rounded bg-white/[0.06]" role="presentation"><div class="h-full rounded bg-[#DD4155]" style={`width:${((AI_YEAR / ADMIN_YEAR) * 100).toFixed(2)}%;min-width:4px`}></div></div>
-              </div>
-            </div>
-            <p class="mt-6 text-[1.05rem] text-white">ส่วนต่างราว <span class="font-bold tabular-nums">{baht(COST_GAP)}</span> บาทต่อปี</p>
-            <div class="mt-10 rounded-2xl bg-[#1C1C1E] p-5 md:p-7" data-cost-buys>
-              <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2 md:gap-4" data-cost-versus>
-                <div class="rounded-xl bg-black px-2 py-4 text-center">
-                  <P1Icon name="person" class="mx-auto size-11 text-white md:size-14" stroke={1.4} />
-                  <p class="mt-2 whitespace-nowrap text-[0.95rem] leading-snug text-white">พนักงาน 1 คน<br />{COST_YEARS} ปี</p>
-                  <p class="mt-1 whitespace-nowrap text-[1.05rem] font-bold text-white tabular-nums md:text-[1.4rem]">{baht(ADMIN_YEAR * COST_YEARS)} บาท</p>
-                </div>
-                <p class="self-center text-[0.95rem] font-bold text-[#AEAEB2]">ปะทะ</p>
-                <div class="rounded-xl bg-black px-2 py-4 text-center">
-                  <P1Icon name="bot" class="mx-auto size-11 text-[#DD4155] md:size-14" stroke={1.4} />
-                  <p class="mt-2 whitespace-nowrap text-[0.95rem] leading-snug text-white">AI 1 บัญชี<br />{COST_YEARS} ปี</p>
-                  <p class="mt-1 whitespace-nowrap text-[1.05rem] font-bold text-[#DD4155] tabular-nums md:text-[1.4rem]">{baht(AI_YEAR * COST_YEARS)} บาท</p>
-                </div>
-              </div>
-              <p class="mt-6 text-[1.05rem] text-white"><Phrases text={`ถ้าแอดมินคนนี้ทำงานกับคุณ ${COST_YEARS} ปี / คุณจะเซฟเงินไปได้`} /></p>
-              <p class="mt-1 text-[2.6rem] font-bold leading-tight text-[#DD4155] tabular-nums md:text-[3.4rem]">{baht(COST_GAP_TOTAL)} บาท</p>
-              <p class="mt-6 font-semibold text-white">คุณเลือกเอาเงินก้อนนี้ไปซื้อได้ 1 อย่าง เช่น</p>
-              <ul class="mt-4 grid gap-3 md:grid-cols-4">
-                {costBuys.map((b) => (
-                  <li class="flex overflow-hidden rounded-xl bg-black md:block">
-                    <img src={b.img} alt={b.alt} width="640" height="480" loading="lazy" decoding="async" class:list={['h-auto min-h-[7.5rem] w-[7.5rem] flex-none self-stretch md:aspect-[4/3] md:min-h-0 md:w-full', 'contain' in b ? 'object-contain' : 'object-cover']} style={'contain' in b ? `background:${b.contain}` : undefined} />
-                    <div class="min-w-0 p-3.5 md:p-4">
-                      <p class="text-[0.95rem] font-semibold leading-snug text-white"><Phrases text={b.name} /></p>
-                      {b.note && <p class="mt-0.5 text-[0.85rem] leading-snug text-[#AEAEB2]"><Phrases text={b.note} /></p>}
-                      <p class="mt-2 text-[1.35rem] font-bold leading-tight text-[#DD4155] tabular-nums md:text-[1.45rem]"><Phrases text={b.qty} /></p>
-                      <p class="mt-1 text-xs leading-5 text-[#AEAEB2] tabular-nums"><Phrases text={b.each} /></p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <figcaption class="mt-4 text-sm leading-6 text-[#AEAEB2]">ตัวอย่างคำนวณ แอดมินเงินเดือน 20,000 บาท บวกประกันสังคมฝั่งนายจ้าง 875 บาทต่อเดือน เทียบกับบัญชี AI 20 USD ปัดเป็น 700 บาทต่อเดือน ทั้งสองแถวเป็นบาทต่อปี โดย AI ช่วยเฉพาะงานบันทึก เอกสาร และรายงาน และคนยังต้องอนุมัติก่อนใช้ทุกครั้ง ผมยังไม่ได้นับโบนัส การขึ้นเงินเดือน ค่าประกาศหาคน คอมพิวเตอร์ และเวลาที่หัวหน้าต้องสอนงานคนใหม่ เลยตัวเลขจริงของบริษัทคุณน่าจะสูงกว่านี้ครับ ส่วนราคาของ ผมใช้ราคาขายในไทยเดือน {CHECKED} ค่าแพ็กเกจ AI ตัวท็อปคิดที่ 200 USD ต่อคนต่อเดือน ทริปญี่ปุ่นตีคนละ 50,000 บาท สุกี้ตี๋น้อยใช้ราคาบุฟเฟต์สาขาทั่วไป และนับเฉพาะชิ้นเต็ม</figcaption>
-          </figure>
-          <P1BookActions lineUrl={lineUrl} quoteUrl={quoteUrl} kitUrl={kitUrl} class="mt-10" location="cost" />
         </div>
       </section>
 
