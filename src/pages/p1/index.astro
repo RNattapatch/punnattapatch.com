@@ -517,6 +517,15 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
     <title>{`${CLASS_NAME_EN} | คลาส Sales Operation กับ AI`}</title>
+    <!-- Link preview (Pun 2026-12-29): without og:image Facebook picked a photo from the page and cropped his head off -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${CLASS_NAME_EN} | คลาส Sales Operation กับ AI`} />
+    <meta property="og:description" content={`คลาสสด 2 วัน ปั้นทีมขาย × AI ${DATE} ที่${VENUE} อโศก`} />
+    <meta property="og:url" content={`${SITE.url}/p1`} />
+    <meta property="og:image" content={`${SITE.url}/p1/og-proof-wall.jpg`} />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <MetaPixel />
     <WebHit />

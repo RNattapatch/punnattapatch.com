@@ -34,6 +34,11 @@ test('v2 keeps the locked facts and takes the price from pricing.mjs', () => {
   }
 });
 
+test('sharing the /p1 link shows the square proof-wall image (Pun 2026-12-29)', () => {
+  assert.match(pageHtml(), /<meta property="og:image" content="https:\/\/punnattapatch\.com\/p1\/og-proof-wall\.jpg"/);
+  assert.ok(existsSync(resolve(root, 'dist/p1/og-proof-wall.jpg')));
+});
+
 test('v2 visible text follows the house copy rules', () => {
   const text = visibleText(pageHtml());
   assert.doesNotMatch(text, /[·•—–]/, 'no AI marks in visible text');
