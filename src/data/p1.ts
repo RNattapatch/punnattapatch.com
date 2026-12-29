@@ -114,7 +114,7 @@ export const modules = [
 ];
 export const testimonials = [
   {
-    src: '/p1/testimonials/denla-repeat-workshop.jpg',
+    src: '/p1/testimonials/denla-repeat-workshop-v2.jpg',
     width: 840,
     height: 805,
     alt: 'แชตจริงจากโรงเรียนอนุบาลเด่นหล้า: หลังจาก workshop ที่ผ่านมา ทางผู้บริหารและทีมประทับใจมากค่ะ อยากปรึกษาคุณปันเพิ่มเติมเพื่อจัด workshop 1 วันและ 2 วันแยกตามฝ่าย',
