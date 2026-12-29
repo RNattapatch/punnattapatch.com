@@ -91,10 +91,10 @@ test('v2 stays out of search and keeps the booking form wired', () => {
   assert.doesNotMatch(logos, /denla/i, 'no school logo on the wall');
 });
 
-test('top of the page runs price, cost chart, class photos, logos, instructor, then what you learn (Pun 2026-12-24)', () => {
+test('top of the page runs what you learn, reviews, price, cost chart, class photos, logos, instructor (Pun 2026-12-29)', () => {
   const html = pageHtml();
   const at = (name) => html.indexOf(`data-section="${name}"`);
-  const order = ['hero', 'offer', 'cost', 'trust', 'story', 'statement', 'outcomes', 'fit', 'proof'].map(at);
+  const order = ['hero', 'learn', 'reviews', 'offer', 'cost', 'trust', 'story', 'statement', 'outcomes', 'fit', 'proof'].map(at);
   assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), `section order ${order}`);
   const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
   assert.equal(visibleText(h1), 'Sales System Design with AI Agents');
@@ -262,6 +262,8 @@ test('credit card shows large in the hero and the calculator sits next to the fr
   const hero = html.slice(html.indexOf('data-section="hero"'), html.indexOf('data-section="offer"'));
   assert.equal((hero.match(/data-card-pay/g) ?? []).length, 2, 'one for phones, one for desktop');
   assert.match(visibleText(hero), /ชำระด้วยบัตรเครดิตได้/);
+  assert.equal((html.match(/data-card-brands/g) ?? []).length, 3, 'both hero boxes and the card choice at booking');
+  assert.doesNotMatch(html, /American Express|Amex|JCB|UnionPay/i, 'Stripe Thailand takes Visa and Mastercard only');
   const free = html.slice(html.indexOf('data-section="free"'), html.indexOf('data-section="bonus"'));
   assert.ok(free.indexOf('data-free-kit') > 0 && free.indexOf('data-free-kit') < free.indexOf('data-free-calculator'));
   assert.match(free, /href="\/free\/commission-calculator"/);
@@ -295,11 +297,17 @@ test('the page uses one card shadow, black at 8 percent (Pun 2026-12-24)', () =>
   assert.doesNotMatch(source, /rgba\(191, 90, 242, 0\.45\)/, 'no coloured glow behind the vault card');
 });
 
-test('the whole offer sits right after the hero: price, bonuses, date, venue (Pun 2026-12-24)', () => {
+test('what you learn comes before any price, then the whole offer: price, bonuses, date, venue (Pun 2026-12-29)', () => {
   const html = pageHtml();
   const at = (name) => html.indexOf(`data-section="${name}"`);
   assert.ok(at('hero') < at('offer') && at('offer') < at('statement'), 'offer between hero and statement');
-  assert.ok(visibleText(html.slice(at('hero'), at('offer'))).includes(fmtPrice('public-p1-bootcamp')), 'price in the hero');
+  assert.ok(!visibleText(html.slice(at('hero'), at('offer'))).includes(fmtPrice('public-p1-bootcamp').replace('฿', '')), 'no price before the offer');
+  const learn = html.slice(at('learn'), at('reviews'));
+  const reviews = html.slice(at('reviews'), at('offer'));
+  assert.equal((reviews.match(/<figure/g) ?? []).length, 5, 'all 5 reviews sit above the price');
+  assert.equal(html.split('/p1/testimonials/ving-thanks.jpg').length - 1, 1, 'reviews moved, not copied');
+  assert.equal((learn.match(/data-learn-card/g) ?? []).length, 4);
+  assert.match(learn, /href="#modules"/);
   const offer = visibleText(html.slice(at('offer'), at('statement')));
   for (const s of [fmtPrice('public-p1-bootcamp'), 'เสาร์ 30 ถึง อาทิตย์ 31 ม.ค. 2570', 'โรงแรมแกรนด์ เซ็นเตอร์ พอยต์ เทอร์มินอล 21', 'Community Support ตลอดชีพ', 'Playbook บริหารฝ่ายขาย', 'ใบประกาศนียบัตร', 'รวมมูลค่าทั้งหมด']) assert.ok(offer.includes(s), s);
   assert.equal((offer.match(/โบนัส \d(?! ชิ้น)/g) ?? []).length, 6);
@@ -307,8 +315,8 @@ test('the whole offer sits right after the hero: price, bonuses, date, venue (Pu
   assert.match(offer, /โบนัส 1\s*วิดีโอย้อนหลังแยกโมดูล ดูได้ 1 ปี\s*รวมให้แล้ว/, 'replay videos are bonus 1 (Pun 2026-12-24)');
   assert.match(offer, /พร้อมโบนัส 6 ชิ้น/);
   assert.match(offer, /คุณดูวิดีโอย้อนหลังได้ 1 ปี/, 'replay videos are named next to the price');
-  const mobile = html.indexOf('data-hero-price-mobile');
-  assert.ok(mobile > 0 && mobile < html.indexOf('data-class-facts'), 'phones: price and venue come before the countdown card');
+  const mobile = html.indexOf('data-hero-learn-mobile');
+  assert.ok(mobile > 0 && mobile < html.indexOf('data-class-facts'), 'phones: the learn link and venue come before the countdown card');
   for (const s of ['bonus', 'pricing', 'venue']) assert.ok(at(s) > 0, `${s} section stays`);
 });
 
