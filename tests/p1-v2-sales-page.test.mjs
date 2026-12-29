@@ -107,6 +107,8 @@ test('top of the page runs what you learn, reviews, price, cost chart, class pho
   const stats = visibleText(html.slice(at('proof'), html.indexOf('data-logos')));
   assert.match(stats, /1,000\+ ผู้เรียน/);
   assert.match(stats, /30\+ องค์กร/);
+  // Tight tracking is for Latin and digits only; em inherits as px, so a tightened element must hold no Thai.
+  for (const [, inner] of html.matchAll(/<(?:span|p)[^>]*class="[^"]*\b(?:stat-num|lat)\b[^"]*"[^>]*>([\s\S]*?)<\/(?:span|p)>/g)) assert.doesNotMatch(inner, /[\u0E01-\u0E3A\u0E40-\u0E5B]/, inner);
 });
 
 test('curriculum shows a 2-day timeline above the 13-module list (V2.1)', () => {
@@ -232,7 +234,7 @@ test('/p1 shows a card and a transfer how-to with real screenshots (Pun 2026-12-
 test('/p1/paid leads to the class LINE group, the LINE OA, prep, time and place', () => {
   const html = readFileSync(resolve(root, 'dist', 'p1', 'paid.html'), 'utf8');
   for (const s of ['เข้ากลุ่ม LINE ของรุ่น', '@pun_nattapatch', 'ลงทะเบียน 08:00', '2 ซอยสุขุมวิท 19', 'calendar.google.com', 'href="/terms"', 'ชำระค่าคลาส P1 ด้วยบัตรแล้ว', 'https://line.me/ti/g2/', '30312027', '/p1/openchat-qr.png'])
-    assert.ok(html.includes(s) || decodeURIComponent(html).includes(s), `paid page missing: ${s}`);
+    assert.ok(html.includes(s) || decodeURIComponent(html).includes(s) || visibleText(html).includes(s), `paid page missing: ${s}`);
   assert.doesNotMatch(html, /คลาสปรับพื้นฐาน|คลิป/, 'no promise of videos that are not recorded yet');
 });
 

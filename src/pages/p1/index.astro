@@ -655,7 +655,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <div class="mt-8 grid items-start gap-4 md:grid-cols-[0.9fr_1.1fr] md:gap-6">
             <div class="rounded-3xl bg-black p-6 ring-2 ring-[#DD4155] sm:p-8" data-offer-price>
               <p class="text-[1rem] font-semibold text-[#E5E5EA]">ค่าเรียนรุ่นแรก</p>
-              <p class="mt-1 text-[3.2rem] font-bold leading-none text-[#DD4155] tabular-nums sm:text-[3.8rem]">{priceLabel} <span class="text-[1.05rem] font-semibold text-white">ต่อท่าน</span></p>
+              <p class="mt-1 text-[3.2rem] font-bold leading-none text-[#DD4155] sm:text-[3.8rem]"><span class="stat-num">{priceLabel}</span> <span class="text-[1.05rem] font-semibold text-white">ต่อท่าน</span></p>
               <ul class="mt-6 space-y-4 text-[1.02rem] leading-[1.6] text-[#E5E5EA]">
                 <li class="flex gap-3"><P1Icon name="calendar" class="mt-0.5 size-6 flex-none text-[#DD4155]" /><span><span class="block font-bold text-white">{DATE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}</span>เวลา 09:00 ถึง 17:00</span></li>
                 <li class="flex gap-3"><P1Icon name="pin" class="mt-0.5 size-6 flex-none text-[#DD4155]" /><span><span class="block font-bold text-white">{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}</span><Phrases text="คุณเดินเชื่อมจาก BTS อโศก / และ MRT สุขุมวิท ได้เลย" /></span></li>
@@ -677,7 +677,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                 ))}
               </ul>
               <p class="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 border-t border-white/20 pt-4 text-[1.05rem] font-semibold text-white">รวมมูลค่าทั้งหมด <s class="text-[1.5rem] font-bold tabular-nums text-[#AEAEB2] decoration-[#DD4155] decoration-[3px]">฿{baht(bonusTotal)}</s></p>
-              <p class="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 text-[1.05rem] font-semibold text-white" data-offer-pay>แต่คุณจ่ายเพียง <span class="text-[1.9rem] font-bold leading-none tabular-nums text-[#DD4155]">{priceLabel}</span></p>
+              <p class="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 text-[1.05rem] font-semibold text-white" data-offer-pay>แต่คุณจ่ายเพียง <span class="stat-num text-[1.9rem] font-bold leading-none text-[#DD4155]">{priceLabel}</span></p>
               <a href="#bonus" class="mt-4 inline-flex min-h-11 items-center text-[0.98rem] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">ดูรายละเอียดโบนัสแต่ละชิ้น</a>
             </div>
           </div>
@@ -719,7 +719,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
                 </div>
               </div>
               <p class="mt-6 text-[1.05rem] text-white"><Phrases text={`ถ้าแอดมินคนนี้ทำงานกับคุณ ${COST_YEARS} ปี / คุณจะเซฟเงินไปได้`} /></p>
-              <p class="mt-1 text-[2.6rem] font-bold leading-tight text-[#DD4155] tabular-nums md:text-[3.4rem]">{baht(COST_GAP_TOTAL)} บาท</p>
+              <p class="mt-1 text-[2.6rem] font-bold leading-tight text-[#DD4155] md:text-[3.4rem]"><span class="stat-num">{baht(COST_GAP_TOTAL)}</span> บาท</p>
               <p class="mt-6 font-semibold text-white">คุณเลือกเอาเงินก้อนนี้ไปซื้อได้ 1 อย่าง เช่น</p>
               <ul class="mt-4 grid gap-3 md:grid-cols-4">
                 {costBuys.map((b) => (
@@ -785,7 +785,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
             </p>
             <dl class="mt-8 grid gap-4 sm:grid-cols-2">
               <div class="rounded-2xl bg-black p-5">
-                <dt class="text-[2rem] font-bold leading-none text-white">100 ล้านบาท</dt>
+                <dt class="text-[2rem] font-bold leading-none text-white"><span class="stat-num">100</span> ล้านบาท</dt>
                 <dd class="mt-3 text-[0.98rem] leading-[1.65] text-[#E5E5EA]"><Phrases words text="ยอดขายที่ผมปั้นได้ภายใน 1 ปี หลังเริ่มจากยอดติดลบ" /></dd>
               </div>
               <div class="rounded-2xl bg-black p-5">
@@ -1001,12 +1001,12 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <h2 id="proof-title" class={eyebrowRow}><P1Icon name="people" class="size-[18px] flex-none text-[#DD4155]" />คนที่เคยเรียนกับผม</h2>
           <div class="mt-6 grid grid-cols-2 divide-x divide-white/15" data-proof-stats>
             <div class="pr-4 md:pr-10">
-              <p class="text-[3rem] font-bold leading-none text-[#DD4155] tabular-nums sm:text-[4rem] md:text-[6.5rem]">1,000+</p>
+              <p class="text-[3rem] font-bold leading-none text-[#DD4155] stat-num sm:text-[4rem] md:text-[6.5rem]">1,000+</p>
               <p class="mt-3 text-[1.05rem] font-semibold text-white md:text-[1.4rem]">ผู้เรียน</p>
               <p class="mt-1 text-sm leading-6 text-[#AEAEB2] md:text-base"><Phrases text="ที่เคยเรียนกับผม / ในคลาสและเวทีอบรม" /></p>
             </div>
             <div class="pl-5 md:pl-10">
-              <p class="text-[3rem] font-bold leading-none text-[#DD4155] tabular-nums sm:text-[4rem] md:text-[6.5rem]">30+</p>
+              <p class="text-[3rem] font-bold leading-none text-[#DD4155] stat-num sm:text-[4rem] md:text-[6.5rem]">30+</p>
               <p class="mt-3 text-[1.05rem] font-semibold text-white md:text-[1.4rem]">องค์กร</p>
               <p class="mt-1 text-sm leading-6 text-[#AEAEB2] md:text-base"><Phrases text="ที่เชิญผมไปสอน / อบรม และให้คำปรึกษา" /></p>
             </div>
@@ -1458,9 +1458,9 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           </ul>
           <div class="mt-6 rounded-3xl bg-black p-6 text-center ring-2 ring-[#DD4155] sm:p-10" data-bonus-total>
             <p class="text-[1.1rem] font-semibold text-[#E5E5EA] md:text-[1.3rem]">รวมมูลค่าทั้งหมด</p>
-            <p class="mt-1 text-[2.4rem] font-bold leading-tight text-[#AEAEB2] tabular-nums md:text-[3.4rem]"><s class="decoration-[#DD4155] decoration-[3px] md:decoration-4">฿{baht(bonusTotal)}</s></p>
+            <p class="mt-1 text-[2.4rem] font-bold leading-tight text-[#AEAEB2] stat-num md:text-[3.4rem]"><s class="decoration-[#DD4155] decoration-[3px] md:decoration-4">฿{baht(bonusTotal)}</s></p>
             <p class="mt-6 text-[1.2rem] font-semibold text-white md:text-[1.5rem]">คุณจ่ายเพียง</p>
-            <p class="mt-1 text-[3.6rem] font-bold leading-none text-[#DD4155] tabular-nums md:text-[5.5rem]">{priceLabel}</p>
+            <p class="mt-1 text-[3.6rem] font-bold leading-none text-[#DD4155] stat-num md:text-[5.5rem]">{priceLabel}</p>
             <p class="mt-4 text-[1.2rem] font-semibold text-white md:text-[1.5rem]">ราคาคลาสเท่านั้น</p>
           </div>
         </div>
@@ -1472,7 +1472,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <div class="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
             <div>
               <h2 id="pricing-title" class={h2}><Phrases text="คลาสสด 2 วัน / สำหรับคนที่ดูแลระบบฝ่ายขาย" /></h2>
-              <p class="mt-6 text-[2.6rem] font-bold leading-none text-white tabular-nums">{priceLabel} <span class="text-[1rem] font-normal text-[#AEAEB2]">ต่อท่าน</span></p>
+              <p class="mt-6 text-[2.6rem] font-bold leading-none text-white"><span class="stat-num">{priceLabel}</span> <span class="text-[1rem] font-normal text-[#AEAEB2]">ต่อท่าน</span></p>
               <ul class="mt-6 space-y-1.5 text-[1rem] leading-7 text-[#E5E5EA]">
                 <li>{DATE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}<span class="inline-block">09:00 ถึง 17:00</span></li>
                 <li>{VENUE_PHRASES.map((p) => <span class="inline-block">{p}&nbsp;</span>)}</li>
@@ -1572,7 +1572,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <div>
             <p class={eyebrowRow}><P1Icon name="ticket" class="size-[18px] flex-none text-[#DD4155]" />Book Now</p>
             <h2 id="book-title" class:list={[h2, 'mt-3']}><Phrases text="คุณเลือกวิธีจอง / ที่==สะดวกที่สุด==ได้เลย" /></h2>
-            <p class="mt-6 text-[2.2rem] font-bold leading-none text-white tabular-nums">{priceLabel} <span class="text-[1rem] font-normal text-[#AEAEB2]">ต่อท่าน</span></p>
+            <p class="mt-6 text-[2.2rem] font-bold leading-none text-white"><span class="stat-num">{priceLabel}</span> <span class="text-[1rem] font-normal text-[#AEAEB2]">ต่อท่าน</span></p>
             <P1Countdown start={CLASS_START} dateLabel={START_LABEL} booked={SEATS_BOOKED} seats={SEATS} class="mt-6" />
             <div class:list={[body, 'mt-6 space-y-3 border-t border-white/10 pt-5']}>
               <p>คุณกรอกข้อมูลผู้ติดต่อครั้งเดียว แล้วโอนชำระหรือจ่ายด้วยบัตรได้เลย พอชำระเสร็จ ทีมงานจะส่ง QR เข้ากลุ่ม LINE ของรุ่นกับขั้นตอนเตรียมตัวให้ครับ</p>
@@ -1771,7 +1771,16 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       .p1v2 .p1-stage { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .34) 0 7px, rgb(255 255 255 / .05) 15px, rgb(0 0 0 / .30) 24px, rgb(0 0 0 / .05) 32px, rgb(0 0 0 / .34) 40px), linear-gradient(#0d3a5c, #072b4e 45%, #040f1e 85%, #000); }
       @media (min-width: 768px) { .p1v2 .p1-stage { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .34) 0 13px, rgb(255 255 255 / .05) 27px, rgb(0 0 0 / .30) 43px, rgb(0 0 0 / .05) 58px, rgb(0 0 0 / .34) 72px), linear-gradient(#0d3a5c, #072b4e 45%, #040f1e 85%, #000); } }
       .p1v2 .p1-cutout { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
-      .p1v2 .p1-en-display { font-family: 'Playfair Display', serif; }
+      .p1v2 .p1-en-display { font-family: 'Playfair Display', serif; letter-spacing: -0.025em; word-spacing: 0.07em; }
+      /* Tracking follows size (Apple style), on Latin and digits only: Thai upper vowels and tone marks collide when tightened.
+         .lat comes from Phrases.astro. Never set this on an element that also holds small Thai text, em is inherited as px. */
+      .p1v2 :is(h1, h2) .lat { letter-spacing: -0.025em; }
+      .p1v2 h3 .lat { letter-spacing: -0.01em; }
+      .p1v2 h3[lang="en"] { letter-spacing: -0.02em; }
+      /* These break right where a lower vowel (คุ) sits above a tone mark (ที่ ห้ ร้), so the glyphs touched at the shared leading. */
+      .p1v2 :is(#book-title, #update-title) { line-height: 1.45; }
+      @media (min-width: 768px) { .p1v2 :is(#learn-title, #statement-title) { line-height: 1.32; } }
+      @media (min-width: 640px) { .p1v2 h1.p1-en-display { letter-spacing: -0.04em; } }
       .p1v2 [data-section="statement"] .text-\[\#DD4155\] { color: #FF8A97; }
       .p1v2 .p1-input { margin-top: 0.5rem; display: block; width: 100%; border-radius: 0.75rem; border: 1px solid rgb(255 255 255 / 0.16); background: #000; padding: 0.75rem 1rem; font-size: 1rem; color: #fff; }
       .p1v2 .p1-input::placeholder { color: #6E6E73; }

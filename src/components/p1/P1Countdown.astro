@@ -36,7 +36,7 @@ const units = [['d', 'วัน'], ['h', 'ชั่วโมง'], ['m', 'นา
       <ol class="hidden w-full grid-cols-4 gap-2 group-data-[state=live]:grid">
         {units.map(([k, label]) => (
           <li class="rounded-xl bg-[#1C1C1E] px-1 py-2 text-center">
-            <span class="block text-[1.7rem] font-bold leading-none text-white tabular-nums sm:text-[2rem]" data-cd={k}>{k === 'd' ? '0' : '00'}</span>
+            <span class="block text-[1.7rem] font-bold leading-none text-white stat-num sm:text-[2rem]" data-cd={k}>{k === 'd' ? '0' : '00'}</span>
             <span class="mt-1 block text-xs text-[#AEAEB2]">{label}</span>
           </li>
         ))}
