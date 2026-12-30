@@ -31,7 +31,7 @@ import {
   heroSub, heroLine, pillarsTitle, pillars, problemsClose, fitOps, notFitOps, differsH2, differsLead, curriculumLead, opsFaqs, moduleOps, learn, learnTitle,
 } from '../../data/p1-sales-ops';
 import { CHECKED, EQUIVALENTS, howMany } from '../../data/money-equivalents';
-import { P1_HERO_BY_AD, heroLinesForAd, showHeroLines } from '../../data/p1-hero-by-ad';
+import { P1_HERO_BY_AD, heroLinesForAd, isNewYearVisit, showHeroLines } from '../../data/p1-hero-by-ad';
 import '../../styles/global.css';
 
 const product = CATALOG['public-p1-bootcamp'];
@@ -58,6 +58,14 @@ const kitUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeURI
 // Pun 2026-12-19: purchasing path. The prompt keeps "คลาสสด" so the bot's P1 script still asks headcount + business, which the quote needs.
 const quotePrompt = 'ขอใบเสนอราคาคลาสสดรุ่นแรก ในนามบริษัท';
 const quoteUrl = `https://line.me/R/oaMessage/${SITE.social.lineOaId}/?${encodeURIComponent(quotePrompt)}`;
+
+// New Year 2027 campaign (Pun 2026-12-31): the same class seen from the calendar. Facts = curriculum day 1/day 2 + the 30-day pilot plan.
+const newYearSteps = [
+  { date: 'จันทร์ 4 ม.ค.', title: 'ทีมขายกลับมาทำงาน', detail: 'คุณลองจดไว้ว่า เซลล์ต้องทำงานไหนซ้ำทุกวัน แล้วเอามาใช้ในคลาส' },
+  { date: 'เสาร์ 30 ม.ค.', title: 'คุณวางระบบทีมขาย', detail: 'คุณวางขั้นตอนขาย ค่าคอม และตัวเลข ที่หัวหน้าต้องดูทุกวัน' },
+  { date: 'อาทิตย์ 31 ม.ค.', title: 'คุณสั่ง AI ลงมือสร้าง', detail: 'คุณให้ AI สร้าง CRM บอท LINE และรายงานเช้า ตามระบบที่คุณวางไว้' },
+  { date: 'จันทร์ 1 ก.พ.', title: 'ทีมเริ่มลองกับงานจริง', detail: 'คุณกลับเข้าออฟฟิศ พร้อมระบบต้นแบบ และแผนนำร่อง 30 วัน' },
+];
 
 const takeaways = [
   {
@@ -561,6 +569,9 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
     <main id="top">
       <!-- 1 Hero: class name first on the R2-4 stage look Pun picked from the carousel set on 2026-12-10 (checklist 1.1 to 1.5) -->
       <section data-section="hero" class="p1-stage overflow-hidden" aria-labelledby="hero-title">
+        <!-- Foil banner hung on the curtain, New Year campaign visitors only (Pun 2026-12-31). Lazy + hidden, so nobody else downloads it. -->
+        <img src="/p1/hero/new-year-banner-2027.webp" alt="สวัสดีปีใหม่ 2027" width="1680" height="357" loading="lazy" hidden data-new-year-banner class="mx-auto block h-auto w-full max-w-[52rem] drop-shadow-[0_10px_10px_rgb(0_0_0/0.45)] [&[hidden]]:hidden" />
+        <script is:inline set:html={`if((${isNewYearVisit})(location.search)){const b=document.querySelector('[data-new-year-banner]');b.loading='eager';b.hidden=false}`} />
         <div class:list={[wrap, 'grid grid-cols-[44%_56%] md:grid-cols-[0.9fr_1.1fr] md:gap-x-10']}>
           <figure class="p1-cutout relative -ml-5 h-[22rem] overflow-hidden sm:h-[28rem] md:row-span-2 md:-ml-8 md:h-[44rem]" data-hero-photo>
             <img src="/p1/pun-stage-cutout.webp" alt="ปัน ณัฐพัชร์ ถือไมค์บรรยายบนเวที" width="551" height="1280" fetchpriority="high" class="absolute left-0 top-6 w-full max-w-none md:top-12" />
@@ -568,7 +579,7 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           <div class="min-w-0 pt-8 sm:pt-12 md:pt-20">
             <p class="inline-block max-w-full rounded-lg bg-[#DD4155] px-2.5 py-1 text-sm font-bold leading-snug text-white" data-hero-badge><Phrases text="คลาส Public On-site / เปิดตามคำเรียกร้อง / ของทุกคน" /></p>
             <h1 id="hero-title" lang="en" class="p1-en-display mt-4 text-[1.7rem] font-bold leading-[1.04] text-white min-[390px]:text-[1.95rem] sm:text-[3rem] md:text-[3.1rem] lg:text-[4.5rem]"><span class="inline-block">Sales System</span> <span class="inline-block">Design with</span> <span class="inline-block text-[#FF8A97]">AI Agents</span></h1>
-            <!-- Inline and right here so an ad visitor never sees the default headline first. -->
+            <!-- Inline and right here so the ad headline is there before the first paint. -->
             <script is:inline data-hero-by-ad set:html={`{const lines=(${heroLinesForAd})(location.search,${JSON.stringify(P1_HERO_BY_AD)});if(lines)(${showHeroLines})(lines)}`} />
             <p class="mt-4 text-[0.95rem] font-semibold leading-[1.5] text-[#F5E6C8] sm:text-[1.1rem] md:text-[1.35rem]"><Phrases text={heroSub} /></p>
             <!-- Brand capsule (Pun 2026-12-11): under the subtitle on desktop; phones get a full-size one above the facts, since this column is too narrow there -->
@@ -610,6 +621,30 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
           </div>
         </div>
       </section>
+
+      <!-- 1n New Year 2027 campaign (Pun 2026-12-31): hidden for everyone else; the inline script opens it before the first paint of this block. -->
+      <section id="new-year" data-section="new-year" hidden class="overflow-hidden border-t border-white/10 bg-[#1C1C1E] py-14 md:py-20" aria-labelledby="new-year-title">
+        <div class={wrap}>
+          <div class="md:grid md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-10">
+            <p lang="en" class="p1-en-display text-[6.4rem] font-bold leading-[0.95] text-[#F2C46D] sm:text-[8.5rem] lg:text-[11rem]" aria-hidden="true" data-year>2027</p>
+            <div>
+              <h2 id="new-year-title" class:list={[h2, 'mt-4 md:mt-0']}><Phrases text="ให้ทีมขายของคุณ==คิกสตาร์ท== / ตั้งแต่เดือนแรกของปี 2027" /></h2>
+              <p class:list={[body, 'mt-4 max-w-[36rem]']}><Phrases words text="ผมเคยปั้นทีมขายจากติดลบเป็น 100 ล้านบาทภายใน 1 ปี แต่ถ้าต้องปั้นอีกทีมในปี 2027 ผมจะไม่ทำเหมือนเดิมทั้งหมดครับ เพราะงานที่เซลล์เคยต้องนั่งทำเอง ตอนนี้ AI ช่วยได้แล้ว ผมเลยออกแบบคลาสนี้ให้คุณวางระบบทีมขายก่อน แล้วค่อยให้ AI รับงานซ้ำไปทำ" /></p>
+            </div>
+          </div>
+          <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-new-year-steps>
+            {newYearSteps.map((s) => (
+              <li class="rounded-2xl bg-black p-5">
+                <p class="text-[1.05rem] font-bold text-[#F2C46D]">{s.date}</p>
+                <h3 class="mt-1.5 text-[1.2rem] font-bold leading-snug text-white"><Phrases words text={s.title} /></h3>
+                <p class="mt-2 text-[1rem] leading-[1.6] text-[#E5E5EA]"><Phrases words text={s.detail} /></p>
+              </li>
+            ))}
+          </ol>
+          <P1BookActions lineUrl={lineUrl} quoteUrl={quoteUrl} location="new-year" class="mt-8" />
+        </div>
+      </section>
+      <script is:inline data-new-year-gate set:html={`if((${isNewYearVisit})(location.search)){document.getElementById('new-year').hidden=false;const b=document.querySelector('[data-hero-badge]');b.textContent='New Year 2027 คิกสตาร์ททีมขายตั้งแต่ต้นปี';b.style.background='#F2C46D';b.style.color='#1C1C1E'}`} />
 
       <!-- 1a What you learn, FFAB in one short block (Pun 2026-12-29): it comes before the price so people see the value first. -->
       <section id="learn" data-section="learn" class="scroll-mt-16 border-t border-white/10 py-14 md:scroll-mt-32 md:py-20" aria-labelledby="learn-title">
@@ -1817,6 +1852,8 @@ const lineQuiet = 'inline-flex items-center justify-center gap-2.5 rounded-[var(
       .p1light .text-white:not(.p1-stage *):not(.bg-\[\#DD4155\]):not(.from-black\/80) { color: #1D1D1F; }
       .p1light .text-\[\#E5E5EA\]:not(.p1-stage *) { color: #3A3A3C; }
       .p1light .text-\[\#AEAEB2\]:not(.p1-stage *) { color: #636366; }
+      .p1light .text-\[\#F2C46D\] { color: #8F5E00; }
+      .p1light [data-year].text-\[\#F2C46D\] { color: #C08A1E; }
       /* Small coral text uses a deeper shade of the same coral so it reads at 4.5:1 on white; headings keep #DD4155. */
       .p1light .text-\[\#DD4155\]:not(.p1-stage *):not(:is(h1, h2, h3) *):not(:is(h1, h2, h3)) { color: #C8374B; }
       .p1light .border-white\/10:not(.p1-stage *), .p1light .divide-white\/10 > * { border-color: rgb(0 0 0 / .1); }
